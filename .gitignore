@@ -46,3 +46,6 @@ $RECYCLE.BIN/
 
 # Temporary scratch scripts
 # scratch/
+
+# PDF Documents (Proposal & Flowchart)
+*.pdf
