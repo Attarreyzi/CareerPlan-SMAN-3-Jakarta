@@ -1,0 +1,148 @@
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from accounts.models import StudentProfile
+from .models import RaporNilai, PrestasiLomba, PengalamanOrganisasi
+
+class RaporNilaiAPIView(APIView):
+    def get(self, request):
+        student_id = request.query_params.get('student_id')
+        profile = None
+        if student_id:
+            profile = StudentProfile.objects.filter(id=student_id).first()
+        if not profile:
+            profile = StudentProfile.objects.first()
+
+        if not profile:
+            return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
+
+        # Make sure default subjects exist
+        default_mapels = ['MTK', 'FIS', 'KIM', 'BIO', 'TIK', 'ENG', 'IND']
+        for m in default_mapels:
+            RaporNilai.objects.get_or_create(student=profile, mapel_code=m)
+
+        rapor_objs = RaporNilai.objects.filter(student=profile)
+        rapor_list = []
+        total_avg = 0.0
+        highest_avg = 0.0
+        top_subject = '-'
+
+        for r in rapor_objs:
+            avg = r.average_score
+            total_avg += avg
+            if avg > highest_avg:
+                highest_avg = avg
+                top_subject = f"{r.mapel_name} ({avg})"
+
+            rapor_list.append({
+                'mapel_code': r.mapel_code,
+                'mapel_name': r.mapel_name,
+                'sem1': float(r.semester_1),
+                'sem2': float(r.semester_2),
+                'sem3': float(r.semester_3),
+                'sem4': float(r.semester_4),
+                'sem5': float(r.semester_5),
+                'average': avg
+            })
+
+        grand_avg = round(total_avg / (len(rapor_list) or 1), 1)
+
+        return Response({
+            'student_id': profile.id,
+            'student_name': profile.user.full_name,
+            'rapor': rapor_list,
+            'grand_average': grand_avg,
+            'top_subject': top_subject,
+        })
+
+    def post(self, request):
+        student_id = request.data.get('student_id')
+        rapor_data = request.data.get('rapor', [])
+
+        profile = None
+        if student_id:
+            profile = StudentProfile.objects.filter(id=student_id).first()
+        if not profile:
+            profile = StudentProfile.objects.first()
+
+        if not profile:
+            return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
+
+        for item in rapor_data:
+            mapel_code = item.get('mapel_code')
+            if not mapel_code:
+                continue
+            RaporNilai.objects.update_or_create(
+                student=profile,
+                mapel_code=mapel_code,
+                defaults={
+                    'semester_1': item.get('sem1', 0),
+                    'semester_2': item.get('sem2', 0),
+                    'semester_3': item.get('sem3', 0),
+                    'semester_4': item.get('sem4', 0),
+                    'semester_5': item.get('sem5', 0),
+                }
+            )
+
+        return Response({
+            'success': True,
+            'message': 'Nilai rapor semester 1–5 berhasil disimpan ke database SMAN 3 Jakarta!'
+        })
+
+
+class PortofolioAPIView(APIView):
+    def get(self, request):
+        student_id = request.query_params.get('student_id')
+        profile = None
+        if student_id:
+            profile = StudentProfile.objects.filter(id=student_id).first()
+        if not profile:
+            profile = StudentProfile.objects.first()
+
+        if not profile:
+            return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
+
+        prestasi = PrestasiLomba.objects.filter(student=profile).values('id', 'judul', 'tingkat', 'poin')
+        organisasi = PengalamanOrganisasi.objects.filter(student=profile).values('id', 'nama_organisasi', 'jabatan', 'poin')
+
+        return Response({
+            'prestasi': list(prestasi),
+            'organisasi': list(organisasi)
+        })
+
+    def post(self, request):
+        action_type = request.data.get('type') # 'prestasi' or 'organisasi'
+        student_id = request.data.get('student_id')
+        profile = StudentProfile.objects.filter(id=student_id).first() or StudentProfile.objects.first()
+
+        if not profile:
+            return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
+
+        if action_type == 'prestasi':
+            judul = request.data.get('judul', 'Sertifikat Prestasi Baru Siswa')
+            tingkat = request.data.get('tingkat', 'Tingkat Kota / Nasional')
+            poin = int(request.data.get('poin', 80))
+            obj = PrestasiLomba.objects.create(student=profile, judul=judul, tingkat=tingkat, poin=poin)
+            return Response({'success': True, 'item': {'id': obj.id, 'judul': obj.judul, 'tingkat': obj.tingkat, 'poin': obj.poin}})
+        
+        elif action_type == 'organisasi':
+            nama = request.data.get('nama_organisasi', 'Pengurus Ekstrakurikuler Bidang Minat SMAN 3')
+            jabatan = request.data.get('jabatan', 'Anggota Aktif')
+            poin = int(request.data.get('poin', 70))
+            obj = PengalamanOrganisasi.objects.create(student=profile, nama_organisasi=nama, jabatan=jabatan, poin=poin)
+            return Response({'success': True, 'item': {'id': obj.id, 'nama_organisasi': obj.nama_organisasi, 'jabatan': obj.jabatan, 'poin': obj.poin}})
+
+        return Response({'error': 'Tipe portofolio tidak dikenal'}, status=status.HTTP_400_BAD_REQUEST)
+
+    def delete(self, request):
+        action_type = request.data.get('type')
+        item_id = request.data.get('id')
+
+        if action_type == 'prestasi':
+            PrestasiLomba.objects.filter(id=item_id).delete()
+            return Response({'success': True, 'message': 'Prestasi berhasil dihapus'})
+        elif action_type == 'organisasi':
+            PengalamanOrganisasi.objects.filter(id=item_id).delete()
+            return Response({'success': True, 'message': 'Pengalaman organisasi berhasil dihapus'})
+
+        return Response({'error': 'Item tidak ditemukan'}, status=status.HTTP_400_BAD_REQUEST)
