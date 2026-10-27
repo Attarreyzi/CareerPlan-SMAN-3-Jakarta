@@ -393,6 +393,25 @@
                     class="w-full px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm font-semibold text-slate-800 transition placeholder:text-slate-400">
                 </div>
 
+                                <!-- Quick Fill Akun Demo -->
+                <div class="pt-1 pb-1">
+                  <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Pilih Akun Demo (Klik untuk otomatis isi):</span>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="fillDemoCredentials('siswa')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-teladan-navy border border-blue-200 text-xs font-bold transition flex items-center justify-center space-x-1">
+                      <i class="fa-solid fa-user-graduate text-[11px]"></i>
+                      <span>Siswa</span>
+                    </button>
+                    <button type="button" onclick="fillDemoCredentials('bk')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition flex items-center justify-center space-x-1">
+                      <i class="fa-solid fa-chalkboard-user text-[11px]"></i>
+                      <span>Guru BK</span>
+                    </button>
+                    <button type="button" onclick="fillDemoCredentials('admin')" class="px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold transition flex items-center justify-center space-x-1">
+                      <i class="fa-solid fa-shield-halved text-[11px]"></i>
+                      <span>Admin</span>
+                    </button>
+                  </div>
+                </div>
+
                 <!-- Checkbox Garis Bawah & Lupa Password -->
                 <div class="flex items-center justify-between text-xs sm:text-sm pt-0.5">
                   <label class="flex items-center text-slate-600 cursor-pointer text-xs font-medium">
@@ -3035,7 +3054,8 @@
 
     // Page / View Navigation
     function navigateTo(viewName) {
-      const views = ['login', 'siswa', 'bk', 'admin'];
+      if (viewName === 'siswa') viewName = 'profile-siswa';
+      const views = ['login', 'profile-siswa', 'tahapan-siswa', 'siswa', 'bk', 'admin'];
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.add('hidden');
@@ -3062,7 +3082,7 @@
         // Tampilkan navbar atas setelah pengguna berhasil login
         if (mainAppHeader) mainAppHeader.classList.remove('hidden');
         if (logoutBtn) logoutBtn.classList.remove('hidden');
-        if (viewName === 'siswa') {
+        if (viewName === 'profile-siswa' || viewName === 'tahapan-siswa') {
           if (topStudentProfileBtn) {
             topStudentProfileBtn.classList.remove('hidden');
             topStudentProfileBtn.classList.add('flex');
@@ -4693,7 +4713,7 @@
     // =========================================================================
     // INTEGRATED FUNCTIONS FROM ATTARREYZI PATCH (DRAWER, CHARTS, CHATBOT, ROADMAP)
     // =========================================================================
-    let currentSiswaStep = 1;
+    // currentSiswaStep already declared above
     let chartRadarInstance = null;
     let chartBarInstance = null;
 
