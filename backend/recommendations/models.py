@@ -6,7 +6,7 @@ class StudentRecommendation(models.Model):
     student = models.ForeignKey(StudentProfile, on_delete=models.CASCADE, related_name='recommendations')
     prodi = models.ForeignKey(ProgramStudi, on_delete=models.CASCADE)
     rank = models.IntegerField(default=1) # Urutan 1 s.d. 5
-    match_percentage = models.IntegerField(default=90)
+    match_percentage = models.FloatField(default=90.0)
     alasan_kecocokan = models.TextField(blank=True)
     analisis_mapel = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

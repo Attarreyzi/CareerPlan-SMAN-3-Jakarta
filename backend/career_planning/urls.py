@@ -1,26 +1,47 @@
-"""
-URL configuration for career_planning project - SMAN 3 Jakarta.
-"""
-
 from django.contrib import admin
 from django.urls import path
-from django.shortcuts import render
+from django.http import HttpResponse
+from django.views.decorators.cache import never_cache
+from django.views.generic import RedirectView
+from pathlib import Path
 
 # Import API Views
-from accounts.views import LoginAPIView, AktivasiAkunAPIView, UpdateStudentProfileAPIView
-from academic.views import RaporNilaiAPIView, PortofolioAPIView
-from assessment.views import RiasecQuestionsAPIView, RiasecSubmitAPIView
-from career.views import ProdiListAPIView, BahanReferensiAPIView, QAPilihanAPIView
+from accounts.views import (
+    StudentForgotPasswordAPIView,
+    LoginAPIView,
+    AktivasiAkunAPIView,
+    UpdateStudentProfileAPIView,
+    AdminStudentsAPIView,
+    AdminResetPasswordAPIView,
+    AdminBKTeachersAPIView,
+    AdminImportStudentsExcelAPIView,
+)
+from academic.views import RaporNilaiAPIView, PortofolioAPIView, ValidateDocumentAPIView, ChatbotKonselorAPIView
+from assessment.views import RiasecQuestionsAPIView, RiasecSubmitAPIView, RiasecStudentResultAPIView
+from career.views import ProdiListAPIView, BahanReferensiAPIView, QAPilihanAPIView, SyncPDDiktiAPIView
 from recommendations.views import Top5RecommendationsAPIView, CareerRoadmapAPIView
 from counseling.views import BKStudentListAPIView, BKStudentDetailAPIView, BKSaveNoteAPIView
 
+@never_cache
 def home_view(request):
-    """Serve the interactive web app at root URL"""
-    return render(request, 'index.html')
+    """Serve the interactive web app directly from disk with absolute zero caching"""
+    template_path = Path(__file__).resolve().parent.parent / 'templates' / 'index.html'
+    try:
+        with open(template_path, 'r', encoding='utf-8') as f:
+            html = f.read()
+    except Exception as e:
+        html = f"<h1>Error loading template: {e}</h1>"
+
+    response = HttpResponse(html, content_type='text/html; charset=utf-8')
+    response['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0, private'
+    response['Pragma'] = 'no-cache'
+    response['Expires'] = '0'
+    return response
 
 urlpatterns = [
-    # Django Admin Site
-    path('admin/', admin.site.urls),
+    # Redirect admin bawaan langsung ke portal resmi SMAN 3 (Satu Pintu)
+    path('admin/', RedirectView.as_view(url='/', permanent=False), name='admin_redirect'),
+    path('django-control-panel/', admin.site.urls),
 
     # Web App Interface
     path('', home_view, name='home'),
@@ -28,18 +49,23 @@ urlpatterns = [
     # 1. Accounts & Auth
     path('api/auth/login/', LoginAPIView.as_view(), name='api_login'),
     path('api/auth/aktivasi/', AktivasiAkunAPIView.as_view(), name='api_aktivasi'),
+    path('api/auth/forgot-password/', StudentForgotPasswordAPIView.as_view(), name='api_forgot_password'),
     path('api/auth/profile/', UpdateStudentProfileAPIView.as_view(), name='api_profile'),
 
-    # 2. Academic & Rapor
+    # 2. Academic, Rapor & Document Validation AI
     path('api/academic/rapor/', RaporNilaiAPIView.as_view(), name='api_rapor'),
     path('api/academic/portofolio/', PortofolioAPIView.as_view(), name='api_portofolio'),
+    path('api/academic/validate-document/', ValidateDocumentAPIView.as_view(), name='api_validate_document'),
+    path('api/academic/chatbot/', ChatbotKonselorAPIView.as_view(), name='api_chatbot'),
 
     # 3. Assessment (RIASEC)
     path('api/assessment/questions/', RiasecQuestionsAPIView.as_view(), name='api_riasec_questions'),
     path('api/assessment/submit/', RiasecSubmitAPIView.as_view(), name='api_riasec_submit'),
+    path('api/assessment/result/', RiasecStudentResultAPIView.as_view(), name='api_riasec_result'),
 
     # 4. Career Master & Referensi
     path('api/career/prodi/', ProdiListAPIView.as_view(), name='api_prodi'),
+    path('api/career/sync-pddikti/', SyncPDDiktiAPIView.as_view(), name='api_sync_pddikti'),
     path('api/career/referensi/', BahanReferensiAPIView.as_view(), name='api_referensi'),
     path('api/career/qa/', QAPilihanAPIView.as_view(), name='api_qa'),
 
@@ -51,6 +77,12 @@ urlpatterns = [
     path('api/counseling/students/', BKStudentListAPIView.as_view(), name='api_bk_students'),
     path('api/counseling/student/<int:student_id>/detail/', BKStudentDetailAPIView.as_view(), name='api_bk_student_detail'),
     path('api/counseling/notes/save/', BKSaveNoteAPIView.as_view(), name='api_bk_save_note'),
+
+    # 7. Admin Management (Terintegrasi Akun Siswa & BK)
+    path('api/admin/students/', AdminStudentsAPIView.as_view(), name='api_admin_students'),
+    path('api/admin/students/import-excel/', AdminImportStudentsExcelAPIView.as_view(), name='api_admin_students_import'),
+    path('api/admin/students/reset-password/', AdminResetPasswordAPIView.as_view(), name='api_admin_reset_password'),
+    path('api/admin/bk/', AdminBKTeachersAPIView.as_view(), name='api_admin_bk'),
 ]
 
 from django.conf import settings
@@ -58,4 +90,3 @@ from django.conf.urls.static import static
 
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
-

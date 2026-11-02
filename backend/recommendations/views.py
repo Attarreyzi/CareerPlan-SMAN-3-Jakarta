@@ -10,7 +10,12 @@ class Top5RecommendationsAPIView(APIView):
         student_id = request.query_params.get('student_id')
         profile = None
         if student_id:
-            profile = StudentProfile.objects.filter(id=student_id).first()
+            try:
+                profile = StudentProfile.objects.filter(id=int(student_id)).first()
+            except (ValueError, TypeError):
+                profile = None
+        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
+            profile = request.user.student_profile
         if not profile:
             profile = StudentProfile.objects.first()
 
@@ -54,7 +59,12 @@ class CareerRoadmapAPIView(APIView):
         student_id = request.query_params.get('student_id')
         profile = None
         if student_id:
-            profile = StudentProfile.objects.filter(id=student_id).first()
+            try:
+                profile = StudentProfile.objects.filter(id=int(student_id)).first()
+            except (ValueError, TypeError):
+                profile = None
+        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
+            profile = request.user.student_profile
         if not profile:
             profile = StudentProfile.objects.first()
 
@@ -79,7 +89,16 @@ class CareerRoadmapAPIView(APIView):
 
     def post(self, request):
         student_id = request.data.get('student_id')
-        profile = StudentProfile.objects.filter(id=student_id).first() or StudentProfile.objects.first()
+        profile = None
+        if student_id:
+            try:
+                profile = StudentProfile.objects.filter(id=int(student_id)).first()
+            except (ValueError, TypeError):
+                profile = None
+        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
+            profile = request.user.student_profile
+        if not profile:
+            profile = StudentProfile.objects.first()
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)

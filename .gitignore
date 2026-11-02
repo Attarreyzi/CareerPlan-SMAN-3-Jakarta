@@ -44,8 +44,56 @@ Desktop.ini
 $RECYCLE.BIN/
 .DS_Store
 
-# Temporary scratch scripts
-# scratch/
+# Temporary scratch scripts and logs
+scratch/
+*.log
+*.bak
+*.bak.*
+*.bak.html
 
-# PDF Documents (Proposal & Flowchart)
+# Environment & database
+.env
+*.env
+backend/db.sqlite3
+*.sqlite3
+
+# PDF Documents
 *.pdf
+
+# Temporary office, exports, and test datasets
+Laporan_*
+*.docx
+backend/static/Laporan_*
+backend/static/laporan.html
+Data_Uji_*.xlsx
+backend/static/Data_Uji_*.xlsx
+Template_Import_Siswa_SMAN3.xlsx
+
+# One-off development helper scripts and temp files in backend
+backend/apply_*.py
+backend/check_*.py
+backend/inspect_*.py
+backend/find_*.py
+backend/print_*.py
+backend/fix_*.py
+backend/read_*.py
+backend/search_*.py
+backend/test_*.py
+backend/verify_*.py
+backend/validate_*.py
+backend/diff_*.py
+backend/extract_*.py
+backend/insert_*.py
+backend/patch_*.py
+backend/polish_*.py
+backend/restore_*.py
+backend/cleanup_*.py
+backend/compare_*.py
+backend/data_uji_*.py
+backend/fast_seed_*.py
+backend/ultra_fast_seed.py
+backend/update_login_flow.py
+backend/build_perfect_overhaul.py
+backend/seed_data_100_teladan.py
+backend/stage1_block.html
+backend/view_tahapan_to_stage2.html

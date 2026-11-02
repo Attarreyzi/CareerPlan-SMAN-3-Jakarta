@@ -9,7 +9,12 @@ class RaporNilaiAPIView(APIView):
         student_id = request.query_params.get('student_id')
         profile = None
         if student_id:
-            profile = StudentProfile.objects.filter(id=student_id).first()
+            try:
+                profile = StudentProfile.objects.filter(id=int(student_id)).first()
+            except (ValueError, TypeError):
+                profile = None
+        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
+            profile = request.user.student_profile
         if not profile:
             profile = StudentProfile.objects.first()
 
@@ -61,7 +66,12 @@ class RaporNilaiAPIView(APIView):
 
         profile = None
         if student_id:
-            profile = StudentProfile.objects.filter(id=student_id).first()
+            try:
+                profile = StudentProfile.objects.filter(id=int(student_id)).first()
+            except (ValueError, TypeError):
+                profile = None
+        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
+            profile = request.user.student_profile
         if not profile:
             profile = StudentProfile.objects.first()
 
@@ -95,7 +105,12 @@ class PortofolioAPIView(APIView):
         student_id = request.query_params.get('student_id')
         profile = None
         if student_id:
-            profile = StudentProfile.objects.filter(id=student_id).first()
+            try:
+                profile = StudentProfile.objects.filter(id=int(student_id)).first()
+            except (ValueError, TypeError):
+                profile = None
+        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
+            profile = request.user.student_profile
         if not profile:
             profile = StudentProfile.objects.first()
 
@@ -113,7 +128,16 @@ class PortofolioAPIView(APIView):
     def post(self, request):
         action_type = request.data.get('type') # 'prestasi' or 'organisasi'
         student_id = request.data.get('student_id')
-        profile = StudentProfile.objects.filter(id=student_id).first() or StudentProfile.objects.first()
+        profile = None
+        if student_id:
+            try:
+                profile = StudentProfile.objects.filter(id=int(student_id)).first()
+            except (ValueError, TypeError):
+                profile = None
+        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
+            profile = request.user.student_profile
+        if not profile:
+            profile = StudentProfile.objects.first()
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
@@ -146,3 +170,60 @@ class PortofolioAPIView(APIView):
             return Response({'success': True, 'message': 'Pengalaman organisasi berhasil dihapus'})
 
         return Response({'error': 'Item tidak ditemukan'}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class ValidateDocumentAPIView(APIView):
+    """
+    Endpoint untuk validasi berkas fisik (Rapor, Sertifikat Prestasi, SK Organisasi)
+    menggunakan AI Vision untuk mencegah unggahan foto selfie/sembarangan/palsu.
+    """
+    def post(self, request):
+        image_data = request.data.get('image')
+        doc_type = request.data.get('doc_type', 'rapor') # 'rapor' | 'prestasi' | 'organisasi'
+
+        if not image_data:
+            return Response({
+                'is_valid': False,
+                'rejection_reason': 'Tidak ada berkas gambar yang dikirimkan.'
+            }, status=status.HTTP_400_BAD_REQUEST)
+
+        from .gemini_service import validate_and_extract_document
+        result = validate_and_extract_document(image_data, doc_type=doc_type)
+
+        return Response(result, status=status.HTTP_200_OK)
+
+
+class ChatbotKonselorAPIView(APIView):
+    """
+    Endpoint AI Chatbot Konselor Karier SMAN 3 Jakarta.
+    Menerima pertanyaan siswa + konteks opsional, mengembalikan jawaban dari DeepSeek AI.
+    Mendukung pertanyaan teks bebas maupun nomor indeks tombol FAQ preset (1-4).
+    """
+    def post(self, request):
+        raw_question = request.data.get('question', '')
+        preset_map = {
+            1: "Apa prospek karier jurusan rekomendasi utama saya?",
+            2: "Mata pelajaran apa yang paling krusial untuk ditingkatkan?",
+            3: "Apa perbedaan jurusan peringkat 1 dan peringkat 2?",
+            4: "Bagaimana tahapan seleksi masuk perguruan tinggi negeri?",
+        }
+
+        if isinstance(raw_question, int) or (isinstance(raw_question, str) and raw_question.isdigit() and int(raw_question) in preset_map):
+            question = preset_map.get(int(raw_question), str(raw_question))
+        else:
+            question = str(raw_question).strip()
+
+        if not question:
+            return Response({'error': 'Pertanyaan tidak boleh kosong.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Ambil konteks siswa opsional
+        student_context = request.data.get('student_context', None)
+
+        from .deepseek_service import chatbot_konselor
+        answer = chatbot_konselor(question, student_context=student_context)
+
+        return Response({
+            'success': True,
+            'answer': answer,
+            'question': question,
+        }, status=status.HTTP_200_OK)

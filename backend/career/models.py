@@ -10,6 +10,7 @@ class RumpunMinat(models.Model):
 
 
 class ProgramStudi(models.Model):
+    nomor_urut = models.IntegerField(default=1)
     nama = models.CharField(max_length=150, unique=True)
     rumpun = models.ForeignKey(RumpunMinat, on_delete=models.CASCADE, related_name='prodi_list')
     fakultas = models.CharField(max_length=150)
