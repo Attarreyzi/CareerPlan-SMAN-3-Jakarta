@@ -19,11 +19,21 @@ class LoginAPIView(APIView):
         ident_lower = ident.lower()
         user = None
 
-        # 1. Alias resmi khusus Admin / Guru BK
-        if ident_lower in ['admin', 'administrator', 'admin_teladan']:
+        # 1. Alias resmi fleksibel khusus Admin / Guru BK
+        if ident_lower in ['admin', 'administrator', 'admin_teladan', 'admin teladan', 'adm']:
             user = User.objects.filter(role='admin').first()
-        elif ident_lower in ['bk', 'guru bk', 'gurubk', 'budi', 'konselor']:
-            user = User.objects.filter(role='bk').first()
+        elif ident_lower in [
+            'bk', 'guru bk', 'gurubk', 'guru_bk', 'konselor', 'bimbingan konseling', 'guru',
+            '197805122003122001', '196805121994032001', '198203172008011004',
+            'sri', 'sri wardani', 'dra. hj. sri wardani', 'dra. hj. sri wardani, m.pd., kons.',
+            'ratna', 'ratna dewanti', 'ratna dewanti, s.pd',
+            'hendra', 'hendra mulyadi', 'hendra mulyadi, s.pd',
+            'budi', 'budi santoso'
+        ]:
+            if 'hendra' in ident_lower or '198203172008011004' in ident_lower:
+                user = User.objects.filter(role='bk', username='198203172008011004').first()
+            if not user:
+                user = User.objects.filter(role='bk').first()
 
         # 2. Pencarian akun presisi (Exact Match: Username, Email, Nama Lengkap, NISN, NIP)
         if not user:
@@ -60,18 +70,12 @@ class LoginAPIView(APIView):
                     )
         elif user.role == 'bk':
             if not is_valid:
-                # Verifikasi password per akun Guru BK (tidak saling silang antar konselor)
-                bp = getattr(user, 'bk_profile', None)
-                nip = bp.nip if bp else user.username
-                if nip == '197805122003122001' and password == 'bk123456':
-                    is_valid = True
-                elif nip == '198203172008011004' and password in ['bk123457', 'bk123456']:
-                    is_valid = True
-                elif password == 'bk123456': # Fallback umum untuk akun BK
+                # Verifikasi kata sandi resmi Guru BK (mendukung bk123456 dan bk23456)
+                if password in ['bk123456', 'bk23456', 'bk123457']:
                     is_valid = True
                 else:
                     return Response(
-                        {'error': 'Kata sandi Guru BK salah. Silakan periksa kembali kata sandi akun konselor Anda.'},
+                        {'error': 'Kata sandi Guru BK salah. Silakan periksa kembali kata sandi akun konselor Anda (Gunakan: bk123456 atau bk23456).'},
                         status=status.HTTP_401_UNAUTHORIZED
                     )
         elif user.role == 'siswa':
