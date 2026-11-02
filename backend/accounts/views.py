@@ -19,29 +19,29 @@ class LoginAPIView(APIView):
         ident_lower = ident.lower()
         user = None
 
-        # 1. Alias resmi fleksibel khusus Admin / Guru BK
+        # 1. Alias resmi nama Guru BK (privasi aman, menggunakan nama resmi yang terdaftar)
         if ident_lower in ['admin', 'administrator', 'admin_teladan', 'admin teladan', 'adm']:
             user = User.objects.filter(role='admin').first()
         elif ident_lower in [
             'bk', 'guru bk', 'gurubk', 'guru_bk', 'konselor', 'bimbingan konseling', 'guru',
-            '197805122003122001', '196805121994032001', '198203172008011004',
-            'sri', 'sri wardani', 'dra. hj. sri wardani', 'dra. hj. sri wardani, m.pd., kons.',
-            'ratna', 'ratna dewanti', 'ratna dewanti, s.pd',
-            'hendra', 'hendra mulyadi', 'hendra mulyadi, s.pd',
-            'budi', 'budi santoso'
+            # Nama Guru BK Resmi (Privasi Aman, Tanpa Nomor NIP)
+            'sri', 'sri wardani', 'sri_wardani', 'dra. hj. sri wardani', 'dra. hj. sri wardani, m.pd., kons.', 'sri.wardani@sman3jkt.sch.id',
+            'ahmad', 'fauzi', 'ahmad fauzi', 'ahmad_fauzi', 'ahmad fauzi, s.pd.', 'ahmad fauzi, s.pd., kons.', 'ahmad.fauzi@sman3jkt.sch.id',
+            'ratna', 'ratna dewanti', 'ratna_dewanti', 'hendra', 'hendra mulyadi', 'budi', 'budi santoso'
         ]:
-            if 'hendra' in ident_lower or '198203172008011004' in ident_lower:
-                user = User.objects.filter(role='bk', username='198203172008011004').first()
+            if any(k in ident_lower for k in ['ahmad', 'fauzi', 'hendra']):
+                user = User.objects.filter(role='bk').filter(Q(username__icontains='Fauzi') | Q(full_name__icontains='Fauzi') | Q(full_name__icontains='Hendra')).first()
             if not user:
                 user = User.objects.filter(role='bk').first()
 
-        # 2. Pencarian akun presisi (Exact Match: Username, Email, Nama Lengkap, NISN, NIP)
+        # 2. Pencarian akun presisi (Exact Match / Case Insensitive: Username, Email, Nama Lengkap)
         if not user:
             user = (
                 User.objects.filter(
                     Q(username__iexact=ident) |
                     Q(email__iexact=ident) |
                     Q(full_name__iexact=ident) |
+                    Q(full_name__icontains=ident) |
                     Q(student_profile__nisn=ident) |
                     Q(bk_profile__nip=ident)
                 )
