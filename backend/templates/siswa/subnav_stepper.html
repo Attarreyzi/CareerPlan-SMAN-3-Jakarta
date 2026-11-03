@@ -1,0 +1,63 @@
+      <div id="stageNavSubbar" class="bg-white rounded-2xl p-3.5 sm:p-4.5 shadow-sm border border-slate-200/90 flex items-center justify-between gap-3">
+        <div class="flex items-center space-x-3 truncate">
+          <div class="truncate">
+            <div class="flex items-center space-x-2 truncate">
+              <span id="badgeActiveStepNum" class="px-2 py-0.5 rounded-md bg-teladan-skyLight text-teladan-navy font-bold text-[10px] tracking-wide uppercase flex-shrink-0">
+                Langkah 1 / 5
+              </span>
+              <span id="badgeActiveStepTitle" class="text-xs sm:text-sm font-bold text-slate-800 truncate">
+                Nilai Rapor 7 Mata Pelajaran & Portofolio
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-normal hidden sm:block truncate mt-0.5">Sistem Perencanaan Terpadu Kelas XII SMAN 3 Jakarta (TELADAN)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center flex-shrink-0">
+          <button type="button" onclick="navigateTo('profile-siswa')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs transition flex items-center space-x-1.5 shadow-xs" title="Buka Profil Siswa">
+            <i class="fa-regular fa-user text-teladan-navy"></i>
+            <span class="hidden sm:inline">Profil Siswa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- HORIZONTAL INTERACTIVE STEPPER TAHAPAN (1 s.d. 5) - DESKTOP INTERAKTIF & MODERN -->
+      <div id="desktopStageStepper" class="bg-white rounded-2xl p-2 sm:p-2.5 border border-slate-200/90 shadow-sm flex items-center justify-between gap-1 sm:gap-2 text-xs overflow-x-auto">
+        <!-- Step 1 -->
+        <button type="button" id="stepTab1" onclick="jumpToSiswaStep(1)" class="flex-1 py-2 px-2.5 sm:px-3 rounded-xl bg-teladan-navy text-white font-bold transition flex items-center justify-center space-x-2 shadow-xs text-center flex-shrink-0">
+          <span class="w-6 h-6 rounded-full bg-teladan-sky text-teladan-navy font-black text-xs flex items-center justify-center flex-shrink-0">1</span>
+          <span class="font-extrabold text-xs sm:text-sm whitespace-nowrap text-white">Nilai & Portofolio</span>
+        </button>
+        <span class="text-slate-300 font-light hidden lg:inline flex-shrink-0">•</span>
+        <!-- Step 2 -->
+        <button type="button" id="stepTab2" onclick="jumpToSiswaStep(2)" class="flex-1 py-2 px-2.5 sm:px-3 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 font-medium transition flex items-center justify-center space-x-2 text-center flex-shrink-0">
+          <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">2</span>
+          <span class="font-bold text-xs sm:text-sm whitespace-nowrap text-slate-600">Asesmen Minat</span>
+        </button>
+        <span class="text-slate-300 font-light hidden lg:inline flex-shrink-0">•</span>
+        <!-- Step 3 -->
+        <button type="button" id="stepTab3" onclick="jumpToSiswaStep(3)" class="flex-1 py-2 px-2.5 sm:px-3 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 font-medium transition flex items-center justify-center space-x-2 text-center flex-shrink-0">
+          <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">3</span>
+          <span class="font-bold text-xs sm:text-sm whitespace-nowrap text-slate-600">Rekomendasi Prodi</span>
+        </button>
+        <span class="text-slate-300 font-light hidden lg:inline flex-shrink-0">•</span>
+        <!-- Step 4 -->
+        <button type="button" id="stepTab4" onclick="jumpToSiswaStep(4)" class="flex-1 py-2 px-2.5 sm:px-3 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 font-medium transition flex items-center justify-center space-x-2 text-center flex-shrink-0">
+          <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">4</span>
+          <span class="font-bold text-xs sm:text-sm whitespace-nowrap text-slate-600">Career Roadmap</span>
+        </button>
+        <span class="text-slate-300 font-light hidden lg:inline flex-shrink-0">•</span>
+        <!-- Step 5 -->
+        <button type="button" id="stepTab5" onclick="jumpToSiswaStep(5)" class="flex-1 py-2 px-2.5 sm:px-3 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 font-medium transition flex items-center justify-center space-x-2 text-center flex-shrink-0">
+          <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">5</span>
+          <span class="font-bold text-xs sm:text-sm whitespace-nowrap text-slate-600">Rekapitulasi</span>
+        </button>
+      </div>
+
+      <!-- MAIN CONTAINER TAHAPAN -->
+      <div class="bg-white rounded-3xl p-4 sm:p-7 shadow-sm border border-slate-200/90">
+        
+        <!-- SUB-STEP 1: NILAI RAPOR & PORTOFOLIO -->
+        <!-- ============================================================== -->
+        <!-- TAHAP 1: NILAI RAPOR, GALERI SCAN & PORTOFOLIO PRESTASI -->
+        <!-- ============================================================== -->

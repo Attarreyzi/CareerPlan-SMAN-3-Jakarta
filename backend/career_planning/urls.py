@@ -22,17 +22,12 @@ from career.views import ProdiListAPIView, BahanReferensiAPIView, QAPilihanAPIVi
 from recommendations.views import Top5RecommendationsAPIView, CareerRoadmapAPIView
 from counseling.views import BKStudentListAPIView, BKStudentDetailAPIView, BKSaveNoteAPIView
 
+from django.shortcuts import render
+
 @never_cache
 def home_view(request):
-    """Serve the interactive web app directly from disk with absolute zero caching"""
-    template_path = Path(__file__).resolve().parent.parent / 'templates' / 'index.html'
-    try:
-        with open(template_path, 'r', encoding='utf-8') as f:
-            html = f.read()
-    except Exception as e:
-        html = f"<h1>Error loading template: {e}</h1>"
-
-    response = HttpResponse(html, content_type='text/html; charset=utf-8')
+    """Serve the modular interactive web app with absolute zero caching"""
+    response = render(request, 'index.html')
     response['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0, private'
     response['Pragma'] = 'no-cache'
     response['Expires'] = '0'

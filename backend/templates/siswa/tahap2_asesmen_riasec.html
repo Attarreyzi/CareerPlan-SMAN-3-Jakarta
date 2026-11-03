@@ -1,0 +1,221 @@
+
+        <div id="stageContent2" class="hidden space-y-6 max-w-5xl mx-auto">
+          <!-- Hero Header Card Biru Tahap 2: Asesmen Minat RIASEC -->
+          <div class="hero-gradient-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl relative overflow-hidden mb-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+              <div class="space-y-1.5">
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
+                  Kuesioner Minat & Bakat Siswa (12 Butir RIASEC)
+                </h2>
+                <p class="text-xs sm:text-sm text-blue-100 max-w-2xl font-medium leading-relaxed">
+                  Pemetaan minat dan kecenderungan karier siswa berdasarkan 12 butir aktivitas pilihan.
+                </p>
+              </div>
+              <div class="flex-shrink-0">
+                <span class="inline-flex items-center px-4 py-2 rounded-xl bg-white/15 border border-white/25 text-xs font-bold text-white shadow-xs" id="riasecAnsweredBadge">
+                  <i class="fa-solid fa-list-check text-sky-300 mr-1.5"></i><span id="riasecAnsweredCountText">0 / 12 Terisi</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panduan Skala Simpel & Informatif (Full-Width) -->
+          <div class="w-full bg-slate-50 border border-slate-200/90 rounded-2xl p-3 sm:px-4 sm:py-3 shadow-2xs mb-6 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+            <div class="flex items-center space-x-2.5">
+              <div class="w-7 h-7 rounded-lg bg-teladan-skyLight text-teladan-navy flex items-center justify-center font-bold text-xs flex-shrink-0 border border-teladan-sky/30">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <span class="text-xs font-extrabold text-slate-800">Panduan Skala Penilaian:</span>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap text-xs font-semibold">
+              <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 shadow-2xs text-slate-700">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-800 font-black text-[11px] flex items-center justify-center border border-slate-300">1</span>
+                <span>Sangat Tidak Tertarik</span>
+              </div>
+              <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 shadow-2xs text-slate-700">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-800 font-black text-[11px] flex items-center justify-center border border-slate-300">2</span>
+                <span>Tidak Tertarik</span>
+              </div>
+              <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 shadow-2xs text-slate-700">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-800 font-black text-[11px] flex items-center justify-center border border-slate-300">3</span>
+                <span>Netral / Ragu</span>
+              </div>
+              <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 shadow-2xs text-slate-700">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-800 font-black text-[11px] flex items-center justify-center border border-slate-300">4</span>
+                <span>Tertarik</span>
+              </div>
+              <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-teladan-navy text-white shadow-2xs">
+                <span class="w-5 h-5 rounded-full bg-teladan-sky text-teladan-navy font-black text-[11px] flex items-center justify-center">5</span>
+                <span class="font-bold">Sangat Tertarik</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="riasecQuestionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Realistic Q1 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">1. Realistic</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya suka merakit atau memperbaiki perangkat komputer dan elektronika.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="R" data-q="1">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Realistic Q2 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">2. Realistic</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya lebih memilih praktik langsung di laboratorium daripada membaca teori panjang.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="R" data-q="2">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Investigative Q3 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">3. Investigative</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya tertarik menganalisis data statistik dan memecahkan algoritma matematika rumit.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="I" data-q="3">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Investigative Q4 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">4. Investigative</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya senang meneliti fenomena alam, sains, atau prinsip kerja teknologi baru.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="I" data-q="4">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Artistic Q5 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">5. Artistic</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya gemar mendesain antarmuka visual (UI/UX) atau membuat konten kreatif multimedia.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="A" data-q="5">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Artistic Q6 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">6. Artistic</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya lebih suka menyelesaikan tugas dengan pendekatan inovatif dan tidak kaku.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="A" data-q="6">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Social Q7 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">7. Social</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya merasa puas ketika bisa membimbing teman memahami materi pelajaran yang sulit.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="S" data-q="7">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Social Q8 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">8. Social</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya mudah berempati dan senang berdiskusi memecahkan masalah sosial di sekitar.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="S" data-q="8">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Enterprising Q9 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">9. Enterprising</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya percaya diri memimpin kelompok dan mempresentasikan ide bisnis di depan umum.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="E" data-q="9">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Enterprising Q10 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">10. Enterprising</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya tertantang mengambil risiko dalam negosiasi dan merintis proyek wirausaha.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="E" data-q="10">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Conventional Q11 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">11. Conventional</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya teliti mencatat data pengeluaran dan menyusun jadwal rencana kegiatan secara teratur.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="C" data-q="11">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+
+            <!-- Conventional Q12 -->
+            <div class="p-4 bg-slate-50 hover:bg-blue-50/60 rounded-2xl border border-slate-200/90 shadow-sm space-y-2.5 transition hover:shadow-md">
+              <span class="text-xs font-extrabold text-teladan-navy tracking-wide uppercase">12. Conventional</span>
+              <p class="text-sm text-slate-900 font-bold min-h-[36px] leading-snug">Saya menyukai pekerjaan yang memiliki prosedur operasional standar (SOP) jelas dan teratur.</p>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" data-riasec="C" data-q="12">
+                <button type="button" onclick="selectRiasecScore(this, 1)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">1</button>
+                <button type="button" onclick="selectRiasecScore(this, 2)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">2</button>
+                <button type="button" onclick="selectRiasecScore(this, 3)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">3</button>
+                <button type="button" onclick="selectRiasecScore(this, 4)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">4</button>
+                <button type="button" onclick="selectRiasecScore(this, 5)" class="riasec-btn py-1.5 text-xs font-bold rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-700 transition">5</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+            <button type="button" onclick="jumpToSiswaStep(1)" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition">
+              Kembali ke Nilai Rapor
+            </button>
+            <button type="button" onclick="calculateAndShowRecommendations()" class="px-6 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs shadow transition flex items-center space-x-2">
+              <span>Hitung & Lanjut ke Rekomendasi 5 Prodi</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>

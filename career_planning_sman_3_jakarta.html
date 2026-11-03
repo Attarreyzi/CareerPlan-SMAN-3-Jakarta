@@ -257,7 +257,7 @@
   class="bg-[#f8fafc] text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-teladan-sky selection:text-teladan-navy">
 
   <!-- TOP NAVIGATION BAR -->
-  <header id="mainAppHeader"
+    <header id="mainAppHeader"
     class="hidden bg-teladan-navy text-white sticky top-0 z-40 shadow-md border-b-2 border-teladan-sky/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
 
@@ -307,10 +307,12 @@
     </div>
   </header>
 
+
+
   <!-- MAIN APP CONTAINER -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
 
-    <!-- ========================================== -->
+        <!-- ========================================== -->
     <!-- VIEW 1: AUTHENTICATION & LOGIN (Multi-Role) -->
     <!-- ========================================== -->
     <section id="view-login"
@@ -525,7 +527,9 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
+
+
+        <!-- ========================================== -->
     <!-- VIEW 2: SISWA - CAREER PLANNING DASHBOARD  -->
     <!-- ========================================== -->
 
@@ -649,11 +653,13 @@
       </div>
     </section>
 
+
+
   <!-- ========================================== VIEW 3: ALUR PERENCANAAN SISWA (5 TAHAPAN) ========================================== -->
   <section id="view-tahapan-siswa" class="hidden animate-slide-up space-y-4">
       
       <!-- SUB-NAVBAR ALUR -->
-      <div id="stageNavSubbar" class="bg-white rounded-2xl p-3.5 sm:p-4.5 shadow-sm border border-slate-200/90 flex items-center justify-between gap-3">
+            <div id="stageNavSubbar" class="bg-white rounded-2xl p-3.5 sm:p-4.5 shadow-sm border border-slate-200/90 flex items-center justify-between gap-3">
         <div class="flex items-center space-x-3 truncate">
           <div class="truncate">
             <div class="flex items-center space-x-2 truncate">
@@ -716,7 +722,8 @@
         <!-- ============================================================== -->
         <!-- TAHAP 1: NILAI RAPOR, GALERI SCAN & PORTOFOLIO PRESTASI -->
         <!-- ============================================================== -->
-        <div id="stageContent1" class="space-y-6 max-w-5xl mx-auto">
+
+              <div id="stageContent1" class="space-y-6 max-w-5xl mx-auto">
 
           <!-- Hero Header Card Biru Tahap 1: Nilai & Portofolio Prestasi -->
           <div class="hero-gradient-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl relative overflow-hidden mb-6">
@@ -1055,6 +1062,7 @@
         <!-- SUB-STEP 2: Tahap 2 - Kuesioner Minat & Bakat Kejuruan (12 BUTIR RIASEC) -->
         <!-- ======================================================== -->
 
+      
         <div id="stageContent2" class="hidden space-y-6 max-w-5xl mx-auto">
           <!-- Hero Header Card Biru Tahap 2: Asesmen Minat RIASEC -->
           <div class="hero-gradient-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl relative overflow-hidden mb-6">
@@ -1276,6 +1284,7 @@
           </div>
         </div>
 
+      
         <div id="stageContent3" class="hidden space-y-7 max-w-5xl mx-auto">
           
           <!-- Header Judul & Tombol Cek Ulang Nilai -->
@@ -1745,7 +1754,8 @@
         <!-- ========================================================================================= -->
         <!-- SUB-STEP 4: PERSIS SESUAI FOTO PERTAMA (langkah4_konsep2_timeline_vertikal.png)           -->
         <!-- ========================================================================================= -->
-        <div id="stageContent4" class="hidden space-y-6 max-w-5xl mx-auto">
+
+              <div id="stageContent4" class="hidden space-y-6 max-w-5xl mx-auto">
           <!-- Hero Header Card Biru Tahap 4: Career Roadmap -->
           <div class="hero-gradient-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl relative overflow-hidden mb-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
@@ -1985,7 +1995,8 @@
         <!-- ========================================================================================= -->
         <!-- SUB-STEP 5: REKAPITULASI HASIL PORTOFOLIO & DIAGRAM ANALISIS                              -->
         <!-- ========================================================================================= -->
-        <div id="stageContent5" class="hidden space-y-5 max-w-6xl mx-auto">
+
+              <div id="stageContent5" class="hidden space-y-5 max-w-6xl mx-auto">
           <!-- Hero Header Card Biru Tahap 5: Rekapitulasi -->
           <div class="hero-gradient-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl relative overflow-hidden mb-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
@@ -2267,11 +2278,12 @@
 
         </div>
 
+
       </div>
 
     </section>
 
-
+    
   <section id="view-bk" class="hidden animate-slide-up space-y-6">
 
       <!-- Top Title -->
@@ -2373,7 +2385,9 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
+
+
+        <!-- ========================================== -->
     <!-- VIEW 4: ADMIN - KELOLA DATA & SISTEM       -->
     <!-- ========================================== -->
     <section id="view-admin" class="hidden animate-slide-up space-y-6">
@@ -3105,7 +3119,9 @@
     </div>
   </div>
 
-  <div id="modalAddPrestasi"
+
+
+    <div id="modalAddPrestasi"
     class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
     <div
       class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-slide-up space-y-4 max-h-[90vh] overflow-y-auto">
@@ -3578,11 +3594,15 @@
     </div>
   </div>
 
-  <div id="toastNotification"
+
+
+    <div id="toastNotification"
     class="fixed bottom-6 right-6 z-50 text-white px-5 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold hidden animate-slide-up flex items-center space-x-3 transition-all duration-300 max-w-md">
     <span id="toastIcon" class="flex-shrink-0 text-base"></span>
     <span id="toastMessage" class="flex-1 leading-snug">Pesan pemberitahuan</span>
   </div>
+
+
 
   <!-- API CLIENT LAYER -->
   

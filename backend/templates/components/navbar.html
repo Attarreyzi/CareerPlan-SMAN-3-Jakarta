@@ -1,0 +1,49 @@
+  <header id="mainAppHeader"
+    class="hidden bg-teladan-navy text-white sticky top-0 z-40 shadow-md border-b-2 border-teladan-sky/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+
+      <!-- Brand & School Logo -->
+      <div class="flex items-center space-x-3 select-none">
+        <div class="w-10 h-12 flex-shrink-0">
+          <!-- Mini SVG Logo -->
+          <svg viewBox="0 0 200 240" class="w-full h-full drop-shadow">
+            <path d="M10 15C10 15 100 5 100 5C100 5 190 15 190 15V135C190 190 100 230 100 230C100 230 10 190 10 135V15Z"
+              fill="#152c6b" stroke="#70bde7" stroke-width="8" />
+            <path
+              d="M22 26C22 26 100 18 100 18C100 18 178 26 178 26V130C178 175 100 215 100 215C100 215 22 175 22 130V26Z"
+              fill="#70bde7" />
+            <circle cx="100" cy="115" r="32" fill="#d32f2f" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-base tracking-wide text-white">SMAN 3 JAKARTA</span>
+            <span
+              class="bg-teladan-red text-[10px] font-black uppercase px-2 py-0.5 rounded text-white tracking-widest">TELADAN</span>
+          </div>
+          <p class="text-[11px] text-teladan-sky font-medium">Sistem Bimbingan & Rencana Karier Siswa</p>
+        </div>
+      </div>
+
+      <!-- Quick Actions & Active Role State -->
+      <div class="flex items-center space-x-3">
+        <!-- Student Profile Quick Pill (Clickable) -->
+        <button id="topStudentProfileBtn" onclick="jumpToSiswaStep(0)"
+          class="hidden items-center space-x-2 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold text-white transition hover:scale-105"
+          title="Buka Halaman Akun & Profil Siswa">
+          <span id="navUserInitial"
+            class="w-6 h-6 rounded-full bg-teladan-sky text-teladan-navy font-black text-[11px] flex items-center justify-center">RP</span>
+          <span id="navStudentLabel">raditya pratama (XII MIPA 1)</span>
+          <i class="fa-solid fa-user-gear text-teladan-sky text-xs ml-1"></i>
+        </button>
+
+        <!-- Logout / Switch Screen Button -->
+        <button id="logoutBtn" onclick="doLogout()"
+          class="hidden px-3.5 py-1.5 rounded-lg bg-teladan-red hover:bg-teladan-redHover text-white text-xs font-bold shadow transition flex items-center space-x-1.5">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+
+    </div>
+  </header>

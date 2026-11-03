@@ -1,0 +1,240 @@
+        <div id="stageContent4" class="hidden space-y-6 max-w-5xl mx-auto">
+          <!-- Hero Header Card Biru Tahap 4: Career Roadmap -->
+          <div class="hero-gradient-navy text-white rounded-3xl p-6 sm:p-7 shadow-xl relative overflow-hidden mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-white backdrop-blur-xs">
+                  <i class="fa-solid fa-map-location-dot text-sky-300"></i>
+                  <span>Draf AI & Rujukan Kampus</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
+                  Peta Jalan Rencana Karier & Studi Lanjut (4 Tahun)
+                </h2>
+                <p class="text-xs sm:text-sm text-blue-100 max-w-2xl font-medium leading-relaxed">
+                  Rencana studi 4 tahun terstruktur per semester menuju target program studi pilihan utama Anda.
+                </p>
+              </div>
+              <div class="flex-shrink-0">
+                <button type="button" onclick="openEditRoadmapModal()" class="px-4 py-2.5 rounded-xl bg-white text-teladan-navy hover:bg-blue-50 font-extrabold text-xs transition shadow-md flex items-center space-x-2 cursor-pointer active:scale-95">
+                  <i class="fa-solid fa-pen-to-square text-teladan-navy"></i>
+                  <span>Ubah Draf Roadmap</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Grid: Left Column Timeline 4 Tahun & Right Column Sidebar -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- KOLOM KIRI: Rencana empat tahun kuliah (Timeline Vertikal Bersambung) (8 Kolom) -->
+            <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-sm space-y-6">
+              
+              <!-- Section Header -->
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                  Rencana empat tahun kuliah
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Dibaca dari atas ke bawah, satu tahap per tahun.
+                </p>
+              </div>
+
+              <!-- Container Timeline Vertikal -->
+              <div class="relative pl-1 sm:pl-2 space-y-8 before:absolute before:top-4 before:bottom-6 before:left-14 sm:before:left-16 before:w-[2px] before:bg-slate-200">
+                
+                <!-- TAHUN 1: FONDASI -->
+                <div class="relative flex items-start space-x-3 sm:space-x-4">
+                  <!-- Label & Node Icon Bersambung -->
+                  <div class="flex items-center space-x-2.5 sm:space-x-3 w-24 sm:w-28 flex-shrink-0 pt-2">
+                    <div class="text-right flex-1">
+                      <span class="font-extrabold text-slate-900 text-xs sm:text-sm block leading-none">Thn 1</span>
+                      <span class="text-[10px] text-slate-400 font-medium">Fondasi</span>
+                    </div>
+                    <!-- Lingkaran Node Double Circle -->
+                    <div class="relative z-10 w-5 h-5 rounded-full bg-white border-2 border-slate-900 flex items-center justify-center flex-shrink-0 shadow-sm">
+                      <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+                    </div>
+                  </div>
+
+                  <!-- Kartu Konten Tahun 1 -->
+                  <div class="flex-1 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:border-slate-300 transition space-y-2">
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm" id="rmTitle1">
+                      Fokus akademik dan komunitas
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed font-normal" id="rmYear1">
+                      Fokus IPK > 3.6 di Teknik Informatika, kuasai algoritma dasar & aktif di klub riset informatika kampus.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1" id="rmTags1">
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#e0f2fe] text-[#0369a1] text-[11px] font-bold">IPK > 3.6</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#f3e8ff] text-[#7e22ce] text-[11px] font-bold">Klub riset</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAHUN 2: PRAKTIK -->
+                <div class="relative flex items-start space-x-3 sm:space-x-4">
+                  <div class="flex items-center space-x-2.5 sm:space-x-3 w-24 sm:w-28 flex-shrink-0 pt-2">
+                    <div class="text-right flex-1">
+                      <span class="font-extrabold text-slate-900 text-xs sm:text-sm block leading-none">Thn 2</span>
+                      <span class="text-[10px] text-slate-400 font-medium">Praktik</span>
+                    </div>
+                    <div class="relative z-10 w-5 h-5 rounded-full bg-white border-2 border-slate-900 flex items-center justify-center flex-shrink-0 shadow-sm">
+                      <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+                    </div>
+                  </div>
+
+                  <!-- Kartu Konten Tahun 2 -->
+                  <div class="flex-1 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:border-slate-300 transition space-y-2">
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm" id="rmTitle2">
+                      Magang, sertifikasi, dan lomba
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed font-normal" id="rmYear2">
+                      Magang riset lab, ambil sertifikasi Cloud / Machine Learning, ikut lomba hackathon nasional.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1" id="rmTags2">
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#fef3c7] text-[#b45309] text-[11px] font-bold">Magang lab</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#e0f2fe] text-[#0369a1] text-[11px] font-bold">Sertifikasi</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#f3e8ff] text-[#7e22ce] text-[11px] font-bold">Hackathon</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAHUN 3: JANGKAUAN -->
+                <div class="relative flex items-start space-x-3 sm:space-x-4">
+                  <div class="flex items-center space-x-2.5 sm:space-x-3 w-24 sm:w-28 flex-shrink-0 pt-2">
+                    <div class="text-right flex-1">
+                      <span class="font-extrabold text-slate-900 text-xs sm:text-sm block leading-none">Thn 3</span>
+                      <span class="text-[10px] text-slate-400 font-medium">Jangkauan</span>
+                    </div>
+                    <div class="relative z-10 w-5 h-5 rounded-full bg-white border-2 border-slate-900 flex items-center justify-center flex-shrink-0 shadow-sm">
+                      <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+                    </div>
+                  </div>
+
+                  <!-- Kartu Konten Tahun 3 -->
+                  <div class="flex-1 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:border-slate-300 transition space-y-2">
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm" id="rmTitle3">
+                      Pertukaran atau magang industri
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed font-normal" id="rmYear3">
+                      Program pertukaran pelajar (IISMA) atau magang industri di top tech company (Software Engineer Intern).
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1" id="rmTags3">
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#ffe4e6] text-[#be123c] text-[11px] font-bold">IISMA</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#fef3c7] text-[#b45309] text-[11px] font-bold">Software Engineer Intern</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAHUN 4: KELULUSAN (NODE AKSEN MERAH) -->
+                <div class="relative flex items-start space-x-3 sm:space-x-4">
+                  <div class="flex items-center space-x-2.5 sm:space-x-3 w-24 sm:w-28 flex-shrink-0 pt-2">
+                    <div class="text-right flex-1">
+                      <span class="font-extrabold text-slate-900 text-xs sm:text-sm block leading-none">Thn 4</span>
+                      <span class="text-[10px] text-slate-400 font-medium">Kelulusan</span>
+                    </div>
+                    <!-- Red Accent Ring Node -->
+                    <div class="relative z-10 w-5 h-5 rounded-full bg-white border-2 border-red-600 flex items-center justify-center flex-shrink-0 shadow-sm">
+                      <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                    </div>
+                  </div>
+
+                  <!-- Kartu Konten Tahun 4 -->
+                  <div class="flex-1 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:border-slate-300 transition space-y-2">
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm" id="rmTitle4">
+                      Tugas akhir dan kerja penuh waktu
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed font-normal" id="rmYear4">
+                      Tugas akhir topik AI / Large Language Models, wisuda tepat waktu dan lanjut full-time Associate Engineer.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1" id="rmTags4">
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#e0f2fe] text-[#0369a1] text-[11px] font-bold">Tugas akhir AI / LLM</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#fee2e2] text-[#b91c1c] text-[11px] font-bold">Associate Engineer</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- KOLOM KANAN: 3 KARTU SIDEBAR (4 Kolom) -->
+            <div class="lg:col-span-4 space-y-4">
+              
+              <!-- KARTU 1: TARGET PROGRAM STUDI (BIRU TUA) -->
+              <div class="hero-gradient-navy rounded-3xl p-5 text-white shadow-md space-y-3">
+                <span class="text-[11px] text-slate-300 block font-normal">Target program studi</span>
+                <h3 class="text-xl font-extrabold tracking-tight text-white">
+                  Teknik Informatika
+                </h3>
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-white">
+                    Kecocokan 100%
+                  </span>
+                </div>
+              </div>
+
+              <!-- KARTU 2: CAPAIAN KUNCI -->
+              <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-4">
+                <h4 class="font-extrabold text-sm text-slate-900">
+                  Capaian kunci
+                </h4>
+
+                <div class="space-y-3 text-xs">
+                  <!-- Capaian 1 -->
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2.5">
+                      <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                      <span class="font-medium text-slate-800" id="ckItem1">IPK di atas 3.6</span>
+                    </div>
+                    <span class="text-slate-400 font-medium">Thn 1</span>
+                  </div>
+
+                  <!-- Capaian 2 -->
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2.5">
+                      <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                      <span class="font-medium text-slate-800" id="ckItem2">Sertifikasi Cloud / ML</span>
+                    </div>
+                    <span class="text-slate-400 font-medium">Thn 2</span>
+                  </div>
+
+                  <!-- Capaian 3 -->
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2.5">
+                      <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                      <span class="font-medium text-slate-800" id="ckItem3">Pertukaran IISMA</span>
+                    </div>
+                    <span class="text-slate-400 font-medium">Thn 3</span>
+                  </div>
+
+                  <!-- Capaian 4 -->
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2.5">
+                      <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                      <span class="font-medium text-slate-800" id="ckItem4">Tugas akhir AI / LLM</span>
+                    </div>
+                    <span class="text-slate-400 font-medium">Thn 4</span>
+                  </div>
+                </div>
+              </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Step 4 (Full Width) -->
+        <div class="w-full flex items-center justify-between pt-6 border-t border-slate-200 mt-6">
+          <button type="button" onclick="jumpToSiswaStep(3)" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition">
+            Kembali ke Rekomendasi
+          </button>
+          <button type="button" onclick="jumpToSiswaStep(5)" class="px-6 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs shadow transition flex items-center space-x-2">
+            <span>Lanjut ke Rekapitulasi Lengkap</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+      </div>
+
+        <!-- ========================================================================================= -->
+        <!-- SUB-STEP 5: REKAPITULASI HASIL PORTOFOLIO & DIAGRAM ANALISIS                              -->
+        <!-- ========================================================================================= -->
