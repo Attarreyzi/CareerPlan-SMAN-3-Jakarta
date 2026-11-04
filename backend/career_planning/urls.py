@@ -50,9 +50,28 @@ def download_laporan_saw(request):
             )
     raise Http404('Dokumen Word tidak ditemukan')
 
+def download_workflow_saw(request):
+    """Endpoint langsung download dokumen Word Struktur & Workflow Sistem SAW"""
+    candidate_paths = [
+        Path(__file__).resolve().parent.parent / 'static' / 'docs' / 'Laporan_Struktur_dan_Workflow_Sistem_SAW.docx',
+        Path(__file__).resolve().parent.parent / 'Laporan_Struktur_dan_Workflow_Sistem_SAW.docx',
+        Path(__file__).resolve().parent.parent.parent / 'Laporan_Struktur_dan_Workflow_Sistem_SAW.docx',
+    ]
+    for p in candidate_paths:
+        if p.exists():
+            return FileResponse(
+                open(p, 'rb'),
+                as_attachment=True,
+                filename='Laporan_Struktur_dan_Workflow_Sistem_SAW.docx',
+                content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            )
+    raise Http404('Dokumen Word Struktur & Workflow tidak ditemukan')
+
 urlpatterns = [
     # Download Dokumen Word Laporan Metodologi SAW
     path('download-laporan-saw/', download_laporan_saw, name='download_laporan_saw'),
+    # Download Dokumen Word Struktur & Workflow Sistem SAW
+    path('download-workflow-saw/', download_workflow_saw, name='download_workflow_saw'),
     # Redirect admin bawaan langsung ke portal resmi SMAN 3 (Satu Pintu)
     path('admin/', RedirectView.as_view(url='/', permanent=False), name='admin_redirect'),
     path('django-control-panel/', admin.site.urls),
