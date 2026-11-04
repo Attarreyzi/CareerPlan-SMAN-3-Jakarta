@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path
-from django.http import HttpResponse
+from django.http import HttpResponse, FileResponse, Http404
 from django.views.decorators.cache import never_cache
 from django.views.generic import RedirectView
 from pathlib import Path
@@ -33,7 +33,26 @@ def home_view(request):
     response['Expires'] = '0'
     return response
 
+def download_laporan_saw(request):
+    """Endpoint langsung download dokumen Word Laporan Metodologi SAW"""
+    candidate_paths = [
+        Path(__file__).resolve().parent.parent / 'static' / 'docs' / 'Laporan_Metodologi_Pembobotan_TKA_Rapor_SAW.docx',
+        Path(__file__).resolve().parent.parent / 'Laporan_Metodologi_Pembobotan_TKA_Rapor_SAW.docx',
+        Path(__file__).resolve().parent.parent.parent / 'Laporan_Metodologi_Pembobotan_TKA_Rapor_SAW.docx',
+    ]
+    for p in candidate_paths:
+        if p.exists():
+            return FileResponse(
+                open(p, 'rb'),
+                as_attachment=True,
+                filename='Laporan_Metodologi_Pembobotan_TKA_Rapor_SAW.docx',
+                content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            )
+    raise Http404('Dokumen Word tidak ditemukan')
+
 urlpatterns = [
+    # Download Dokumen Word Laporan Metodologi SAW
+    path('download-laporan-saw/', download_laporan_saw, name='download_laporan_saw'),
     # Redirect admin bawaan langsung ke portal resmi SMAN 3 (Satu Pintu)
     path('admin/', RedirectView.as_view(url='/', permanent=False), name='admin_redirect'),
     path('django-control-panel/', admin.site.urls),
