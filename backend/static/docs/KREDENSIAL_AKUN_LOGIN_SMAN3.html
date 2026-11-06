@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun Login Multi-Role - SMAN 3 Jakarta Teladan</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            teladan: {
+              navy: '#152c6b',
+              navyDark: '#0e1d45',
+              sky: '#70bde7',
+              gold: '#d98b2b',
+              red: '#d32f2f',
+              surface: '#f8fafc'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+  <!-- Container Utama -->
+  <div class="max-w-5xl mx-auto space-y-8">
+
+    <!-- Header Dokumen -->
+    <header class="bg-gradient-to-r from-[#0e1d45] via-[#152c6b] to-[#1e3a8a] text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden border border-white/10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10">
+        <div class="flex items-center space-x-4">
+          <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center p-2 shadow-inner">
+            <i class="fa-solid fa-graduation-cap text-3xl text-sky-300"></i>
+          </div>
+          <div>
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-sky-200 mb-1.5">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>DOKUMEN RESMI KREDENSIAL DEMO</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Kredensial Akun Login Sistem</h1>
+            <p class="text-xs sm:text-sm text-sky-100 font-medium mt-1">Portal Perencanaan Karir & Rekomendasi SNBP — SMA Negeri 3 Jakarta</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 self-stretch sm:self-auto justify-end">
+          <a href="http://192.168.0.5:8000/" target="_blank" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center space-x-2 text-center justify-center">
+            <i class="fa-solid fa-wifi text-xs"></i>
+            <span>Buka Website (Jaringan WiFi)</span>
+          </a>
+          <a href="http://localhost:8000/" target="_blank" class="px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-xs transition flex items-center space-x-2 text-center justify-center">
+            <span>Buka via Localhost</span>
+          </a>
+        </div>
+      </div>
+      <!-- Background Glow -->
+      <div class="absolute -right-10 -bottom-10 w-60 h-60 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
+    </header>
+
+    <!-- PANDUAN PENTING: Mengapa Localhost Tidak Bisa Dibuka dari Laptop Teman? -->
+    <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200 text-blue-950 flex flex-col sm:flex-row items-start gap-4 shadow-sm">
+      <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i class="fa-solid fa-network-wired text-lg"></i>
+      </div>
+      <div class="text-xs sm:text-sm space-y-2 flex-1">
+        <h4 class="font-black text-blue-900 text-sm sm:text-base">PANDUAN MEMBUKA WEBSITE DARI LAPTOP TEMAN:</h4>
+        <p class="text-blue-900/90 leading-relaxed font-medium">
+          Kata <strong class="font-mono bg-blue-100 px-1.5 py-0.5 rounded text-blue-950">localhost</strong> hanya bekerja pada laptop tempat server dinyalakan. Jika teman Anda membuka dari laptop atau HP mereka, gunakan link IP jaringan di bawah ini (pastikan sama-sama terhubung ke satu WiFi):
+        </p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-bold text-blue-800">Alamat Website untuk Laptop Teman:</span>
+          <div class="inline-flex items-center space-x-2 bg-white px-3 py-1.5 rounded-xl border border-blue-300 font-mono font-black text-sm text-blue-900 shadow-sm select-all">
+            <span id="ipAddressText">http://192.168.0.5:8000/</span>
+            <button type="button" onclick="copyText('http://192.168.0.5:8000/', this)" class="text-blue-600 hover:text-blue-800 text-xs font-bold ml-2 cursor-pointer" title="Salin link">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+          <a href="http://192.168.0.5:8000/" target="_blank" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition">
+            Klik Buka Website Langsung &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid 3 Role: Admin, BK, Siswa -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- ========================================== -->
+      <!-- ROLE 1: ADMINISTRATOR -->
+      <!-- ========================================== -->
+      <div class="glass-card rounded-3xl border border-slate-200 shadow-lg overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all">
+        <div>
+          <!-- Header Card Admin -->
+          <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white p-5 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-rose-400">
+                <i class="fa-solid fa-user-gear text-lg"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-slate-300 uppercase tracking-wider block">Role 1</span>
+                <h2 class="text-base font-extrabold text-white">Administrator</h2>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-300 font-extrabold text-[10px]">Superuser</span>
+          </div>
+
+          <!-- Body Card Admin -->
+          <div class="p-5 space-y-4 text-xs">
+            <p class="text-slate-600 font-medium">Memiliki hak akses penuh untuk manajemen data master, sinkronisasi prodi PTN, impor Excel, dan akun.</p>
+
+            <div class="space-y-3 pt-1">
+              <!-- Item Username -->
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold mb-1">
+                  <span>Username</span>
+                  <button type="button" onclick="copyText('admin', this)" class="text-teladan-navy hover:text-sky-600 font-bold transition flex items-center space-x-1 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <div class="font-mono font-bold text-sm text-slate-900 select-all">admin</div>
+              </div>
+
+              <!-- Item Password -->
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold mb-1">
+                  <span>Password</span>
+                  <button type="button" onclick="copyText('admin123', this)" class="text-teladan-navy hover:text-sky-600 font-bold transition flex items-center space-x-1 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <div class="font-mono font-bold text-sm text-rose-700 select-all">admin123</div>
+              </div>
+            </div>
+
+            <!-- Fitur Utama -->
+            <div class="pt-2 border-t border-slate-100">
+              <span class="text-[11px] font-bold text-slate-700 block mb-2">Fitur Utama Role:</span>
+              <ul class="space-y-1.5 text-slate-600 text-[11px]">
+                <li class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2 text-[10px]"></i>Impor massal data siswa via Excel</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2 text-[10px]"></i>Reset kata sandi akun Siswa & BK</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2 text-[10px]"></i>Sinkronisasi daya tampung SNPMB</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="p-5 pt-0">
+          <button type="button" onclick="copyBoth('admin', 'admin123', this)" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer">
+            <i class="fa-regular fa-clone"></i>
+            <span>Salin User & Password</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- ROLE 2: GURU BIMBINGAN KONSELING (BK) -->
+      <!-- ========================================== -->
+      <div class="glass-card rounded-3xl border border-slate-200 shadow-lg overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all">
+        <div>
+          <!-- Header Card BK -->
+          <div class="bg-gradient-to-r from-[#152c6b] to-[#1e3a8a] text-white p-5 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-sky-300">
+                <i class="fa-solid fa-user-tie text-lg"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-sky-200 uppercase tracking-wider block">Role 2</span>
+                <h2 class="text-base font-extrabold text-white">Guru BK (Konselor)</h2>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 font-extrabold text-[10px]">Konseling</span>
+          </div>
+
+          <!-- Body Card BK -->
+          <div class="p-5 space-y-4 text-xs">
+            <p class="text-slate-600 font-medium">Monitoring capaian rapor, validasi fisik berkas rapor/TKA, kuota eligible SNBP, & catatan bimbingan.</p>
+
+            <div class="space-y-3 pt-1">
+              <!-- Item Akun 1 -->
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold mb-1">
+                  <span>Akun Utama (Ibu Sri)</span>
+                  <button type="button" onclick="copyBoth('Sri Wardani', 'bk23456', this)" class="text-teladan-navy hover:text-sky-600 font-bold transition flex items-center space-x-1 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <div class="font-mono font-bold text-sm text-slate-900 select-all">Sri Wardani</div>
+                <div class="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
+                  <span>Pass: <strong class="font-mono text-teladan-navy select-all">bk23456</strong></span>
+                  <span class="text-[10px] text-slate-400">(Dra. Hj. Sri Wardani)</span>
+                </div>
+              </div>
+
+              <!-- Item Akun 2 -->
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold mb-1">
+                  <span>Akun Alternatif (Pak Fauzi)</span>
+                  <button type="button" onclick="copyBoth('Ahmad Fauzi', 'bk23456', this)" class="text-teladan-navy hover:text-sky-600 font-bold transition flex items-center space-x-1 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <div class="font-mono font-bold text-sm text-slate-900 select-all">Ahmad Fauzi</div>
+                <div class="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
+                  <span>Pass: <strong class="font-mono text-teladan-navy select-all">bk23456</strong></span>
+                  <span class="text-[10px] text-slate-400">(Ahmad Fauzi, S.Pd.)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fitur Utama -->
+            <div class="pt-2 border-t border-slate-100">
+              <span class="text-[11px] font-bold text-slate-700 block mb-2">Fitur Utama Role:</span>
+              <ul class="space-y-1.5 text-slate-600 text-[11px]">
+                <li class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2 text-[10px]"></i>Pemeriksaan foto fisik rapor asli</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2 text-[10px]"></i>Monitoring siswa eligible kuota 40%</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2 text-[10px]"></i>Memberikan catatan rekomendasi strategi prodi</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="p-5 pt-0">
+          <button type="button" onclick="copyBoth('Sri Wardani', 'bk23456', this)" class="w-full py-2.5 px-4 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer">
+            <i class="fa-regular fa-clone"></i>
+            <span>Salin Akun Guru BK</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- ROLE 3: SISWA KELAS XII -->
+      <!-- ========================================== -->
+      <div class="glass-card rounded-3xl border border-slate-200 shadow-lg overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all">
+        <div>
+          <!-- Header Card Siswa -->
+          <div class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white p-5 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-emerald-300">
+                <i class="fa-solid fa-user-graduate text-lg"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-emerald-200 uppercase tracking-wider block">Role 3</span>
+                <h2 class="text-base font-extrabold text-white">Siswa Kelas XII</h2>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 font-extrabold text-[10px]">Peserta SNBP</span>
+          </div>
+
+          <!-- Body Card Siswa -->
+          <div class="p-5 space-y-4 text-xs">
+            <p class="text-slate-600 font-medium">Akses 5 tahapan perencanaan karir, input nilai 7 mapel & TKA, asesmen RIASEC, hingga cetak portofolio.</p>
+
+            <div class="space-y-3 pt-1">
+              <!-- Item Siswa Aktif -->
+              <div class="p-3 bg-emerald-50/60 border border-emerald-200 rounded-xl">
+                <div class="flex items-center justify-between text-[11px] text-emerald-800 font-bold mb-1">
+                  <span>Akun Aktif (Langsung Masuk)</span>
+                  <button type="button" onclick="copyBoth('Dewi Sari', 'siswa123', this)" class="text-emerald-700 hover:text-emerald-900 font-bold transition flex items-center space-x-1 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <div class="font-mono font-bold text-sm text-slate-900 select-all">Dewi Sari</div>
+                <div class="text-[11px] text-slate-600 mt-1 flex items-center justify-between">
+                  <span>Pass: <strong class="font-mono text-emerald-700 select-all">siswa123</strong></span>
+                  <span class="text-[10px] text-slate-500">NISN: 00000001 (XII MIPA 1)</span>
+                </div>
+              </div>
+
+              <!-- Item Siswa Demo Aktivasi -->
+              <div class="p-3 bg-amber-50/60 border border-amber-200 rounded-xl">
+                <div class="flex items-center justify-between text-[11px] text-amber-800 font-bold mb-1">
+                  <span>Demo Alur Aktivasi Baru</span>
+                  <button type="button" onclick="copyBoth('Nabila Halim', 'TELADAN-7596', this)" class="text-amber-700 hover:text-amber-900 font-bold transition flex items-center space-x-1 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Salin</span>
+                  </button>
+                </div>
+                <div class="font-mono font-bold text-sm text-slate-900 select-all">Nabila Halim</div>
+                <div class="text-[11px] text-slate-600 mt-1 flex items-center justify-between">
+                  <span>Pass: <strong class="font-mono text-amber-800 select-all">TELADAN-7596</strong></span>
+                  <span class="text-[10px] text-amber-700 font-bold">Wajib aktivasi</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fitur Utama -->
+            <div class="pt-2 border-t border-slate-100">
+              <span class="text-[11px] font-bold text-slate-700 block mb-2">Fitur Utama Role:</span>
+              <ul class="space-y-1.5 text-slate-600 text-[11px]">
+                <li class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2 text-[10px]"></i>Tahap 1: Nilai Rapor 7 Mapel & Tes TKA</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2 text-[10px]"></i>Tahap 2: 12 Butir Minat Holland RIASEC</li>
+                <li class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2 text-[10px]"></i>Tahap 3–5: Top 5 Prodi, Roadmap & Cetak</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="p-5 pt-0">
+          <button type="button" onclick="copyBoth('Dewi Sari', 'siswa123', this)" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition flex items-center justify-center space-x-2 shadow-sm cursor-pointer">
+            <i class="fa-regular fa-clone"></i>
+            <span>Salin Akun Siswa Aktif</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tabel Rangkuman Cepat untuk Presentasi Tim -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 overflow-hidden">
+      <h3 class="text-base font-extrabold text-slate-900 mb-3 flex items-center">
+        <i class="fa-solid fa-table-list text-teladan-navy mr-2.5"></i>
+        <span>Tabel Ringkasan Kredensial Pengujian (Demo Cheatsheet)</span>
+      </h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <th class="py-3 px-4 font-extrabold">Role Pengguna</th>
+              <th class="py-3 px-4 font-extrabold">Username Resmi</th>
+              <th class="py-3 px-4 font-extrabold">Password</th>
+              <th class="py-3 px-4 font-extrabold">Nama Pengguna</th>
+              <th class="py-3 px-4 font-extrabold">Skenario Pengujian</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 font-bold text-[10px]">ADMIN</span></td>
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">admin</td>
+              <td class="py-3 px-4 font-mono text-rose-700 font-bold">admin123</td>
+              <td class="py-3 px-4">Administrator SMAN 3</td>
+              <td class="py-3 px-4 text-slate-500">Uji manajemen data, impor Excel, reset password</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 font-bold text-[10px]">GURU BK</span></td>
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">Sri Wardani</td>
+              <td class="py-3 px-4 font-mono text-sky-800 font-bold">bk23456</td>
+              <td class="py-3 px-4">Dra. Hj. Sri Wardani, M.Pd.</td>
+              <td class="py-3 px-4 text-slate-500">Uji verifikasi bukti rapor fisik & kuota eligible</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 font-bold text-[10px]">GURU BK</span></td>
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">Ahmad Fauzi</td>
+              <td class="py-3 px-4 font-mono text-sky-800 font-bold">bk23456</td>
+              <td class="py-3 px-4">Ahmad Fauzi, S.Pd., Kons.</td>
+              <td class="py-3 px-4 text-slate-500">Uji konseling & bimbingan strategi prodi pilihan</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-[10px]">SISWA (AKTIF)</span></td>
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">Dewi Sari</td>
+              <td class="py-3 px-4 font-mono text-emerald-700 font-bold">siswa123</td>
+              <td class="py-3 px-4">Dewi Sari (XII MIPA 1)</td>
+              <td class="py-3 px-4 text-slate-500">Uji seluruh tahapan 1 s.d. 5 dan cetak sertifikat</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold text-[10px]">SISWA (BARU)</span></td>
+              <td class="py-3 px-4 font-mono font-bold text-slate-900">Nabila Halim</td>
+              <td class="py-3 px-4 font-mono text-amber-700 font-bold">TELADAN-7596</td>
+              <td class="py-3 px-4">Nabila Halim (XII MIPA 1)</td>
+              <td class="py-3 px-4 text-slate-500">Uji alur aktivasi akun baru siswa (Skenario L-09)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Footer Dokumen -->
+    <footer class="text-center text-xs text-slate-500 pt-4 pb-8 space-y-1">
+      <p class="font-bold text-slate-700">SMA Negeri 3 Jakarta Teladan &copy; 2026</p>
+      <p>Sistem Pendukung Keputusan Rekomendasi Program Studi Berbasis Algoritma Simple Additive Weighting (SAW)</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notifikasi Salin -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-2xl transition-all transform translate-y-20 opacity-0 pointer-events-none flex items-center space-x-2 z-50">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMsg">Teks berhasil disalin!</span>
+  </div>
+
+  <!-- Script Salin Cepat -->
+  <script>
+    function copyText(val, btn) {
+      navigator.clipboard.writeText(val).then(() => {
+        showToast(`"${val}" berhasil disalin!`);
+      });
+    }
+
+    function copyBoth(user, pass, btn) {
+      const text = `Username: ${user}\nPassword: ${pass}`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`Akun ${user} (${pass}) berhasil disalin!`);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+  </script>
+
+</body>
+</html>
