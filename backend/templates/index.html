@@ -715,10 +715,10 @@
     }
 
     // Menampilkan kembali formulir profil siswa (Tahap 0)
-    // Stepper navigation in Siswa View (Profil 0 + 5 Tahapan Terpadu)
+    // Stepper navigation in Siswa View (Profil 0 + 4 Tahapan Terpadu)
     function jumpToSiswaStep(stepNumber) {
       if (stepNumber < 1) stepNumber = 1;
-      if (stepNumber > 5) stepNumber = 5;
+      if (stepNumber > 4) stepNumber = 4;
 
       // Sequential Stage Guard: Mencegah loncat ke tahapan berikutnya jika tahapan sebelumnya belum tuntas
       if (stepNumber > currentSiswaStep) {
@@ -728,13 +728,6 @@
           inputs.forEach(inp => { if (inp.value && parseFloat(inp.value) > 0) hasVal = true; });
           if (!hasVal && (!window.studentRaporData || Object.keys(window.studentRaporData).length === 0)) {
             showNotification("Harap lengkapi nilai rapor 7 mata pelajaran semester 1-5 terlebih dahulu.");
-            return;
-          }
-        }
-        if (stepNumber >= 3 && currentSiswaStep < 3) {
-          const ansCount = (typeof studentRiasecResponses === 'object') ? Object.keys(studentRiasecResponses).length : 0;
-          if (ansCount < 12) {
-            showNotification(`Harap selesaikan seluruh 12 butir kuesioner minat (${ansCount}/12 terisi) sebelum lanjut.`);
             return;
           }
         }
@@ -748,19 +741,18 @@
       const profileBtnInSubbar = document.getElementById('profileBtnInSubbar');
 
       const stepTitles = {
-        1: "Nilai Rapor 7 Mata Pelajaran & Portofolio",
-        2: "Asesmen Minat Karier (12 Soal RIASEC)",
-        3: "Hasil Rekomendasi 5 Program Studi & Rujukan Resmi",
-        4: "Peta Jalan Rencana Karier 4 Tahun",
-        5: "Rekapitulasi Portofolio & Kartu Karier"
+        1: "Nilai Rapor, TKA & Portofolio Prestasi",
+        2: "Hasil Rekomendasi Program Studi & Rujukan Resmi",
+        3: "Peta Jalan Rencana Karier 4 Tahun",
+        4: "Rekapitulasi Portofolio & Kartu Karier"
       };
 
-      if (badgeStepNum) badgeStepNum.textContent = `Langkah ${stepNumber} / 5`;
+      if (badgeStepNum) badgeStepNum.textContent = `Langkah ${stepNumber} / 4`;
       if (badgeStepTitle && stepTitles[stepNumber]) {
         badgeStepTitle.textContent = stepTitles[stepNumber];
       }
 
-      // Subbar Navigasi Tahapan: Konsisten Putih Bersih di Semua Tahap 1 s.d. 5
+      // Subbar Navigasi Tahapan: Konsisten Putih Bersih di Semua Tahap 1 s.d. 4
       if (stepNavSubbar) {
         stepNavSubbar.className = "bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/90 flex items-center justify-between gap-3 transition-colors duration-200";
         if (badgeStepNum) badgeStepNum.className = "px-2.5 py-0.5 rounded-md bg-teladan-skyLight text-teladan-navy font-extrabold text-[10px] tracking-wider uppercase flex-shrink-0 border border-teladan-sky/30";
@@ -770,8 +762,8 @@
         if (profileBtnInSubbar) profileBtnInSubbar.className = "px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200/90 text-slate-700 font-bold text-xs transition flex items-center space-x-1.5 shadow-xs";
       }
 
-      // Update Horizontal Stepper Tabs (Minimalis Elegan Tanpa Card & Tanpa Kata Tahap)
-      for (let i = 1; i <= 5; i++) {
+      // Update Horizontal Stepper Tabs (Minimalis Elegan 1 s.d. 4)
+      for (let i = 1; i <= 4; i++) {
         const tabEl = document.getElementById(`stepTab${i}`);
         if (tabEl) {
           const numSpan = tabEl.querySelector('span:first-child');
@@ -788,33 +780,37 @@
         }
       }
 
-      // Unhide target stage, hide all others
-      for (let i = 1; i <= 5; i++) {
-        const stageEl = document.getElementById(`stageContent${i}`);
-        if (stageEl) {
-          if (i === stepNumber) {
-            stageEl.classList.remove('hidden');
-          } else {
-            stageEl.classList.add('hidden');
-          }
-        }
+      // Map 4 steps to content IDs:
+      // 1 -> stageContent1 (Nilai Rapor, TKA & Prestasi)
+      // 2 -> stageContent3 (Rekomendasi Program Studi Dual-Perspective)
+      // 3 -> stageContent4 (Career Roadmap 4 Tahun)
+      // 4 -> stageContent5 (Rekapitulasi & Cetak Portofolio)
+      const stepToStageMap = {
+        1: 'stageContent1',
+        2: 'stageContent3',
+        3: 'stageContent4',
+        4: 'stageContent5'
+      };
+
+      // Hide all stageContents (1..5)
+      for (let s = 1; s <= 5; s++) {
+        const stageEl = document.getElementById(`stageContent${s}`);
+        if (stageEl) stageEl.classList.add('hidden');
       }
 
-      if (stepNumber === 5) {
-        syncProfileDataToAllViews();
-        setTimeout(renderModernCharts, 120);
-      }
+      // Unhide target stage
+      const targetStageId = stepToStageMap[stepNumber];
+      const targetStageEl = document.getElementById(targetStageId);
+      if (targetStageEl) targetStageEl.classList.remove('hidden');
 
       if (stepNumber === 1) {
         if (typeof loadStudentRaporFromBackend === 'function') loadStudentRaporFromBackend(activeStudentId);
         if (typeof loadPortofolioFromBackend === 'function') loadPortofolioFromBackend(activeStudentId);
       } else if (stepNumber === 2) {
-        if (typeof loadRiasecFromBackend === 'function') loadRiasecFromBackend(activeStudentId);
+        calculateDualPerspectiveRecommendations();
       } else if (stepNumber === 3) {
-        if (typeof loadDynamicRecommendations === 'function') loadDynamicRecommendations(activeStudentId);
-      } else if (stepNumber === 4) {
         if (typeof loadRoadmapFromBackend === 'function') loadRoadmapFromBackend(activeStudentId);
-      } else if (stepNumber === 5) {
+      } else if (stepNumber === 4) {
         if (typeof syncProfileDataToAllViews === 'function') syncProfileDataToAllViews();
         if (typeof loadRoadmapFromBackend === 'function') loadRoadmapFromBackend(activeStudentId);
         setTimeout(renderModernCharts, 120);
@@ -1188,8 +1184,49 @@
       return text.replace(/[&<>"']/g, function (m) { return map[m]; });
     }
 
-    // Profile Selection Helpers
+    // Profile Selection Helpers & Status Minat Awal
     let selectedRumpun = 'Teknologi & Komputasi';
+    window.profileMinatStatus = 'sudah';
+
+    function setProfileMinatStatus(status) {
+      window.profileMinatStatus = status;
+      const btnSudah = document.getElementById('btnToggleMinatSudah');
+      const btnBelum = document.getElementById('btnToggleMinatBelum');
+      const panelSudah = document.getElementById('panelMinatAwalSudah');
+      const panelBelum = document.getElementById('panelMinatAwalBelum');
+      const descText = document.getElementById('minatStatusDescription');
+
+      if (status === 'sudah') {
+        if (btnSudah) {
+          btnSudah.className = "p-3.5 rounded-xl border-2 border-teladan-navy bg-teladan-skyLight/30 text-teladan-navy font-bold text-xs flex items-center justify-center space-x-2 transition shadow-xs cursor-pointer";
+          const icon = btnSudah.querySelector('i');
+          if (icon) icon.className = "fa-solid fa-circle-check text-teladan-navy text-sm";
+        }
+        if (btnBelum) {
+          btnBelum.className = "p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs flex items-center justify-center space-x-2 transition hover:bg-slate-50 cursor-pointer";
+          const icon = btnBelum.querySelector('i');
+          if (icon) icon.className = "fa-solid fa-compass text-slate-400 text-sm";
+        }
+        if (panelSudah) panelSudah.classList.remove('hidden');
+        if (panelBelum) panelBelum.classList.add('hidden');
+        if (descText) descText.textContent = "Siswa sudah memiliki minat awal. Pilih salah satu rumpun keilmuan di bawah sebagai acuan sistem.";
+      } else {
+        if (btnSudah) {
+          btnSudah.className = "p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs flex items-center justify-center space-x-2 transition hover:bg-slate-50 cursor-pointer";
+          const icon = btnSudah.querySelector('i');
+          if (icon) icon.className = "fa-solid fa-circle text-slate-300 text-sm";
+        }
+        if (btnBelum) {
+          btnBelum.className = "p-3.5 rounded-xl border-2 border-teladan-navy bg-teladan-skyLight/30 text-teladan-navy font-bold text-xs flex items-center justify-center space-x-2 transition shadow-xs cursor-pointer";
+          const icon = btnBelum.querySelector('i');
+          if (icon) icon.className = "fa-solid fa-compass text-teladan-navy text-sm";
+        }
+        if (panelSudah) panelSudah.classList.add('hidden');
+        if (panelBelum) panelBelum.classList.remove('hidden');
+        if (descText) descText.textContent = "Siswa belum yakin minat awal. Silakan selesaikan 12 butir asesmen Holland RIASEC di bawah untuk memetakan rumpun otomatis.";
+        renderProfileRiasecQuestions();
+      }
+    }
 
     function selectRumpunOption(value) {
       if (!value) return;
@@ -1197,12 +1234,11 @@
       const options = [
         { id: 'labelRumpunTeknologi', val: 'Teknologi & Komputasi' },
         { id: 'labelRumpunKesehatan', val: 'Kesehatan & Kedokteran' },
-        { id: 'labelRumpunTeknik', val: 'Teknik Rekayasa' },
-        { id: 'labelRumpunMipa', val: 'MIPA & Sains Murni' },
         { id: 'labelRumpunBisnis', val: 'Bisnis & Ekonomi' },
-        { id: 'labelRumpunHukum', val: 'Hukum, Sosial & Hubungan Internasional' },
-        { id: 'labelRumpunSeni', val: 'Seni, Desain & Industri Kreatif' },
-        { id: 'labelRumpunPsikologi', val: 'Psikologi, Humaniora & Bahasa' }
+        { id: 'labelRumpunMipa', val: 'Sains MIPA' },
+        { id: 'labelRumpunTeknik', val: 'Teknik Rekayasa' },
+        { id: 'labelRumpunHukum', val: 'Sosial & Hukum' },
+        { id: 'labelRumpunSeni', val: 'Seni & Desain' }
       ];
 
       const vLower = value.toLowerCase();
@@ -1211,7 +1247,7 @@
         const el = document.getElementById(opt.id);
         if (!el) return;
         const radio = el.querySelector('input[type="radio"]');
-        const textSpan = el.querySelector('span');
+        const titleSpan = el.querySelector('.ml-3 span:first-child');
 
         const optLower = opt.val.toLowerCase();
         const isMatch = opt.val === value || 
@@ -1220,15 +1256,415 @@
                         (opt.id === 'labelRumpunBisnis' && (vLower.includes('bisnis') || vLower.includes('ekonomi')));
 
         if (isMatch) {
-          el.className = "relative flex items-center p-3.5 rounded-xl border-2 border-teladan-navy bg-teladan-skyLight/30 cursor-pointer transition hover:border-teladan-navy select-none";
+          el.className = "relative flex items-center p-3.5 rounded-xl border-2 border-teladan-navy bg-teladan-skyLight/30 cursor-pointer transition select-none" + (opt.id === 'labelRumpunSeni' ? ' md:col-span-2' : '');
           if (radio) radio.checked = true;
-          if (textSpan) textSpan.className = "block text-xs font-bold text-teladan-navy";
+          if (titleSpan) titleSpan.className = "text-xs sm:text-sm font-bold text-teladan-navy block";
         } else {
-          el.className = "relative flex items-center p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none";
+          el.className = "relative flex items-center p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none" + (opt.id === 'labelRumpunSeni' ? ' md:col-span-2' : '');
           if (radio) radio.checked = false;
-          if (textSpan) textSpan.className = "block text-xs font-semibold text-slate-700";
+          if (titleSpan) titleSpan.className = "text-xs sm:text-sm font-bold text-slate-700 block";
         }
       });
+
+      const badgeMinat = document.getElementById('badgeMinatTerpilih');
+      if (badgeMinat) badgeMinat.textContent = `Terpilih: ${value}`;
+    }
+
+    const RIASEC_PROMPTS = [
+      { q: 1, type: 'R', typeName: 'Realistic', text: 'Saya suka merakit atau memperbaiki perangkat komputer dan elektronika.' },
+      { q: 2, type: 'R', typeName: 'Realistic', text: 'Saya lebih memilih praktik langsung di laboratorium daripada membaca teori panjang.' },
+      { q: 3, type: 'I', typeName: 'Investigative', text: 'Saya senang memecahkan soal matematika yang rumit atau algoritma komputasi.' },
+      { q: 4, type: 'I', typeName: 'Investigative', text: 'Saya tertarik meneliti fenomena alam, biologi sel, atau reaksi kimia medis.' },
+      { q: 5, type: 'A', typeName: 'Artistic', text: 'Saya suka mendesain tata letak visual, ilustrasi digital, atau membuat konsep kreatif.' },
+      { q: 6, type: 'A', typeName: 'Artistic', text: 'Saya menyukai kebebasan berekspresi tanpa terlalu terikat oleh aturan baku yang kaku.' },
+      { q: 7, type: 'S', typeName: 'Social', text: 'Saya senang mendengarkan dan membantu mencari jalan keluar dari masalah orang lain.' },
+      { q: 8, type: 'S', typeName: 'Social', text: 'Saya menikmati mengajar, melatih, atau memimpin diskusi kelompok belajar.' },
+      { q: 9, type: 'E', typeName: 'Enterprising', text: 'Saya berani mengambil risiko untuk memulai proyek bisnis baru yang menantang.' },
+      { q: 10, type: 'E', typeName: 'Enterprising', text: 'Saya mudah meyakinkan orang lain terhadap ide, produk, atau rencana yang saya usulkan.' },
+      { q: 11, type: 'C', typeName: 'Conventional', text: 'Saya menyukai pekerjaan yang membutuhkan ketelitian tinggi, tabel data, dan alur terstruktur.' },
+      { q: 12, type: 'C', typeName: 'Conventional', text: 'Saya terbiasa mencatat pengeluaran, menyusun jadwal rapi, dan menaati tenggat waktu.' },
+    ];
+
+    function renderProfileRiasecQuestions() {
+      const container = document.getElementById('profileRiasecQuestionsGrid');
+      if (!container || container.children.length > 0) return;
+
+      RIASEC_PROMPTS.forEach(item => {
+        const div = document.createElement('div');
+        div.className = "p-3.5 bg-slate-50/80 hover:bg-blue-50/40 rounded-xl border border-slate-200/90 shadow-2xs space-y-2 transition";
+        div.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold text-teladan-navy uppercase tracking-wider">${item.q}. ${item.typeName}</span>
+            <span class="text-[10px] font-bold text-slate-400" id="profileRiasecValText_${item.q}">-</span>
+          </div>
+          <p class="text-xs text-slate-800 font-semibold leading-snug">${item.text}</p>
+          <div class="grid grid-cols-5 gap-1.5 pt-1" data-q="${item.q}" data-type="${item.type}">
+            ${[1,2,3,4,5].map(val => `
+              <button type="button" onclick="selectProfileRiasecScore(this, ${item.q}, '${item.type}', ${val})"
+                class="profile-riasec-btn py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+                ${val}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function selectProfileRiasecScore(btnElement, qNum, rType, score) {
+      const parentGrid = btnElement.parentElement;
+      const isAlreadyActive = btnElement.classList.contains('bg-teladan-navy');
+
+      if (isAlreadyActive) {
+        btnElement.className = "profile-riasec-btn py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
+        delete studentRiasecResponses[qNum];
+        if (riasecScores[rType]) riasecScores[rType][qNum] = 0;
+        const valText = document.getElementById(`profileRiasecValText_${qNum}`);
+        if (valText) valText.textContent = '-';
+      } else {
+        const btns = parentGrid.querySelectorAll('.profile-riasec-btn');
+        btns.forEach(b => {
+          b.className = "profile-riasec-btn py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
+        });
+        btnElement.className = "profile-riasec-btn py-1 text-xs font-bold rounded-lg bg-teladan-navy text-white shadow-xs border border-teladan-navy transition cursor-pointer";
+        studentRiasecResponses[qNum] = score;
+        if (riasecScores[rType]) riasecScores[rType][qNum] = score;
+        const valText = document.getElementById(`profileRiasecValText_${qNum}`);
+        if (valText) valText.textContent = `Skor: ${score}`;
+      }
+
+      const answeredCount = Object.keys(studentRiasecResponses).length;
+      const progressBadge = document.getElementById('profileRiasecProgressBadge');
+      if (progressBadge) {
+        progressBadge.textContent = `${answeredCount} / 12 Terisi`;
+        if (answeredCount === 12) {
+          progressBadge.className = "px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold";
+        }
+      }
+
+      // Calculate RIASEC Type & Dominant Rumpun
+      const dimTotals = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      RIASEC_PROMPTS.forEach(p => {
+        const sc = studentRiasecResponses[p.q] || 0;
+        dimTotals[p.type] += sc;
+      });
+
+      const sortedDims = Object.entries(dimTotals).sort((a, b) => b[1] - a[1]);
+      const dominantCode = sortedDims.slice(0, 3).map(d => d[0]).join('');
+
+      let mappedRumpun = 'Teknologi & Komputasi';
+      const d1 = sortedDims[0][0];
+      const d2 = sortedDims[1][0];
+
+      if (d1 === 'I' && (d2 === 'R' || d2 === 'C')) mappedRumpun = 'Teknologi & Komputasi';
+      else if (d1 === 'I' && d2 === 'S') mappedRumpun = 'Kesehatan & Kedokteran';
+      else if (d1 === 'E' || (d1 === 'C' && d2 === 'E')) mappedRumpun = 'Bisnis & Ekonomi';
+      else if (d1 === 'A') mappedRumpun = 'Seni & Desain';
+      else if (d1 === 'S') mappedRumpun = 'Sosial & Hukum';
+      else if (d1 === 'R') mappedRumpun = 'Teknik Rekayasa';
+      else if (d1 === 'I') mappedRumpun = 'Sains MIPA';
+
+      selectedRumpun = mappedRumpun;
+
+      const resultCard = document.getElementById('profileRiasecResultCard');
+      const codeText = document.getElementById('profileRiasecCodeText');
+      const recText = document.getElementById('profileRiasecRecommendationText');
+
+      if (answeredCount >= 6 && resultCard) {
+        resultCard.classList.remove('hidden');
+        if (codeText) codeText.textContent = `Tipe Dominan: ${dominantCode}`;
+        if (recText) recText.innerHTML = `Rekomendasi Rumpun Minat Otomatis: <b>${mappedRumpun}</b>`;
+      }
+    }
+
+    // Switcher Tab Perspektif Rekomendasi (Aspiratif vs Realistis vs Dual)
+    function switchPerspectiveTab(tab) {
+      const btnAspiratif = document.getElementById('tabBtnAspiratif');
+      const btnRealistis = document.getElementById('tabBtnRealistis');
+      const btnDual = document.getElementById('tabBtnDual');
+
+      const viewAspiratif = document.getElementById('viewPerspektifAspiratif');
+      const viewRealistis = document.getElementById('viewPerspektifRealistis');
+      const viewDual = document.getElementById('viewPerspektifDual');
+
+      const defaultBtn = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-transparent hover:bg-white/80 text-slate-700 font-bold text-xs transition flex items-center justify-center space-x-2 cursor-pointer";
+      const activeBtnAspiratif = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
+      const activeBtnRealistis = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
+      const activeBtnDual = "w-full sm:w-auto py-2.5 px-4 rounded-xl bg-slate-900 text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-1.5 cursor-pointer";
+
+      if (tab === 'aspiratif') {
+        if (viewAspiratif) viewAspiratif.classList.remove('hidden');
+        if (viewRealistis) viewRealistis.classList.add('hidden');
+        if (viewDual) viewDual.classList.add('hidden');
+
+        if (btnAspiratif) btnAspiratif.className = activeBtnAspiratif;
+        if (btnRealistis) btnRealistis.className = defaultBtn;
+        if (btnDual) btnDual.className = defaultBtn.replace('flex-1 ', '');
+      } else if (tab === 'realistis') {
+        if (viewAspiratif) viewAspiratif.classList.add('hidden');
+        if (viewRealistis) viewRealistis.classList.remove('hidden');
+        if (viewDual) viewDual.classList.add('hidden');
+
+        if (btnAspiratif) btnAspiratif.className = defaultBtn;
+        if (btnRealistis) btnRealistis.className = activeBtnRealistis;
+        if (btnDual) btnDual.className = defaultBtn.replace('flex-1 ', '');
+      } else if (tab === 'dual') {
+        if (viewAspiratif) viewAspiratif.classList.add('hidden');
+        if (viewRealistis) viewRealistis.classList.add('hidden');
+        if (viewDual) viewDual.classList.remove('hidden');
+
+        if (btnAspiratif) btnAspiratif.className = defaultBtn;
+        if (btnRealistis) btnRealistis.className = defaultBtn;
+        if (btnDual) btnDual.className = activeBtnDual;
+      }
+    }
+
+    // Kalkulasi Rekomendasi Dual-Perspective (Aspiratif Sesuai Minat Awal vs Realistis Objektif)
+    function calculateDualPerspectiveRecommendations() {
+      const minatAwal = selectedRumpun || 'Teknologi & Komputasi';
+      const citaCita = document.getElementById('inputCitaCita')?.value || 'Software Engineer';
+
+      // Update banner elements
+      const bannerMinat = document.getElementById('rekomMinatAwalNama');
+      if (bannerMinat) bannerMinat.textContent = minatAwal;
+      const bannerMetode = document.getElementById('rekomMetodeBadge');
+      if (bannerMetode) {
+        bannerMetode.innerHTML = window.profileMinatStatus === 'belum' 
+          ? '<i class="fa-solid fa-compass text-amber-500 mr-1.5"></i><span>Jalur Asesmen RIASEC</span>'
+          : '<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i><span>Jalur Minat Awal Siswa</span>';
+      }
+      const bannerCita = document.getElementById('rekomCitaCitaBadge');
+      if (bannerCita) bannerCita.textContent = `Target: ${citaCita}`;
+
+      // Ambil skor nilai rapor terkini
+      const scores = {};
+      document.querySelectorAll('#raporTableBody tr').forEach(row => {
+        const mapel = row.querySelector('td:first-child')?.textContent?.trim();
+        const avgText = row.querySelector('td.bg-blue-50\\/50')?.textContent?.trim();
+        if (mapel && avgText) {
+          scores[mapel] = parseFloat(avgText) || 0;
+        }
+      });
+
+      const tkaMtk = parseFloat(document.getElementById('tkaMatematika')?.value) || 88.0;
+      const tkaInd = parseFloat(document.getElementById('tkaBahasaIndonesia')?.value) || 85.0;
+      const tkaEng = parseFloat(document.getElementById('tkaBahasaInggris')?.value) || 87.0;
+
+      // Cari 2 mapel tertinggi
+      const sortedRapor = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const top1Rapor = sortedRapor[0] || ['TIK / Informatika', 94.8];
+      const top2Rapor = sortedRapor[1] || ['Matematika', 88.0];
+
+      // Update highlights
+      const fokusEl = document.getElementById('rekomMapelFokusMinat');
+      const tertinggiEl = document.getElementById('rekomMapelTertinggiRiil');
+      const realistisM1 = document.getElementById('realistisTopMapel1');
+      const realistisM2 = document.getElementById('realistisTopMapel2');
+      const realistisTka = document.getElementById('realistisTopTka');
+
+      if (tertinggiEl) tertinggiEl.textContent = `${top1Rapor[0]} (${top1Rapor[1]}) & ${top2Rapor[0]} (${top2Rapor[1]})`;
+      if (realistisM1) realistisM1.textContent = `${top1Rapor[0]} (${top1Rapor[1]})`;
+      if (realistisM2) realistisM2.textContent = `${top2Rapor[0]} (${top2Rapor[1]})`;
+      if (realistisTka) realistisTka.textContent = `Matematika TKA (${tkaMtk.toFixed(1)})`;
+
+      const PRODI_BY_RUMPUN = {
+        'Teknologi & Komputasi': {
+          fokusMapel: 'Matematika & TIK / Informatika',
+          hero: { nama: 'Teknik Informatika', fakultas: 'Fakultas Ilmu Komputer / Teknik - Saintek', match: 100, mapels: ['Matematika', 'TIK / Informatika', 'Bahasa Inggris'], karier: ['Software Engineer', 'Data Scientist', 'AI Specialist', 'Cloud Architect'] },
+          remaining: [
+            { rank: 2, nama: 'Sistem Informasi', fakultas: 'Fakultas Ilmu Komputer', match: 99, karier: 'Product Manager, IT Business Analyst, System Analyst' },
+            { rank: 3, nama: 'Teknik Elektro', fakultas: 'Fakultas Teknik', match: 98, karier: 'Robotics Engineer, IoT Systems Engineer' },
+            { rank: 4, nama: 'Sains Data Terapan', fakultas: 'Fakultas MIPA / Komputasi', match: 96, karier: 'Data Analyst, Machine Learning Specialist' },
+            { rank: 5, nama: 'Rekayasa Perangkat Lunak', fakultas: 'Fakultas Teknik', match: 94, karier: 'Full-Stack Developer, DevOps Engineer' }
+          ]
+        },
+        'Kesehatan & Kedokteran': {
+          fokusMapel: 'Biologi & Kimia',
+          hero: { nama: 'Pendidikan Dokter', fakultas: 'Fakultas Kedokteran - Saintek', match: 99, mapels: ['Biologi', 'Kimia', 'Bahasa Inggris'], karier: ['Dokter Umum', 'Dokter Spesialis', 'Peneliti Biomedik'] },
+          remaining: [
+            { rank: 2, nama: 'Farmasi Klinis', fakultas: 'Fakultas Farmasi', match: 97, karier: 'Apoteker, Quality Assurance Farmasi' },
+            { rank: 3, nama: 'Pendidikan Dokter Gigi', fakultas: 'Fakultas Kedokteran Gigi', match: 95, karier: 'Dokter Gigi, Orthodontist' },
+            { rank: 4, nama: 'Ilmu Gizi', fakultas: 'Fakultas Kesehatan Masyarakat', match: 93, karier: 'Nutrisionis Klinis, Konsultan Gizi' },
+            { rank: 5, nama: 'Ilmu Keperawatan', fakultas: 'Fakultas Ilmu Keperawatan', match: 91, karier: 'Perawat Ahli, Healthcare Administrator' }
+          ]
+        },
+        'Bisnis & Ekonomi': {
+          fokusMapel: 'Matematika & Ekonomi / Bisnis',
+          hero: { nama: 'Manajemen Bisnis', fakultas: 'Fakultas Ekonomi & Bisnis - Soshum/Saintek', match: 99, mapels: ['Matematika', 'Bahasa Inggris', 'Ekonomi'], karier: ['Business Development Manager', 'Financial Analyst', 'Investment Banker'] },
+          remaining: [
+            { rank: 2, nama: 'Akuntansi & Keuangan', fakultas: 'Fakultas Ekonomi & Bisnis', match: 98, karier: 'Auditor KAP, Tax Consultant' },
+            { rank: 3, nama: 'Bisnis Digital', fakultas: 'Fakultas Ekonomi / Komputasi', match: 96, karier: 'E-Commerce Strategist, Digital Growth Hacker' },
+            { rank: 4, nama: 'Ilmu Ekonomi & Studi Pembangunan', fakultas: 'Fakultas Ekonomi & Bisnis', match: 94, karier: 'Economic Researcher, Policy Analyst' },
+            { rank: 5, nama: 'Aktuaria & Manajemen Risiko', fakultas: 'Fakultas MIPA / FEB', match: 93, karier: 'Aktuaris Asuransi, Risk Analyst' }
+          ]
+        },
+        'Sains MIPA': {
+          fokusMapel: 'Kimia & Matematika',
+          hero: { nama: 'Kimia Murni & Terapan', fakultas: 'Fakultas MIPA - Saintek', match: 99, mapels: ['Kimia', 'Matematika', 'Fisika'], karier: ['Chemist Specialist', 'R&D Laboratory Analyst', 'Petrochemical Specialist'] },
+          remaining: [
+            { rank: 2, nama: 'Biologi Molekuler & Bioteknologi', fakultas: 'Fakultas MIPA', match: 97, karier: 'Biotechnologist, Genomic Analyst' },
+            { rank: 3, nama: 'Fisika Terapan & Material', fakultas: 'Fakultas MIPA', match: 95, karier: 'Material Engineer, Renewable Energy Scientist' },
+            { rank: 4, nama: 'Matematika & Ilmu Komputasi', fakultas: 'Fakultas MIPA', match: 94, karier: 'Quantitative Analyst, Cryptographer' },
+            { rank: 5, nama: 'Bioteknologi Industri', fakultas: 'Fakultas MIPA', match: 92, karier: 'Fermentation Technologist, Food Scientist' }
+          ]
+        },
+        'Teknik Rekayasa': {
+          fokusMapel: 'Fisika & Matematika',
+          hero: { nama: 'Teknik Mesin & Dirgantara', fakultas: 'Fakultas Teknik - Saintek', match: 99, mapels: ['Fisika', 'Matematika', 'Bahasa Inggris'], karier: ['Mechanical Design Engineer', 'Automotive Specialist', 'Aerospace Engineer'] },
+          remaining: [
+            { rank: 2, nama: 'Teknik Elektro & Otomasi', fakultas: 'Fakultas Teknik', match: 98, karier: 'Power Systems Engineer, PLC Specialist' },
+            { rank: 3, nama: 'Teknik Industri', fakultas: 'Fakultas Teknik', match: 96, karier: 'Supply Chain Engineer, Operations Analyst' },
+            { rank: 4, nama: 'Teknik Sipil & Struktur', fakultas: 'Fakultas Teknik', match: 94, karier: 'Structural Engineer, Project Manager Konstruksi' },
+            { rank: 5, nama: 'Teknik Kimia Proses', fakultas: 'Fakultas Teknik', match: 92, karier: 'Process Engineer, Refinery Operations' }
+          ]
+        },
+        'Sosial & Hukum': {
+          fokusMapel: 'Bahasa Indonesia & Sosiologi/Sejarah',
+          hero: { nama: 'Ilmu Hukum', fakultas: 'Fakultas Hukum - Soshum', match: 99, mapels: ['Bahasa Indonesia', 'Bahasa Inggris', 'Sosiologi'], karier: ['Corporate Lawyer', 'Hakim/Jaksa', 'Legal Compliance Specialist'] },
+          remaining: [
+            { rank: 2, nama: 'Hubungan Internasional', fakultas: 'Fakultas Ilmu Sosial & Politik', match: 97, karier: 'Diplomat, International NGO Officer' },
+            { rank: 3, nama: 'Psikologi', fakultas: 'Fakultas Psikologi', match: 95, karier: 'HR Talent Specialist, Konselor Klinis' },
+            { rank: 4, nama: 'Ilmu Komunikasi & Media', fakultas: 'Fakultas Komunikasi', match: 94, karier: 'Corporate PR, Media Strategist' },
+            { rank: 5, nama: 'Administrasi Publik', fakultas: 'Fakultas FISIP', match: 91, karier: 'Public Policy Advisor, Government Officer' }
+          ]
+        },
+        'Seni & Desain': {
+          fokusMapel: 'Portofolio Seni & Bahasa Inggris',
+          hero: { nama: 'Desain Komunikasi Visual (DKV)', fakultas: 'Fakultas Seni Rupa & Desain', match: 99, mapels: ['Portofolio Visual', 'Bahasa Inggris', 'TIK'], karier: ['Art Director', 'UI/UX Designer', 'Motion Graphics Artist'] },
+          remaining: [
+            { rank: 2, nama: 'Arsitektur', fakultas: 'Fakultas Teknik / FSRD', match: 97, karier: 'Architect, Urban Designer' },
+            { rank: 3, nama: 'Desain Produk Industri', fakultas: 'Fakultas Seni Rupa & Desain', match: 95, karier: 'Industrial Product Designer' },
+            { rank: 4, nama: 'Desain Interior', fakultas: 'Fakultas Seni Rupa & Desain', match: 93, karier: 'Commercial Interior Designer' },
+            { rank: 5, nama: 'Seni Rupa & Media Baru', fakultas: 'Fakultas FSRD', match: 91, karier: 'Creative Director, Concept Artist' }
+          ]
+        }
+      };
+
+      const selectedCatalog = PRODI_BY_RUMPUN[minatAwal] || PRODI_BY_RUMPUN['Teknologi & Komputasi'];
+      if (fokusEl) fokusEl.textContent = selectedCatalog.fokusMapel;
+
+      // Render Hero Card Aspiratif
+      const heroName = document.getElementById('heroProdiNama');
+      if (heroName) heroName.textContent = selectedCatalog.hero.nama;
+      const heroFak = document.getElementById('heroProdiFakultas');
+      if (heroFak) heroFak.textContent = selectedCatalog.hero.fakultas;
+      const heroMatch = document.getElementById('heroMatchPercentage');
+      if (heroMatch) heroMatch.textContent = `${selectedCatalog.hero.match}%`;
+
+      const heroMapel = document.getElementById('heroMapelKunciContainer');
+      if (heroMapel) {
+        heroMapel.innerHTML = '';
+        selectedCatalog.hero.mapels.forEach(m => {
+          const span = document.createElement('span');
+          span.className = "px-3.5 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold shadow-sm";
+          span.textContent = m;
+          heroMapel.appendChild(span);
+        });
+      }
+
+      const heroKarier = document.getElementById('heroPeluangKarierContainer');
+      if (heroKarier) {
+        heroKarier.innerHTML = '';
+        selectedCatalog.hero.karier.forEach(k => {
+          const span = document.createElement('span');
+          span.className = "px-3.5 py-1.5 rounded-full bg-[#1b3478] text-white border border-white/15 font-medium";
+          span.textContent = k;
+          heroKarier.appendChild(span);
+        });
+      }
+
+      const gapName = document.getElementById('careerGapProdiName');
+      if (gapName) gapName.textContent = selectedCatalog.hero.nama;
+
+      // Render Remaining Aspiratif Peringkat 2 - 5
+      const remainingContainer = document.getElementById('top5RemainingCards');
+      if (remainingContainer) {
+        remainingContainer.innerHTML = '';
+        const borderColors = ['border-l-[#2563eb]', 'border-l-[#0284c7]', 'border-l-[#059669]', 'border-l-[#d97706]'];
+        selectedCatalog.remaining.forEach((item, idx) => {
+          const div = document.createElement('div');
+          div.className = `bg-white rounded-2xl p-4 sm:px-6 sm:py-4.5 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 ${borderColors[idx % borderColors.length]}`;
+          div.innerHTML = `
+            <div class="flex items-center space-x-4">
+              <div class="w-9 h-9 rounded-xl bg-blue-50 text-slate-700 font-extrabold text-sm flex items-center justify-center flex-shrink-0">
+                ${item.rank}
+              </div>
+              <div>
+                <div class="flex items-center space-x-2 flex-wrap">
+                  <span class="font-extrabold text-sm sm:text-base text-slate-900">${item.nama}</span>
+                  <span class="text-xs text-slate-500">${item.fakultas}</span>
+                  <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-200">Sesuai Minat</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">${item.karier}</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4 flex-shrink-0 self-end md:self-auto">
+              <div class="w-36 sm:w-48 h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-slate-900 rounded-full" style="width: ${item.match}%"></div>
+              </div>
+              <span class="font-extrabold text-sm text-slate-900 w-12 text-right">${item.match}%</span>
+            </div>
+          `;
+          remainingContainer.appendChild(div);
+        });
+      }
+
+      // Render Realistis Recommendations based on highest subjects
+      const top1SubjectName = top1Rapor[0];
+      const top1SubjectVal = top1Rapor[1];
+      const top2SubjectName = top2Rapor[0];
+      const top2SubjectVal = top2Rapor[1];
+
+      let realistis1 = { nama: 'Sistem & Teknologi Informasi', fakultas: 'Fakultas Ilmu Komputer', index: 98, alasan: `Mata pelajaran unggulanmu (${top1SubjectName}: ${top1SubjectVal}) memberikan modal daya saing sangat tinggi.` };
+      let realistis2 = { nama: 'Sains Data & Statistika Terapan', fakultas: 'Fakultas MIPA / Komputasi', index: 94, alasan: `Dukungan nilai Matematika Rapor (${top2SubjectVal}) dan TKA (${tkaMtk.toFixed(1)}) sangat optimal untuk prodi ini.` };
+
+      if (top1SubjectName.includes('Kimia') || top1SubjectName.includes('Biologi')) {
+        realistis1 = { nama: 'Bioteknologi & Rekayasa Hayati', fakultas: 'Fakultas Rekayasa Hayati / MIPA', index: 98, alasan: `Nilai ${top1SubjectName} (${top1SubjectVal}) adalah modal utama seleksi nasional prodi ini.` };
+        realistis2 = { nama: 'Farmasi Industri & Klinis', fakultas: 'Fakultas Farmasi', index: 95, alasan: `Kombinasi nilai sains kimia/biologi dan TKA sangat match.` };
+      } else if (top1SubjectName.includes('Fisika')) {
+        realistis1 = { nama: 'Teknik Elektro & Otomasi', fakultas: 'Fakultas Teknik', index: 98, alasan: `Nilai Fisika (${top1SubjectVal}) dan Matematika (${top2SubjectVal}) menjadi kriteria kelolosan utama.` };
+        realistis2 = { nama: 'Teknik Mesin & Manufaktur', fakultas: 'Fakultas Teknik', index: 94, alasan: `Daya tampung besar dengan peluang kelolosan sangat aman.` };
+      }
+
+      const r1Nama = document.getElementById('realistisProdiNama1');
+      if (r1Nama) r1Nama.textContent = realistis1.nama;
+      const r1Fak = document.getElementById('realistisProdiFakultas1');
+      if (r1Fak) r1Fak.textContent = realistis1.fakultas;
+      const r1Alasan = document.getElementById('realistisAlasan1');
+      if (r1Alasan) r1Alasan.textContent = realistis1.alasan;
+
+      const r2Nama = document.getElementById('realistisProdiNama2');
+      if (r2Nama) r2Nama.textContent = realistis2.nama;
+      const r2Fak = document.getElementById('realistisProdiFakultas2');
+      if (r2Fak) r2Fak.textContent = realistis2.fakultas;
+
+      // Dual Grid Values
+      const dAsp1 = document.getElementById('dualAspiratif1');
+      if (dAsp1) dAsp1.textContent = `1. ${selectedCatalog.hero.nama} (${selectedCatalog.hero.match}%)`;
+      const dAsp2 = document.getElementById('dualAspiratif2');
+      if (dAsp2) dAsp2.textContent = `2. ${selectedCatalog.remaining[0]?.nama || 'Sistem Informasi'} (${selectedCatalog.remaining[0]?.match || 99}%)`;
+      const dAsp3 = document.getElementById('dualAspiratif3');
+      if (dAsp3) dAsp3.textContent = `3. ${selectedCatalog.remaining[1]?.nama || 'Teknik Elektro'} (${selectedCatalog.remaining[1]?.match || 98}%)`;
+
+      const dReal1 = document.getElementById('dualRealistis1');
+      if (dReal1) dReal1.textContent = `1. ${realistis1.nama} (Peluang Lolos ${realistis1.index}%)`;
+      const dReal2 = document.getElementById('dualRealistis2');
+      if (dReal2) dReal2.textContent = `2. ${realistis2.nama} (Peluang Lolos ${realistis2.index}%)`;
+
+      // AI Strategic Narrative
+      const aiNarrative = document.getElementById('aiAdvisoryNarrativeText');
+      const aiStrategy = document.getElementById('aiAdvisoryStrategyText');
+
+      if (aiNarrative) {
+        aiNarrative.innerHTML = `Kamu memiliki minat awal yang jelas pada rumpun <strong>${minatAwal}</strong> dengan target cita-cita sebagai <strong>${citaCita}</strong>. Secara objektif, keunggulan nilai akademik rapor 5 semester tertinggimu berada pada <strong>${top1SubjectName} (${top1SubjectVal})</strong> dan <strong>${top2SubjectName} (${top2SubjectVal})</strong>, serta skor TKA Matematika <strong>${tkaMtk.toFixed(1)}</strong>.`;
+      }
+
+      if (aiStrategy) {
+        aiStrategy.innerHTML = `
+          &bull; <strong>Pilihan 1 (Aspiratif Sesuai Minat):</strong> Ajukan <strong>${selectedCatalog.hero.nama}</strong> sebagai prioritas utama karena mewakili impian kariermu dan tetap memiliki keselarasan tinggi (${selectedCatalog.hero.match}%). Maksimalkan sisa persiapan pada penguatan mapel TKA terkait.<br>
+          &bull; <strong>Pilihan 2 (Jaring Pengaman Realistis):</strong> Pasang <strong>${realistis1.nama}</strong> sebagai alternatif pilihan kedua yang secara objektif memberikan peluang kelolosan tertinggi (${realistis1.index}%) berdasarkan modal nilai rilmu.
+        `;
+      }
     }
 
     async function saveProfileAndJumpToRapor() {
@@ -1644,12 +2080,11 @@
     }
 
     async function saveAndProceedToStep2() {
-      if (!validateStepPrerequisites(2)) {
-        return;
-      }
       calculateOverallRapor();
       await saveCurrentRaporToBackend();
       await saveCurrentTkaToBackend();
+      calculateDualPerspectiveRecommendations();
+      showNotification('Nilai rapor & TKA berhasil disimpan! Menampilkan rekomendasi prodi.');
       jumpToSiswaStep(2);
     }
 
@@ -2671,9 +3106,19 @@
       jumpToSiswaStep(stepNumber);
     }
 
-    function startCareerStagesFromProfile() {
+    async function startCareerStagesFromProfile() {
+      if (window.profileMinatStatus === 'belum') {
+        const answered = Object.keys(studentRiasecResponses || {}).length;
+        if (answered < 12) {
+          showNotification(`Harap selesaikan seluruh 12 butir kuesioner RIASEC (${answered}/12 terisi) terlebih dahulu.`);
+          return;
+        }
+      }
       syncProfileDataToAllViews();
-      showNotification('Profil dikonfirmasi! Masuk ke Nilai Rapor & Portofolio.');
+      if (typeof saveProfileAndJumpToRapor === 'function') {
+        await saveProfileAndJumpToRapor();
+      }
+      showNotification('Profil & minat awal berhasil disimpan! Masuk ke Nilai Rapor, TKA & Prestasi.');
       navigateTo('tahapan-siswa');
       jumpToSiswaStep(1);
     }

@@ -6,13 +6,13 @@
               <div class="space-y-1.5">
                 <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-white backdrop-blur-xs">
                   <i class="fa-solid fa-graduation-cap text-sky-300"></i>
-                  <span>Alur SNBP Kemendikbudristek</span>
+                  <span>Alur Evaluasi Akademik Terpadu</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
-                  Nilai Rapor 7 Mata Pelajaran & Portofolio Prestasi
+                  Nilai Rapor, Tes Kemampuan Akademik (TKA) &amp; Prestasi Lomba
                 </h2>
                 <p class="text-xs sm:text-sm text-blue-100 max-w-2xl font-medium leading-relaxed">
-                  Unggah bukti foto lembar buku rapor fisik di awal untuk verifikasi Guru BK, lalu periksa dan lengkapi rekapitulasi nilai rapor 7 mata pelajaran serta sertifikat prestasi.
+                  Unggah lembar buku rapor asli semester 1-5, lengkapi nilai rapor 7 mata pelajaran, input skor ujian TKA terstandar, dan lampirkan sertifikat prestasi kejuaraan.
                 </p>
               </div>
 
@@ -41,7 +41,7 @@
                 </p>
               </div>
               
-            <div class="flex items-center flex-shrink-0 self-start sm:self-auto">
+              <div class="flex items-center flex-shrink-0 self-start sm:self-auto">
                 <button type="button" onclick="openCameraModal()" class="px-4 py-2 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs transition flex items-center space-x-2 shadow-xs active:scale-95 cursor-pointer">
                   <i class="fa-solid fa-camera text-teladan-sky"></i>
                   <span>Buka Kamera</span>
@@ -65,11 +65,11 @@
                 <div
                   class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center space-x-2">
                   <button type="button" onclick="previewMockRapor(1)"
-                    class="w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition"
+                    class="w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Lihat Foto Rapor"><i class="fa-solid fa-eye"></i></button>
                   <button type="button"
                     onclick="this.closest('.group').remove(); showNotification('Foto rapor dihapus dari galeri');"
-                    class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition"
+                    class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Hapus Foto"><i class="fa-solid fa-trash"></i></button>
                 </div>
               </div>
@@ -88,11 +88,11 @@
                 <div
                   class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center space-x-2">
                   <button type="button" onclick="previewMockRapor(2)"
-                    class="w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition"
+                    class="w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Lihat Foto Rapor"><i class="fa-solid fa-eye"></i></button>
                   <button type="button"
                     onclick="this.closest('.group').remove(); showNotification('Foto rapor dihapus dari galeri');"
-                    class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition"
+                    class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Hapus Foto"><i class="fa-solid fa-trash"></i></button>
                 </div>
               </div>
@@ -108,8 +108,6 @@
                 <span class="text-[9px] text-slate-400">Smt 5 / Dokumen Lain</span>
               </label>
             </div>
-
-
           </div>
 
           <!-- ============================================================== -->
@@ -124,21 +122,20 @@
                   class="w-6 h-6 rounded-full bg-teladan-navy text-white text-[11px] font-black flex items-center justify-center">2</span>
                 <span id="badgeActiveJurusan"
                   class="px-3 py-1 rounded-full bg-blue-100 text-teladan-navy text-xs font-black">
-                  Kelas XII MIPA 1 - Mapel dan Portofolio
+                  Kelas XII MIPA 1 - Nilai Rapor Semester 1–5
                 </span>
-                <span class="text-xs text-slate-500 font-medium hidden sm:inline-block">Rentang nilai: <b>0 –
-                    100</b></span>
+                <span class="text-xs text-slate-500 font-medium hidden sm:inline-block">Rentang nilai: <b>0 &ndash; 100</b></span>
               </div>
               <div class="flex items-center space-x-2">
                 <button type="button" onclick="openAddCustomMapelModal()"
-                  class="px-3 py-1.5 rounded-xl border border-teladan-navy text-teladan-navy hover:bg-blue-50 font-bold text-xs transition flex items-center space-x-1.5 shadow-sm">
+                  class="px-3 py-1.5 rounded-xl border border-teladan-navy text-teladan-navy hover:bg-blue-50 font-bold text-xs transition flex items-center space-x-1.5 shadow-sm cursor-pointer">
                   <i class="fa-solid fa-plus text-[10px]"></i>
                   <span>Tambah Mapel Pilihan</span>
                 </button>
               </div>
             </div>
 
-            <!-- Tabel Dinamis Mapel dan Portofolio -->
+            <!-- Tabel Dinamis Mapel dan Nilai Rapor -->
             <div class="overflow-x-auto border border-slate-200 rounded-2xl shadow-sm bg-white">
               <table class="w-full text-left text-xs">
                 <thead
@@ -160,14 +157,11 @@
               </table>
             </div>
 
-
-
             <!-- Rangkuman Rata-rata Keseluruhan & Mapel Unggulan (2 Kolom Card) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between">
                 <div>
-                  <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Rata-rata Rapor
-                    Keseluruhan:</span>
+                  <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Rata-rata Rapor Keseluruhan:</span>
                   <p class="text-2xl font-black text-teladan-navy mt-0.5" id="valOverallRapor">88.8</p>
                 </div>
                 <div
@@ -178,10 +172,8 @@
 
               <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between">
                 <div>
-                  <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Mata Pelajaran
-                    Unggulan:</span>
-                  <p class="text-base sm:text-lg font-black text-teladan-navy mt-0.5" id="valTopSubject">TIK /
-                    Informatika (94.8)</p>
+                  <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Mata Pelajaran Unggulan:</span>
+                  <p class="text-base sm:text-lg font-black text-teladan-navy mt-0.5" id="valTopSubject">TIK / Informatika (94.8)</p>
                 </div>
                 <div
                   class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
@@ -193,23 +185,23 @@
           </div>
 
           <!-- ============================================================== -->
-          <!-- DUA KARTU BERDAMPINGAN: PRESTASI & PENGALAMAN ORGANISASI (OPSIONAL) -->
+          <!-- DUA KARTU BERDAMPINGAN: NILAI TKA & SERTIFIKAT PRESTASI LOMBA   -->
           <!-- ============================================================== -->
           <div class="space-y-3 pt-2">
             <div class="flex items-center justify-between">
               <div>
                 <h4 class="text-sm sm:text-base font-extrabold text-slate-900">
-                  Tes Kemampuan Akademik (TKA) & Pengalaman Organisasi
+                  Tes Kemampuan Akademik (TKA) &amp; Portofolio Prestasi
                 </h4>
                 <p class="text-xs text-slate-500 mt-0.5">
-                  Input nilai hasil ujian TKA terstandar mata pelajaran sekolah untuk melengkapi profil kesiapan akademik Anda.
+                  Input skor ujian TKA terstandar mata pelajaran sekolah dan sertifikat prestasi kejuaraan untuk melengkapi profil kesiapan studi.
                 </p>
               </div>
             </div>
 
             <div id="containerPrestasiOrganisasi" class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
 
-              <!-- Kartu Kiri: Hasil Tes Kemampuan Akademik (TKA) -->
+              <!-- KARTU KIRI: HASIL TES KEMAMPUAN AKADEMIK (TKA) -->
               <div class="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
                 <div>
                   <div class="flex items-start justify-between gap-2 mb-2 pb-2.5 border-b border-slate-100">
@@ -218,14 +210,14 @@
                         <i class="fa-solid fa-file-pen text-teladan-navy mr-2"></i>
                         <span>Nilai Tes Kemampuan Akademik (TKA)</span>
                       </h4>
-                      <p class="text-xs text-slate-500 mt-0.5">Nilai ujian terstandar mata pelajaran biasa (Skala 0–100)</p>
+                      <p class="text-xs text-slate-500 mt-0.5">Nilai ujian terstandar mata pelajaran kurikulum (Skala 0–100)</p>
                     </div>
                     <span class="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-teladan-navy font-extrabold text-[11px] font-mono" id="tkaAverageBadge">
                       Avg: 86.5
                     </span>
                   </div>
 
-                  <!-- Form 4 Mapel TKA -->
+                  <!-- Form 4 Mapel TKA Biasa Sesuai Kurikulum -->
                   <div class="space-y-3 pt-1 text-xs">
                     <!-- Mapel 1: Matematika -->
                     <div class="flex items-center justify-between p-2.5 bg-slate-50/80 border border-slate-200/90 rounded-xl">
@@ -285,7 +277,7 @@
                         </div>
                       </div>
                       <div>
-                        <input type="text" id="tkaMapelPilihanNama" value="Fisika (Sains Peminatan)" placeholder="Nama Mapel Peminatan"
+                        <input type="text" id="tkaMapelPilihanNama" value="Fisika (Sains Peminatan)" placeholder="Nama Mapel Peminatan (misal: Fisika, Kimia, Biologi, Ekonomi)"
                           class="w-full text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-700 bg-white placeholder:text-slate-400">
                       </div>
                     </div>
@@ -308,39 +300,41 @@
                 </div>
               </div>
 
-              <!-- Kartu Kanan: Pengalaman Organisasi (Opsional) -->
+              <!-- KARTU KANAN: SERTIFIKAT PRESTASI LOMBA (PRESTASI TETAP ADA, ORGANISASI DIHILANGKAN) -->
               <div
                 class="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
                 <div>
                   <div class="flex items-start justify-between gap-2 mb-1">
                     <div>
-                      <h4 class="text-sm sm:text-base font-extrabold text-slate-800">Pengalaman Organisasi (Opsional)
+                      <h4 class="text-sm sm:text-base font-extrabold text-slate-800 flex items-center">
+                        <i class="fa-solid fa-trophy text-amber-500 mr-2"></i>
+                        <span>Sertifikat Prestasi Lomba (Piagam)</span>
                       </h4>
-                      <p class="text-xs text-slate-500 mt-0.5">Keaktifan kepengurusan organisasi / ekstrakurikuler</p>
+                      <p class="text-xs text-slate-500 mt-0.5">Piagam kejuaraan akademik / sains / olahraga / seni</p>
                     </div>
-                    <button type="button" onclick="openAddOrganisasiModal()"
-                      class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition flex items-center space-x-1 flex-shrink-0">
+                    <button type="button" onclick="openAddPrestasiModal()"
+                      class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition flex items-center space-x-1 flex-shrink-0 cursor-pointer">
                       <i class="fa-solid fa-plus text-[10px]"></i>
-                      <span>Tambah Pengalaman</span>
+                      <span>Tambah Piagam</span>
                     </button>
                   </div>
 
-                  <!-- Daftar Pengalaman Organisasi -->
-                  <div id="organisasiListContainer" class="space-y-3 mt-4 text-xs">
+                  <!-- Daftar Piagam Prestasi Kejuaraan -->
+                  <div id="prestasiListContainer" class="space-y-3 mt-4 text-xs">
                     <!-- Item 1 -->
                     <div
                       class="p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
                       <div class="flex items-start space-x-3">
                         <span
-                          class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                          class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
                         <div>
-                          <p class="font-bold text-slate-800">Klub Robotik & Coding SMA Negeri 3</p>
-                          <p class="text-[11px] text-slate-500 mt-0.5">Jabatan: Ketua | Bobot Nilai: 90 Poin</p>
+                          <p class="font-bold text-slate-800">Juara 2 OSN Informatika Tingkat Provinsi DKI Jakarta</p>
+                          <p class="text-[11px] text-slate-500 mt-0.5">Tingkat Provinsi &bull; Bobot Nilai: 85 Poin</p>
                         </div>
                       </div>
                       <button type="button"
-                        onclick="this.closest('.p-3\\.5').remove(); showNotification('Pengalaman organisasi dihapus');"
-                        class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition">Hapus</button>
+                        onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat prestasi dihapus');"
+                        class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition cursor-pointer">Hapus</button>
                     </div>
 
                     <!-- Item 2 -->
@@ -348,36 +342,34 @@
                       class="p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
                       <div class="flex items-start space-x-3">
                         <span
-                          class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                          class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
                         <div>
-                          <p class="font-bold text-slate-800">Pengurus OSIS Sekbid Teknologi Informasi</p>
-                          <p class="text-[11px] text-slate-500 mt-0.5">Jabatan: Anggota | Bobot Nilai: 75 Poin</p>
+                          <p class="font-bold text-slate-800">Medali Perak Lomba Karya Tulis Ilmiah Nasional</p>
+                          <p class="text-[11px] text-slate-500 mt-0.5">Tingkat Nasional &bull; Bobot Nilai: 90 Poin</p>
                         </div>
                       </div>
                       <button type="button"
-                        onclick="this.closest('.p-3\\.5').remove(); showNotification('Pengalaman organisasi dihapus');"
-                        class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition">Hapus</button>
+                        onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat prestasi dihapus');"
+                        class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition cursor-pointer">Hapus</button>
                     </div>
                   </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 mt-3 flex items-center justify-between text-xs text-slate-500">
+                  <span class="text-[11px]">Piagam kejuaraan memperkuat poin benefit rekomendasi prodi.</span>
                 </div>
               </div>
 
             </div>
 
-            <!-- Tombol Aksi Bawah Nilai Rapor -->
+            <!-- Tombol Aksi Bawah Nilai Rapor & TKA: LANGSUNG KE REKOMENDASI PRODI -->
             <div class="flex items-center justify-end pt-4 border-t border-slate-200">
               <button type="button" onclick="saveAndProceedToStep2()"
-                class="px-5 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs shadow-md shadow-teladan-navy/20 flex items-center space-x-2 transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
-                <span>Lanjut ke Asesmen Minat</span>
+                class="px-6 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs shadow-md shadow-teladan-navy/20 flex items-center space-x-2 transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+                <span>Lanjut ke Rekomendasi Program Studi</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
               </button>
             </div>
 
           </div>
         </div>
-
-        <!-- ======================================================== -->
-        <!-- SUB-STEP 3: Tahap 2 - Kuesioner Minat & Bakat Kejuruan   -->
-                <!-- ======================================================== -->
-        <!-- SUB-STEP 2: Tahap 2 - Kuesioner Minat & Bakat Kejuruan (12 BUTIR RIASEC) -->
-        <!-- ======================================================== -->
