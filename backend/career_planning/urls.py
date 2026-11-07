@@ -16,7 +16,7 @@ from accounts.views import (
     AdminBKTeachersAPIView,
     AdminImportStudentsExcelAPIView,
 )
-from academic.views import RaporNilaiAPIView, PortofolioAPIView, ValidateDocumentAPIView, ChatbotKonselorAPIView
+from academic.views import RaporNilaiAPIView, PortofolioAPIView, ValidateDocumentAPIView, ChatbotKonselorAPIView, TkaNilaiAPIView
 from assessment.views import RiasecQuestionsAPIView, RiasecSubmitAPIView, RiasecStudentResultAPIView
 from career.views import ProdiListAPIView, BahanReferensiAPIView, QAPilihanAPIView, SyncPDDiktiAPIView
 from recommendations.views import Top5RecommendationsAPIView, CareerRoadmapAPIView
@@ -85,8 +85,9 @@ urlpatterns = [
     path('api/auth/forgot-password/', StudentForgotPasswordAPIView.as_view(), name='api_forgot_password'),
     path('api/auth/profile/', UpdateStudentProfileAPIView.as_view(), name='api_profile'),
 
-    # 2. Academic, Rapor & Document Validation AI
+    # 2. Academic, Rapor, TKA & Document Validation AI
     path('api/academic/rapor/', RaporNilaiAPIView.as_view(), name='api_rapor'),
+    path('api/academic/tka/', TkaNilaiAPIView.as_view(), name='api_tka'),
     path('api/academic/portofolio/', PortofolioAPIView.as_view(), name='api_portofolio'),
     path('api/academic/validate-document/', ValidateDocumentAPIView.as_view(), name='api_validate_document'),
     path('api/academic/chatbot/', ChatbotKonselorAPIView.as_view(), name='api_chatbot'),

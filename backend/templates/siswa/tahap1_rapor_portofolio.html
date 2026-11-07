@@ -199,67 +199,112 @@
             <div class="flex items-center justify-between">
               <div>
                 <h4 class="text-sm sm:text-base font-extrabold text-slate-900">
-                  Portofolio Tambahan: Sertifikat Prestasi & Pengalaman Organisasi
+                  Tes Kemampuan Akademik (TKA) & Pengalaman Organisasi
                 </h4>
                 <p class="text-xs text-slate-500 mt-0.5">
-                  *Data bersifat <b>opsional</b>. Jika tidak memiliki piagam/organisasi, Anda dapat langsung melanjutkan
-                  ke Tahap 2 di bawah.
+                  Input nilai hasil ujian TKA terstandar mata pelajaran sekolah untuk melengkapi profil kesiapan akademik Anda.
                 </p>
               </div>
             </div>
 
             <div id="containerPrestasiOrganisasi" class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
 
-              <!-- Kartu Kiri: Sertifikat Prestasi (Opsional) -->
-              <div
-                class="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <!-- Kartu Kiri: Hasil Tes Kemampuan Akademik (TKA) -->
+              <div class="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
                 <div>
-                  <div class="flex items-start justify-between gap-2 mb-1">
+                  <div class="flex items-start justify-between gap-2 mb-2 pb-2.5 border-b border-slate-100">
                     <div>
-                      <h4 class="text-sm sm:text-base font-extrabold text-slate-800">Sertifikat Prestasi (Opsional)</h4>
-                      <p class="text-xs text-slate-500 mt-0.5">Data piagam kejuaraan akademik atau non-akademik</p>
+                      <h4 class="text-sm sm:text-base font-extrabold text-slate-800 flex items-center">
+                        <i class="fa-solid fa-file-pen text-teladan-navy mr-2"></i>
+                        <span>Nilai Tes Kemampuan Akademik (TKA)</span>
+                      </h4>
+                      <p class="text-xs text-slate-500 mt-0.5">Nilai ujian terstandar mata pelajaran biasa (Skala 0–100)</p>
                     </div>
-                    <button type="button" onclick="openAddPrestasiModal()"
-                      class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition flex items-center space-x-1 flex-shrink-0">
-                      <i class="fa-solid fa-plus text-[10px]"></i>
-                      <span>Tambah Sertifikat</span>
-                    </button>
+                    <span class="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-teladan-navy font-extrabold text-[11px] font-mono" id="tkaAverageBadge">
+                      Avg: 86.5
+                    </span>
                   </div>
 
-                  <!-- Daftar Sertifikat -->
-                  <div id="prestasiListContainer" class="space-y-3 mt-4 text-xs">
-                    <!-- Item 1 -->
-                    <div
-                      class="p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
-                      <div class="flex items-start space-x-3">
-                        <span
-                          class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                  <!-- Form 4 Mapel TKA -->
+                  <div class="space-y-3 pt-1 text-xs">
+                    <!-- Mapel 1: Matematika -->
+                    <div class="flex items-center justify-between p-2.5 bg-slate-50/80 border border-slate-200/90 rounded-xl">
+                      <div class="flex items-center space-x-2.5">
+                        <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-900 font-bold text-xs flex items-center justify-center flex-shrink-0">1</span>
                         <div>
-                          <p class="font-bold text-slate-800">Juara 2 OSN Informatika Tingkat Provinsi DKI Jakarta</p>
-                          <p class="text-[11px] text-slate-500 mt-0.5">Tingkat Provinsi | Bobot Nilai: 85 Poin</p>
+                          <label for="tkaMatematika" class="font-extrabold text-slate-800 block text-xs">Matematika</label>
+                          <span class="text-[10px] text-slate-500">Mata pelajaran wajib</span>
                         </div>
                       </div>
-                      <button type="button"
-                        onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat dihapus');"
-                        class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition">Hapus</button>
+                      <div class="w-24">
+                        <input type="number" id="tkaMatematika" value="88.0" min="0" max="100" step="0.5" oninput="calculateTkaAverage()"
+                          class="tka-input w-full text-center px-2 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 font-bold text-xs text-slate-900 bg-white">
+                      </div>
                     </div>
 
-                    <!-- Item 2 -->
-                    <div
-                      class="p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
-                      <div class="flex items-start space-x-3">
-                        <span
-                          class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                    <!-- Mapel 2: Bahasa Indonesia -->
+                    <div class="flex items-center justify-between p-2.5 bg-slate-50/80 border border-slate-200/90 rounded-xl">
+                      <div class="flex items-center space-x-2.5">
+                        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-xs flex items-center justify-center flex-shrink-0">2</span>
                         <div>
-                          <p class="font-bold text-slate-800">Finalis Lomba Inovasi Web Pelajar Nasional</p>
-                          <p class="text-[11px] text-slate-500 mt-0.5">Tingkat Nasional | Bobot Nilai: 80 Poin</p>
+                          <label for="tkaBahasaIndonesia" class="font-extrabold text-slate-800 block text-xs">Bahasa Indonesia</label>
+                          <span class="text-[10px] text-slate-500">Mata pelajaran wajib</span>
                         </div>
                       </div>
-                      <button type="button"
-                        onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat dihapus');"
-                        class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition">Hapus</button>
+                      <div class="w-24">
+                        <input type="number" id="tkaBahasaIndonesia" value="85.0" min="0" max="100" step="0.5" oninput="calculateTkaAverage()"
+                          class="tka-input w-full text-center px-2 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 font-bold text-xs text-slate-900 bg-white">
+                      </div>
+                    </div>
+
+                    <!-- Mapel 3: Bahasa Inggris -->
+                    <div class="flex items-center justify-between p-2.5 bg-slate-50/80 border border-slate-200/90 rounded-xl">
+                      <div class="flex items-center space-x-2.5">
+                        <span class="w-6 h-6 rounded-lg bg-sky-100 text-sky-900 font-bold text-xs flex items-center justify-center flex-shrink-0">3</span>
+                        <div>
+                          <label for="tkaBahasaInggris" class="font-extrabold text-slate-800 block text-xs">Bahasa Inggris</label>
+                          <span class="text-[10px] text-slate-500">Mata pelajaran wajib</span>
+                        </div>
+                      </div>
+                      <div class="w-24">
+                        <input type="number" id="tkaBahasaInggris" value="87.0" min="0" max="100" step="0.5" oninput="calculateTkaAverage()"
+                          class="tka-input w-full text-center px-2 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 font-bold text-xs text-slate-900 bg-white">
+                      </div>
+                    </div>
+
+                    <!-- Mapel 4: Peminatan / Pilihan Siswa -->
+                    <div class="p-2.5 bg-slate-50/80 border border-slate-200/90 rounded-xl space-y-1.5">
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                          <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-900 font-bold text-xs flex items-center justify-center flex-shrink-0">4</span>
+                          <span class="font-extrabold text-slate-800 text-xs">Mapel Pilihan / Peminatan</span>
+                        </div>
+                        <div class="w-24">
+                          <input type="number" id="tkaMapelPilihanNilai" value="86.0" min="0" max="100" step="0.5" oninput="calculateTkaAverage()"
+                            class="tka-input w-full text-center px-2 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-400 font-bold text-xs text-slate-900 bg-white">
+                        </div>
+                      </div>
+                      <div>
+                        <input type="text" id="tkaMapelPilihanNama" value="Fisika (Sains Peminatan)" placeholder="Nama Mapel Peminatan"
+                          class="w-full text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-700 bg-white placeholder:text-slate-400">
+                      </div>
                     </div>
                   </div>
+
+                  <!-- Slot Upload Bukti Lembar Skor TKA -->
+                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <div class="flex items-center space-x-2">
+                      <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-cloud-arrow-up text-teladan-navy"></i>
+                        <span>Unggah Lembar Skor TKA</span>
+                        <input type="file" id="tkaBuktiFileInput" accept="image/*,.pdf" class="hidden" onchange="handleTkaBuktiUpload(event)">
+                      </label>
+                    </div>
+                    <span id="tkaBuktiStatusText" class="text-[11px] text-emerald-600 font-bold flex items-center">
+                      <i class="fa-solid fa-circle-check mr-1 text-[10px]"></i>Terverifikasi Sekolah
+                    </span>
+                  </div>
+
                 </div>
               </div>
 

@@ -2,7 +2,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from accounts.models import StudentProfile
-from .models import RaporNilai, PrestasiLomba, PengalamanOrganisasi
+from .models import RaporNilai, PrestasiLomba, PengalamanOrganisasi, TkaNilai
 
 class RaporNilaiAPIView(APIView):
     def get(self, request):
@@ -227,3 +227,104 @@ class ChatbotKonselorAPIView(APIView):
             'answer': answer,
             'question': question,
         }, status=status.HTTP_200_OK)
+
+
+class TkaNilaiAPIView(APIView):
+    """
+    Endpoint untuk mengambil dan menyimpan nilai Tes Kemampuan Akademik (TKA)
+    dengan mata pelajaran standar:
+    - Matematika
+    - Bahasa Indonesia
+    - Bahasa Inggris
+    - Mapel Pilihan (Fisika/Kimia/Biologi, dll.)
+    """
+    def get(self, request):
+        student_id = request.query_params.get('student_id')
+        profile = None
+        if student_id:
+            try:
+                profile = StudentProfile.objects.filter(id=int(student_id)).first()
+            except (ValueError, TypeError):
+                profile = None
+        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
+            profile = request.user.student_profile
+        if not profile:
+            profile = StudentProfile.objects.first()
+
+        if not profile:
+            return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
+
+        tka, _ = TkaNilai.objects.get_or_create(
+            student=profile,
+            defaults={
+                'nilai_matematika': 88.0,
+                'nilai_bahasa_indonesia': 85.0,
+                'nilai_bahasa_inggris': 87.0,
+                'mapel_pilihan_nama': 'Fisika / Sains Peminatan',
+                'nilai_mapel_pilihan': 86.0
+            }
+        )
+
+        return Response({
+            'success': True,
+            'student_id': profile.id,
+            'student_name': profile.user.full_name,
+            'tka': {
+                'matematika': float(tka.nilai_matematika),
+                'bahasa_indonesia': float(tka.nilai_bahasa_indonesia),
+                'bahasa_inggris': float(tka.nilai_bahasa_inggris),
+                'mapel_pilihan_nama': tka.mapel_pilihan_nama,
+                'mapel_pilihan_nilai': float(tka.nilai_mapel_pilihan),
+                'average': tka.average_score,
+                'bukti_dokumen_url': tka.bukti_dokumen_url or '',
+            }
+        })
+
+    def post(self, request):
+        student_id = request.data.get('student_id')
+        profile = None
+        if student_id:
+            try:
+                profile = StudentProfile.objects.filter(id=int(student_id)).first()
+            except (ValueError, TypeError):
+                profile = None
+        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
+            profile = request.user.student_profile
+        if not profile:
+            profile = StudentProfile.objects.first()
+
+        if not profile:
+            return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
+
+        tka_data = request.data.get('tka', {})
+        tka, _ = TkaNilai.objects.get_or_create(student=profile)
+
+        if 'matematika' in tka_data:
+            tka.nilai_matematika = tka_data['matematika']
+        if 'bahasa_indonesia' in tka_data:
+            tka.nilai_bahasa_indonesia = tka_data['bahasa_indonesia']
+        if 'bahasa_inggris' in tka_data:
+            tka.nilai_bahasa_inggris = tka_data['bahasa_inggris']
+        if 'mapel_pilihan_nama' in tka_data:
+            tka.mapel_pilihan_nama = tka_data['mapel_pilihan_nama']
+        if 'mapel_pilihan_nilai' in tka_data:
+            tka.nilai_mapel_pilihan = tka_data['mapel_pilihan_nilai']
+        if 'bukti_dokumen_url' in tka_data:
+            tka.bukti_dokumen_url = tka_data['bukti_dokumen_url']
+
+        tka.save()
+
+        return Response({
+            'success': True,
+            'message': 'Nilai TKA berhasil disimpan ke database!',
+            'average': tka.average_score,
+            'tka': {
+                'matematika': float(tka.nilai_matematika),
+                'bahasa_indonesia': float(tka.nilai_bahasa_indonesia),
+                'bahasa_inggris': float(tka.nilai_bahasa_inggris),
+                'mapel_pilihan_nama': tka.mapel_pilihan_nama,
+                'mapel_pilihan_nilai': float(tka.nilai_mapel_pilihan),
+                'average': tka.average_score,
+            }
+        })
+

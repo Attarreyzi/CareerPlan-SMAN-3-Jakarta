@@ -59,3 +59,35 @@ class PengalamanOrganisasi(models.Model):
 
     def __str__(self):
         return f"{self.nama_organisasi} ({self.jabatan}) - {self.student.user.full_name}"
+
+
+class TkaNilai(models.Model):
+    """
+    Model Nilai Tes Kemampuan Akademik (TKA) SMAN 3 Jakarta.
+    Menggunakan mata pelajaran kurikulum standar sekolah:
+    1. Matematika
+    2. Bahasa Indonesia
+    3. Bahasa Inggris
+    4. Mata Pelajaran Peminatan (Fisika, Kimia, Biologi, dll.)
+    """
+    student = models.OneToOneField(StudentProfile, on_delete=models.CASCADE, related_name='tka_score')
+    nilai_matematika = models.DecimalField(max_digits=5, decimal_places=1, default=85.0)
+    nilai_bahasa_indonesia = models.DecimalField(max_digits=5, decimal_places=1, default=85.0)
+    nilai_bahasa_inggris = models.DecimalField(max_digits=5, decimal_places=1, default=85.0)
+    mapel_pilihan_nama = models.CharField(max_length=100, default='Fisika / Sains Peminatan')
+    nilai_mapel_pilihan = models.DecimalField(max_digits=5, decimal_places=1, default=85.0)
+    bukti_dokumen_url = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    @property
+    def average_score(self):
+        scores = [self.nilai_matematika, self.nilai_bahasa_indonesia, self.nilai_bahasa_inggris, self.nilai_mapel_pilihan]
+        valid = [float(s) for s in scores if float(s) > 0]
+        if not valid:
+            return 0.0
+        return round(sum(valid) / len(valid), 1)
+
+    def __str__(self):
+        return f"TKA {self.student.user.full_name}: Avg {self.average_score}"
+

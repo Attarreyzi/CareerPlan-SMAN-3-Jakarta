@@ -1649,7 +1649,129 @@
       }
       calculateOverallRapor();
       await saveCurrentRaporToBackend();
+      await saveCurrentTkaToBackend();
       jumpToSiswaStep(2);
+    }
+
+    function calculateTkaAverage() {
+      const mtk = parseFloat(document.getElementById('tkaMatematika')?.value) || 0;
+      const ind = parseFloat(document.getElementById('tkaBahasaIndonesia')?.value) || 0;
+      const eng = parseFloat(document.getElementById('tkaBahasaInggris')?.value) || 0;
+      const pil = parseFloat(document.getElementById('tkaMapelPilihanNilai')?.value) || 0;
+      const vals = [mtk, ind, eng, pil].filter(v => v > 0);
+      const avg = vals.length > 0 ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : '0.0';
+      const badge = document.getElementById('tkaAverageBadge');
+      if (badge) {
+        badge.textContent = `Avg: ${avg}`;
+      }
+      return parseFloat(avg);
+    }
+
+    function handleTkaBuktiUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const statusText = document.getElementById('tkaBuktiStatusText');
+      if (statusText) {
+        statusText.innerHTML = `<i class="fa-solid fa-circle-check mr-1 text-[10px]"></i>Terunggah: ${file.name.substring(0, 15)}...`;
+      }
+      showNotification(`Lembar skor TKA "${file.name}" berhasil diunggah.`);
+    }
+
+    async function saveCurrentTkaToBackend() {
+      const mtk = parseFloat(document.getElementById('tkaMatematika')?.value) || 88.0;
+      const ind = parseFloat(document.getElementById('tkaBahasaIndonesia')?.value) || 85.0;
+      const eng = parseFloat(document.getElementById('tkaBahasaInggris')?.value) || 87.0;
+      const pilNama = document.getElementById('tkaMapelPilihanNama')?.value || 'Fisika (Sains Peminatan)';
+      const pilNilai = parseFloat(document.getElementById('tkaMapelPilihanNilai')?.value) || 86.0;
+
+      try {
+        const payload = {
+          student_id: activeStudentId,
+          tka: {
+            matematika: mtk,
+            bahasa_indonesia: ind,
+            bahasa_inggris: eng,
+            mapel_pilihan_nama: pilNama,
+            mapel_pilihan_nilai: pilNilai
+          }
+        };
+        await fetch('/api/academic/tka/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn('saveCurrentTkaToBackend err:', err);
+      }
+    }
+
+    function switchJalurMinat(jalur) {
+      const cardA = document.getElementById('cardJalurMinatAwal');
+      const cardB = document.getElementById('cardJalurRiasec');
+      const badgeA = document.getElementById('badgeJalurMinatAwal');
+      const badgeB = document.getElementById('badgeJalurRiasec');
+      const viewA = document.getElementById('viewJalurMinatAwal');
+      const viewB = document.getElementById('viewJalurRiasec');
+      const answeredBadge = document.getElementById('riasecAnsweredCountText');
+
+      if (jalur === 'minat_awal') {
+        if (cardA) {
+          cardA.className = "cursor-pointer p-5 rounded-2xl border-2 border-teladan-navy bg-blue-50/50 hover:bg-blue-50 transition shadow-sm relative space-y-3";
+        }
+        if (cardB) {
+          cardB.className = "cursor-pointer p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70 transition shadow-sm relative space-y-3";
+        }
+        if (badgeA) badgeA.classList.remove('hidden');
+        if (badgeB) badgeB.classList.add('hidden');
+        if (viewA) viewA.classList.remove('hidden');
+        if (viewB) viewB.classList.add('hidden');
+        if (answeredBadge) answeredBadge.textContent = 'Jalur Minat Awal';
+      } else {
+        if (cardA) {
+          cardA.className = "cursor-pointer p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70 transition shadow-sm relative space-y-3";
+        }
+        if (cardB) {
+          cardB.className = "cursor-pointer p-5 rounded-2xl border-2 border-teladan-navy bg-blue-50/50 hover:bg-blue-50 transition shadow-sm relative space-y-3";
+        }
+        if (badgeA) badgeA.classList.add('hidden');
+        if (badgeB) badgeB.classList.remove('hidden');
+        if (viewA) viewA.classList.add('hidden');
+        if (viewB) viewB.classList.remove('hidden');
+        const count = Object.keys(studentRiasecResponses || {}).length;
+        if (answeredBadge) answeredBadge.textContent = `${count} / 12 Terisi`;
+      }
+    }
+
+    async function saveMinatAwalAndProceed() {
+      const p1 = document.getElementById('selectProdiImpian1')?.value || 'Teknik Informatika';
+      const p2 = document.getElementById('selectProdiImpian2')?.value || 'Sistem Informasi';
+      const karir = document.getElementById('inputTargetKarirImpian')?.value || 'Software Engineer';
+
+      showNotification(`Memproses pilihan minat: ${p1} & ${p2}...`);
+
+      try {
+        await fetch('/api/auth/profile/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            student_id: activeStudentId,
+            cita_cita: karir,
+            minat_awal: `${p1}, ${p2}`
+          })
+        });
+      } catch (e) {
+        console.warn('saveMinatAwal fallback:', e);
+      }
+
+      hasCalculatedRecommendations = true;
+      if (typeof loadDynamicRecommendations === 'function') {
+        await loadDynamicRecommendations(activeStudentId);
+      }
+      if (typeof loadRoadmapFromBackend === 'function') {
+        await loadRoadmapFromBackend(activeStudentId);
+      }
+      jumpToSiswaStep(3);
+      showNotification(`Pilihan minat Anda berhasil disaring! Menampilkan rekomendasi prodi.`);
     }
 
     async function loadSampleRaporValues() {
@@ -2251,6 +2373,31 @@
       } else {
         const k = (document.getElementById('inputKelasRombel') ? document.getElementById('inputKelasRombel').value : '').toUpperCase();
         loadPresetRapor(k.includes('IPS') ? 'ips' : 'mipa', true);
+      }
+      await loadStudentTkaFromBackend();
+    }
+
+    async function loadStudentTkaFromBackend() {
+      try {
+        const res = await fetch(`/api/academic/tka/?student_id=${activeStudentId}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.tka) {
+            const mtkEl = document.getElementById('tkaMatematika');
+            const indEl = document.getElementById('tkaBahasaIndonesia');
+            const engEl = document.getElementById('tkaBahasaInggris');
+            const pilNamaEl = document.getElementById('tkaMapelPilihanNama');
+            const pilNilaiEl = document.getElementById('tkaMapelPilihanNilai');
+            if (mtkEl) mtkEl.value = data.tka.matematika || 88.0;
+            if (indEl) indEl.value = data.tka.bahasa_indonesia || 85.0;
+            if (engEl) engEl.value = data.tka.bahasa_inggris || 87.0;
+            if (pilNamaEl && data.tka.mapel_pilihan_nama) pilNamaEl.value = data.tka.mapel_pilihan_nama;
+            if (pilNilaiEl) pilNilaiEl.value = data.tka.mapel_pilihan_nilai || 86.0;
+            calculateTkaAverage();
+          }
+        }
+      } catch (err) {
+        console.warn('loadStudentTkaFromBackend err:', err);
       }
     }
 
