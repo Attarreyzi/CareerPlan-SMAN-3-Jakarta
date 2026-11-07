@@ -69,6 +69,89 @@
             </div>
           </div>
 
+          <!-- ============================================================== -->
+          <!-- OUTPUT HASIL REKOMENDASI PROGRAM STUDI (FORMULASI PILIHAN 1 & 2) -->
+          <!-- ============================================================== -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-9 h-9 rounded-xl bg-teladan-navy text-white flex items-center justify-center font-bold text-sm shadow-xs">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm sm:text-base font-black text-slate-900 tracking-tight">
+                    Output Rekomendasi Program Studi PTN (Formulasi SNBP / SNBT)
+                  </h4>
+                  <p class="text-xs text-slate-500">
+                    Sintesis terpadu antara target aspiratif minat siswa dan modal riil nilai rapor 5 semester serta TKA
+                  </p>
+                </div>
+              </div>
+              <button type="button" onclick="jumpToSiswaStep(2)"
+                class="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-teladan-navy text-xs font-bold transition flex items-center space-x-1.5 self-start sm:self-auto cursor-pointer shadow-2xs">
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                <span>Buka Detail Tahap 2</span>
+              </button>
+            </div>
+
+            <!-- Grid 2 Pilihan Formulasi PTN: Pilihan 1 (Aspiratif) vs Pilihan 2 (Realistis) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              
+              <!-- Pilihan 1: Aspiratif (Target Utama) -->
+              <div class="p-5 rounded-2xl bg-gradient-to-br from-white to-blue-50/50 border-2 border-teladan-navy shadow-xs space-y-3 flex flex-col justify-between">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-black uppercase tracking-wider">
+                      PILIHAN 1 &bull; TARGET UTAMA (ASPIRATIF)
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-blue-100 text-teladan-navy text-xs font-black" id="rekapPilihan1MatchBadge">
+                      100% Match
+                    </span>
+                  </div>
+                  <div>
+                    <h5 class="text-base sm:text-lg font-black text-slate-900" id="rekapPilihan1Nama">Teknik Informatika</h5>
+                    <p class="text-xs text-slate-500 mt-0.5" id="rekapPilihan1Fakultas">Fakultas Ilmu Komputer / Teknik &bull; Terakreditasi Unggul</p>
+                  </div>
+                  <div class="p-3 bg-white rounded-xl border border-blue-100 text-xs space-y-1">
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Mata Pelajaran Kunci Pendukung:</span>
+                    <p class="font-bold text-teladan-navy text-xs" id="rekapPilihan1Mapel">Matematika (88.0) &amp; TIK / Informatika (94.8)</p>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                  <span>Jalur Rekomendasi:</span>
+                  <span class="font-bold text-teladan-navy">Minat Siswa (Aspiratif)</span>
+                </div>
+              </div>
+
+              <!-- Pilihan 2: Realistis (Jaring Pengaman) -->
+              <div class="p-5 rounded-2xl bg-gradient-to-br from-white to-sky-50/40 border-2 border-blue-600 shadow-xs space-y-3 flex flex-col justify-between">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[10px] font-black uppercase tracking-wider">
+                      PILIHAN 2 &bull; JARING PENGAMAN (REALISTIS)
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-sky-100 text-blue-900 text-xs font-black" id="rekapPilihan2MatchBadge">
+                      98% Peluang Lolos
+                    </span>
+                  </div>
+                  <div>
+                    <h5 class="text-base sm:text-lg font-black text-slate-900" id="rekapPilihan2Nama">Sistem &amp; Teknologi Informasi</h5>
+                    <p class="text-xs text-slate-500 mt-0.5" id="rekapPilihan2Fakultas">Fakultas Ilmu Komputer &bull; Keketatan Moderat</p>
+                  </div>
+                  <div class="p-3 bg-white rounded-xl border border-blue-100 text-xs space-y-1">
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Didukung Modal Nilai Tertinggi:</span>
+                    <p class="font-bold text-blue-700 text-xs" id="rekapPilihan2Mapel">TIK / Informatika (94.8) &amp; Matematika TKA (88.0)</p>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                  <span>Jalur Rekomendasi:</span>
+                  <span class="font-bold text-blue-700">Modal Nilai Riil (Realistis)</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <!-- DIAGRAM ANALISIS (CHART.JS) -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm flex flex-col justify-between">
@@ -126,80 +209,28 @@
 
           <!-- KARTU HASIL TOP 5 PRODI & ROADMAP 4 TAHUN REKAP -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Kolom Kiri: Top 5 Program Studi Pilihan Rekomendasi (Dinamis Sesuai Hasil Tahap 2) -->
             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-3">
               <div>
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <h4 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <i class="fa-solid fa-list-check text-teladan-sky text-sm"></i>
-                    <span>Top 5 Program Studi Pilihan Terbaik</span>
-                  </h4>
-                  <span class="text-[11px] text-teladan-navy font-semibold">Tingkat Kecocokan</span>
+                  <div class="flex items-center space-x-2">
+                    <div class="w-7 h-7 rounded-lg bg-blue-50 text-teladan-navy flex items-center justify-center font-bold text-xs">
+                      <i class="fa-solid fa-list-check text-teladan-sky text-sm"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-xs sm:text-sm font-bold text-slate-900">Top 5 Program Studi Rekomendasi</h4>
+                      <p class="text-[11px] text-slate-500">Alternatif pilihan prodi teratas sesuai rumpun &amp; potensi akademik</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-teladan-navy bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
+                    Ranking 1 – 5
+                  </span>
                 </div>
 
-                <div class="space-y-2 mt-3 text-xs">
-                  <div class="p-3 rounded-2xl border-2 border-teladan-navy/40 bg-blue-50/40 flex items-center justify-between">
-                    <div>
-                      <div class="flex items-center space-x-1.5">
-                        <span class="w-4 h-4 rounded-full bg-teladan-navy text-white text-[9px] font-extrabold flex items-center justify-center">1</span>
-                        <span class="font-bold text-slate-900 text-xs">Teknik Informatika</span>
-                        <span class="text-[10px] text-slate-500">(FASILKOM)</span>
-                      </div>
-                      <p class="text-[11px] text-slate-600 mt-0.5">Mapel pendukung: Matematika (92.0) & TIK (94.8)</p>
-                    </div>
-                    <span class="font-extrabold text-xs text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-lg">100% Match</span>
-                  </div>
-
-                  <div class="p-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 flex items-center justify-between">
-                    <div>
-                      <div class="flex items-center space-x-1.5">
-                        <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold flex items-center justify-center">2</span>
-                        <span class="font-bold text-slate-800 text-xs">Sistem Informasi</span>
-                        <span class="text-[10px] text-slate-500">(FASILKOM)</span>
-                      </div>
-                      <p class="text-[11px] text-slate-500 mt-0.5">Mapel pendukung: Matematika & Bahasa Inggris</p>
-                    </div>
-                    <span class="font-bold text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">99% Match</span>
-                  </div>
-
-                  <div class="p-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 flex items-center justify-between">
-                    <div>
-                      <div class="flex items-center space-x-1.5">
-                        <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold flex items-center justify-center">3</span>
-                        <span class="font-bold text-slate-800 text-xs">Teknik Elektro</span>
-                        <span class="text-[10px] text-slate-500">(Teknik)</span>
-                      </div>
-                      <p class="text-[11px] text-slate-500 mt-0.5">Mapel pendukung: Fisika & Matematika</p>
-                    </div>
-                    <span class="font-bold text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">99% Match</span>
-                  </div>
-
-                  <div class="p-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 flex items-center justify-between">
-                    <div>
-                      <div class="flex items-center space-x-1.5">
-                        <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold flex items-center justify-center">4</span>
-                        <span class="font-bold text-slate-800 text-xs">Kedokteran</span>
-                        <span class="text-[10px] text-slate-500">(FK)</span>
-                      </div>
-                      <p class="text-[11px] text-slate-500 mt-0.5">Mapel pendukung: Biologi & Kimia</p>
-                    </div>
-                    <span class="font-bold text-xs text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200">96% Match</span>
-                  </div>
-
-                  <div class="p-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 flex items-center justify-between">
-                    <div>
-                      <div class="flex items-center space-x-1.5">
-                        <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[9px] font-bold flex items-center justify-center">5</span>
-                        <span class="font-bold text-slate-800 text-xs">Desain Komunikasi Visual</span>
-                        <span class="text-[10px] text-slate-500">(FSRD)</span>
-                      </div>
-                      <p class="text-[11px] text-slate-500 mt-0.5">Mapel pendukung: TIK & Seni Budaya</p>
-                    </div>
-                    <span class="font-bold text-xs text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200">92% Match</span>
-                  </div>
+                <div id="rekapTopProdiContainer" class="space-y-2 mt-3 text-xs">
+                  <!-- Diisi secara dinamis oleh updateRekapitulasiProdiOutput() -->
                 </div>
               </div>
-
-              
             </div>
 
             <!-- Roadmap Rekap 4 Tahun Kuliah -->
