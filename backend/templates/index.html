@@ -873,6 +873,8 @@
           titleEl.textContent = 'Ambil Foto Lembaran Buku Rapor Asli';
         } else if (targetType === 'prestasi') {
           titleEl.textContent = 'Ambil Foto Sertifikat Prestasi';
+        } else if (targetType === 'tka') {
+          titleEl.textContent = 'Ambil Foto Lembar Skor / Sertifikat TKA';
         } else {
           titleEl.textContent = 'Ambil Foto Bukti Organisasi';
         }
@@ -975,6 +977,12 @@
         if (nameEl) nameEl.textContent = 'snapshot_kamera_sertifikat.jpg';
         if (cont) cont.classList.remove('hidden');
         showNotification("Foto sertifikat dari kamera berhasil diambil!");
+      } else if (activeCameraTarget === 'tka') {
+        const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
+        const fileNameEl = document.getElementById('tkaDokumenFileName');
+        if (previewContainer) previewContainer.classList.remove('hidden');
+        if (fileNameEl) fileNameEl.textContent = 'snapshot_kamera_tka.jpg';
+        showNotification("Foto lembar skor TKA dari kamera berhasil diambil!");
       } else {
         currentOrgProofDataUrl = capturedUrl;
         const imgEl = document.getElementById('orgImagePreviewImg');
@@ -999,6 +1007,56 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
+    }
+
+    // ========================================================
+    // MODUL UPLOAD DOKUMEN / SERTIFIKAT TKA (KAMERA & GALERI)
+    // ========================================================
+    function openUploadTkaModal() {
+      const m = document.getElementById('modalUploadTka');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeUploadTkaModal() {
+      const m = document.getElementById('modalUploadTka');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function previewTkaDokumenUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
+      const fileNameEl = document.getElementById('tkaDokumenFileName');
+      if (previewContainer) previewContainer.classList.remove('hidden');
+      if (fileNameEl) fileNameEl.textContent = file.name;
+    }
+
+    function clearTkaDokumenUpload() {
+      const fileInput = document.getElementById('inpTkaDokumenFile');
+      if (fileInput) fileInput.value = '';
+      const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
+      if (previewContainer) previewContainer.classList.add('hidden');
+    }
+
+    function saveTkaDokumenUploaded() {
+      const fileNameEl = document.getElementById('tkaDokumenFileName');
+      const docName = (fileNameEl && fileNameEl.textContent && fileNameEl.textContent !== '-') 
+        ? fileNameEl.textContent 
+        : 'Lembar_Skor_TKA_Terverifikasi.pdf';
+      
+      const attachedCard = document.getElementById('tkaAttachedCard');
+      const attachedName = document.getElementById('tkaAttachedName');
+      if (attachedCard) attachedCard.classList.remove('hidden');
+      if (attachedName) attachedName.textContent = docName;
+
+      closeUploadTkaModal();
+      showNotification('Dokumen bukti skor TKA berhasil dilampirkan!');
     }
 
     // ========================================================

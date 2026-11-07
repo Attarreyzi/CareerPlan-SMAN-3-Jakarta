@@ -534,239 +534,405 @@
     <!-- ========================================== -->
 
   <!-- ========================================== VIEW 2: PROFIL SISWA (HALAMAN TERSENDIRI) ========================================== -->
-  <section id="view-profile-siswa" class="hidden animate-slide-up space-y-5 max-w-4xl mx-auto my-1">
-      <div class="p-6 bg-gradient-to-r from-teladan-navy via-[#1a3882] to-[#244b9e] rounded-2xl text-white shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+  <section id="view-profile-siswa" class="hidden animate-slide-up space-y-6 max-w-4xl mx-auto my-1">
+      
+      <!-- HERO BANNER PROFIL SISWA -->
+      <div class="p-6 bg-gradient-to-r from-teladan-navy via-[#1a3882] to-[#244b9e] rounded-3xl text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center space-x-4">
-          <div id="studentAvatarInitial" class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 text-white flex items-center justify-center font-extrabold text-xl tracking-wide shadow-inner flex-shrink-0">
+          <div id="studentAvatarInitial" class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 text-white flex items-center justify-center font-black text-xl tracking-wide shadow-inner flex-shrink-0">
             AG
           </div>
           <div>
-            <h3 id="studentInfoName" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Selamat datang, Alya Gunawan!</h3>
+            <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[10px] font-bold text-sky-200 mb-1">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Portal Perencanaan Studi SMAN 3 Jakarta</span>
+            </div>
+            <h3 id="studentInfoName" class="text-xl sm:text-2xl font-black text-white tracking-tight">Selamat datang, Alya Gunawan!</h3>
             <p class="text-xs text-slate-200 font-medium mt-0.5">
               <span id="studentKelasText">Kelas XII MIPA 1</span> &bull; <span id="studentNisnText">NISN: 0078921102</span>
             </p>
           </div>
         </div>
 
-        <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
-          <span class="px-2.5 py-0.5 rounded-full bg-teladan-sky text-teladan-navy text-[10px] font-extrabold uppercase tracking-wider shadow-xs">VERIFIKASI PROFIL SISWA</span>
+        <div class="flex flex-col items-end gap-1.5 flex-shrink-0 self-start sm:self-center">
+          <span class="px-2.5 py-0.5 rounded-full bg-teladan-sky text-teladan-navy text-[10px] font-extrabold uppercase tracking-wider shadow-xs">PROFIL TERVERIFIKASI BK</span>
           <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs px-3 py-1 rounded-full font-semibold flex items-center space-x-1.5 shadow-xs">
             <i class="fa-solid fa-circle-check text-xs"></i>
-            <span>Status Paket Lengkap &amp; Terverifikasi</span>
+            <span>Akun Aktif &amp; Terdata Resmi</span>
           </span>
         </div>
       </div>
 
-      <!-- KARTU 1: IDENTITAS SISWA -->
-      <div class="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
-        <div class="flex items-center space-x-2 text-slate-800 border-b border-slate-100 pb-3">
-          <i class="fa-regular fa-id-card text-teladan-sky text-base"></i>
-          <h4 class="text-sm font-bold text-slate-800 tracking-tight">Identitas &amp; Jurusan Saat Ini</h4>
+      <!-- KARTU 1: IDENTITAS SISWA & JURUSAN -->
+      <div class="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center space-x-2.5 text-slate-800">
+            <div class="w-8 h-8 rounded-xl bg-blue-50 text-teladan-navy flex items-center justify-center text-sm font-bold">
+              <i class="fa-regular fa-id-card"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-slate-900 tracking-tight">Identitas Pokok Siswa</h4>
+              <p class="text-[11px] text-slate-500">Data terhubung dengan Buku Induk &amp; Dapodik SMAN 3 Jakarta</p>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tahap Awal</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-0.5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Nama Lengkap Siswa:</label>
-            <input type="text" id="inputNamaLengkap" value="Alya Gunawan" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teladan-sky font-semibold text-slate-800 transition">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Siswa:</label>
+            <input type="text" id="inputNamaLengkap" value="Alya Gunawan" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teladan-sky font-bold text-slate-800 transition">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tahun Ajaran Aktif:</label>
-            <input type="text" id="inputTahunAjaran" value="2026/2027" readonly class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-100 focus:outline-none font-semibold text-slate-700 cursor-not-allowed">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Tahun Ajaran Aktif:</label>
+            <input type="text" id="inputTahunAjaran" value="2026/2027 (Semester Ganjil)" readonly class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-100 focus:outline-none font-semibold text-slate-700 cursor-not-allowed">
             <input type="hidden" id="inputNisn" value="0078921102">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Jalur Masuk:</label>
-            <input type="text" id="inputJalurMasuk" value="Prestasi Akademik" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teladan-sky font-medium text-slate-800 transition">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Jalur Masuk SMA:</label>
+            <input type="text" id="inputJalurMasuk" value="Prestasi Akademik (PPDB Jalur Prestasi)" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teladan-sky font-semibold text-slate-800 transition">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Kelas &amp; Rombel:</label>
-            <input type="text" id="inputKelasRombel" value="XII MIPA 1" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teladan-sky font-semibold text-slate-800 transition">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Kelas &amp; Rombel:</label>
+            <input type="text" id="inputKelasRombel" value="XII MIPA 1" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teladan-sky font-bold text-slate-800 transition">
           </div>
         </div>
       </div>
 
-      <!-- KARTU 2: STATUS & PENENTUAN MINAT AWAL SISWA -->
-      <div class="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div class="flex items-center space-x-2 text-slate-800">
-            <i class="fa-regular fa-compass text-teladan-sky text-base"></i>
-            <h4 class="text-sm font-bold text-slate-800 tracking-tight">Status &amp; Penentuan Minat Awal Siswa</h4>
+      <!-- KARTU 2: PENENTUAN MINAT AWAL SISWA (ELEGAN, INFORMATIF, BERKELAS) -->
+      <div class="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm space-y-5">
+        
+        <!-- Header Bagian Minat -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+          <div class="flex items-center space-x-2.5 text-slate-800">
+            <div class="w-8 h-8 rounded-xl bg-teladan-skyLight text-teladan-navy flex items-center justify-center text-sm font-bold">
+              <i class="fa-solid fa-compass"></i>
+            </div>
+            <div>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">Penentuan Minat Awal &amp; Rumpun Keilmuan</h4>
+              <p class="text-[11px] text-slate-500">Menjadi acuan dasar sistem dalam memfokuskan pembobotan nilai akademikmu</p>
+            </div>
           </div>
-          <span class="text-[11px] text-slate-500 font-medium">Acuan dasar sistem dalam pembobotan prodi</span>
+          <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-blue-50 text-teladan-navy border border-blue-200 self-start sm:self-auto">
+            Prioritas Seleksi
+          </span>
         </div>
 
-        <!-- Pertanyaan: Sudah Mempunyai Minat Awal? -->
-        <div class="p-4 bg-slate-50/90 rounded-2xl border border-slate-200/90 space-y-2.5">
-          <label class="block text-xs font-extrabold text-slate-800">
-            Apakah kamu sudah memiliki minat awal / rumpun pilihan yang pasti?
-          </label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button type="button" id="btnToggleMinatSudah" onclick="setProfileMinatStatus('sudah')"
-              class="p-3.5 rounded-xl border-2 border-teladan-navy bg-teladan-skyLight/30 text-teladan-navy font-bold text-xs flex items-center justify-center space-x-2 transition shadow-xs cursor-pointer">
-              <i class="fa-solid fa-circle-check text-teladan-navy text-sm"></i>
-              <span>Ya, Sudah Mempunyai Minat Awal</span>
-            </button>
-            <button type="button" id="btnToggleMinatBelum" onclick="setProfileMinatStatus('belum')"
-              class="p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs flex items-center justify-center space-x-2 transition hover:bg-slate-50 cursor-pointer">
-              <i class="fa-solid fa-compass text-slate-400 text-sm"></i>
-              <span>Belum Yakin (Ikuti Asesmen RIASEC)</span>
-            </button>
+        <!-- Pertanyaan Pemantik: Segmented Pill Card Besar & Interaktif -->
+        <div class="p-5 bg-gradient-to-br from-slate-50 to-blue-50/30 rounded-2xl border border-slate-200 space-y-3">
+          <div>
+            <h5 class="text-xs sm:text-sm font-black text-slate-900">
+              Apakah kamu sudah memiliki kepastian minat atau jurusan kuliah impian?
+            </h5>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Pilih status kesiapanmu di bawah untuk menentukan alur perencanaan studi:
+            </p>
           </div>
-          <p id="minatStatusDescription" class="text-[11px] text-slate-500 font-medium mt-1">
-            Pilih opsi di atas untuk menentukan apakah kamu memilih rumpun langsung atau melakukan eksplorasi dengan asesmen Holland RIASEC.
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+            
+            <!-- Tombol Opsi 1: Sudah Mempunyai Minat -->
+            <button type="button" id="btnToggleMinatSudah" onclick="setProfileMinatStatus('sudah')"
+              class="text-left p-4 rounded-2xl border-2 border-teladan-navy bg-teladan-skyLight/30 text-slate-900 transition shadow-sm hover:shadow-md cursor-pointer relative group">
+              <div class="flex items-start space-x-3">
+                <div class="w-7 h-7 rounded-xl bg-teladan-navy text-white flex items-center justify-center text-xs flex-shrink-0 mt-0.5">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                  <h6 class="font-extrabold text-xs sm:text-sm text-teladan-navy">Ya, Sudah Mempunyai Minat Awal</h6>
+                  <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                    Saya sudah memiliki target prodi/rumpun yang pasti. Langsung pilih rumpun tanpa perlu tes psikometri.
+                  </p>
+                </div>
+              </div>
+            </button>
+
+            <!-- Tombol Opsi 2: Belum Yakin / Butuh Asesmen -->
+            <button type="button" id="btnToggleMinatBelum" onclick="setProfileMinatStatus('belum')"
+              class="text-left p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 transition hover:border-slate-300 hover:bg-slate-50/80 cursor-pointer relative group">
+              <div class="flex items-start space-x-3">
+                <div class="w-7 h-7 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-xs flex-shrink-0 mt-0.5 group-hover:bg-amber-100 group-hover:text-amber-800 transition">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                  <h6 class="font-bold text-xs sm:text-sm text-slate-800">Belum Yakin (Ikuti Kuis Minat)</h6>
+                  <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                    Saya masih ragu. Bantu saya memetakan minat dan bakat studi melalui 12 pertanyaan kuis potensi diri.
+                  </p>
+                </div>
+              </div>
+            </button>
+
+          </div>
+
+          <p id="minatStatusDescription" class="text-[11px] text-slate-500 font-medium italic pt-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-info text-teladan-navy"></i>
+            <span>Status aktif: Siswa sudah memiliki minat awal. Silakan pilih 1 rumpun keilmuan prioritas di bawah.</span>
           </p>
         </div>
 
         <!-- ============================================================== -->
         <!-- OPSI A: PANEL JIKA SISWA SUDAH MEMILIKI MINAT AWAL             -->
         <!-- ============================================================== -->
-        <div id="panelMinatAwalSudah" class="space-y-3 pt-1">
-          <div class="flex items-center justify-between">
-            <p class="text-xs text-slate-600 font-medium">
-              Pilih rumpun keilmuan yang paling memicu minat dan potensimu (tidak perlu tes RIASEC):
+        <div id="panelMinatAwalSudah" class="space-y-4 pt-1">
+          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/90 text-xs text-slate-700 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-bullseye text-teladan-navy"></i>
+                <span>Pilih 1 Rumpun Keilmuan Target Utama Anda:</span>
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-teladan-navy text-white text-[10px] font-extrabold" id="badgeMinatTerpilih">
+                Terpilih: Teknologi &amp; Komputasi
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed font-normal">
+              Sistem akan mengunci rumpun pilihanmu ini sebagai <strong>referensi utama</strong>. Pada tahap evaluasi nilai nanti, sistem akan memfokuskan pembobotan nilai Rapor dan TKA pada mata pelajaran yang relevan dengan rumpun pilihan ini.
             </p>
-            <span class="text-[11px] text-teladan-navy font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200" id="badgeMinatTerpilih">
-              Terpilih: Teknologi &amp; Komputasi
-            </span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-0.5">
+          <!-- Grid 7 Rumpun Keilmuan Berdesain Eye-Catchy -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+            
             <!-- Rumpun 1: Teknologi & Komputasi -->
-            <label onclick="selectRumpunOption('Teknologi & Komputasi')" id="labelRumpunTeknologi" class="relative flex items-center p-3.5 rounded-xl border-2 border-teladan-navy bg-teladan-skyLight/30 cursor-pointer transition select-none">
-              <input type="radio" name="rumpunPilihan" value="Teknologi & Komputasi" checked class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300">
-              <div class="ml-3">
-                <span class="text-xs sm:text-sm font-bold text-teladan-navy block">Teknologi &amp; Komputasi</span>
-                <span class="text-[11px] text-slate-500 font-normal">Informatika, Sains Data, Sistem Informasi, AI</span>
+            <label onclick="selectRumpunOption('Teknologi & Komputasi')" id="labelRumpunTeknologi" class="relative flex items-start p-4 rounded-2xl border-2 border-teladan-navy bg-teladan-skyLight/30 cursor-pointer transition select-none hover:shadow-xs">
+              <input type="radio" name="rumpunPilihan" value="Teknologi & Komputasi" checked class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+              <div class="ml-3 space-y-1">
+                <div class="flex items-center space-x-2">
+                  <span class="text-xs sm:text-sm font-extrabold text-teladan-navy block">Teknologi &amp; Komputasi</span>
+                  <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[9px] font-extrabold">Saintek</span>
+                </div>
+                <p class="text-[11px] text-slate-600 font-normal">Informatika, Sains Data, Sistem Informasi, Artificial Intelligence</p>
+                <div class="pt-1 text-[10px] font-semibold text-teladan-navy flex items-center gap-1">
+                  <i class="fa-solid fa-key text-[9px]"></i>
+                  <span>Mapel Kunci: Matematika &amp; TIK / Informatika</span>
+                </div>
               </div>
             </label>
 
             <!-- Rumpun 2: Kesehatan & Kedokteran -->
-            <label onclick="selectRumpunOption('Kesehatan & Kedokteran')" id="labelRumpunKesehatan" class="relative flex items-center p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none">
-              <input type="radio" name="rumpunPilihan" value="Kesehatan & Kedokteran" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300">
-              <div class="ml-3">
-                <span class="text-xs sm:text-sm font-bold text-slate-700 block">Kesehatan &amp; Kedokteran</span>
-                <span class="text-[11px] text-slate-500 font-normal">Pendidikan Dokter, Farmasi, Keperawatan, Gizi</span>
+            <label onclick="selectRumpunOption('Kesehatan & Kedokteran')" id="labelRumpunKesehatan" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs">
+              <input type="radio" name="rumpunPilihan" value="Kesehatan & Kedokteran" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+              <div class="ml-3 space-y-1">
+                <div class="flex items-center space-x-2">
+                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Kesehatan &amp; Kedokteran</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[9px] font-extrabold border border-emerald-200">Saintek</span>
+                </div>
+                <p class="text-[11px] text-slate-500 font-normal">Pendidikan Dokter, Farmasi Klinis, Kedokteran Gigi, Ilmu Gizi</p>
+                <div class="pt-1 text-[10px] font-semibold text-emerald-700 flex items-center gap-1">
+                  <i class="fa-solid fa-key text-[9px]"></i>
+                  <span>Mapel Kunci: Biologi &amp; Kimia</span>
+                </div>
               </div>
             </label>
 
-            <!-- Rumpun 3: Bisnis & Ekonomi -->
-            <label onclick="selectRumpunOption('Bisnis & Ekonomi')" id="labelRumpunBisnis" class="relative flex items-center p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none">
-              <input type="radio" name="rumpunPilihan" value="Bisnis & Ekonomi" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300">
-              <div class="ml-3">
-                <span class="text-xs sm:text-sm font-bold text-slate-700 block">Bisnis &amp; Ekonomi</span>
-                <span class="text-[11px] text-slate-500 font-normal">Manajemen, Akuntansi, Bisnis Digital, Ilmu Ekonomi</span>
+            <!-- Rumpun 3: Bisnis & Manajemen Finansial -->
+            <label onclick="selectRumpunOption('Bisnis & Ekonomi')" id="labelRumpunBisnis" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs">
+              <input type="radio" name="rumpunPilihan" value="Bisnis & Ekonomi" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+              <div class="ml-3 space-y-1">
+                <div class="flex items-center space-x-2">
+                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Bisnis &amp; Ekonomi</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[9px] font-extrabold border border-amber-200">Soshum/Saintek</span>
+                </div>
+                <p class="text-[11px] text-slate-500 font-normal">Manajemen Bisnis, Akuntansi, Bisnis Digital, Ilmu Ekonomi</p>
+                <div class="pt-1 text-[10px] font-semibold text-amber-700 flex items-center gap-1">
+                  <i class="fa-solid fa-key text-[9px]"></i>
+                  <span>Mapel Kunci: Matematika &amp; Ekonomi / Bahasa Inggris</span>
+                </div>
               </div>
             </label>
 
-            <!-- Rumpun 4: Sains MIPA -->
-            <label onclick="selectRumpunOption('Sains MIPA')" id="labelRumpunMipa" class="relative flex items-center p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none">
-              <input type="radio" name="rumpunPilihan" value="Sains MIPA" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300">
-              <div class="ml-3">
-                <span class="text-xs sm:text-sm font-bold text-slate-700 block">Sains &amp; Matematika (MIPA)</span>
-                <span class="text-[11px] text-slate-500 font-normal">Kimia, Fisika, Matematika, Biologi, Aktuaria</span>
+            <!-- Rumpun 4: Sains MIPA & Riset Murni -->
+            <label onclick="selectRumpunOption('Sains MIPA')" id="labelRumpunMipa" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs">
+              <input type="radio" name="rumpunPilihan" value="Sains MIPA" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+              <div class="ml-3 space-y-1">
+                <div class="flex items-center space-x-2">
+                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Sains &amp; Matematika (MIPA)</span>
+                  <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-[9px] font-extrabold border border-blue-200">Saintek</span>
+                </div>
+                <p class="text-[11px] text-slate-500 font-normal">Kimia Murni, Biologi Molekuler, Fisika Terapan, Aktuaria</p>
+                <div class="pt-1 text-[10px] font-semibold text-blue-700 flex items-center gap-1">
+                  <i class="fa-solid fa-key text-[9px]"></i>
+                  <span>Mapel Kunci: Kimia &amp; Matematika</span>
+                </div>
               </div>
             </label>
 
-            <!-- Rumpun 5: Teknik Rekayasa -->
-            <label onclick="selectRumpunOption('Teknik Rekayasa')" id="labelRumpunTeknik" class="relative flex items-center p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none">
-              <input type="radio" name="rumpunPilihan" value="Teknik Rekayasa" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300">
-              <div class="ml-3">
-                <span class="text-xs sm:text-sm font-bold text-slate-700 block">Teknik &amp; Rekayasa</span>
-                <span class="text-[11px] text-slate-500 font-normal">Teknik Elektro, Mesin, Sipil, Industri, Kimia</span>
+            <!-- Rumpun 5: Teknik Rekayasa & Manufaktur -->
+            <label onclick="selectRumpunOption('Teknik Rekayasa')" id="labelRumpunTeknik" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs">
+              <input type="radio" name="rumpunPilihan" value="Teknik Rekayasa" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+              <div class="ml-3 space-y-1">
+                <div class="flex items-center space-x-2">
+                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Teknik &amp; Rekayasa</span>
+                  <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-[9px] font-extrabold border border-blue-200">Saintek</span>
+                </div>
+                <p class="text-[11px] text-slate-500 font-normal">Teknik Elektro, Mesin, Sipil, Industri, Kimia Proses</p>
+                <div class="pt-1 text-[10px] font-semibold text-slate-700 flex items-center gap-1">
+                  <i class="fa-solid fa-key text-[9px]"></i>
+                  <span>Mapel Kunci: Fisika &amp; Matematika</span>
+                </div>
               </div>
             </label>
 
             <!-- Rumpun 6: Sosial, Hukum & Humaniora -->
-            <label onclick="selectRumpunOption('Sosial & Hukum')" id="labelRumpunHukum" class="relative flex items-center p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none">
-              <input type="radio" name="rumpunPilihan" value="Sosial & Hukum" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300">
-              <div class="ml-3">
-                <span class="text-xs sm:text-sm font-bold text-slate-700 block">Sosial, Hukum &amp; Humaniora</span>
-                <span class="text-[11px] text-slate-500 font-normal">Ilmu Hukum, Hubungan Internasional, Psikologi, Komunikasi</span>
+            <label onclick="selectRumpunOption('Sosial & Hukum')" id="labelRumpunHukum" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs">
+              <input type="radio" name="rumpunPilihan" value="Sosial & Hukum" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+              <div class="ml-3 space-y-1">
+                <div class="flex items-center space-x-2">
+                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Sosial, Hukum &amp; Humaniora</span>
+                  <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-800 text-[9px] font-extrabold border border-purple-200">Soshum</span>
+                </div>
+                <p class="text-[11px] text-slate-500 font-normal">Ilmu Hukum, Hubungan Internasional, Psikologi, Ilmu Komunikasi</p>
+                <div class="pt-1 text-[10px] font-semibold text-purple-700 flex items-center gap-1">
+                  <i class="fa-solid fa-key text-[9px]"></i>
+                  <span>Mapel Kunci: Bahasa Indonesia &amp; Sosiologi / Sejarah</span>
+                </div>
               </div>
             </label>
 
-            <!-- Rumpun 7: Seni & Desain Kreatif -->
-            <label onclick="selectRumpunOption('Seni & Desain')" id="labelRumpunSeni" class="relative flex items-center p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none md:col-span-2">
-              <input type="radio" name="rumpunPilihan" value="Seni & Desain" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300">
-              <div class="ml-3">
-                <span class="text-xs sm:text-sm font-bold text-slate-700 block">Seni, Desain &amp; Industri Kreatif</span>
-                <span class="text-[11px] text-slate-500 font-normal">Desain Komunikasi Visual (DKV), Arsitektur, Desain Interior/Produk</span>
+            <!-- Rumpun 7: Seni, Desain & Industri Kreatif (Full Width) -->
+            <label onclick="selectRumpunOption('Seni & Desain')" id="labelRumpunSeni" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs md:col-span-2">
+              <input type="radio" name="rumpunPilihan" value="Seni & Desain" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+              <div class="ml-3 space-y-1">
+                <div class="flex items-center space-x-2">
+                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Seni, Desain &amp; Industri Kreatif</span>
+                  <span class="px-2 py-0.5 rounded bg-pink-50 text-pink-800 text-[9px] font-extrabold border border-pink-200">Portofolio</span>
+                </div>
+                <p class="text-[11px] text-slate-500 font-normal">Desain Komunikasi Visual (DKV), Arsitektur, Desain Interior/Produk, Seni Media</p>
+                <div class="pt-1 text-[10px] font-semibold text-pink-700 flex items-center gap-1">
+                  <i class="fa-solid fa-key text-[9px]"></i>
+                  <span>Mapel Kunci: Portofolio Gambar &amp; Bahasa Inggris</span>
+                </div>
               </div>
             </label>
+
           </div>
         </div>
 
         <!-- ============================================================== -->
-        <!-- OPSI B: PANEL INLINE ASESMEN RIASEC (JIKA BELUM MEMPUNYAI MINAT) -->
+        <!-- OPSI B: PANEL KUIS PEMETAAN MINAT (12 PERTANYAAN SINGKAT)       -->
         <!-- ============================================================== -->
-        <div id="panelMinatAwalBelum" class="hidden space-y-4 pt-1">
-          <div class="p-4 bg-amber-50/80 border border-amber-200 rounded-2xl flex items-start space-x-3 text-xs">
-            <i class="fa-solid fa-compass text-amber-600 text-base mt-0.5 flex-shrink-0"></i>
+        <div id="panelMinatAwalBelum" class="hidden space-y-5 pt-1">
+          
+          <!-- Banner Penjelasan Kuis Ramah Siswa -->
+          <div class="p-5 bg-gradient-to-r from-amber-50 via-orange-50/40 to-white border border-amber-200 rounded-3xl flex items-start space-x-3.5 text-xs shadow-xs">
+            <div class="w-9 h-9 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-base flex-shrink-0 mt-0.5 shadow-xs">
+              <i class="fa-solid fa-compass"></i>
+            </div>
             <div class="space-y-1">
-              <p class="font-bold text-amber-900">Eksplorasi Minat Karier (Holland RIASEC 12 Butir):</p>
-              <p class="text-amber-800 leading-relaxed font-normal">
-                Karena kamu belum yakin dengan minat awalmu, silakan beri skor pada 12 butir aktivitas di bawah ini (Skala 1–5). Sistem akan secara otomatis memetakan 3 kode kepribadian karier dominanmu dan menentukan rumpun minat studi yang paling cocok.
+              <h5 class="font-extrabold text-amber-950 text-xs sm:text-sm">Kuis Eksplorasi Minat &amp; Potensi Diri (12 Pertanyaan Cepat)</h5>
+              <p class="text-amber-900 leading-relaxed font-normal">
+                Karena kamu masih mengeksplorasi pilihan, jawablah 12 butir pertanyaan di bawah ini secara santai dan jujur sesuai dengan hal yang paling kamu senangi. Sistem bimbingan konseling kami akan memetakan kecenderungan kepribadian studi dan menetapkan rumpun jurusan yang paling pas untukmu secara otomatis.
               </p>
             </div>
           </div>
 
-          <!-- Panduan Skala Mini -->
-          <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
-            <span class="font-extrabold text-slate-700">Skala Penilaian:</span>
-            <div class="flex items-center space-x-2 text-[11px]">
-              <span class="text-slate-500">1: Sangat Tidak Suka</span>
-              <span class="text-slate-300">&bull;</span>
-              <span class="text-slate-500">3: Netral</span>
-              <span class="text-slate-300">&bull;</span>
-              <span class="text-teladan-navy font-bold">5: Sangat Suka</span>
+          <!-- PANDUAN LENGKAP SKALA PENILAIAN 1 S.D. 5 (JELAS, INFORMATIF, TIDAK BINGUNG) -->
+          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-slate-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders text-teladan-navy"></i>
+                <span>Panduan Skala Penilaian Jawaban (1 s.d. 5):</span>
+              </span>
+              <span id="profileRiasecProgressBadge" class="px-3 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-extrabold shadow-2xs">
+                0 / 12 Terjawab
+              </span>
             </div>
-            <span id="profileRiasecProgressBadge" class="px-2.5 py-0.5 rounded-full bg-teladan-navy text-white text-[10px] font-bold">
-              0 / 12 Terisi
-            </span>
+
+            <!-- Grid 5 Skala Lengkap Berwarna -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+              <!-- Skala 1 -->
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
+                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-black text-xs inline-flex items-center justify-center border border-slate-300">1</span>
+                <p class="font-extrabold text-slate-800 text-[11px] block">Sangat Tidak Suka</p>
+                <span class="text-[9px] text-slate-500 block leading-tight">Saya sangat menghindari hal ini</span>
+              </div>
+              <!-- Skala 2 -->
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
+                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-black text-xs inline-flex items-center justify-center border border-slate-300">2</span>
+                <p class="font-extrabold text-slate-800 text-[11px] block">Kurang Suka</p>
+                <span class="text-[9px] text-slate-500 block leading-tight">Bukan hal yang saya senangi</span>
+              </div>
+              <!-- Skala 3 -->
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
+                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-black text-xs inline-flex items-center justify-center border border-slate-300">3</span>
+                <p class="font-extrabold text-slate-800 text-[11px] block">Biasa / Netral</p>
+                <span class="text-[9px] text-slate-500 block leading-tight">Bisa dilakukan bila perlu</span>
+              </div>
+              <!-- Skala 4 -->
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
+                <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-900 font-black text-xs inline-flex items-center justify-center border border-blue-300">4</span>
+                <p class="font-extrabold text-blue-900 text-[11px] block">Suka</p>
+                <span class="text-[9px] text-blue-700 block leading-tight">Saya tertarik &amp; menikmati</span>
+              </div>
+              <!-- Skala 5 -->
+              <div class="p-2.5 rounded-xl bg-teladan-navy text-white text-center space-y-0.5 shadow-xs col-span-2 sm:col-span-1">
+                <span class="w-6 h-6 rounded-full bg-teladan-sky text-teladan-navy font-black text-xs inline-flex items-center justify-center">5</span>
+                <p class="font-extrabold text-white text-[11px] block">Sangat Suka!</p>
+                <span class="text-[9px] text-blue-100 block leading-tight">Ini minat &amp; passion utama saya</span>
+              </div>
+            </div>
           </div>
 
           <!-- Grid 12 Pertanyaan RIASEC Inline -->
-          <div id="profileRiasecQuestionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <!-- Pertanyaan 1 s.d 12 di-render dinamis oleh renderProfileRiasecQuestions() -->
+          <div id="profileRiasecQuestionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+            <!-- Diisi secara dinamis oleh renderProfileRiasecQuestions() -->
           </div>
 
-          <!-- Live Result Indicator RIASEC -->
-          <div id="profileRiasecResultCard" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
+          <!-- HASIL PEMETAAN OTOMATISsetelah 12 Butir Terisi -->
+          <div id="profileRiasecResultCard" class="hidden p-5 rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50 to-white border-2 border-emerald-400 text-emerald-950 space-y-2.5 shadow-sm">
             <div class="flex items-center justify-between">
-              <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-circle-check text-emerald-600"></i>
-                <span class="font-extrabold text-xs">Hasil Asesmen Minat Holland RIASEC Terpetakan:</span>
+              <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm font-bold">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                  <h5 class="font-extrabold text-xs sm:text-sm text-emerald-900">Hasil Pemetaan Minat Berhasil Ditemukan!</h5>
+                  <p class="text-[11px] text-emerald-700">Analisis profil psikometri Holland RIASEC terverifikasi</p>
+                </div>
               </div>
-              <span id="profileRiasecCodeText" class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-mono font-bold">
-                Tipe: IRC
+              <span id="profileRiasecCodeText" class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-mono font-black shadow-xs">
+                Tipe Dominan: IRC
               </span>
             </div>
-            <p class="text-xs text-emerald-800" id="profileRiasecRecommendationText">
-              Rekomendasi Rumpun Minat Otomatis: <b>Teknologi &amp; Komputasi</b>
-            </p>
+            
+            <div class="p-3 bg-white/80 rounded-2xl border border-emerald-200">
+              <p class="text-xs text-emerald-900" id="profileRiasecRecommendationText">
+                Rekomendasi Rumpun Minat Otomatis: <b class="text-teladan-navy text-sm">Teknologi &amp; Komputasi</b>
+              </p>
+              <p class="text-[11px] text-slate-500 mt-1">
+                Rumpun ini telah otomatis disetel sebagai acuan studimu. Kamu dapat langsung lanjut ke langkah pengisian nilai Rapor &amp; TKA!
+              </p>
+            </div>
           </div>
+
         </div>
+
       </div>
 
       <!-- KARTU 3: CITA-CITA KARIER MASA DEPAN -->
-      <div class="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
-        <div class="flex items-center space-x-2 text-slate-800">
-          <i class="fa-solid fa-bullseye text-teladan-red text-base"></i>
-          <h4 class="text-sm font-bold text-slate-800 tracking-tight">Cita-cita Karier Masa Depan</h4>
+      <div class="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center space-x-2.5 text-slate-800">
+          <div class="w-8 h-8 rounded-xl bg-rose-50 text-teladan-red flex items-center justify-center text-sm font-bold">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-extrabold text-slate-900 tracking-tight">Cita-cita Karier Masa Depan</h4>
+            <p class="text-[11px] text-slate-500">Profesi atau bidang karier spesifik yang ingin kamu raih selepas kuliah</p>
+          </div>
         </div>
 
         <div>
-          <input type="text" id="inputCitaCita" value="Software Engineer &amp; Data Scientist di Kampus Top 3" class="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teladan-sky font-semibold text-slate-800 transition" placeholder="Tuliskan target profesi atau cita-cita kariermu...">
+          <input type="text" id="inputCitaCita" value="Software Engineer &amp; Data Scientist di Kampus Top 3" class="w-full px-4 py-3 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teladan-sky font-bold text-slate-800 transition" placeholder="Tuliskan target profesi atau cita-cita kariermu (Contoh: Dokter Spesialis, Software Engineer, dsb)...">
           <p class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1.5 font-normal">
             <i class="fa-solid fa-circle-info text-teladan-sky"></i>
-            <span>Rencana ini akan diselaraskan dengan AI saat pembuatan Rekomendasi 5 Prodi &amp; Career Roadmap.</span>
+            <span>Cita-cita ini akan dipadukan dengan rekomendasi program studi dan penyusunan Roadmap Karier 4 Tahun.</span>
           </p>
         </div>
       </div>
 
       <!-- TOMBOL AKSI BAWAH: SIMPAN PROFIL & MULAI TAHAP 1 -->
       <div class="flex items-center justify-end pt-1">
-        <button type="button" onclick="startCareerStagesFromProfile()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center space-x-2 transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+        <button type="button" onclick="startCareerStagesFromProfile()" class="w-full sm:w-auto px-7 py-3 rounded-2xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center space-x-2 transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
           <span>Simpan &amp; Mulai Tahap Perencanaan</span>
           <i class="fa-solid fa-arrow-right text-xs"></i>
         </button>
@@ -1116,18 +1282,34 @@
                     </div>
                   </div>
 
-                  <!-- Slot Upload Bukti Lembar Skor TKA -->
-                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <div class="flex items-center space-x-2">
-                      <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition flex items-center space-x-1.5">
-                        <i class="fa-solid fa-cloud-arrow-up text-teladan-navy"></i>
-                        <span>Unggah Lembar Skor TKA</span>
-                        <input type="file" id="tkaBuktiFileInput" accept="image/*,.pdf" class="hidden" onchange="handleTkaBuktiUpload(event)">
-                      </label>
+                  <!-- Slot Bukti Fisik Lembar Skor TKA (Sama seperti Tambah Piagam) -->
+                  <div class="pt-3 border-t border-slate-100 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-extrabold text-slate-700">Bukti Fisik Lembar Skor TKA:</span>
+                      <button type="button" onclick="openUploadTkaModal()"
+                        class="px-3 py-1.5 rounded-lg border border-teladan-navy text-teladan-navy hover:bg-blue-50 font-bold text-xs transition flex items-center space-x-1.5 cursor-pointer shadow-2xs">
+                        <i class="fa-solid fa-plus text-[10px]"></i>
+                        <span>Unggah Dokumen TKA</span>
+                      </button>
                     </div>
-                    <span id="tkaBuktiStatusText" class="text-[11px] text-emerald-600 font-bold flex items-center">
-                      <i class="fa-solid fa-circle-check mr-1 text-[10px]"></i>Terverifikasi Sekolah
-                    </span>
+
+                    <!-- Card Dokumen TKA Terlampir -->
+                    <div id="tkaAttachedCard" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                      <div class="flex items-center space-x-2.5 truncate">
+                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-teladan-navy flex items-center justify-center text-xs font-bold flex-shrink-0">
+                          <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+                        <div class="truncate">
+                          <span id="tkaAttachedName" class="font-bold text-slate-800 text-xs truncate block">Lembar_Hasil_TKA_Resmi.pdf</span>
+                          <span class="text-[10px] text-emerald-600 font-semibold flex items-center">
+                            <i class="fa-solid fa-circle-check mr-1 text-[9px]"></i>Terverifikasi Sekolah
+                          </span>
+                        </div>
+                      </div>
+                      <button type="button" onclick="openUploadTkaModal()" class="text-teladan-navy hover:underline font-bold text-[11px] px-2 flex-shrink-0 cursor-pointer">
+                        Ganti / Jepret
+                      </button>
+                    </div>
                   </div>
 
                 </div>
@@ -1595,125 +1777,81 @@
           </div>
         </div>
 
-              <div id="stageContent3" class="hidden space-y-7 max-w-5xl mx-auto">
+              <div id="stageContent3" class="hidden space-y-6 max-w-5xl mx-auto">
           
+          <!-- ============================================================== -->
+          <!-- NAVBAR SWITCHER PERSPEKTIF DI PALING ATAS (SEGMENTED CONTROL)  -->
+          <!-- ============================================================== -->
+          <div class="bg-white p-2 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center gap-2">
+            <button type="button" id="tabBtnAspiratif" onclick="switchPerspectiveTab('aspiratif')"
+              class="flex-1 w-full sm:w-auto py-3 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer">
+              <i class="fa-solid fa-bullseye text-sm"></i>
+              <span>1. Rekomendasi Aspiratif (Sesuai Minat Awal)</span>
+            </button>
+            <button type="button" id="tabBtnRealistis" onclick="switchPerspectiveTab('realistis')"
+              class="flex-1 w-full sm:w-auto py-3 px-4 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
+              <i class="fa-solid fa-chart-line text-emerald-600 text-sm"></i>
+              <span>2. Rekomendasi Realistis (Modal Nilai Riil)</span>
+            </button>
+            <button type="button" id="tabBtnDual" onclick="switchPerspectiveTab('dual')"
+              class="w-full sm:w-auto py-3 px-5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
+              <i class="fa-solid fa-scale-balanced text-sm"></i>
+              <span>3. Formulasi Pilihan PTN (Pilihan 1 vs 2)</span>
+            </button>
+          </div>
+
           <!-- Header Judul Tahap 2 Rekomendasi Prodi -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
             <div>
               <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 text-teladan-navy text-xs font-bold mb-1.5">
                 <i class="fa-solid fa-graduation-cap text-teladan-sky"></i>
                 <span>Tahap 2: Rekomendasi Program Studi</span>
               </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 Hasil Rekomendasi Program Studi &amp; Rujukan Resmi
               </h3>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                Mengintegrasikan minat awal yang kamu pilih dengan evaluasi keunggulan akademik riil (Rapor Semester 1–5 &amp; TKA).
+                Analisis integratif memadukan minat target siswa dengan modal pencapaian akademik riil (Rapor Semester 1–5 &amp; TKA).
               </p>
             </div>
-          </div>
 
-          <!-- ============================================================== -->
-          <!-- KARTU RUJUKAN ACUAN: MINAT AWAL & PROFIL SISWA                 -->
-          <!-- ============================================================== -->
-          <div class="p-5 rounded-2xl bg-gradient-to-r from-blue-50/90 via-sky-50/50 to-white border border-blue-200/90 shadow-xs space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-teladan-navy text-white flex items-center justify-center font-bold text-base shadow-xs flex-shrink-0">
-                  <i class="fa-solid fa-compass"></i>
-                </div>
-                <div>
-                  <span class="text-[10px] font-extrabold text-teladan-navy uppercase tracking-wider block">Acuan Minat Siswa:</span>
-                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900" id="rekomMinatAwalNama">
-                    Teknologi &amp; Komputasi
-                  </h4>
-                </div>
+            <!-- Banner Ringkas Minat Awal Siswa -->
+            <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center space-x-3 self-start sm:self-auto flex-shrink-0">
+              <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-compass"></i>
               </div>
-
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-teladan-navy text-[11px] font-bold flex items-center shadow-2xs" id="rekomMetodeBadge">
-                  <i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i>
-                  <span>Jalur Minat Awal Siswa</span>
-                </span>
-                <span class="px-2.5 py-1 rounded-full bg-teladan-navy text-white text-[11px] font-bold shadow-2xs" id="rekomCitaCitaBadge">
-                  Target: Software Engineer
-                </span>
+              <div>
+                <span class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider block">Acuan Minat Siswa:</span>
+                <span class="text-xs font-black text-teladan-navy block" id="rekomMinatAwalNama">Teknologi &amp; Komputasi</span>
               </div>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-blue-100 text-xs">
-              <div class="flex items-center space-x-2 text-slate-700">
-                <i class="fa-solid fa-book-bookmark text-teladan-navy text-[11px]"></i>
-                <span>Mapel Fokus Minat: <strong id="rekomMapelFokusMinat" class="text-slate-900">Matematika &amp; TIK / Informatika</strong></span>
-              </div>
-              <div class="flex items-center space-x-2 text-slate-700">
-                <i class="fa-solid fa-chart-column text-emerald-600 text-[11px]"></i>
-                <span>Mapel Nilai Tertinggi Riil: <strong id="rekomMapelTertinggiRiil" class="text-slate-900">TIK (94.8) &amp; MTK (88.0)</strong></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- ============================================================== -->
-          <!-- SWITCHER TAB PERSPEKTIF REKOMENDASI (ASPIRATIF VS REALISTIS)    -->
-          <!-- ============================================================== -->
-          <div class="bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/90 flex flex-col sm:flex-row items-center gap-1.5">
-            <button type="button" id="tabBtnAspiratif" onclick="switchPerspectiveTab('aspiratif')"
-              class="flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer">
-              <i class="fa-solid fa-bullseye"></i>
-              <span>Perspektif 1: Sesuai Minat Awal (Aspiratif)</span>
-            </button>
-            <button type="button" id="tabBtnRealistis" onclick="switchPerspectiveTab('realistis')"
-              class="flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-transparent hover:bg-white/80 text-slate-700 font-bold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
-              <i class="fa-solid fa-chart-line text-emerald-600"></i>
-              <span>Perspektif 2: Keunggulan Akademik Riil (Realistis)</span>
-            </button>
-            <button type="button" id="tabBtnDual" onclick="switchPerspectiveTab('dual')"
-              class="w-full sm:w-auto py-2.5 px-4 rounded-xl bg-transparent hover:bg-white/80 text-slate-700 font-bold text-xs transition flex items-center justify-center space-x-1.5 cursor-pointer">
-              <i class="fa-solid fa-table-columns"></i>
-              <span>Bandingkan Berdampingan</span>
-            </button>
           </div>
 
           <!-- ============================================================== -->
           <!-- PERSPEKTIF 1: REKOMENDASI ASPIRATIF (SESUAI MINAT AWAL SISWA)  -->
           <!-- ============================================================== -->
           <div id="viewPerspektifAspiratif" class="space-y-6">
-            <div class="flex items-center justify-between">
-              <div>
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center">
-                  <i class="fa-solid fa-bullseye text-teladan-navy mr-2"></i>
-                  <span>Rekomendasi Berdasarkan Minat Awal Siswa</span>
-                </h4>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Prodi pilihan dalam rumpun minat yang kamu inginkan, dibobotkan pada mata pelajaran pendukungnya di Rapor &amp; TKA.
-                </p>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-teladan-navy text-[11px] font-bold">
-                Jalur Minat Utama
-              </span>
-            </div>
-
-            <!-- Hero Banner Card Peringkat 1 (Biru Tua Gradasi Presisi) -->
+            
+            <!-- Hero Card Pilihan Utama Aspiratif #1 -->
             <div class="hero-gradient-navy rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
                 <div class="space-y-4 max-w-xl">
-                  <!-- Pill Rekomendasi Utama -->
-                  <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-medium text-slate-200">
-                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span>Pilihan Aspiratif Peringkat #1</span>
+                  
+                  <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-slate-200">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span>Pilihan Rekomendasi Utama (Aspiratif #1)</span>
                   </div>
 
-                  <!-- Judul Prodi & Fakultas -->
                   <div>
-                    <h2 id="heroProdiNama" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">Teknik Informatika</h2>
-                    <p id="heroProdiFakultas" class="text-xs sm:text-sm text-slate-300 mt-1 font-normal">
-                      Fakultas Ilmu Komputer / Teknik - Saintek
+                    <h2 id="heroProdiNama" class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">Teknik Informatika</h2>
+                    <p id="heroProdiFakultas" class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+                      Fakultas Ilmu Komputer / Teknik &bull; Terakreditasi Unggul (Saintek)
                     </p>
                   </div>
 
-                  <!-- Mapel Kunci -->
+                  <!-- Mapel Kunci Pendukung -->
                   <div class="space-y-1.5 pt-1">
-                    <span class="text-[11px] text-slate-300 block font-medium">Mata Pelajaran Pendukung &amp; TKA:</span>
+                    <span class="text-[11px] text-slate-300 block font-semibold">Mata Pelajaran Pendukung Minat &amp; TKA:</span>
                     <div id="heroMapelKunciContainer" class="flex flex-wrap gap-2">
                       <span class="px-3 py-1 rounded-full bg-white text-slate-900 text-xs font-bold shadow-sm">Matematika (Rapor: 88.0 | TKA: 88.0)</span>
                       <span class="px-3 py-1 rounded-full bg-white text-slate-900 text-xs font-bold shadow-sm">TIK / Informatika (Rapor: 94.8)</span>
@@ -1722,193 +1860,258 @@
 
                   <!-- Peluang Karier -->
                   <div class="space-y-1.5 pt-1">
-                    <span class="text-[11px] text-slate-300 block font-medium">Peluang karier lulusan:</span>
+                    <span class="text-[11px] text-slate-300 block font-semibold">Peluang Karier Lulusan:</span>
                     <div id="heroPeluangKarierContainer" class="flex flex-wrap gap-2 text-xs">
                       <span class="px-3 py-1 rounded-full bg-[#1b3478] text-white border border-white/15 font-medium">Software Engineer</span>
                       <span class="px-3 py-1 rounded-full bg-[#1b3478] text-white border border-white/15 font-medium">Data Scientist</span>
-                      <span class="px-3 py-1 rounded-full bg-[#1b3478] text-white border border-white/15 font-medium">AI Engineer</span>
+                      <span class="px-3 py-1 rounded-full bg-[#1b3478] text-white border border-white/15 font-medium">AI Specialist</span>
                     </div>
                   </div>
+
                 </div>
 
-                <!-- Gauge Lingkaran Tingkat Kecocokan -->
+                <!-- Gauge Lingkaran Match Percentage -->
                 <div class="flex flex-col items-center justify-center self-center md:self-auto flex-shrink-0">
                   <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full border-4 border-[#38bdf8] flex flex-col items-center justify-center bg-white/5 backdrop-blur-sm shadow-inner relative">
-                    <span id="heroMatchPercentage" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">100%</span>
+                    <span id="heroMatchPercentage" class="text-3xl sm:text-4xl font-black text-white tracking-tight">100%</span>
                     <span class="text-[10px] sm:text-[11px] text-slate-300 mt-0.5 text-center px-2">Keselarasan Minat</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Section Peringkat 2 sampai 5 -->
-            <div class="space-y-3 pt-2">
-              <div>
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Program Studi Pilihan Minat Lainnya (Peringkat 2 &ndash; 5)</h4>
-                <p class="text-xs text-slate-500">Alternatif prodi di rumpun minat yang sama untuk pilihan SNBP / SNBT.</p>
+            <!-- List Peringkat 2 sampai 5 -->
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Program Studi Pilihan Minat Sejenis (Peringkat 2 &ndash; 5)</h4>
+                  <p class="text-xs text-slate-500">Alternatif program studi dalam rumpun minat yang sama untuk seleksi PTN.</p>
+                </div>
               </div>
 
-              <!-- List Peringkat 2 - 5 -->
               <div id="top5RemainingCards" class="space-y-2.5">
-                <!-- Baris prodi diisi secara dinamis -->
+                <!-- Diisi dinamis -->
               </div>
             </div>
+
+            <!-- Card Analisis Khusus Jalur Aspiratif -->
+            <div class="p-5 rounded-3xl bg-blue-50/70 border border-blue-200 text-xs text-slate-700 space-y-2">
+              <div class="flex items-center space-x-2 text-teladan-navy font-black text-sm">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>Panduan Guru BK untuk Jalur Aspiratif:</span>
+              </div>
+              <p class="leading-relaxed text-slate-600">
+                Pilihan aspiratif merepresentasikan <strong>passion dan cita-cita pribadimu</strong>. Karena persaingan pada pilihan utama sangat kompetitif di tingkat nasional, pastikan kamu mendongkrak nilai ujian TKA pada mata pelajaran kunci yang disyaratkan di atas.
+              </p>
+            </div>
+
           </div>
 
           <!-- ============================================================== -->
-          <!-- PERSPEKTIF 2: REKOMENDASI REALISTIS (KEUNGGULAN AKADEMIK RIIL) -->
+          <!-- PERSPEKTIF 2: REKOMENDASI REALISTIS (MODAL NILAI RIIL TERTINGGI) -->
           <!-- ============================================================== -->
           <div id="viewPerspektifRealistis" class="hidden space-y-6">
-            <div class="flex items-center justify-between">
-              <div>
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center">
-                  <i class="fa-solid fa-chart-line text-emerald-600 mr-2"></i>
-                  <span>Rekomendasi Berdasarkan Kekuatan Akademik Riil Siswa</span>
-                </h4>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Prodi yang paling realistis dan memiliki peluang lolos tinggi berdasarkan mata pelajaran nilai tertinggi rapor dan TKA.
-                </p>
+            
+            <!-- Card Modal Akademik Terbaik Siswa -->
+            <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50/50 to-white border-2 border-emerald-400 space-y-3.5 shadow-xs">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-base shadow-xs flex-shrink-0">
+                  <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm sm:text-base font-black text-emerald-950">Modal Akademik Riil Tertinggi Siswa</h4>
+                  <p class="text-xs text-emerald-800">Berdasarkan kalkulasi objektif nilai rapor 5 semester dan ujian TKA terstandar</p>
+                </div>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
-                Jalur Aman &amp; Realistis
-              </span>
-            </div>
 
-            <!-- Kartu Highlight Nilai Tertinggi Siswa -->
-            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-              <span class="text-xs font-bold text-slate-600 uppercase tracking-wider block">Modal Akademik Tertinggi Siswa:</span>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                  <span class="text-[10px] text-slate-500 font-semibold block">Mapel Rapor Tertinggi #1</span>
-                  <p class="text-sm font-extrabold text-teladan-navy mt-0.5" id="realistisTopMapel1">TIK / Informatika (94.8)</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 shadow-2xs">
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Mapel Rapor Tertinggi #1</span>
+                  <p class="text-sm sm:text-base font-black text-slate-900 mt-0.5" id="realistisTopMapel1">TIK / Informatika (94.8)</p>
+                  <span class="text-[10px] text-emerald-600 font-semibold mt-1 block">Kompetensi Sangat Menonjol</span>
                 </div>
-                <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                  <span class="text-[10px] text-slate-500 font-semibold block">Mapel Rapor Tertinggi #2</span>
-                  <p class="text-sm font-extrabold text-teladan-navy mt-0.5" id="realistisTopMapel2">Matematika (88.0)</p>
+                <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 shadow-2xs">
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Mapel Rapor Tertinggi #2</span>
+                  <p class="text-sm sm:text-base font-black text-slate-900 mt-0.5" id="realistisTopMapel2">Matematika (88.0)</p>
+                  <span class="text-[10px] text-emerald-600 font-semibold mt-1 block">Fondasi Logika Kuat</span>
                 </div>
-                <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                  <span class="text-[10px] text-slate-500 font-semibold block">Skor TKA Terunggul</span>
-                  <p class="text-sm font-extrabold text-emerald-700 mt-0.5" id="realistisTopTka">Matematika TKA (88.0)</p>
+                <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 shadow-2xs">
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Skor TKA Terunggul</span>
+                  <p class="text-sm sm:text-base font-black text-emerald-700 mt-0.5" id="realistisTopTka">Matematika TKA (88.0)</p>
+                  <span class="text-[10px] text-emerald-600 font-semibold mt-1 block">Terstandarisasi Sekolah</span>
                 </div>
               </div>
             </div>
 
             <!-- List Rekomendasi Realistis -->
-            <div id="realistisRecommendationsList" class="space-y-3">
-              <!-- Item Realistis 1 -->
-              <div class="p-5 rounded-2xl bg-white border-2 border-emerald-500/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                  <div class="flex items-center space-x-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">Rekomendasi Realistis #1</span>
-                    <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">Peluang Lolos: Sangat Tinggi (96%)</span>
+            <div class="space-y-3">
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Daftar Rekomendasi Program Studi Berpeluang Tertinggi</h4>
+              
+              <div id="realistisRecommendationsList" class="space-y-3">
+                <!-- Item Realistis 1 -->
+                <div class="p-5 sm:p-6 rounded-3xl bg-white border-2 border-emerald-500 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center space-x-2 flex-wrap">
+                      <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">Rekomendasi Realistis #1</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold">Peluang Kelolosan: Sangat Tinggi (98%)</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900" id="realistisProdiNama1">Sistem &amp; Teknologi Informasi</h3>
+                    <p class="text-xs text-slate-500" id="realistisProdiFakultas1">Fakultas Ilmu Komputer &bull; Keketatan Moderat (1:9)</p>
+                    <p class="text-xs text-slate-700 mt-1 leading-relaxed" id="realistisAlasan1">
+                      Mata pelajaran unggulanmu (TIK &amp; Matematika) memberikan daya saing komparatif yang sangat aman untuk menembus prodi ini.
+                    </p>
                   </div>
-                  <h3 class="text-lg font-extrabold text-slate-900" id="realistisProdiNama1">Sistem &amp; Teknologi Informasi</h3>
-                  <p class="text-xs text-slate-500" id="realistisProdiFakultas1">Fakultas Ilmu Komputer &bull; Keketatan Moderat (1:9)</p>
-                  <p class="text-xs text-slate-700 mt-1" id="realistisAlasan1">
-                    Mata pelajaran unggulanmu (TIK &amp; Matematika) sangat match dengan kriteria seleksi prodi ini.
-                  </p>
+                  <div class="text-right flex-shrink-0 self-end md:self-auto">
+                    <span class="text-3xl font-black text-emerald-600 block">98%</span>
+                    <span class="text-[10px] text-slate-400 font-medium">Index Kelolosan</span>
+                  </div>
                 </div>
-                <div class="text-right flex-shrink-0">
-                  <span class="text-2xl font-black text-emerald-600 block">98%</span>
-                  <span class="text-[10px] text-slate-400 font-medium">Index Kelolosan</span>
-                </div>
-              </div>
 
-              <!-- Item Realistis 2 -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div class="space-y-1">
-                  <div class="flex items-center space-x-2">
-                    <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold uppercase">Rekomendasi Realistis #2</span>
-                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">Peluang Lolos: Tinggi (92%)</span>
+                <!-- Item Realistis 2 -->
+                <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <div class="flex items-center space-x-2">
+                      <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold uppercase">Rekomendasi Realistis #2</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">Peluang Kelolosan: Tinggi (94%)</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900" id="realistisProdiNama2">Sains Data &amp; Statistika Terapan</h3>
+                    <p class="text-xs text-slate-500" id="realistisProdiFakultas2">Fakultas MIPA / Komputasi &bull; Daya Tampung 45 Kursi</p>
                   </div>
-                  <h3 class="text-base font-bold text-slate-900" id="realistisProdiNama2">Sains Data &amp; Statistika Terapan</h3>
-                  <p class="text-xs text-slate-500" id="realistisProdiFakultas2">Fakultas MIPA / Komputasi &bull; Daya Tampung 45</p>
-                </div>
-                <div class="text-right flex-shrink-0">
-                  <span class="text-xl font-bold text-slate-800 block">94%</span>
-                  <span class="text-[10px] text-slate-400 font-medium">Index Kelolosan</span>
+                  <div class="text-right flex-shrink-0 self-end md:self-auto">
+                    <span class="text-2xl font-bold text-slate-800 block">94%</span>
+                    <span class="text-[10px] text-slate-400 font-medium">Index Kelolosan</span>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <!-- Card Panduan Realistis -->
+            <div class="p-5 rounded-3xl bg-emerald-50/70 border border-emerald-200 text-xs text-slate-700 space-y-2">
+              <div class="flex items-center space-x-2 text-emerald-900 font-black text-sm">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Keuntungan Menggunakan Jalur Realistis:</span>
+              </div>
+              <p class="leading-relaxed text-slate-600">
+                Jalur realistis dirancang sebagai <strong>jaring pengaman (safety net)</strong>. Memasang prodi realistis pada Pilihan 2 di portal SNBP/SNBT akan memastikan kamu tidak kehilangan kesempatan masuk PTN favorit bila persaingan pada Pilihan 1 terlalu padat.
+              </p>
+            </div>
+
           </div>
 
           <!-- ============================================================== -->
-          <!-- PERSPEKTIF 3: DUAL GRID VIEW (BANDINGKAN BERDAMPINGAN)         -->
+          <!-- PERSPEKTIF 3: SIMULASI FORMULASI PILIHAN PTN (PILIHAN 1 VS 2)  -->
           <!-- ============================================================== -->
-          <div id="viewPerspektifDual" class="hidden space-y-4">
+          <div id="viewPerspektifDual" class="hidden space-y-6">
+            
+            <!-- Header Penjelasan Formulasi Pilihan PTN -->
+            <div class="p-5 rounded-3xl bg-slate-900 text-white space-y-2">
+              <div class="flex items-center space-x-2 text-teladan-sky text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Simulasi Formulasi Pilihan SNBP / UTBK-SNBT SMAN 3 Jakarta</span>
+              </div>
+              <h4 class="text-base sm:text-lg font-black text-white">
+                Kombinasi Strategis: Pilihan 1 (Aspiratif) &amp; Pilihan 2 (Realistis)
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed font-normal">
+                Guru BK SMAN 3 Jakarta menganjurkan siswa tidak memasang dua prodi yang sama-sama berkeketatan ekstrem. Kombinasi ideal adalah memasang prodi impian di Pilihan 1 dan prodi pengaman di Pilihan 2.
+              </p>
+            </div>
+
+            <!-- Dual Cards Formulasi Pilihan 1 vs Pilihan 2 -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Kolom Kiri: Aspiratif -->
-              <div class="p-5 rounded-2xl bg-white border-2 border-teladan-navy shadow-sm space-y-3">
-                <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                  <i class="fa-solid fa-bullseye text-teladan-navy"></i>
-                  <h4 class="font-extrabold text-sm text-slate-900">Jalur Aspiratif (Minat Awal)</h4>
+              
+              <!-- Kolom Kiri: Pilihan 1 (Aspiratif - Minat Utama) -->
+              <div class="p-6 rounded-3xl bg-white border-2 border-teladan-navy shadow-md space-y-4 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <span class="px-2.5 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-black uppercase tracking-wider">
+                      PILIHAN 1 (TARGET UTAMA)
+                    </span>
+                    <span class="text-xs font-bold text-teladan-navy">Jalur Aspiratif</span>
+                  </div>
+
+                  <div>
+                    <h5 class="text-lg font-black text-slate-900" id="dualAspiratif1">1. Teknik Informatika (100%)</h5>
+                    <p class="text-xs text-slate-500 mt-0.5">Sesuai minat awal dan cita-cita karier impianmu</p>
+                  </div>
+
+                  <div class="p-3 bg-blue-50/70 rounded-2xl border border-blue-100 space-y-1 text-xs">
+                    <span class="font-bold text-teladan-navy block">Syarat Kesiapan:</span>
+                    <p class="text-[11px] text-slate-600">Maksimalkan skor TKA mata pelajaran Matematika &amp; TIK pada sisa waktu persiapan.</p>
+                  </div>
                 </div>
-                <div class="space-y-2 text-xs">
-                  <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200">
-                    <p class="font-bold text-teladan-navy" id="dualAspiratif1">1. Teknik Informatika (100%)</p>
-                    <p class="text-[11px] text-slate-600 mt-0.5">Sesuai cita-cita &amp; minat teknologi awal</p>
-                  </div>
-                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                    <p class="font-bold text-slate-800" id="dualAspiratif2">2. Sistem Informasi (99%)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Alternatif bidang komputasi bisnis</p>
-                  </div>
-                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                    <p class="font-bold text-slate-800" id="dualAspiratif3">3. Teknik Elektro (99%)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Hardware &amp; IoT systems</p>
-                  </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span class="text-slate-500">Kategori:</span>
+                  <span class="font-extrabold text-teladan-navy">Kompetitif &amp; Bergengsi</span>
                 </div>
               </div>
 
-              <!-- Kolom Kanan: Realistis -->
-              <div class="p-5 rounded-2xl bg-white border-2 border-emerald-500 shadow-sm space-y-3">
-                <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
-                  <i class="fa-solid fa-chart-line text-emerald-600"></i>
-                  <h4 class="font-extrabold text-sm text-slate-900">Jalur Realistis (Nilai Tertinggi)</h4>
+              <!-- Kolom Kanan: Pilihan 2 (Realistis - Jaring Pengaman) -->
+              <div class="p-6 rounded-3xl bg-white border-2 border-emerald-500 shadow-md space-y-4 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider">
+                      PILIHAN 2 (JARING PENGAMAN)
+                    </span>
+                    <span class="text-xs font-bold text-emerald-700">Jalur Realistis</span>
+                  </div>
+
+                  <div>
+                    <h5 class="text-lg font-black text-slate-900" id="dualRealistis1">1. Sistem Informasi (Peluang 98%)</h5>
+                    <p class="text-xs text-slate-500 mt-0.5">Paling aman berdasarkan modal nilai tertinggi rapor</p>
+                  </div>
+
+                  <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-100 space-y-1 text-xs">
+                    <span class="font-bold text-emerald-900 block">Kekuatan Modal:</span>
+                    <p class="text-[11px] text-slate-600">Didukung nilai TIK (94.8) dan Matematika yang sudah terbukti unggul di sekolah.</p>
+                  </div>
                 </div>
-                <div class="space-y-2 text-xs">
-                  <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
-                    <p class="font-bold text-emerald-900" id="dualRealistis1">1. Sistem Informasi (Peluang Lolos 98%)</p>
-                    <p class="text-[11px] text-slate-600 mt-0.5">Paling aman berdasarkan kombinasi TIK &amp; MTK</p>
-                  </div>
-                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                    <p class="font-bold text-slate-800" id="dualRealistis2">2. Sains Data (Peluang Lolos 94%)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Daya tampung besar &amp; nilai MTK kompetitif</p>
-                  </div>
-                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                    <p class="font-bold text-slate-800" id="dualRealistis3">3. Bisnis Digital (Peluang Lolos 91%)</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Lintas minat komputasi &amp; manajemen</p>
-                  </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span class="text-slate-500">Kategori:</span>
+                  <span class="font-extrabold text-emerald-700">Peluang Kelolosan Sangat Tinggi</span>
                 </div>
               </div>
+
             </div>
+
+            <!-- Card Kesimpulan Formulasi BK -->
+            <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2">
+              <span class="font-extrabold text-slate-900 block text-xs">Saran Formulasi Kartu Pendaftaran Guru BK:</span>
+              <p class="text-slate-600 leading-relaxed">
+                Dengan menerapkan skema formulasi di atas, kamu memiliki <strong>dua peluang sukses sekaligus</strong>: kamu tetap memperjuangkan cita-cita utamamu di Pilihan 1, sekaligus memiliki pegangan kursi perguruan tinggi negeri yang sangat kuat di Pilihan 2.
+              </p>
+            </div>
+
           </div>
 
           <!-- ========================================================================= -->
           <!-- STRATEGIC AI ADVISORY & INSIGHT (LLM COUNSELOR ANALYSIS)                   -->
           <!-- ========================================================================= -->
-          <div class="p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-teladan-navy to-[#184299] text-white rounded-3xl shadow-lg space-y-4">
+          <div class="p-6 bg-gradient-to-r from-slate-900 via-teladan-navy to-[#184299] text-white rounded-3xl shadow-lg space-y-4">
             <div class="flex items-center space-x-3">
               <div class="w-10 h-10 rounded-2xl bg-white/15 text-teladan-sky flex items-center justify-center font-bold text-lg shadow-inner flex-shrink-0">
                 <i class="fa-solid fa-robot"></i>
               </div>
               <div>
-                <span class="px-2 py-0.5 rounded-full bg-teladan-sky text-teladan-navy text-[10px] font-extrabold uppercase">
-                  AI Strategic Advisor &bull; Teladan BK
+                <span class="px-2 py-0.5 rounded-full bg-teladan-sky text-teladan-navy text-[10px] font-extrabold uppercase tracking-wider">
+                  AI Strategic Advisor &bull; Konseling Teladan
                 </span>
                 <h4 class="text-base font-bold text-white tracking-tight mt-0.5">
-                  Analisis Keselarasan Minat Awal vs Realitas Akademik
+                  Analisis Keselarasan Minat Awal vs Realitas Akademik Siswa
                 </h4>
               </div>
             </div>
 
-            <div class="bg-white/10 rounded-2xl p-4 text-xs text-blue-50 leading-relaxed space-y-2 backdrop-blur-xs border border-white/15">
+            <div class="bg-white/10 rounded-2xl p-4 text-xs text-blue-50 leading-relaxed space-y-2.5 backdrop-blur-xs border border-white/15">
               <p id="aiAdvisoryNarrativeText" class="font-medium">
                 Kamu memiliki minat awal yang sangat kuat di bidang <strong>Teknologi &amp; Komputasi</strong> dengan cita-cita menjadi <strong>Software Engineer</strong>. Data nilai membuktikan mata pelajaran tertinggi kamu ada di <strong>TIK / Informatika (94.8)</strong> dan <strong>Matematika (88.0)</strong>, dengan skor TKA Matematika sebesar <strong>88.0</strong>.
               </p>
-              <div class="p-3 bg-white/10 rounded-xl space-y-1 text-[11px] text-white">
-                <span class="font-bold text-teladan-sky block">Rekomendasi Taktis Pemilihan Prodi:</span>
-                <p id="aiAdvisoryStrategyText">
-                  &bull; <strong>Pilihan 1 (Aspiratif):</strong> Tetap prioritaskan <strong>Teknik Informatika</strong> pada seleksi SNBP/SNBT karena selaras sempurna dengan cita-cita.<br>
+              <div class="p-3.5 bg-white/10 rounded-xl space-y-1.5 text-[11px] text-white">
+                <span class="font-bold text-teladan-sky block text-xs">Rekomendasi Taktis Pemilihan Program Studi:</span>
+                <p id="aiAdvisoryStrategyText" class="leading-relaxed">
+                  &bull; <strong>Pilihan 1 (Aspiratif Sesuai Minat):</strong> Tetap prioritaskan <strong>Teknik Informatika</strong> pada seleksi SNBP/SNBT karena selaras sempurna dengan cita-cita.<br>
                   &bull; <strong>Pilihan 2 (Jaring Pengaman Realistis):</strong> Pasang <strong>Sistem Informasi / Sains Data</strong> sebagai alternatif kedua yang memberikan peluang kelolosan sangat tinggi (96%+).
                 </p>
               </div>
@@ -1936,7 +2139,6 @@
                   </div>
                   <div class="relative h-2.5 rounded-full bg-slate-100 overflow-hidden">
                     <div class="h-full bg-amber-500 rounded-full" style="width: 65%"></div>
-                    <!-- Garis merah target -->
                     <span class="absolute top-0 bottom-0 w-0.5 bg-red-600" style="left: 80%"></span>
                   </div>
                   <p class="text-[11px] text-slate-500">Latihan soal logika, himpunan, dan kombinatorika.</p>
@@ -1950,7 +2152,6 @@
                   </div>
                   <div class="relative h-2.5 rounded-full bg-slate-100 overflow-hidden">
                     <div class="h-full bg-red-500 rounded-full" style="width: 40%"></div>
-                    <!-- Garis merah target -->
                     <span class="absolute top-0 bottom-0 w-0.5 bg-red-600" style="left: 75%"></span>
                   </div>
                   <p class="text-[11px] text-slate-500">Bangun 1-2 proyek mandiri dan unggah ke GitHub.</p>
@@ -1964,7 +2165,6 @@
                   </div>
                   <div class="relative h-2.5 rounded-full bg-slate-100 overflow-hidden">
                     <div class="h-full bg-emerald-500 rounded-full" style="width: 88%"></div>
-                    <!-- Garis merah target -->
                     <span class="absolute top-0 bottom-0 w-0.5 bg-red-600" style="left: 75%"></span>
                   </div>
                   <p class="text-[11px] text-slate-500">Pertahankan lewat dokumentasi dan bacaan teknis.</p>
@@ -2035,7 +2235,6 @@
           <!-- ========================================================================= -->
           <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-sm space-y-5">
             
-            <!-- Header Fitur Q&A -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div class="flex items-center space-x-2.5">
                 <div class="w-8 h-8 rounded-xl bg-teladan-red/10 text-teladan-red flex items-center justify-center text-sm font-bold flex-shrink-0">
@@ -2043,19 +2242,19 @@
                 </div>
                 <div>
                   <h4 class="font-extrabold text-sm sm:text-base text-slate-900 tracking-tight flex items-center gap-2">
-                    <span>Pilih Pertanyaan Q&amp;A (Disediakan Sistem)</span>
+                    <span>Konsultasi AI Bimbingan Konseling SMAN 3</span>
                     <span class="px-2 py-0.5 rounded-full bg-blue-50 text-teladan-navy text-[10px] font-bold border border-blue-200">AI Konselor BK</span>
                   </h4>
-                  <p class="text-[11px] text-slate-500 font-normal">Klik salah satu pertanyaan di bawah atau ketik langsung pertanyaan kustommu.</p>
+                  <p class="text-[11px] text-slate-500 font-normal">Pilih pertanyaan cepat atau ajukan pertanyaanmu seputar prodi &amp; kampus target.</p>
                 </div>
               </div>
               <span class="inline-flex items-center text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
-                Bot Aktif 24/7
+                Bot Konselor Aktif
               </span>
             </div>
 
-            <!-- 4 Chips Tombol Pertanyaan Cepat -->
+            <!-- Chips Pertanyaan Cepat -->
             <div class="flex flex-wrap gap-2.5" id="presetQuestionsContainer">
               <button type="button" onclick="handleQuickQuestion(1, this)" id="btnPreset1" class="quick-qa-btn px-4 py-2.5 rounded-2xl bg-teladan-navy text-white text-xs font-bold transition shadow-sm border border-teladan-navy cursor-pointer">
                 Apa prospek karier jurusan rekomendasi utama saya?
@@ -2064,14 +2263,14 @@
                 Mata pelajaran apa yang paling krusial untuk ditingkatkan?
               </button>
               <button type="button" onclick="handleQuickQuestion(3, this)" id="btnPreset3" class="quick-qa-btn px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition border border-slate-300/90 hover:border-teladan-navy cursor-pointer">
-                Apa perbedaan jurusan pilihan aspiratif dan realistis?
+                Bagaimana menyusun Pilihan 1 &amp; Pilihan 2 SNBP?
               </button>
               <button type="button" onclick="handleQuickQuestion(4, this)" id="btnPreset4" class="quick-qa-btn px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition border border-slate-300/90 hover:border-teladan-navy cursor-pointer">
                 Bagaimana tahapan seleksi masuk perguruan tinggi negeri?
               </button>
             </div>
 
-            <!-- Chat Stream / Conversation Box -->
+            <!-- Chat Messages Box -->
             <div class="space-y-3 pt-1">
               <div class="flex items-center justify-between text-xs font-bold text-slate-700 px-1">
                 <span class="flex items-center gap-1.5">
@@ -2083,26 +2282,22 @@
                 </button>
               </div>
 
-              <!-- Message History Scroll Area -->
               <div id="chatMessagesArea" class="max-h-72 min-h-[140px] overflow-y-auto space-y-3 p-4 bg-slate-50/80 rounded-2xl border border-slate-200/90 text-xs text-slate-700">
-                <!-- Pesan Awal Bot -->
                 <div class="flex items-start space-x-3 animate-fade-in">
                   <div class="w-7 h-7 rounded-lg bg-teladan-navy text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5 shadow-sm">
                     <i class="fa-solid fa-robot text-teladan-sky text-[11px]"></i>
                   </div>
                   <div class="bg-white p-3.5 rounded-2xl rounded-tl-sm border border-slate-200/90 shadow-sm leading-relaxed max-w-3xl">
-                    Halo! Saya AI Konselor Karier SMAN 3 Jakarta. Berdasarkan analisis minat awalmu di rumpun <b>Teknologi &amp; Komputasi</b> dan nilai akademikmu, kamu memiliki potensi luar biasa pada program studi <b>Teknik Informatika</b> dan <b>Sistem Informasi</b>. Silakan tanyakan hal apa pun mengenai rekomendasi prodi ini!
+                    Halo! Saya AI Konselor Karier SMAN 3 Jakarta. Berdasarkan analisis minat awalmu di rumpun <b>Teknologi &amp; Komputasi</b> dan evaluasi nilai akademikmu, kamu memiliki potensi luar biasa pada program studi <b>Teknik Informatika</b> dan <b>Sistem Informasi</b>. Silakan tanyakan strategi pemilihan prodi atau peluang kampus targetmu!
                   </div>
                 </div>
               </div>
 
-              <!-- Typing Indicator Placeholder -->
               <div id="botTypingIndicator" class="hidden items-center space-x-2 text-xs text-slate-400 px-3 py-1">
                 <i class="fa-solid fa-circle-notch fa-spin text-teladan-navy"></i>
                 <span class="italic">AI Konselor Teladan sedang merumuskan jawaban...</span>
               </div>
 
-              <!-- Form Input Chat Bot Interaktif -->
               <form id="chatInputForm" onsubmit="handleUserChatSubmit(event)" class="relative flex items-center gap-2 pt-1">
                 <div class="relative flex-1">
                   <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -2125,8 +2320,8 @@
           <!-- Section Rujukan Resmi dan Validasi Kampus -->
           <div class="space-y-3 pt-2">
             <div>
-              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Rujukan resmi dan validasi kampus</h4>
-              <p class="text-xs text-slate-500">Cek ulang informasi di sumber ini sebelum memilih jurusan.</p>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Rujukan Resmi dan Validasi Kampus</h4>
+              <p class="text-xs text-slate-500">Cek ulang informasi di sumber resmi pemerintah sebelum menetapkan pilihan.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -2141,7 +2336,7 @@
                       <span class="font-extrabold text-sm text-slate-900">PDDikti</span>
                       <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">Resmi</span>
                     </div>
-                    <p class="text-xs text-slate-500 mt-1">Cek akreditasi program studi dan kurikulum.</p>
+                    <p class="text-xs text-slate-500 mt-1">Cek akreditasi program studi dan kurikulum nasional.</p>
                   </div>
                 </div>
                 <a href="https://pddikti.kemdiktisaintek.go.id" target="_blank" class="text-xs font-bold text-blue-700 hover:text-blue-900 flex items-center space-x-1">
@@ -2161,7 +2356,7 @@
                       <span class="font-extrabold text-sm text-slate-900">Portal SNPMB</span>
                       <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">Resmi</span>
                     </div>
-                    <p class="text-xs text-slate-500 mt-1">Kuota dan jadwal SNBP serta UTBK-SNBT 2026.</p>
+                    <p class="text-xs text-slate-500 mt-1">Kuota, daya tampung, dan jadwal resmi SNBP serta SNBT 2026.</p>
                   </div>
                 </div>
                 <a href="https://snpmb.bppp.kemdikbud.go.id" target="_blank" class="text-xs font-bold text-blue-700 hover:text-blue-900 flex items-center space-x-1">
@@ -2180,10 +2375,10 @@
                     <div class="flex items-center space-x-2">
                       <span class="font-extrabold text-sm text-slate-900">Seleksi Mandiri PTN</span>
                     </div>
-                    <p class="text-xs text-slate-500 mt-1">Direktori ujian mandiri, misalnya SIMAK UI.</p>
+                    <p class="text-xs text-slate-500 mt-1">Direktori ujian mandiri PTN (SIMAK UI, UTUL UGM, SM-ITB).</p>
                   </div>
                 </div>
-                <button type="button" onclick="showNotification('Membuka rujukan Seleksi Mandiri PTN...')" class="text-xs font-bold text-blue-700 hover:text-blue-900 flex items-center space-x-1 text-left cursor-pointer">
+                <button type="button" onclick="showNotification('Membuka direktori Seleksi Mandiri PTN...')" class="text-xs font-bold text-blue-700 hover:text-blue-900 flex items-center space-x-1 text-left cursor-pointer">
                   <span>Lihat direktori</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                 </button>
@@ -3571,7 +3766,7 @@
 
 
 
-    <div id="modalAddPrestasi"
+  <div id="modalAddPrestasi"
     class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
     <div
       class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-slide-up space-y-4 max-h-[90vh] overflow-y-auto">
@@ -3832,218 +4027,84 @@
     </div>
   </div>
 
-  <div id="modalLiveCamera"
-    class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-slide-up space-y-4">
+  <!-- MODAL: UNGGAH DOKUMEN / SKOR TKA (KAMERA LANGSUNG & PILIH GALERI) -->
+  <div id="modalUploadTka" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-slide-up space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div class="flex items-center space-x-2.5">
-          <div
-            class="w-9 h-9 rounded-xl bg-teladan-navy text-white flex items-center justify-center font-bold text-sm shadow-xs">
-            <i class="fa-solid fa-camera"></i>
+          <div class="w-9 h-9 rounded-xl bg-teladan-navy text-white flex items-center justify-center font-bold text-sm">
+            <i class="fa-solid fa-file-invoice"></i>
           </div>
           <div>
-            <h3 class="font-extrabold text-sm sm:text-base text-slate-900" id="liveCameraTitle">Ambil Foto Langsung</h3>
-            <p class="text-[11px] text-slate-500">Posisikan bukti fisik di depan kamera secara tegak & jelas</p>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900">Unggah Lembar Skor TKA</h3>
+            <p class="text-[11px] text-slate-500">Ambil foto langsung lembar hasil ujian atau pilih file dokumen</p>
           </div>
         </div>
-        <button type="button" onclick="closeLiveCameraModal()"
-          class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition">
+        <button type="button" onclick="closeUploadTkaModal()"
+          class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- Viewfinder Video & Captured Image Canvas/Preview -->
-      <div
-        class="relative w-full aspect-[4/3] bg-black rounded-2xl overflow-hidden border-2 border-slate-300 shadow-inner flex items-center justify-center">
-        <video id="liveCameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
-        <img id="liveCameraSnapshotPreview" src="" alt="Snapshot"
-          class="hidden w-full h-full object-contain bg-slate-950">
-        <canvas id="liveCameraCanvas" class="hidden"></canvas>
-        <div id="cameraStatusBadge"
-          class="absolute top-3 left-3 px-3 py-1 bg-black/60 text-white rounded-full text-[10px] font-semibold backdrop-blur-xs flex items-center space-x-1.5">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-          <span>Live Viewfinder</span>
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-2">Pilih Cara Mengunggah Bukti Fisik TKA:</label>
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Opsi 1: Kamera Langsung -->
+            <button type="button" onclick="openLiveCamera('tka')"
+              class="p-4 border-2 border-slate-200 hover:border-teladan-navy rounded-2xl bg-slate-50 hover:bg-blue-50/60 transition flex flex-col items-center justify-center text-center group cursor-pointer shadow-2xs">
+              <div class="w-10 h-10 rounded-xl bg-teladan-navy text-white flex items-center justify-center mb-1.5 group-hover:scale-110 transition shadow-xs">
+                <i class="fa-solid fa-camera text-sm"></i>
+              </div>
+              <span class="font-extrabold text-slate-800 text-xs">Kamera Langsung</span>
+              <span class="text-[10px] text-slate-500 mt-0.5">Jepret via Webcam / HP</span>
+            </button>
+            <!-- Opsi 2: Galeri Dokumen -->
+            <label class="cursor-pointer p-4 border-2 border-slate-200 hover:border-teladan-navy rounded-2xl bg-slate-50 hover:bg-blue-50/60 transition flex flex-col items-center justify-center text-center group shadow-2xs">
+              <div class="w-10 h-10 rounded-xl bg-teladan-sky text-teladan-navy flex items-center justify-center mb-1.5 group-hover:scale-110 transition shadow-xs">
+                <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+              </div>
+              <span class="font-extrabold text-slate-800 text-xs">Pilih dari Galeri</span>
+              <span class="text-[10px] text-slate-500 mt-0.5">File JPG, PNG, atau PDF</span>
+              <input type="file" id="inpTkaDokumenFile" accept="image/*,.pdf" class="hidden" onchange="previewTkaDokumenUpload(event)">
+            </label>
+          </div>
         </div>
-      </div>
 
-      <!-- Controls -->
-      <div class="flex items-center justify-between pt-2">
-        <button type="button" onclick="closeLiveCameraModal()"
-          class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition">
-          Batal
-        </button>
-        <div class="flex items-center space-x-2" id="cameraLiveControls">
-          <button type="button" onclick="takeLiveSnapshot()"
-            class="px-5 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs shadow transition flex items-center space-x-2">
-            <i class="fa-solid fa-camera"></i>
-            <span>Jepret Foto</span>
+        <!-- Preview Lembar Dokumen TKA -->
+        <div id="tkaDokumenPreviewContainer" class="hidden p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div id="tkaDokumenIconWrap" class="w-10 h-10 rounded-xl bg-blue-100 text-teladan-navy flex items-center justify-center text-base font-bold flex-shrink-0">
+              <i class="fa-solid fa-file-image"></i>
+            </div>
+            <div>
+              <span id="tkaDokumenFileName" class="font-bold text-slate-800 text-xs truncate max-w-[200px] block">lembar_skor_tka.jpg</span>
+              <span class="text-[10px] text-emerald-600 font-semibold flex items-center">
+                <i class="fa-solid fa-circle-check text-[9px] mr-1"></i>Dokumen siap diunggah
+              </span>
+            </div>
+          </div>
+          <button type="button" onclick="clearTkaDokumenUpload()" class="text-teladan-red hover:underline font-bold text-[11px] cursor-pointer">
+            Ganti / Hapus
           </button>
         </div>
-        <div class="hidden items-center space-x-2" id="cameraSnapshotControls">
-          <button type="button" onclick="retakeLiveSnapshot()"
-            class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition flex items-center space-x-1.5">
-            <i class="fa-solid fa-rotate-left"></i>
-            <span>Foto Ulang</span>
-          </button>
-          <button type="button" onclick="confirmLiveSnapshot()"
-            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition flex items-center space-x-1.5">
-            <i class="fa-solid fa-check"></i>
-            <span>Gunakan Foto Ini</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="modalEditRoadmap" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in flex flex-col max-h-[92vh]">
-      <div class="bg-teladan-navy p-5 text-white flex items-center justify-between">
-        <h3 class="font-extrabold text-sm sm:text-base flex items-center space-x-2">
-          <i class="fa-solid fa-pen-to-square text-teladan-sky text-base"></i>
-          <span>Ubah Draf Peta Jalan 4 Tahun Kuliah</span>
-        </h3>
-        <button onclick="closeRoadmapEditorModal()" class="text-white hover:text-slate-300">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-
-      <form onsubmit="handleSaveRoadmapModal(event)" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700">
-        <p class="text-slate-500 text-[11px] leading-relaxed">
-          Sesuaikan judul kartu, rincian aktivitas, dan capaian kunci untuk masing-masing tahun perkuliahan:
-        </p>
-
-        <!-- Form Tahun 1 -->
-        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
-          <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
-            <span class="w-5 h-5 rounded-full bg-teladan-navy text-white text-[10px] flex items-center justify-center">1</span>
-            Tahun 1 (Fondasi)
-          </span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Kartu:</label>
-              <input type="text" id="modalInputTitle1" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800" required>
-            </div>
-            <div>
-              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
-              <input type="text" id="modalInputKey1" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800" required>
-            </div>
-          </div>
-          <div>
-            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
-            <textarea id="modalInputDesc1" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800" required></textarea>
-          </div>
+        <div class="p-3 bg-blue-50/70 rounded-xl border border-blue-100 text-[11px] text-slate-600 leading-relaxed">
+          <i class="fa-solid fa-circle-info text-teladan-navy mr-1"></i>
+          Lembar skor TKA akan disimpan ke database portofolio akademik Anda dan diverifikasi keabsahannya oleh Guru BK.
         </div>
 
-        <!-- Form Tahun 2 -->
-        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
-          <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
-            <span class="w-5 h-5 rounded-full bg-teladan-navy text-white text-[10px] flex items-center justify-center">2</span>
-            Tahun 2 (Praktik)
-          </span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Kartu:</label>
-              <input type="text" id="modalInputTitle2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800" required>
-            </div>
-            <div>
-              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
-              <input type="text" id="modalInputKey2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800" required>
-            </div>
-          </div>
-          <div>
-            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
-            <textarea id="modalInputDesc2" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800" required></textarea>
-          </div>
-        </div>
-
-        <!-- Form Tahun 3 -->
-        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
-          <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
-            <span class="w-5 h-5 rounded-full bg-teladan-navy text-white text-[10px] flex items-center justify-center">3</span>
-            Tahun 3 (Jangkauan)
-          </span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Kartu:</label>
-              <input type="text" id="modalInputTitle3" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800" required>
-            </div>
-            <div>
-              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
-              <input type="text" id="modalInputKey3" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800" required>
-            </div>
-          </div>
-          <div>
-            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
-            <textarea id="modalInputDesc3" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800" required></textarea>
-          </div>
-        </div>
-
-        <!-- Form Tahun 4 -->
-        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
-          <span class="font-extrabold text-red-600 text-xs flex items-center gap-1.5">
-            <span class="w-5 h-5 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center">4</span>
-            Tahun 4 (Kelulusan)
-          </span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Kartu:</label>
-              <input type="text" id="modalInputTitle4" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800" required>
-            </div>
-            <div>
-              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
-              <input type="text" id="modalInputKey4" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800" required>
-            </div>
-          </div>
-          <div>
-            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
-            <textarea id="modalInputDesc4" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800" required></textarea>
-          </div>
-        </div>
-
-        <div class="pt-2 flex items-center space-x-2">
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold transition shadow-sm">
-            Simpan Perubahan Draf
-          </button>
-          <button type="button" onclick="closeRoadmapEditorModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold transition">
-            Batal
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: FIGMA EXPORT -->
-  <div id="modalFigma" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in flex flex-col max-h-[90vh]">
-      <div class="bg-teladan-navy p-4 text-white flex items-center justify-between">
-        <h3 class="font-bold text-sm flex items-center">
-          <i class="fa-brands fa-figma text-amber-400 mr-2"></i>
-          Design System & Export Figma Ready
-        </h3>
-        <button onclick="closeFigmaModal()" class="text-white hover:text-slate-300">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="p-5 overflow-y-auto space-y-4 text-xs text-slate-700">
-        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 leading-relaxed">
-          <span class="font-bold text-teladan-navy block mb-1">Panduan Impor ke Figma:</span>
-          Gunakan plugin Figma seperti <b>"HTML to Design"</b> atau <b>"Builder.io"</b> untuk mengonversi tampilan aplikasi ini menjadi komponen auto-layout dan layer Figma yang dapat diedit langsung.
-        </div>
-        <div class="pt-2 flex flex-wrap gap-2">
-          <button onclick="downloadSelfHtml()" class="flex-1 py-2.5 px-3 rounded-xl bg-teladan-navy text-white font-bold text-xs flex items-center justify-center space-x-1.5">
-            <i class="fa-solid fa-download"></i>
-            <span>Download File .html</span>
-          </button>
-          <button onclick="copyLogoSvg()" class="py-2.5 px-3 rounded-xl bg-blue-50 text-teladan-navy border border-blue-200 font-bold text-xs flex items-center justify-center space-x-1">
-            <i class="fa-solid fa-copy"></i>
-            <span>Salin SVG Logo Teladan</span>
+        <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeUploadTkaModal()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold transition cursor-pointer">Batal</button>
+          <button type="button" onclick="saveTkaDokumenUploaded()"
+            class="px-5 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold transition shadow-sm cursor-pointer">
+            Simpan Dokumen TKA
           </button>
         </div>
       </div>
     </div>
   </div>
-
 
 
     <div id="toastNotification"
@@ -4638,6 +4699,8 @@
           titleEl.textContent = 'Ambil Foto Lembaran Buku Rapor Asli';
         } else if (targetType === 'prestasi') {
           titleEl.textContent = 'Ambil Foto Sertifikat Prestasi';
+        } else if (targetType === 'tka') {
+          titleEl.textContent = 'Ambil Foto Lembar Skor / Sertifikat TKA';
         } else {
           titleEl.textContent = 'Ambil Foto Bukti Organisasi';
         }
@@ -4740,6 +4803,12 @@
         if (nameEl) nameEl.textContent = 'snapshot_kamera_sertifikat.jpg';
         if (cont) cont.classList.remove('hidden');
         showNotification("Foto sertifikat dari kamera berhasil diambil!");
+      } else if (activeCameraTarget === 'tka') {
+        const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
+        const fileNameEl = document.getElementById('tkaDokumenFileName');
+        if (previewContainer) previewContainer.classList.remove('hidden');
+        if (fileNameEl) fileNameEl.textContent = 'snapshot_kamera_tka.jpg';
+        showNotification("Foto lembar skor TKA dari kamera berhasil diambil!");
       } else {
         currentOrgProofDataUrl = capturedUrl;
         const imgEl = document.getElementById('orgImagePreviewImg');
@@ -4764,6 +4833,56 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
+    }
+
+    // ========================================================
+    // MODUL UPLOAD DOKUMEN / SERTIFIKAT TKA (KAMERA & GALERI)
+    // ========================================================
+    function openUploadTkaModal() {
+      const m = document.getElementById('modalUploadTka');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeUploadTkaModal() {
+      const m = document.getElementById('modalUploadTka');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function previewTkaDokumenUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
+      const fileNameEl = document.getElementById('tkaDokumenFileName');
+      if (previewContainer) previewContainer.classList.remove('hidden');
+      if (fileNameEl) fileNameEl.textContent = file.name;
+    }
+
+    function clearTkaDokumenUpload() {
+      const fileInput = document.getElementById('inpTkaDokumenFile');
+      if (fileInput) fileInput.value = '';
+      const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
+      if (previewContainer) previewContainer.classList.add('hidden');
+    }
+
+    function saveTkaDokumenUploaded() {
+      const fileNameEl = document.getElementById('tkaDokumenFileName');
+      const docName = (fileNameEl && fileNameEl.textContent && fileNameEl.textContent !== '-') 
+        ? fileNameEl.textContent 
+        : 'Lembar_Skor_TKA_Terverifikasi.pdf';
+      
+      const attachedCard = document.getElementById('tkaAttachedCard');
+      const attachedName = document.getElementById('tkaAttachedName');
+      if (attachedCard) attachedCard.classList.remove('hidden');
+      if (attachedName) attachedName.textContent = docName;
+
+      closeUploadTkaModal();
+      showNotification('Dokumen bukti skor TKA berhasil dilampirkan!');
     }
 
     // ========================================================
