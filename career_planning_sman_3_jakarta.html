@@ -809,99 +809,60 @@
         </div>
 
         <!-- ============================================================== -->
-        <!-- OPSI B: PANEL KUIS PEMETAAN MINAT (12 PERTANYAAN SINGKAT)       -->
+        <!-- OPSI B: PANEL KUIS PEMETAAN MINAT (EKSPLORASI HOLLAND RIASEC)   -->
         <!-- ============================================================== -->
-        <div id="panelMinatAwalBelum" class="hidden space-y-5 pt-1">
+        <div id="panelMinatAwalBelum" class="hidden space-y-4 pt-1">
           
-          <!-- Banner Penjelasan Kuis Ramah Siswa -->
-          <div class="p-5 bg-gradient-to-r from-amber-50 via-orange-50/40 to-white border border-amber-200 rounded-3xl flex items-start space-x-3.5 text-xs shadow-xs">
-            <div class="w-9 h-9 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-base flex-shrink-0 mt-0.5 shadow-xs">
+          <!-- Banner Ringkas & Tombol Buka Kuis Eksplorasi Minat -->
+          <div class="p-5 bg-gradient-to-r from-blue-50 via-sky-50/50 to-white border border-blue-200 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+            <div class="flex items-start space-x-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center font-bold text-base flex-shrink-0 mt-0.5 shadow-xs">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <div class="space-y-1">
+                <h5 class="font-extrabold text-slate-900 text-xs sm:text-sm">Eksplorasi Minat &amp; Potensi Diri (Holland RIASEC)</h5>
+                <p class="text-xs text-slate-600 leading-relaxed font-normal">
+                  Selesaikan 12 butir kuis singkat (1–2 menit) untuk memetakan kecenderungan kepribadian dan menemukan rumpun prodi yang paling cocok dengan potensimu.
+                </p>
+              </div>
+            </div>
+            
+            <button type="button" onclick="openRiasecQuizModal()"
+              class="px-5 py-2.5 rounded-2xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-extrabold text-xs flex items-center justify-center space-x-2 shadow-sm transition flex-shrink-0 cursor-pointer">
               <i class="fa-solid fa-compass"></i>
-            </div>
-            <div class="space-y-1">
-              <h5 class="font-extrabold text-amber-950 text-xs sm:text-sm">Kuis Eksplorasi Minat &amp; Potensi Diri (12 Pertanyaan Cepat)</h5>
-              <p class="text-amber-900 leading-relaxed font-normal">
-                Karena kamu masih mengeksplorasi pilihan, jawablah 12 butir pertanyaan di bawah ini secara santai dan jujur sesuai dengan hal yang paling kamu senangi. Sistem bimbingan konseling kami akan memetakan kecenderungan kepribadian studi dan menetapkan rumpun jurusan yang paling pas untukmu secara otomatis.
-              </p>
-            </div>
+              <span id="btnRiasecQuizLabel">Mulai Kuis Eksplorasi (12 Butir)</span>
+            </button>
           </div>
 
-          <!-- PANDUAN LENGKAP SKALA PENILAIAN 1 S.D. 5 (JELAS, INFORMATIF, TIDAK BINGUNG) -->
-          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-black text-slate-900 flex items-center gap-1.5">
-                <i class="fa-solid fa-sliders text-teladan-navy"></i>
-                <span>Panduan Skala Penilaian Jawaban (1 s.d. 5):</span>
-              </span>
-              <span id="profileRiasecProgressBadge" class="px-3 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-extrabold shadow-2xs">
-                0 / 12 Terjawab
-              </span>
-            </div>
-
-            <!-- Grid 5 Skala Lengkap Berwarna -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-              <!-- Skala 1 -->
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
-                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-black text-xs inline-flex items-center justify-center border border-slate-300">1</span>
-                <p class="font-extrabold text-slate-800 text-[11px] block">Sangat Tidak Suka</p>
-                <span class="text-[9px] text-slate-500 block leading-tight">Saya sangat menghindari hal ini</span>
-              </div>
-              <!-- Skala 2 -->
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
-                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-black text-xs inline-flex items-center justify-center border border-slate-300">2</span>
-                <p class="font-extrabold text-slate-800 text-[11px] block">Kurang Suka</p>
-                <span class="text-[9px] text-slate-500 block leading-tight">Bukan hal yang saya senangi</span>
-              </div>
-              <!-- Skala 3 -->
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
-                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-black text-xs inline-flex items-center justify-center border border-slate-300">3</span>
-                <p class="font-extrabold text-slate-800 text-[11px] block">Biasa / Netral</p>
-                <span class="text-[9px] text-slate-500 block leading-tight">Bisa dilakukan bila perlu</span>
-              </div>
-              <!-- Skala 4 -->
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
-                <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-900 font-black text-xs inline-flex items-center justify-center border border-blue-300">4</span>
-                <p class="font-extrabold text-blue-900 text-[11px] block">Suka</p>
-                <span class="text-[9px] text-blue-700 block leading-tight">Saya tertarik &amp; menikmati</span>
-              </div>
-              <!-- Skala 5 -->
-              <div class="p-2.5 rounded-xl bg-teladan-navy text-white text-center space-y-0.5 shadow-xs col-span-2 sm:col-span-1">
-                <span class="w-6 h-6 rounded-full bg-teladan-sky text-teladan-navy font-black text-xs inline-flex items-center justify-center">5</span>
-                <p class="font-extrabold text-white text-[11px] block">Sangat Suka!</p>
-                <span class="text-[9px] text-blue-100 block leading-tight">Ini minat &amp; passion utama saya</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Grid 12 Pertanyaan RIASEC Inline -->
-          <div id="profileRiasecQuestionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
-            <!-- Diisi secara dinamis oleh renderProfileRiasecQuestions() -->
-          </div>
-
-          <!-- HASIL PEMETAAN OTOMATISsetelah 12 Butir Terisi -->
-          <div id="profileRiasecResultCard" class="hidden p-5 rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50 to-white border-2 border-emerald-400 text-emerald-950 space-y-2.5 shadow-sm">
+          <!-- HASIL PEMETAAN OTOMATIS (Tampil Setelah Siswa Menyelesaikan Kuis) -->
+          <div id="profileRiasecResultCard" class="hidden p-5 rounded-3xl bg-blue-50/80 border-2 border-teladan-navy text-slate-900 space-y-3 shadow-xs">
             <div class="flex items-center justify-between">
               <div class="flex items-center space-x-2.5">
-                <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm font-bold">
+                <div class="w-8 h-8 rounded-full bg-teladan-navy text-white flex items-center justify-center text-sm font-bold shadow-2xs">
                   <i class="fa-solid fa-circle-check"></i>
                 </div>
                 <div>
-                  <h5 class="font-extrabold text-xs sm:text-sm text-emerald-900">Hasil Pemetaan Minat Berhasil Ditemukan!</h5>
-                  <p class="text-[11px] text-emerald-700">Analisis profil psikometri Holland RIASEC terverifikasi</p>
+                  <h5 class="font-extrabold text-xs sm:text-sm text-teladan-navy">Hasil Pemetaan Minat Berhasil Ditemukan!</h5>
+                  <p class="text-[11px] text-slate-600">Analisis profil psikometri Holland RIASEC terverifikasi otomatis</p>
                 </div>
               </div>
-              <span id="profileRiasecCodeText" class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-mono font-black shadow-xs">
+              <span id="profileRiasecCodeText" class="px-3 py-1 rounded-full bg-teladan-navy text-white text-xs font-mono font-black shadow-2xs">
                 Tipe Dominan: IRC
               </span>
             </div>
             
-            <div class="p-3 bg-white/80 rounded-2xl border border-emerald-200">
-              <p class="text-xs text-emerald-900" id="profileRiasecRecommendationText">
-                Rekomendasi Rumpun Minat Otomatis: <b class="text-teladan-navy text-sm">Teknologi &amp; Komputasi</b>
-              </p>
-              <p class="text-[11px] text-slate-500 mt-1">
-                Rumpun ini telah otomatis disetel sebagai acuan studimu. Kamu dapat langsung lanjut ke langkah pengisian nilai Rapor &amp; TKA!
-              </p>
+            <div class="p-3.5 bg-white rounded-2xl border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="text-xs text-slate-800" id="profileRiasecRecommendationText">
+                  Rekomendasi Rumpun Minat Otomatis: <b class="text-teladan-navy text-sm">Teknologi &amp; Komputasi</b>
+                </p>
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                  Rumpun ini telah dijadikan acuan prioritas untuk pembobotan nilai Rapor &amp; TKA kamu.
+                </p>
+              </div>
+              <button type="button" onclick="openRiasecQuizModal()" class="text-teladan-navy hover:underline text-xs font-bold self-start sm:self-center flex-shrink-0 cursor-pointer">
+                Ulangi Kuis
+              </button>
             </div>
           </div>
 
@@ -1211,9 +1172,12 @@
                       </h4>
                       <p class="text-xs text-slate-500 mt-0.5">Nilai ujian terstandar mata pelajaran kurikulum (Skala 0–100)</p>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-teladan-navy font-extrabold text-[11px] font-mono" id="tkaAverageBadge">
-                      Avg: 86.5
-                    </span>
+                    <!-- Tombol Unggah Dokumen di Samping Header TKA (Sejajar Tambah Piagam) -->
+                    <button type="button" onclick="openUploadTkaModal()"
+                      class="px-3 py-1.5 rounded-lg border border-teladan-navy text-teladan-navy hover:bg-blue-50 font-bold text-xs transition flex items-center space-x-1.5 flex-shrink-0 cursor-pointer shadow-2xs">
+                      <i class="fa-solid fa-cloud-arrow-up text-[10px]"></i>
+                      <span>Unggah Bukti TKA</span>
+                    </button>
                   </div>
 
                   <!-- Form 4 Mapel TKA Biasa Sesuai Kurikulum -->
@@ -1282,34 +1246,31 @@
                     </div>
                   </div>
 
-                  <!-- Slot Bukti Fisik Lembar Skor TKA (Sama seperti Tambah Piagam) -->
-                  <div class="pt-3 border-t border-slate-100 space-y-2.5 text-xs">
-                    <div class="flex items-center justify-between">
-                      <span class="font-extrabold text-slate-700">Bukti Fisik Lembar Skor TKA:</span>
-                      <button type="button" onclick="openUploadTkaModal()"
-                        class="px-3 py-1.5 rounded-lg border border-teladan-navy text-teladan-navy hover:bg-blue-50 font-bold text-xs transition flex items-center space-x-1.5 cursor-pointer shadow-2xs">
-                        <i class="fa-solid fa-plus text-[10px]"></i>
-                        <span>Unggah Dokumen TKA</span>
-                      </button>
-                    </div>
-
-                    <!-- Card Dokumen TKA Terlampir -->
-                    <div id="tkaAttachedCard" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                      <div class="flex items-center space-x-2.5 truncate">
-                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-teladan-navy flex items-center justify-center text-xs font-bold flex-shrink-0">
-                          <i class="fa-solid fa-file-invoice"></i>
-                        </div>
-                        <div class="truncate">
-                          <span id="tkaAttachedName" class="font-bold text-slate-800 text-xs truncate block">Lembar_Hasil_TKA_Resmi.pdf</span>
-                          <span class="text-[10px] text-emerald-600 font-semibold flex items-center">
-                            <i class="fa-solid fa-circle-check mr-1 text-[9px]"></i>Terverifikasi Sekolah
-                          </span>
-                        </div>
+                  <!-- POSISI BARU: RATA-RATA TKA (AVERAGE SCORE) DI BAWAH GRID MAPEL -->
+                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <div class="flex items-center space-x-2.5">
+                      <div class="w-8 h-8 rounded-lg bg-blue-100 text-teladan-navy flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-calculator text-xs"></i>
                       </div>
-                      <button type="button" onclick="openUploadTkaModal()" class="text-teladan-navy hover:underline font-bold text-[11px] px-2 flex-shrink-0 cursor-pointer">
-                        Ganti / Jepret
-                      </button>
+                      <div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Rata-rata Skor TKA:</span>
+                        <span class="font-extrabold text-slate-700 text-xs">Rata-rata 4 Mapel Ujian</span>
+                      </div>
                     </div>
+                    <span class="px-3 py-1.5 rounded-xl bg-teladan-navy text-white font-black text-sm font-mono shadow-2xs" id="tkaAverageBadge">
+                      Avg: 86.5
+                    </span>
+                  </div>
+
+                  <!-- Dokumen Terlampir (Muncul Hanya Jika Sudah Terunggah) -->
+                  <div id="tkaAttachedCard" class="hidden mt-2 p-2.5 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between">
+                    <div class="flex items-center space-x-2 truncate">
+                      <i class="fa-solid fa-file-invoice text-teladan-navy text-xs"></i>
+                      <span id="tkaAttachedName" class="font-bold text-slate-800 text-[11px] truncate">Lembar_Skor_TKA.pdf</span>
+                    </div>
+                    <span class="text-[10px] text-emerald-600 font-bold flex items-center">
+                      <i class="fa-solid fa-circle-check text-[9px] mr-1"></i>Terverifikasi
+                    </span>
                   </div>
 
                 </div>
@@ -1790,13 +1751,13 @@
             </button>
             <button type="button" id="tabBtnRealistis" onclick="switchPerspectiveTab('realistis')"
               class="flex-1 w-full sm:w-auto py-3 px-4 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
-              <i class="fa-solid fa-chart-line text-emerald-600 text-sm"></i>
+              <i class="fa-solid fa-chart-line text-blue-600 text-sm"></i>
               <span>2. Rekomendasi Realistis (Modal Nilai Riil)</span>
             </button>
             <button type="button" id="tabBtnDual" onclick="switchPerspectiveTab('dual')"
               class="w-full sm:w-auto py-3 px-5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
               <i class="fa-solid fa-scale-balanced text-sm"></i>
-              <span>3. Formulasi Pilihan PTN (Pilihan 1 vs 2)</span>
+              <span>3. Strategi Formulasi PTN (Pilihan 1 &amp; 2)</span>
             </button>
           </div>
 
@@ -1912,48 +1873,48 @@
           <!-- ============================================================== -->
           <div id="viewPerspektifRealistis" class="hidden space-y-6">
             
-            <!-- Card Modal Akademik Terbaik Siswa -->
-            <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50/50 to-white border-2 border-emerald-400 space-y-3.5 shadow-xs">
+            <!-- Card Modal Akademik Terbaik Siswa (Seragam Warna Biru Navy) -->
+            <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-blue-50/80 via-sky-50/40 to-white border-2 border-blue-200 space-y-3.5 shadow-xs">
               <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-base shadow-xs flex-shrink-0">
+                <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center font-bold text-base shadow-xs flex-shrink-0">
                   <i class="fa-solid fa-trophy"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm sm:text-base font-black text-emerald-950">Modal Akademik Riil Tertinggi Siswa</h4>
-                  <p class="text-xs text-emerald-800">Berdasarkan kalkulasi objektif nilai rapor 5 semester dan ujian TKA terstandar</p>
+                  <h4 class="text-sm sm:text-base font-black text-slate-900">Modal Akademik Riil Tertinggi Siswa</h4>
+                  <p class="text-xs text-slate-600">Berdasarkan kalkulasi objektif nilai rapor 5 semester dan ujian TKA terstandar</p>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 shadow-2xs">
+                <div class="p-3.5 rounded-2xl bg-white border border-blue-100 shadow-2xs">
                   <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Mapel Rapor Tertinggi #1</span>
                   <p class="text-sm sm:text-base font-black text-slate-900 mt-0.5" id="realistisTopMapel1">TIK / Informatika (94.8)</p>
-                  <span class="text-[10px] text-emerald-600 font-semibold mt-1 block">Kompetensi Sangat Menonjol</span>
+                  <span class="text-[10px] text-blue-600 font-semibold mt-1 block">Kompetensi Sangat Menonjol</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 shadow-2xs">
+                <div class="p-3.5 rounded-2xl bg-white border border-blue-100 shadow-2xs">
                   <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Mapel Rapor Tertinggi #2</span>
                   <p class="text-sm sm:text-base font-black text-slate-900 mt-0.5" id="realistisTopMapel2">Matematika (88.0)</p>
-                  <span class="text-[10px] text-emerald-600 font-semibold mt-1 block">Fondasi Logika Kuat</span>
+                  <span class="text-[10px] text-blue-600 font-semibold mt-1 block">Fondasi Logika Kuat</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 shadow-2xs">
+                <div class="p-3.5 rounded-2xl bg-white border border-blue-100 shadow-2xs">
                   <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Skor TKA Terunggul</span>
-                  <p class="text-sm sm:text-base font-black text-emerald-700 mt-0.5" id="realistisTopTka">Matematika TKA (88.0)</p>
-                  <span class="text-[10px] text-emerald-600 font-semibold mt-1 block">Terstandarisasi Sekolah</span>
+                  <p class="text-sm sm:text-base font-black text-teladan-navy mt-0.5" id="realistisTopTka">Matematika TKA (88.0)</p>
+                  <span class="text-[10px] text-blue-600 font-semibold mt-1 block">Terstandarisasi Sekolah</span>
                 </div>
               </div>
             </div>
 
-            <!-- List Rekomendasi Realistis -->
+            <!-- List Rekomendasi Realistis (Warna Biru / Navy) -->
             <div class="space-y-3">
               <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Daftar Rekomendasi Program Studi Berpeluang Tertinggi</h4>
               
               <div id="realistisRecommendationsList" class="space-y-3">
                 <!-- Item Realistis 1 -->
-                <div class="p-5 sm:p-6 rounded-3xl bg-white border-2 border-emerald-500 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-5 sm:p-6 rounded-3xl bg-white border-2 border-teladan-navy shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div class="space-y-1.5">
                     <div class="flex items-center space-x-2 flex-wrap">
-                      <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase">Rekomendasi Realistis #1</span>
-                      <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold">Peluang Kelolosan: Sangat Tinggi (98%)</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-blue-100 text-teladan-navy text-[10px] font-black uppercase">Rekomendasi Realistis #1</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-extrabold">Peluang Kelolosan: Sangat Tinggi (98%)</span>
                     </div>
                     <h3 class="text-lg sm:text-xl font-black text-slate-900" id="realistisProdiNama1">Sistem &amp; Teknologi Informasi</h3>
                     <p class="text-xs text-slate-500" id="realistisProdiFakultas1">Fakultas Ilmu Komputer &bull; Keketatan Moderat (1:9)</p>
@@ -1962,7 +1923,7 @@
                     </p>
                   </div>
                   <div class="text-right flex-shrink-0 self-end md:self-auto">
-                    <span class="text-3xl font-black text-emerald-600 block">98%</span>
+                    <span class="text-3xl font-black text-teladan-navy block">98%</span>
                     <span class="text-[10px] text-slate-400 font-medium">Index Kelolosan</span>
                   </div>
                 </div>
@@ -1985,39 +1946,28 @@
               </div>
             </div>
 
-            <!-- Card Panduan Realistis -->
-            <div class="p-5 rounded-3xl bg-emerald-50/70 border border-emerald-200 text-xs text-slate-700 space-y-2">
-              <div class="flex items-center space-x-2 text-emerald-900 font-black text-sm">
-                <i class="fa-solid fa-shield-halved"></i>
-                <span>Keuntungan Menggunakan Jalur Realistis:</span>
-              </div>
-              <p class="leading-relaxed text-slate-600">
-                Jalur realistis dirancang sebagai <strong>jaring pengaman (safety net)</strong>. Memasang prodi realistis pada Pilihan 2 di portal SNBP/SNBT akan memastikan kamu tidak kehilangan kesempatan masuk PTN favorit bila persaingan pada Pilihan 1 terlalu padat.
-              </p>
-            </div>
-
           </div>
 
           <!-- ============================================================== -->
-          <!-- PERSPEKTIF 3: SIMULASI FORMULASI PILIHAN PTN (PILIHAN 1 VS 2)  -->
+          <!-- PERSPEKTIF 3: STRATEGI FORMULASI PILIHAN PTN (PILIHAN 1 & 2)   -->
           <!-- ============================================================== -->
           <div id="viewPerspektifDual" class="hidden space-y-6">
             
             <!-- Header Penjelasan Formulasi Pilihan PTN -->
-            <div class="p-5 rounded-3xl bg-slate-900 text-white space-y-2">
+            <div class="p-5 sm:p-6 rounded-3xl hero-gradient-navy text-white space-y-2 shadow-md">
               <div class="flex items-center space-x-2 text-teladan-sky text-xs font-bold uppercase tracking-wider">
                 <i class="fa-solid fa-scale-balanced"></i>
-                <span>Simulasi Formulasi Pilihan SNBP / UTBK-SNBT SMAN 3 Jakarta</span>
+                <span>Strategi Formulasi Pilihan SNBP / UTBK-SNBT SMAN 3 Jakarta</span>
               </div>
               <h4 class="text-base sm:text-lg font-black text-white">
                 Kombinasi Strategis: Pilihan 1 (Aspiratif) &amp; Pilihan 2 (Realistis)
               </h4>
-              <p class="text-xs text-slate-300 leading-relaxed font-normal">
+              <p class="text-xs text-slate-200 leading-relaxed font-normal">
                 Guru BK SMAN 3 Jakarta menganjurkan siswa tidak memasang dua prodi yang sama-sama berkeketatan ekstrem. Kombinasi ideal adalah memasang prodi impian di Pilihan 1 dan prodi pengaman di Pilihan 2.
               </p>
             </div>
 
-            <!-- Dual Cards Formulasi Pilihan 1 vs Pilihan 2 -->
+            <!-- Dual Cards Formulasi Pilihan 1 vs Pilihan 2 (Seragam Warna Biru/Navy) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               
               <!-- Kolom Kiri: Pilihan 1 (Aspiratif - Minat Utama) -->
@@ -2047,14 +1997,14 @@
                 </div>
               </div>
 
-              <!-- Kolom Kanan: Pilihan 2 (Realistis - Jaring Pengaman) -->
-              <div class="p-6 rounded-3xl bg-white border-2 border-emerald-500 shadow-md space-y-4 flex flex-col justify-between">
+              <!-- Kolom Kanan: Pilihan 2 (Realistis - Jaring Pengaman Warna Biru) -->
+              <div class="p-6 rounded-3xl bg-white border-2 border-blue-600 shadow-md space-y-4 flex flex-col justify-between">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider">
+                    <span class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[10px] font-black uppercase tracking-wider">
                       PILIHAN 2 (JARING PENGAMAN)
                     </span>
-                    <span class="text-xs font-bold text-emerald-700">Jalur Realistis</span>
+                    <span class="text-xs font-bold text-blue-700">Jalur Realistis</span>
                   </div>
 
                   <div>
@@ -2062,23 +2012,23 @@
                     <p class="text-xs text-slate-500 mt-0.5">Paling aman berdasarkan modal nilai tertinggi rapor</p>
                   </div>
 
-                  <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-100 space-y-1 text-xs">
-                    <span class="font-bold text-emerald-900 block">Kekuatan Modal:</span>
+                  <div class="p-3 bg-blue-50/70 rounded-2xl border border-blue-100 space-y-1 text-xs">
+                    <span class="font-bold text-teladan-navy block">Kekuatan Modal:</span>
                     <p class="text-[11px] text-slate-600">Didukung nilai TIK (94.8) dan Matematika yang sudah terbukti unggul di sekolah.</p>
                   </div>
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                   <span class="text-slate-500">Kategori:</span>
-                  <span class="font-extrabold text-emerald-700">Peluang Kelolosan Sangat Tinggi</span>
+                  <span class="font-extrabold text-blue-700">Peluang Kelolosan Sangat Tinggi</span>
                 </div>
               </div>
 
             </div>
 
             <!-- Card Kesimpulan Formulasi BK -->
-            <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2">
-              <span class="font-extrabold text-slate-900 block text-xs">Saran Formulasi Kartu Pendaftaran Guru BK:</span>
+            <div class="p-4 sm:p-5 rounded-3xl bg-blue-50/60 border border-blue-200 text-xs text-slate-700 space-y-1.5">
+              <span class="font-extrabold text-teladan-navy block text-xs">Saran Formulasi Kartu Pendaftaran Guru BK:</span>
               <p class="text-slate-600 leading-relaxed">
                 Dengan menerapkan skema formulasi di atas, kamu memiliki <strong>dua peluang sukses sekaligus</strong>: kamu tetap memperjuangkan cita-cita utamamu di Pilihan 1, sekaligus memiliki pegangan kursi perguruan tinggi negeri yang sangat kuat di Pilihan 2.
               </p>
@@ -2087,34 +2037,31 @@
           </div>
 
           <!-- ========================================================================= -->
-          <!-- STRATEGIC AI ADVISORY & INSIGHT (LLM COUNSELOR ANALYSIS)                   -->
+          <!-- STRATEGIC AI ADVISORY & INSIGHT (RINGKAS, BERSIH & SERAGAM NAVY)          -->
           <!-- ========================================================================= -->
-          <div class="p-6 bg-gradient-to-r from-slate-900 via-teladan-navy to-[#184299] text-white rounded-3xl shadow-lg space-y-4">
+          <div class="p-5 rounded-3xl hero-gradient-navy text-white shadow-md space-y-3">
             <div class="flex items-center space-x-3">
-              <div class="w-10 h-10 rounded-2xl bg-white/15 text-teladan-sky flex items-center justify-center font-bold text-lg shadow-inner flex-shrink-0">
+              <div class="w-9 h-9 rounded-xl bg-white/15 text-teladan-sky flex items-center justify-center font-bold text-base flex-shrink-0 shadow-inner">
                 <i class="fa-solid fa-robot"></i>
               </div>
               <div>
                 <span class="px-2 py-0.5 rounded-full bg-teladan-sky text-teladan-navy text-[10px] font-extrabold uppercase tracking-wider">
                   AI Strategic Advisor &bull; Konseling Teladan
                 </span>
-                <h4 class="text-base font-bold text-white tracking-tight mt-0.5">
+                <h4 class="text-sm sm:text-base font-bold text-white tracking-tight mt-0.5">
                   Analisis Keselarasan Minat Awal vs Realitas Akademik Siswa
                 </h4>
               </div>
             </div>
 
-            <div class="bg-white/10 rounded-2xl p-4 text-xs text-blue-50 leading-relaxed space-y-2.5 backdrop-blur-xs border border-white/15">
+            <div class="bg-white/10 rounded-2xl p-4 text-xs text-blue-50 leading-relaxed space-y-2 backdrop-blur-xs border border-white/15">
               <p id="aiAdvisoryNarrativeText" class="font-medium">
                 Kamu memiliki minat awal yang sangat kuat di bidang <strong>Teknologi &amp; Komputasi</strong> dengan cita-cita menjadi <strong>Software Engineer</strong>. Data nilai membuktikan mata pelajaran tertinggi kamu ada di <strong>TIK / Informatika (94.8)</strong> dan <strong>Matematika (88.0)</strong>, dengan skor TKA Matematika sebesar <strong>88.0</strong>.
               </p>
-              <div class="p-3.5 bg-white/10 rounded-xl space-y-1.5 text-[11px] text-white">
-                <span class="font-bold text-teladan-sky block text-xs">Rekomendasi Taktis Pemilihan Program Studi:</span>
-                <p id="aiAdvisoryStrategyText" class="leading-relaxed">
-                  &bull; <strong>Pilihan 1 (Aspiratif Sesuai Minat):</strong> Tetap prioritaskan <strong>Teknik Informatika</strong> pada seleksi SNBP/SNBT karena selaras sempurna dengan cita-cita.<br>
-                  &bull; <strong>Pilihan 2 (Jaring Pengaman Realistis):</strong> Pasang <strong>Sistem Informasi / Sains Data</strong> sebagai alternatif kedua yang memberikan peluang kelolosan sangat tinggi (96%+).
-                </p>
-              </div>
+              <p id="aiAdvisoryStrategyText" class="text-[11px] text-slate-200 pt-1 border-t border-white/10">
+                &bull; <strong>Pilihan 1 (Aspiratif):</strong> Prioritaskan <strong>Teknik Informatika</strong> pada seleksi SNBP/SNBT.<br>
+                &bull; <strong>Pilihan 2 (Realistis):</strong> Pasang <strong>Sistem Informasi / Sains Data</strong> sebagai jaring pengaman peluang kelolosan 96%+.
+              </p>
             </div>
           </div>
 
@@ -4051,13 +3998,14 @@
           <label class="block font-bold text-slate-700 mb-2">Pilih Cara Mengunggah Bukti Fisik TKA:</label>
           <div class="grid grid-cols-2 gap-3">
             <!-- Opsi 1: Kamera Langsung -->
-            <button type="button" onclick="openLiveCamera('tka')"
+            <button type="button" onclick="triggerDirectCameraCapture('tka')"
               class="p-4 border-2 border-slate-200 hover:border-teladan-navy rounded-2xl bg-slate-50 hover:bg-blue-50/60 transition flex flex-col items-center justify-center text-center group cursor-pointer shadow-2xs">
               <div class="w-10 h-10 rounded-xl bg-teladan-navy text-white flex items-center justify-center mb-1.5 group-hover:scale-110 transition shadow-xs">
                 <i class="fa-solid fa-camera text-sm"></i>
               </div>
               <span class="font-extrabold text-slate-800 text-xs">Kamera Langsung</span>
               <span class="text-[10px] text-slate-500 mt-0.5">Jepret via Webcam / HP</span>
+              <input type="file" id="inpDirectCameraTka" accept="image/*" capture="environment" class="hidden" onchange="handleDirectCameraCaptureTka(event)">
             </button>
             <!-- Opsi 2: Galeri Dokumen -->
             <label class="cursor-pointer p-4 border-2 border-slate-200 hover:border-teladan-navy rounded-2xl bg-slate-50 hover:bg-blue-50/60 transition flex flex-col items-center justify-center text-center group shadow-2xs">
@@ -4103,6 +4051,74 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KUIS EKSPLORASI MINAT HOLLAND RIASEC (12 BUTIR BERSIH & RAPI) -->
+  <div id="modalRiasecQuiz" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 animate-slide-up space-y-4 max-h-[92vh] flex flex-col">
+      
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 flex-shrink-0">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center font-bold text-base shadow-xs">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-sm sm:text-base text-slate-900">Eksplorasi Minat Holland RIASEC</h3>
+            <p class="text-xs text-slate-500">12 butir pertanyaan singkat untuk pemetaan potensi studi</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-2">
+          <span id="profileRiasecProgressBadge" class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-teladan-navy text-xs font-black">
+            0 / 12 Terisi
+          </span>
+          <button type="button" onclick="closeRiasecQuizModal()"
+            class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panduan Skala Ringkas 1 Baris (Bukan Kartu Bertumpuk) -->
+      <div class="p-2.5 bg-blue-50/60 rounded-xl border border-blue-100 flex items-center justify-between text-[11px] text-slate-600 flex-shrink-0">
+        <span class="font-bold text-teladan-navy flex items-center gap-1">
+          <i class="fa-solid fa-circle-info"></i> Skala Penilaian:
+        </span>
+        <div class="flex items-center space-x-2 font-semibold">
+          <span>1: Sangat Tidak Suka</span>
+          <span class="text-slate-300">&bull;</span>
+          <span>3: Netral</span>
+          <span class="text-slate-300">&bull;</span>
+          <span>5: Sangat Suka</span>
+        </div>
+      </div>
+
+      <!-- Container Scroll Pertanyaan -->
+      <div class="flex-1 overflow-y-auto pr-1 space-y-3">
+        <div id="profileRiasecQuestionsGrid" class="space-y-3 text-xs">
+          <!-- Diisi secara dinamis oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between flex-shrink-0">
+        <span class="text-[11px] text-slate-500 italic">
+          *Pilihanmu langsung memetakan rekomendasi rumpun keilmuan.
+        </span>
+        <div class="flex items-center space-x-2">
+          <button type="button" onclick="closeRiasecQuizModal()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition cursor-pointer">
+            Tutup
+          </button>
+          <button type="button" onclick="finishRiasecQuizModal()"
+            class="px-5 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-extrabold text-xs transition shadow-sm cursor-pointer">
+            Simpan &amp; Tetapkan Minat
+          </button>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -4736,8 +4752,23 @@
         }
       } catch (err) {
         console.warn("Gagal membuka kamera:", err);
-        showNotification("Tidak dapat mengakses kamera perangkat. Pastikan izin kamera telah diberikan.");
         closeLiveCameraModal();
+        if (targetType === 'tka') {
+          const directInp = document.getElementById('inpDirectCameraTka');
+          if (directInp) {
+            showNotification("Mengalihkan ke kamera perangkat...");
+            directInp.click();
+            return;
+          }
+        } else if (targetType === 'rapor') {
+          const camInput = document.getElementById('cameraRaporInput');
+          if (camInput) {
+            showNotification("Mengalihkan ke kamera perangkat...");
+            camInput.click();
+            return;
+          }
+        }
+        showNotification("Tidak dapat mengakses kamera perangkat. Pastikan izin kamera telah diberikan.");
       }
     }
 
@@ -4883,6 +4914,61 @@
 
       closeUploadTkaModal();
       showNotification('Dokumen bukti skor TKA berhasil dilampirkan!');
+    }
+
+    function triggerDirectCameraCapture(targetType) {
+      if (targetType === 'tka') {
+        const inp = document.getElementById('inpDirectCameraTka');
+        if (inp) {
+          inp.click();
+          return;
+        }
+      }
+      openLiveCamera(targetType);
+    }
+
+    function handleDirectCameraCaptureTka(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
+      const fileNameEl = document.getElementById('tkaDokumenFileName');
+      if (previewContainer) previewContainer.classList.remove('hidden');
+      if (fileNameEl) fileNameEl.textContent = file.name || 'foto_lembar_tka.jpg';
+      showNotification("Foto lembar skor TKA berhasil diambil!");
+    }
+
+    // ========================================================
+    // MODUL MODAL KUIS EKSPLORASI HOLLAND RIASEC (12 BUTIR)
+    // ========================================================
+    function openRiasecQuizModal() {
+      renderProfileRiasecQuestions();
+      const m = document.getElementById('modalRiasecQuiz');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeRiasecQuizModal() {
+      const m = document.getElementById('modalRiasecQuiz');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function finishRiasecQuizModal() {
+      const answeredCount = Object.keys(studentRiasecResponses).length;
+      if (answeredCount < 6) {
+        showNotification("Harap jawab minimal 6 pertanyaan untuk mendapatkan hasil pemetaan minat.");
+        return;
+      }
+      closeRiasecQuizModal();
+      const resCard = document.getElementById('profileRiasecResultCard');
+      if (resCard) resCard.classList.remove('hidden');
+      const btnLabel = document.getElementById('btnRiasecQuizLabel');
+      if (btnLabel) btnLabel.textContent = "Kuis Selesai (Ulangi / Edit)";
+      showNotification(`Eksplorasi minat selesai! Rumpun keilmuan: ${selectedRumpun}`);
     }
 
     // ========================================================
@@ -5183,10 +5269,17 @@
           </div>
           <p class="text-xs text-slate-800 font-semibold leading-snug">${item.text}</p>
           <div class="grid grid-cols-5 gap-1.5 pt-1" data-q="${item.q}" data-type="${item.type}">
-            ${[1,2,3,4,5].map(val => `
-              <button type="button" onclick="selectProfileRiasecScore(this, ${item.q}, '${item.type}', ${val})"
-                class="profile-riasec-btn py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
-                ${val}
+            ${[
+              { val: 1, lbl: 'STS' },
+              { val: 2, lbl: 'KS' },
+              { val: 3, lbl: 'Netral' },
+              { val: 4, lbl: 'Suka' },
+              { val: 5, lbl: 'SS' }
+            ].map(opt => `
+              <button type="button" onclick="selectProfileRiasecScore(this, ${item.q}, '${item.type}', ${opt.val})"
+                class="profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+                <span class="text-xs font-black">${opt.val}</span>
+                <span class="text-[9px] text-slate-400 font-bold">${opt.lbl}</span>
               </button>
             `).join('')}
           </div>
@@ -5200,7 +5293,9 @@
       const isAlreadyActive = btnElement.classList.contains('bg-teladan-navy');
 
       if (isAlreadyActive) {
-        btnElement.className = "profile-riasec-btn py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
+        btnElement.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
+        const subLbl = btnElement.querySelector('span:last-child');
+        if (subLbl) subLbl.className = "text-[9px] text-slate-400 font-bold";
         delete studentRiasecResponses[qNum];
         if (riasecScores[rType]) riasecScores[rType][qNum] = 0;
         const valText = document.getElementById(`profileRiasecValText_${qNum}`);
@@ -5208,9 +5303,13 @@
       } else {
         const btns = parentGrid.querySelectorAll('.profile-riasec-btn');
         btns.forEach(b => {
-          b.className = "profile-riasec-btn py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
+          b.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
+          const sub = b.querySelector('span:last-child');
+          if (sub) sub.className = "text-[9px] text-slate-400 font-bold";
         });
-        btnElement.className = "profile-riasec-btn py-1 text-xs font-bold rounded-lg bg-teladan-navy text-white shadow-xs border border-teladan-navy transition cursor-pointer";
+        btnElement.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl bg-teladan-navy text-white shadow-xs border border-teladan-navy transition cursor-pointer";
+        const activeSub = btnElement.querySelector('span:last-child');
+        if (activeSub) activeSub.className = "text-[9px] text-blue-200 font-bold";
         studentRiasecResponses[qNum] = score;
         if (riasecScores[rType]) riasecScores[rType][qNum] = score;
         const valText = document.getElementById(`profileRiasecValText_${qNum}`);
@@ -5219,6 +5318,12 @@
 
       const answeredCount = Object.keys(studentRiasecResponses).length;
       const progressBadge = document.getElementById('profileRiasecProgressBadge');
+      if (progressBadge) {
+        progressBadge.textContent = `${answeredCount} / 12 Terisi`;
+        if (answeredCount >= 6) {
+          progressBadge.className = "px-3 py-1 rounded-full bg-teladan-navy text-white text-xs font-black shadow-xs";
+        }
+      }
       if (progressBadge) {
         progressBadge.textContent = `${answeredCount} / 12 Terisi`;
         if (answeredCount === 12) {
@@ -5271,10 +5376,10 @@
       const viewRealistis = document.getElementById('viewPerspektifRealistis');
       const viewDual = document.getElementById('viewPerspektifDual');
 
-      const defaultBtn = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-transparent hover:bg-white/80 text-slate-700 font-bold text-xs transition flex items-center justify-center space-x-2 cursor-pointer";
+      const defaultBtn = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer";
       const activeBtnAspiratif = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
-      const activeBtnRealistis = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
-      const activeBtnDual = "w-full sm:w-auto py-2.5 px-4 rounded-xl bg-slate-900 text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-1.5 cursor-pointer";
+      const activeBtnRealistis = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
+      const activeBtnDual = "w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
 
       if (tab === 'aspiratif') {
         if (viewAspiratif) viewAspiratif.classList.remove('hidden');

@@ -283,13 +283,14 @@
           <label class="block font-bold text-slate-700 mb-2">Pilih Cara Mengunggah Bukti Fisik TKA:</label>
           <div class="grid grid-cols-2 gap-3">
             <!-- Opsi 1: Kamera Langsung -->
-            <button type="button" onclick="openLiveCamera('tka')"
+            <button type="button" onclick="triggerDirectCameraCapture('tka')"
               class="p-4 border-2 border-slate-200 hover:border-teladan-navy rounded-2xl bg-slate-50 hover:bg-blue-50/60 transition flex flex-col items-center justify-center text-center group cursor-pointer shadow-2xs">
               <div class="w-10 h-10 rounded-xl bg-teladan-navy text-white flex items-center justify-center mb-1.5 group-hover:scale-110 transition shadow-xs">
                 <i class="fa-solid fa-camera text-sm"></i>
               </div>
               <span class="font-extrabold text-slate-800 text-xs">Kamera Langsung</span>
               <span class="text-[10px] text-slate-500 mt-0.5">Jepret via Webcam / HP</span>
+              <input type="file" id="inpDirectCameraTka" accept="image/*" capture="environment" class="hidden" onchange="handleDirectCameraCaptureTka(event)">
             </button>
             <!-- Opsi 2: Galeri Dokumen -->
             <label class="cursor-pointer p-4 border-2 border-slate-200 hover:border-teladan-navy rounded-2xl bg-slate-50 hover:bg-blue-50/60 transition flex flex-col items-center justify-center text-center group shadow-2xs">
@@ -335,5 +336,73 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KUIS EKSPLORASI MINAT HOLLAND RIASEC (12 BUTIR BERSIH & RAPI) -->
+  <div id="modalRiasecQuiz" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 animate-slide-up space-y-4 max-h-[92vh] flex flex-col">
+      
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 flex-shrink-0">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center font-bold text-base shadow-xs">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-sm sm:text-base text-slate-900">Eksplorasi Minat Holland RIASEC</h3>
+            <p class="text-xs text-slate-500">12 butir pertanyaan singkat untuk pemetaan potensi studi</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-2">
+          <span id="profileRiasecProgressBadge" class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-teladan-navy text-xs font-black">
+            0 / 12 Terisi
+          </span>
+          <button type="button" onclick="closeRiasecQuizModal()"
+            class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panduan Skala Ringkas 1 Baris (Bukan Kartu Bertumpuk) -->
+      <div class="p-2.5 bg-blue-50/60 rounded-xl border border-blue-100 flex items-center justify-between text-[11px] text-slate-600 flex-shrink-0">
+        <span class="font-bold text-teladan-navy flex items-center gap-1">
+          <i class="fa-solid fa-circle-info"></i> Skala Penilaian:
+        </span>
+        <div class="flex items-center space-x-2 font-semibold">
+          <span>1: Sangat Tidak Suka</span>
+          <span class="text-slate-300">&bull;</span>
+          <span>3: Netral</span>
+          <span class="text-slate-300">&bull;</span>
+          <span>5: Sangat Suka</span>
+        </div>
+      </div>
+
+      <!-- Container Scroll Pertanyaan -->
+      <div class="flex-1 overflow-y-auto pr-1 space-y-3">
+        <div id="profileRiasecQuestionsGrid" class="space-y-3 text-xs">
+          <!-- Diisi secara dinamis oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between flex-shrink-0">
+        <span class="text-[11px] text-slate-500 italic">
+          *Pilihanmu langsung memetakan rekomendasi rumpun keilmuan.
+        </span>
+        <div class="flex items-center space-x-2">
+          <button type="button" onclick="closeRiasecQuizModal()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition cursor-pointer">
+            Tutup
+          </button>
+          <button type="button" onclick="finishRiasecQuizModal()"
+            class="px-5 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-extrabold text-xs transition shadow-sm cursor-pointer">
+            Simpan &amp; Tetapkan Minat
+          </button>
+        </div>
+      </div>
+
     </div>
   </div>

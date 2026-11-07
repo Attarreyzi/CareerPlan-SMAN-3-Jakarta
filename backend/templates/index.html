@@ -910,8 +910,23 @@
         }
       } catch (err) {
         console.warn("Gagal membuka kamera:", err);
-        showNotification("Tidak dapat mengakses kamera perangkat. Pastikan izin kamera telah diberikan.");
         closeLiveCameraModal();
+        if (targetType === 'tka') {
+          const directInp = document.getElementById('inpDirectCameraTka');
+          if (directInp) {
+            showNotification("Mengalihkan ke kamera perangkat...");
+            directInp.click();
+            return;
+          }
+        } else if (targetType === 'rapor') {
+          const camInput = document.getElementById('cameraRaporInput');
+          if (camInput) {
+            showNotification("Mengalihkan ke kamera perangkat...");
+            camInput.click();
+            return;
+          }
+        }
+        showNotification("Tidak dapat mengakses kamera perangkat. Pastikan izin kamera telah diberikan.");
       }
     }
 
@@ -1057,6 +1072,61 @@
 
       closeUploadTkaModal();
       showNotification('Dokumen bukti skor TKA berhasil dilampirkan!');
+    }
+
+    function triggerDirectCameraCapture(targetType) {
+      if (targetType === 'tka') {
+        const inp = document.getElementById('inpDirectCameraTka');
+        if (inp) {
+          inp.click();
+          return;
+        }
+      }
+      openLiveCamera(targetType);
+    }
+
+    function handleDirectCameraCaptureTka(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
+      const fileNameEl = document.getElementById('tkaDokumenFileName');
+      if (previewContainer) previewContainer.classList.remove('hidden');
+      if (fileNameEl) fileNameEl.textContent = file.name || 'foto_lembar_tka.jpg';
+      showNotification("Foto lembar skor TKA berhasil diambil!");
+    }
+
+    // ========================================================
+    // MODUL MODAL KUIS EKSPLORASI HOLLAND RIASEC (12 BUTIR)
+    // ========================================================
+    function openRiasecQuizModal() {
+      renderProfileRiasecQuestions();
+      const m = document.getElementById('modalRiasecQuiz');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeRiasecQuizModal() {
+      const m = document.getElementById('modalRiasecQuiz');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function finishRiasecQuizModal() {
+      const answeredCount = Object.keys(studentRiasecResponses).length;
+      if (answeredCount < 6) {
+        showNotification("Harap jawab minimal 6 pertanyaan untuk mendapatkan hasil pemetaan minat.");
+        return;
+      }
+      closeRiasecQuizModal();
+      const resCard = document.getElementById('profileRiasecResultCard');
+      if (resCard) resCard.classList.remove('hidden');
+      const btnLabel = document.getElementById('btnRiasecQuizLabel');
+      if (btnLabel) btnLabel.textContent = "Kuis Selesai (Ulangi / Edit)";
+      showNotification(`Eksplorasi minat selesai! Rumpun keilmuan: ${selectedRumpun}`);
     }
 
     // ========================================================
@@ -1357,10 +1427,17 @@
           </div>
           <p class="text-xs text-slate-800 font-semibold leading-snug">${item.text}</p>
           <div class="grid grid-cols-5 gap-1.5 pt-1" data-q="${item.q}" data-type="${item.type}">
-            ${[1,2,3,4,5].map(val => `
-              <button type="button" onclick="selectProfileRiasecScore(this, ${item.q}, '${item.type}', ${val})"
-                class="profile-riasec-btn py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
-                ${val}
+            ${[
+              { val: 1, lbl: 'STS' },
+              { val: 2, lbl: 'KS' },
+              { val: 3, lbl: 'Netral' },
+              { val: 4, lbl: 'Suka' },
+              { val: 5, lbl: 'SS' }
+            ].map(opt => `
+              <button type="button" onclick="selectProfileRiasecScore(this, ${item.q}, '${item.type}', ${opt.val})"
+                class="profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+                <span class="text-xs font-black">${opt.val}</span>
+                <span class="text-[9px] text-slate-400 font-bold">${opt.lbl}</span>
               </button>
             `).join('')}
           </div>
@@ -1374,7 +1451,9 @@
       const isAlreadyActive = btnElement.classList.contains('bg-teladan-navy');
 
       if (isAlreadyActive) {
-        btnElement.className = "profile-riasec-btn py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
+        btnElement.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
+        const subLbl = btnElement.querySelector('span:last-child');
+        if (subLbl) subLbl.className = "text-[9px] text-slate-400 font-bold";
         delete studentRiasecResponses[qNum];
         if (riasecScores[rType]) riasecScores[rType][qNum] = 0;
         const valText = document.getElementById(`profileRiasecValText_${qNum}`);
@@ -1382,9 +1461,13 @@
       } else {
         const btns = parentGrid.querySelectorAll('.profile-riasec-btn');
         btns.forEach(b => {
-          b.className = "profile-riasec-btn py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
+          b.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
+          const sub = b.querySelector('span:last-child');
+          if (sub) sub.className = "text-[9px] text-slate-400 font-bold";
         });
-        btnElement.className = "profile-riasec-btn py-1 text-xs font-bold rounded-lg bg-teladan-navy text-white shadow-xs border border-teladan-navy transition cursor-pointer";
+        btnElement.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl bg-teladan-navy text-white shadow-xs border border-teladan-navy transition cursor-pointer";
+        const activeSub = btnElement.querySelector('span:last-child');
+        if (activeSub) activeSub.className = "text-[9px] text-blue-200 font-bold";
         studentRiasecResponses[qNum] = score;
         if (riasecScores[rType]) riasecScores[rType][qNum] = score;
         const valText = document.getElementById(`profileRiasecValText_${qNum}`);
@@ -1393,6 +1476,12 @@
 
       const answeredCount = Object.keys(studentRiasecResponses).length;
       const progressBadge = document.getElementById('profileRiasecProgressBadge');
+      if (progressBadge) {
+        progressBadge.textContent = `${answeredCount} / 12 Terisi`;
+        if (answeredCount >= 6) {
+          progressBadge.className = "px-3 py-1 rounded-full bg-teladan-navy text-white text-xs font-black shadow-xs";
+        }
+      }
       if (progressBadge) {
         progressBadge.textContent = `${answeredCount} / 12 Terisi`;
         if (answeredCount === 12) {
@@ -1445,10 +1534,10 @@
       const viewRealistis = document.getElementById('viewPerspektifRealistis');
       const viewDual = document.getElementById('viewPerspektifDual');
 
-      const defaultBtn = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-transparent hover:bg-white/80 text-slate-700 font-bold text-xs transition flex items-center justify-center space-x-2 cursor-pointer";
+      const defaultBtn = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer";
       const activeBtnAspiratif = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
-      const activeBtnRealistis = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
-      const activeBtnDual = "w-full sm:w-auto py-2.5 px-4 rounded-xl bg-slate-900 text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-1.5 cursor-pointer";
+      const activeBtnRealistis = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
+      const activeBtnDual = "w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
 
       if (tab === 'aspiratif') {
         if (viewAspiratif) viewAspiratif.classList.remove('hidden');

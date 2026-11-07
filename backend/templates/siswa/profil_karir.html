@@ -278,99 +278,60 @@
         </div>
 
         <!-- ============================================================== -->
-        <!-- OPSI B: PANEL KUIS PEMETAAN MINAT (12 PERTANYAAN SINGKAT)       -->
+        <!-- OPSI B: PANEL KUIS PEMETAAN MINAT (EKSPLORASI HOLLAND RIASEC)   -->
         <!-- ============================================================== -->
-        <div id="panelMinatAwalBelum" class="hidden space-y-5 pt-1">
+        <div id="panelMinatAwalBelum" class="hidden space-y-4 pt-1">
           
-          <!-- Banner Penjelasan Kuis Ramah Siswa -->
-          <div class="p-5 bg-gradient-to-r from-amber-50 via-orange-50/40 to-white border border-amber-200 rounded-3xl flex items-start space-x-3.5 text-xs shadow-xs">
-            <div class="w-9 h-9 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-base flex-shrink-0 mt-0.5 shadow-xs">
+          <!-- Banner Ringkas & Tombol Buka Kuis Eksplorasi Minat -->
+          <div class="p-5 bg-gradient-to-r from-blue-50 via-sky-50/50 to-white border border-blue-200 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+            <div class="flex items-start space-x-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center font-bold text-base flex-shrink-0 mt-0.5 shadow-xs">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <div class="space-y-1">
+                <h5 class="font-extrabold text-slate-900 text-xs sm:text-sm">Eksplorasi Minat &amp; Potensi Diri (Holland RIASEC)</h5>
+                <p class="text-xs text-slate-600 leading-relaxed font-normal">
+                  Selesaikan 12 butir kuis singkat (1–2 menit) untuk memetakan kecenderungan kepribadian dan menemukan rumpun prodi yang paling cocok dengan potensimu.
+                </p>
+              </div>
+            </div>
+            
+            <button type="button" onclick="openRiasecQuizModal()"
+              class="px-5 py-2.5 rounded-2xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-extrabold text-xs flex items-center justify-center space-x-2 shadow-sm transition flex-shrink-0 cursor-pointer">
               <i class="fa-solid fa-compass"></i>
-            </div>
-            <div class="space-y-1">
-              <h5 class="font-extrabold text-amber-950 text-xs sm:text-sm">Kuis Eksplorasi Minat &amp; Potensi Diri (12 Pertanyaan Cepat)</h5>
-              <p class="text-amber-900 leading-relaxed font-normal">
-                Karena kamu masih mengeksplorasi pilihan, jawablah 12 butir pertanyaan di bawah ini secara santai dan jujur sesuai dengan hal yang paling kamu senangi. Sistem bimbingan konseling kami akan memetakan kecenderungan kepribadian studi dan menetapkan rumpun jurusan yang paling pas untukmu secara otomatis.
-              </p>
-            </div>
+              <span id="btnRiasecQuizLabel">Mulai Kuis Eksplorasi (12 Butir)</span>
+            </button>
           </div>
 
-          <!-- PANDUAN LENGKAP SKALA PENILAIAN 1 S.D. 5 (JELAS, INFORMATIF, TIDAK BINGUNG) -->
-          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-black text-slate-900 flex items-center gap-1.5">
-                <i class="fa-solid fa-sliders text-teladan-navy"></i>
-                <span>Panduan Skala Penilaian Jawaban (1 s.d. 5):</span>
-              </span>
-              <span id="profileRiasecProgressBadge" class="px-3 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-extrabold shadow-2xs">
-                0 / 12 Terjawab
-              </span>
-            </div>
-
-            <!-- Grid 5 Skala Lengkap Berwarna -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-              <!-- Skala 1 -->
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
-                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-black text-xs inline-flex items-center justify-center border border-slate-300">1</span>
-                <p class="font-extrabold text-slate-800 text-[11px] block">Sangat Tidak Suka</p>
-                <span class="text-[9px] text-slate-500 block leading-tight">Saya sangat menghindari hal ini</span>
-              </div>
-              <!-- Skala 2 -->
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
-                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-black text-xs inline-flex items-center justify-center border border-slate-300">2</span>
-                <p class="font-extrabold text-slate-800 text-[11px] block">Kurang Suka</p>
-                <span class="text-[9px] text-slate-500 block leading-tight">Bukan hal yang saya senangi</span>
-              </div>
-              <!-- Skala 3 -->
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
-                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-black text-xs inline-flex items-center justify-center border border-slate-300">3</span>
-                <p class="font-extrabold text-slate-800 text-[11px] block">Biasa / Netral</p>
-                <span class="text-[9px] text-slate-500 block leading-tight">Bisa dilakukan bila perlu</span>
-              </div>
-              <!-- Skala 4 -->
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center space-y-0.5 shadow-2xs">
-                <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-900 font-black text-xs inline-flex items-center justify-center border border-blue-300">4</span>
-                <p class="font-extrabold text-blue-900 text-[11px] block">Suka</p>
-                <span class="text-[9px] text-blue-700 block leading-tight">Saya tertarik &amp; menikmati</span>
-              </div>
-              <!-- Skala 5 -->
-              <div class="p-2.5 rounded-xl bg-teladan-navy text-white text-center space-y-0.5 shadow-xs col-span-2 sm:col-span-1">
-                <span class="w-6 h-6 rounded-full bg-teladan-sky text-teladan-navy font-black text-xs inline-flex items-center justify-center">5</span>
-                <p class="font-extrabold text-white text-[11px] block">Sangat Suka!</p>
-                <span class="text-[9px] text-blue-100 block leading-tight">Ini minat &amp; passion utama saya</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Grid 12 Pertanyaan RIASEC Inline -->
-          <div id="profileRiasecQuestionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
-            <!-- Diisi secara dinamis oleh renderProfileRiasecQuestions() -->
-          </div>
-
-          <!-- HASIL PEMETAAN OTOMATISsetelah 12 Butir Terisi -->
-          <div id="profileRiasecResultCard" class="hidden p-5 rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50 to-white border-2 border-emerald-400 text-emerald-950 space-y-2.5 shadow-sm">
+          <!-- HASIL PEMETAAN OTOMATIS (Tampil Setelah Siswa Menyelesaikan Kuis) -->
+          <div id="profileRiasecResultCard" class="hidden p-5 rounded-3xl bg-blue-50/80 border-2 border-teladan-navy text-slate-900 space-y-3 shadow-xs">
             <div class="flex items-center justify-between">
               <div class="flex items-center space-x-2.5">
-                <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm font-bold">
+                <div class="w-8 h-8 rounded-full bg-teladan-navy text-white flex items-center justify-center text-sm font-bold shadow-2xs">
                   <i class="fa-solid fa-circle-check"></i>
                 </div>
                 <div>
-                  <h5 class="font-extrabold text-xs sm:text-sm text-emerald-900">Hasil Pemetaan Minat Berhasil Ditemukan!</h5>
-                  <p class="text-[11px] text-emerald-700">Analisis profil psikometri Holland RIASEC terverifikasi</p>
+                  <h5 class="font-extrabold text-xs sm:text-sm text-teladan-navy">Hasil Pemetaan Minat Berhasil Ditemukan!</h5>
+                  <p class="text-[11px] text-slate-600">Analisis profil psikometri Holland RIASEC terverifikasi otomatis</p>
                 </div>
               </div>
-              <span id="profileRiasecCodeText" class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-mono font-black shadow-xs">
+              <span id="profileRiasecCodeText" class="px-3 py-1 rounded-full bg-teladan-navy text-white text-xs font-mono font-black shadow-2xs">
                 Tipe Dominan: IRC
               </span>
             </div>
             
-            <div class="p-3 bg-white/80 rounded-2xl border border-emerald-200">
-              <p class="text-xs text-emerald-900" id="profileRiasecRecommendationText">
-                Rekomendasi Rumpun Minat Otomatis: <b class="text-teladan-navy text-sm">Teknologi &amp; Komputasi</b>
-              </p>
-              <p class="text-[11px] text-slate-500 mt-1">
-                Rumpun ini telah otomatis disetel sebagai acuan studimu. Kamu dapat langsung lanjut ke langkah pengisian nilai Rapor &amp; TKA!
-              </p>
+            <div class="p-3.5 bg-white rounded-2xl border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="text-xs text-slate-800" id="profileRiasecRecommendationText">
+                  Rekomendasi Rumpun Minat Otomatis: <b class="text-teladan-navy text-sm">Teknologi &amp; Komputasi</b>
+                </p>
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                  Rumpun ini telah dijadikan acuan prioritas untuk pembobotan nilai Rapor &amp; TKA kamu.
+                </p>
+              </div>
+              <button type="button" onclick="openRiasecQuizModal()" class="text-teladan-navy hover:underline text-xs font-bold self-start sm:self-center flex-shrink-0 cursor-pointer">
+                Ulangi Kuis
+              </button>
             </div>
           </div>
 
