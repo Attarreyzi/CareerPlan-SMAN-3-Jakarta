@@ -1256,10 +1256,10 @@
             <div class="space-y-2 max-w-2xl bg-white p-4 rounded-2xl rounded-tl-xs border border-slate-200 shadow-2xs">
               <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5 flex-wrap">
                 <span class="font-extrabold text-[11px] text-teladan-navy flex items-center space-x-1.5">
-                  <i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i>
+                  <i class="fa-solid fa-circle-check text-teladan-sky text-[10px]"></i>
                   <span>${matched.title}</span>
                 </span>
-                <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[10px] border border-emerald-200">
+                <span class="px-2 py-0.5 rounded-md bg-blue-50 text-teladan-navy font-bold text-[10px] border border-blue-200">
                   ${matched.badge}
                 </span>
               </div>
@@ -1486,7 +1486,7 @@
       if (progressBadge) {
         progressBadge.textContent = `${answeredCount} / 12 Terisi`;
         if (answeredCount === 12) {
-          progressBadge.className = "px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold";
+          progressBadge.className = "px-2.5 py-0.5 rounded-full bg-teladan-navy text-white text-[10px] font-bold";
         }
       }
 
@@ -1579,7 +1579,7 @@
       if (bannerMetode) {
         bannerMetode.innerHTML = window.profileMinatStatus === 'belum' 
           ? '<i class="fa-solid fa-compass text-amber-500 mr-1.5"></i><span>Jalur Asesmen RIASEC</span>'
-          : '<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i><span>Jalur Minat Awal Siswa</span>';
+          : '<i class="fa-solid fa-circle-check text-teladan-sky mr-1.5"></i><span>Jalur Minat Awal Siswa</span>';
       }
       const bannerCita = document.getElementById('rekomCitaCitaBadge');
       if (bannerCita) bannerCita.textContent = `Target: ${citaCita}`;
@@ -1902,7 +1902,7 @@
                 </div>
                 <p class="text-[11px] text-slate-500 mt-0.5 truncate">${item.mapel}</p>
               </div>
-              <span class="font-extrabold text-[11px] text-slate-700 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-lg flex-shrink-0">
+              <span class="font-extrabold text-[11px] text-teladan-navy bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg flex-shrink-0">
                 ${item.match}
               </span>
             `;
@@ -1924,7 +1924,7 @@
           </tr>
           <tr style="background-color: #eff6ff;">
             <td style="text-align: center; font-weight: bold; padding: 5px;">2 (Pil. 2)</td>
-            <td style="font-weight: bold; padding: 5px;">${real1.nama} <span style="font-size: 8pt; color: #2563eb;">[Jaring Pengaman]</span></td>
+            <td style="font-weight: bold; padding: 5px;">${real1.nama} <span style="font-size: 8pt; color: #001b52;">[Jaring Pengaman]</span></td>
             <td style="text-align: center; font-weight: bold; padding: 5px;">${real1.index}%</td>
             <td style="padding: 5px;">${real1.alasan}</td>
             <td style="padding: 5px;">Modal Akademik Riil Tertinggi</td>
@@ -2665,7 +2665,7 @@
           ${photoHtml}
           <div class="min-w-0">
             <p class="font-bold text-slate-800 text-xs sm:text-sm truncate">${nama}</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">${tingkat} - ${bidang} ${hasPhoto ? '<span class="text-emerald-600 font-bold ml-1"><i class="fa-solid fa-paperclip"></i> Foto Terlampir</span>' : ''}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${tingkat} - ${bidang} ${hasPhoto ? '<span class="text-teladan-navy font-bold ml-1"><i class="fa-solid fa-paperclip"></i> Foto Terlampir</span>' : ''}</p>
           </div>
         </div>
         <button type="button" onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat dihapus');" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0">Hapus</button>
@@ -2754,7 +2754,7 @@
           ${photoHtml}
           <div class="min-w-0">
             <p class="font-bold text-slate-800 text-xs sm:text-sm truncate">${nama}</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">${jabatan} - Periode: ${periode} ${hasPhoto ? '<span class="text-emerald-600 font-bold ml-1"><i class="fa-solid fa-paperclip"></i> Lampiran</span>' : ''}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${jabatan} - Periode: ${periode} ${hasPhoto ? '<span class="text-teladan-navy font-bold ml-1"><i class="fa-solid fa-paperclip"></i> Lampiran</span>' : ''}</p>
           </div>
         </div>
         <button type="button" onclick="this.closest('.p-3\\.5').remove(); showNotification('Pengalaman organisasi dihapus');" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0">Hapus</button>
@@ -2807,7 +2807,7 @@
       const countText = document.getElementById('riasecAnsweredCountText');
       if (countText) {
         if (answeredCount === 12) {
-          countText.innerHTML = '<span class="text-emerald-300 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>12 / 12 Terisi Lengkap</span>';
+          countText.innerHTML = '<span class="text-blue-200 font-bold"><i class="fa-solid fa-circle-check mr-1 text-teladan-sky"></i>12 / 12 Terisi Lengkap</span>';
         } else {
           countText.textContent = `${answeredCount} / 12 Terisi`;
         }
@@ -2887,8 +2887,8 @@
       const remainingContainer = document.getElementById('top5RemainingCards');
       if (remainingContainer) {
         remainingContainer.innerHTML = '';
-        const borderColors = ['border-l-[#2563eb]', 'border-l-[#0284c7]', 'border-l-[#059669]', 'border-l-[#d97706]'];
-        const badgeColors = ['bg-blue-50 text-blue-700 border-blue-200', 'bg-sky-50 text-sky-700 border-sky-200', 'bg-emerald-50 text-emerald-700 border-emerald-200', 'bg-amber-50 text-amber-700 border-amber-200'];
+        const borderColors = ['border-l-[#001b52]', 'border-l-[#1d4ed8]', 'border-l-[#0284c7]', 'border-l-[#38bdf8]'];
+        const badgeColors = ['bg-blue-50 text-teladan-navy border-blue-200', 'bg-sky-50 text-sky-800 border-sky-200', 'bg-blue-50 text-blue-700 border-blue-200', 'bg-slate-100 text-slate-700 border-slate-200'];
 
         recs.slice(1, 5).forEach((item, idx) => {
           const div = document.createElement('div');
