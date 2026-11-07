@@ -68,7 +68,7 @@
                     class="w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Lihat Foto Rapor"><i class="fa-solid fa-eye"></i></button>
                   <button type="button"
-                    onclick="this.closest('.group').remove(); showNotification('Foto rapor dihapus dari galeri');"
+                    onclick="deleteRaporPhoto(this)"
                     class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Hapus Foto"><i class="fa-solid fa-trash"></i></button>
                 </div>
@@ -91,7 +91,7 @@
                     class="w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Lihat Foto Rapor"><i class="fa-solid fa-eye"></i></button>
                   <button type="button"
-                    onclick="this.closest('.group').remove(); showNotification('Foto rapor dihapus dari galeri');"
+                    onclick="deleteRaporPhoto(this)"
                     class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Hapus Foto"><i class="fa-solid fa-trash"></i></button>
                 </div>
@@ -308,9 +308,12 @@
                       <i class="fa-solid fa-file-invoice text-teladan-navy text-xs"></i>
                       <span id="tkaAttachedName" class="font-bold text-slate-800 text-[11px] truncate">Lembar_Skor_TKA.pdf</span>
                     </div>
-                    <span class="text-[10px] text-teladan-navy font-bold flex items-center">
-                      <i class="fa-solid fa-circle-check text-[9px] mr-1 text-teladan-sky"></i>Terverifikasi
-                    </span>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-[10px] text-teladan-navy font-bold flex items-center">
+                        <i class="fa-solid fa-circle-check text-[9px] mr-1 text-teladan-sky"></i>Terlampir
+                      </span>
+                      <button type="button" onclick="removeAttachedTkaDoc()" class="text-teladan-red hover:underline text-[10px] font-bold cursor-pointer" title="Hapus Dokumen TKA">Hapus</button>
+                    </div>
                   </div>
 
                 </div>
@@ -339,7 +342,7 @@
                   <div id="prestasiListContainer" class="space-y-3 mt-4 text-xs">
                     <!-- Item 1 -->
                     <div
-                      class="p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+                      class="prestasi-card p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
                       <div class="flex items-start space-x-3">
                         <span
                           class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
@@ -349,13 +352,13 @@
                         </div>
                       </div>
                       <button type="button"
-                        onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat prestasi dihapus');"
+                        onclick="deletePrestasiItem(this)"
                         class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition cursor-pointer">Hapus</button>
                     </div>
 
                     <!-- Item 2 -->
                     <div
-                      class="p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+                      class="prestasi-card p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
                       <div class="flex items-start space-x-3">
                         <span
                           class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
@@ -365,7 +368,7 @@
                         </div>
                       </div>
                       <button type="button"
-                        onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat prestasi dihapus');"
+                        onclick="deletePrestasiItem(this)"
                         class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition cursor-pointer">Hapus</button>
                     </div>
                   </div>

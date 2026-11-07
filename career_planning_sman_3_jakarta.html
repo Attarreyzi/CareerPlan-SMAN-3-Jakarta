@@ -1028,7 +1028,7 @@
                     class="w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Lihat Foto Rapor"><i class="fa-solid fa-eye"></i></button>
                   <button type="button"
-                    onclick="this.closest('.group').remove(); showNotification('Foto rapor dihapus dari galeri');"
+                    onclick="deleteRaporPhoto(this)"
                     class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Hapus Foto"><i class="fa-solid fa-trash"></i></button>
                 </div>
@@ -1051,7 +1051,7 @@
                     class="w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Lihat Foto Rapor"><i class="fa-solid fa-eye"></i></button>
                   <button type="button"
-                    onclick="this.closest('.group').remove(); showNotification('Foto rapor dihapus dari galeri');"
+                    onclick="deleteRaporPhoto(this)"
                     class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer"
                     title="Hapus Foto"><i class="fa-solid fa-trash"></i></button>
                 </div>
@@ -1268,9 +1268,12 @@
                       <i class="fa-solid fa-file-invoice text-teladan-navy text-xs"></i>
                       <span id="tkaAttachedName" class="font-bold text-slate-800 text-[11px] truncate">Lembar_Skor_TKA.pdf</span>
                     </div>
-                    <span class="text-[10px] text-teladan-navy font-bold flex items-center">
-                      <i class="fa-solid fa-circle-check text-[9px] mr-1 text-teladan-sky"></i>Terverifikasi
-                    </span>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-[10px] text-teladan-navy font-bold flex items-center">
+                        <i class="fa-solid fa-circle-check text-[9px] mr-1 text-teladan-sky"></i>Terlampir
+                      </span>
+                      <button type="button" onclick="removeAttachedTkaDoc()" class="text-teladan-red hover:underline text-[10px] font-bold cursor-pointer" title="Hapus Dokumen TKA">Hapus</button>
+                    </div>
                   </div>
 
                 </div>
@@ -1299,7 +1302,7 @@
                   <div id="prestasiListContainer" class="space-y-3 mt-4 text-xs">
                     <!-- Item 1 -->
                     <div
-                      class="p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+                      class="prestasi-card p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
                       <div class="flex items-start space-x-3">
                         <span
                           class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
@@ -1309,13 +1312,13 @@
                         </div>
                       </div>
                       <button type="button"
-                        onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat prestasi dihapus');"
+                        onclick="deletePrestasiItem(this)"
                         class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition cursor-pointer">Hapus</button>
                     </div>
 
                     <!-- Item 2 -->
                     <div
-                      class="p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+                      class="prestasi-card p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
                       <div class="flex items-start space-x-3">
                         <span
                           class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
@@ -1325,7 +1328,7 @@
                         </div>
                       </div>
                       <button type="button"
-                        onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat prestasi dihapus');"
+                        onclick="deletePrestasiItem(this)"
                         class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition cursor-pointer">Hapus</button>
                     </div>
                   </div>
@@ -2831,7 +2834,7 @@
                     <i class="fa-solid fa-timeline text-teladan-sky text-sm"></i>
                     <span>Roadmap Strategis Perkuliahan (4 Tahun)</span>
                   </h4>
-                  <button type="button" onclick="jumpToSiswaStep(4)" class="text-[11px] font-semibold text-teladan-navy hover:text-teladan-red no-print flex items-center gap-1">
+                  <button type="button" onclick="openRoadmapEditorModal()" class="text-[11px] font-semibold text-teladan-navy hover:text-teladan-red no-print flex items-center gap-1 cursor-pointer">
                     <i class="fa-solid fa-pen-to-square text-[10px]"></i>
                     <span>Ubah Draf</span>
                   </button>
@@ -3944,6 +3947,86 @@
   </div>
 
   <!-- MODAL AMBIL FOTO KAMERA LANGSUNG (WEBCAM / HP) -->
+  <div id="modalLiveCamera"
+    class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-slide-up space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teladan-navy text-white flex items-center justify-center font-bold text-sm shadow-xs">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900" id="liveCameraTitle">Ambil Foto Langsung</h3>
+            <p class="text-[11px] text-slate-500">Posisikan bukti fisik di depan kamera secara tegak &amp; jelas</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeLiveCameraModal()"
+          class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Viewfinder Video & Captured Image Canvas/Preview -->
+      <div class="relative w-full aspect-[4/3] bg-black rounded-2xl overflow-hidden border-2 border-slate-300 shadow-inner flex items-center justify-center">
+        <video id="liveCameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
+        <img id="liveCameraSnapshotPreview" src="" alt="Snapshot" class="hidden w-full h-full object-contain bg-slate-950">
+        <canvas id="liveCameraCanvas" class="hidden"></canvas>
+        <div id="cameraStatusBadge"
+          class="absolute top-3 left-3 px-3 py-1 bg-black/60 text-white rounded-full text-[10px] font-semibold backdrop-blur-xs flex items-center space-x-1.5">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          <span>Live Viewfinder</span>
+        </div>
+      </div>
+
+      <!-- Warning Box jika kamera perangkat tidak dapat diakses -->
+      <div id="cameraErrorNotice" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1.5">
+        <div class="flex items-center space-x-1.5 font-bold">
+          <i class="fa-solid fa-circle-exclamation text-amber-600"></i>
+          <span>Kamera video langsung tidak aktif / terdeteksi</span>
+        </div>
+        <p class="text-[11px] text-amber-800 leading-relaxed">
+          Jangan khawatir, kamu bisa langsung mengambil foto menggunakan kamera perangkat native atau memilih file dari galeri di bawah ini:
+        </p>
+      </div>
+
+      <!-- Opsi Fallback Alternatif (Pilih Berkas / Kamera HP) -->
+      <div>
+        <input type="file" id="fallbackCameraFileInput" accept="image/*" capture="environment" class="hidden" onchange="handleFallbackCameraFile(event)">
+        <button type="button" onclick="document.getElementById('fallbackCameraFileInput').click()"
+          class="w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-300 hover:border-teladan-navy bg-slate-50 hover:bg-blue-50/60 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-2xs">
+          <i class="fa-solid fa-folder-open text-teladan-navy text-xs"></i>
+          <span>Ambil Foto via Kamera Perangkat / Pilih Berkas Galeri</span>
+        </button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+        <button type="button" onclick="closeLiveCameraModal()"
+          class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition cursor-pointer">
+          Batal
+        </button>
+        <div class="flex items-center space-x-2" id="cameraLiveControls">
+          <button type="button" onclick="takeLiveSnapshot()"
+            class="px-5 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs shadow transition flex items-center space-x-2 cursor-pointer active:scale-95">
+            <i class="fa-solid fa-camera"></i>
+            <span>Jepret Foto</span>
+          </button>
+        </div>
+        <div class="hidden items-center space-x-2" id="cameraSnapshotControls">
+          <button type="button" onclick="retakeLiveSnapshot()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition flex items-center space-x-1.5 cursor-pointer">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Foto Ulang</span>
+          </button>
+          <button type="button" onclick="confirmLiveSnapshot()"
+            class="px-5 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs shadow transition flex items-center space-x-1.5 cursor-pointer active:scale-95">
+            <i class="fa-solid fa-check"></i>
+            <span>Gunakan Foto Ini</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
   
   <!-- MODAL IMPORT EXCEL SISWA (ADMIN SMAN 3 JAKARTA) -->
   <div id="modalAdminImportExcel" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
@@ -4029,14 +4112,13 @@
           <label class="block font-bold text-slate-700 mb-2">Pilih Cara Mengunggah Bukti Fisik TKA:</label>
           <div class="grid grid-cols-2 gap-3">
             <!-- Opsi 1: Kamera Langsung -->
-            <button type="button" onclick="triggerDirectCameraCapture('tka')"
+            <button type="button" onclick="openLiveCamera('tka')"
               class="p-4 border-2 border-slate-200 hover:border-teladan-navy rounded-2xl bg-slate-50 hover:bg-blue-50/60 transition flex flex-col items-center justify-center text-center group cursor-pointer shadow-2xs">
               <div class="w-10 h-10 rounded-xl bg-teladan-navy text-white flex items-center justify-center mb-1.5 group-hover:scale-110 transition shadow-xs">
                 <i class="fa-solid fa-camera text-sm"></i>
               </div>
               <span class="font-extrabold text-slate-800 text-xs">Kamera Langsung</span>
               <span class="text-[10px] text-slate-500 mt-0.5">Jepret via Webcam / HP</span>
-              <input type="file" id="inpDirectCameraTka" accept="image/*" capture="environment" class="hidden" onchange="handleDirectCameraCaptureTka(event)">
             </button>
             <!-- Opsi 2: Galeri Dokumen -->
             <label class="cursor-pointer p-4 border-2 border-slate-200 hover:border-teladan-navy rounded-2xl bg-slate-50 hover:bg-blue-50/60 transition flex flex-col items-center justify-center text-center group shadow-2xs">
@@ -4150,6 +4232,146 @@
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- MODAL: UBAH DRAF ROADMAP 4 TAHUN -->
+  <div id="modalEditRoadmap" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in flex flex-col max-h-[92vh]">
+      <div class="bg-teladan-navy p-5 text-white flex items-center justify-between">
+        <h3 class="font-extrabold text-sm sm:text-base flex items-center space-x-2">
+          <i class="fa-solid fa-pen-to-square text-teladan-sky text-base"></i>
+          <span>Ubah Draf Peta Jalan 4 Tahun Kuliah</span>
+        </h3>
+        <button type="button" onclick="closeRoadmapEditorModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveRoadmapModal(event)" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700">
+        <p class="text-slate-500 text-[11px] leading-relaxed">
+          Sesuaikan judul kartu, rincian aktivitas, dan capaian kunci untuk masing-masing tahun perkuliahan. Perubahan ini akan langsung terintegrasi ke seluruh tampilan draf dan lembar rekapitulasi:
+        </p>
+
+        <!-- Form Tahun 1 -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-teladan-navy text-white text-[10px] flex items-center justify-center">1</span>
+            Tahun 1 (Fondasi)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Fokus:</label>
+              <input type="text" id="modalInputTitle1" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
+              <input type="text" id="modalInputKey1" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
+            <textarea id="modalInputDesc1" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required></textarea>
+          </div>
+        </div>
+
+        <!-- Form Tahun 2 -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-teladan-navy text-white text-[10px] flex items-center justify-center">2</span>
+            Tahun 2 (Praktik)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Fokus:</label>
+              <input type="text" id="modalInputTitle2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
+              <input type="text" id="modalInputKey2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
+            <textarea id="modalInputDesc2" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required></textarea>
+          </div>
+        </div>
+
+        <!-- Form Tahun 3 -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-teladan-navy text-white text-[10px] flex items-center justify-center">3</span>
+            Tahun 3 (Jangkauan)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Fokus:</label>
+              <input type="text" id="modalInputTitle3" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
+              <input type="text" id="modalInputKey3" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
+            <textarea id="modalInputDesc3" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required></textarea>
+          </div>
+        </div>
+
+        <!-- Form Tahun 4 -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <span class="font-extrabold text-red-600 text-xs flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center">4</span>
+            Tahun 4 (Kelulusan)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Fokus:</label>
+              <input type="text" id="modalInputTitle4" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
+              <input type="text" id="modalInputKey4" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
+            <textarea id="modalInputDesc4" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required></textarea>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center space-x-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold transition shadow-sm cursor-pointer">
+            Simpan Perubahan Draf
+          </button>
+          <button type="button" onclick="closeRoadmapEditorModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold transition cursor-pointer">
+            Batal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PREVIEW FOTO / DOKUMEN -->
+  <div id="modalPhotoPreview" class="fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="relative bg-slate-900 rounded-3xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl border border-slate-700 space-y-3">
+      <div class="flex items-center justify-between text-white pb-2 border-b border-slate-800">
+        <h4 id="photoPreviewTitle" class="font-extrabold text-sm sm:text-base flex items-center">
+          <i class="fa-solid fa-image text-teladan-sky mr-2"></i> Pratinjau Dokumen
+        </h4>
+        <button type="button" onclick="closePhotoPreviewModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="w-full max-h-[70vh] overflow-auto rounded-2xl bg-black/40 flex items-center justify-center p-2">
+        <img id="photoPreviewImg" src="" alt="Pratinjau" class="max-h-[65vh] max-w-full rounded-xl object-contain shadow-lg">
+      </div>
+      <div class="flex justify-end pt-1">
+        <button type="button" onclick="closePhotoPreviewModal()" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition cursor-pointer">
+          Tutup Pratinjau
+        </button>
+      </div>
     </div>
   </div>
 
@@ -4741,6 +4963,7 @@
       const snapshotEl = document.getElementById('liveCameraSnapshotPreview');
       const liveControls = document.getElementById('cameraLiveControls');
       const snapshotControls = document.getElementById('cameraSnapshotControls');
+      const errorNotice = document.getElementById('cameraErrorNotice');
 
       if (titleEl) {
         if (targetType === 'rapor') {
@@ -4762,6 +4985,7 @@
       }
       if (liveControls) liveControls.classList.remove('hidden');
       if (snapshotControls) snapshotControls.classList.add('hidden');
+      if (errorNotice) errorNotice.classList.add('hidden');
 
       if (modal) {
         modal.classList.remove('hidden');
@@ -4769,39 +4993,58 @@
       }
 
       try {
-        const constraints = {
-          video: {
-            facingMode: 'environment',
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
-          },
-          audio: false
-        };
-        activeCameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+        let stream = null;
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: 'environment' } },
+              audio: false
+            });
+          } catch (e1) {
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: true,
+              audio: false
+            });
+          }
+        }
+        if (!stream) {
+          throw new Error("Kamera fisik tidak terdeteksi atau browser membatasi akses.");
+        }
+        activeCameraStream = stream;
         if (videoEl) {
           videoEl.srcObject = activeCameraStream;
-          videoEl.play();
+          videoEl.play().catch(e => console.warn("Video play:", e));
         }
       } catch (err) {
-        console.warn("Gagal membuka kamera:", err);
-        closeLiveCameraModal();
-        if (targetType === 'tka') {
-          const directInp = document.getElementById('inpDirectCameraTka');
-          if (directInp) {
-            showNotification("Mengalihkan ke kamera perangkat...");
-            directInp.click();
-            return;
-          }
-        } else if (targetType === 'rapor') {
-          const camInput = document.getElementById('cameraRaporInput');
-          if (camInput) {
-            showNotification("Mengalihkan ke kamera perangkat...");
-            camInput.click();
-            return;
-          }
-        }
-        showNotification("Tidak dapat mengakses kamera perangkat. Pastikan izin kamera telah diberikan.");
+        console.warn("Kamera video langsung tidak dapat diakses:", err);
+        if (errorNotice) errorNotice.classList.remove('hidden');
+        showNotification("Kamera langsung tidak dapat dimulai otomatis. Gunakan opsi 'Ambil Foto via Kamera Perangkat / Pilih Berkas' di bawah viewfinder.");
       }
+    }
+
+    function handleFallbackCameraFile(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        const videoEl = document.getElementById('liveCameraVideo');
+        const snapshotEl = document.getElementById('liveCameraSnapshotPreview');
+        const liveControls = document.getElementById('cameraLiveControls');
+        const snapshotControls = document.getElementById('cameraSnapshotControls');
+        if (videoEl) videoEl.classList.add('hidden');
+        if (snapshotEl) {
+          snapshotEl.src = dataUrl;
+          snapshotEl.classList.remove('hidden');
+        }
+        if (liveControls) liveControls.classList.add('hidden');
+        if (snapshotControls) {
+          snapshotControls.classList.remove('hidden');
+          snapshotControls.classList.add('flex');
+        }
+        showNotification("Foto berhasil dimuat! Klik 'Gunakan Foto Ini' untuk menyimpan.");
+      };
+      reader.readAsDataURL(file);
     }
 
     function takeLiveSnapshot() {
@@ -4869,9 +5112,14 @@
       } else if (activeCameraTarget === 'tka') {
         const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
         const fileNameEl = document.getElementById('tkaDokumenFileName');
+        const attachedCard = document.getElementById('tkaAttachedCard');
+        const attachedName = document.getElementById('tkaAttachedName');
         if (previewContainer) previewContainer.classList.remove('hidden');
         if (fileNameEl) fileNameEl.textContent = 'snapshot_kamera_tka.jpg';
-        showNotification("Foto lembar skor TKA dari kamera berhasil diambil!");
+        if (attachedCard) attachedCard.classList.remove('hidden');
+        if (attachedName) attachedName.textContent = 'snapshot_kamera_tka.jpg';
+        closeUploadTkaModal();
+        showNotification("Foto lembar skor TKA dari kamera berhasil dilampirkan!");
       } else {
         currentOrgProofDataUrl = capturedUrl;
         const imgEl = document.getElementById('orgImagePreviewImg');
@@ -4931,6 +5179,17 @@
       if (fileInput) fileInput.value = '';
       const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
       if (previewContainer) previewContainer.classList.add('hidden');
+      const fileNameEl = document.getElementById('tkaDokumenFileName');
+      if (fileNameEl) fileNameEl.textContent = '';
+    }
+
+    function removeAttachedTkaDoc() {
+      const attachedCard = document.getElementById('tkaAttachedCard');
+      const attachedName = document.getElementById('tkaAttachedName');
+      if (attachedCard) attachedCard.classList.add('hidden');
+      if (attachedName) attachedName.textContent = '';
+      clearTkaDokumenUpload();
+      showNotification('Lampiran bukti dokumen TKA berhasil dihapus.');
     }
 
     function saveTkaDokumenUploaded() {
@@ -6511,6 +6770,30 @@
       if (container) container.classList.add('hidden');
     }
 
+    function deletePrestasiItem(btn) {
+      const card = btn.closest('.prestasi-card') || btn.closest('.p-3\\.5') || btn.closest('.bg-slate-50\\/70') || btn.parentElement;
+      if (card) {
+        card.remove();
+        showNotification('Sertifikat prestasi berhasil dihapus');
+      }
+    }
+
+    function deleteOrganisasiItem(btn) {
+      const card = btn.closest('.organisasi-card') || btn.closest('.p-3\\.5') || btn.closest('.bg-slate-50\\/70') || btn.parentElement;
+      if (card) {
+        card.remove();
+        showNotification('Pengalaman organisasi berhasil dihapus');
+      }
+    }
+
+    function deleteRaporPhoto(btn) {
+      const card = btn.closest('.rapor-photo-item') || btn.closest('.group') || btn.parentElement;
+      if (card) {
+        card.remove();
+        showNotification('Foto lembar rapor dihapus dari galeri');
+      }
+    }
+
     function handleSaveNewPrestasi(e) {
       e.preventDefault();
       const nama = document.getElementById('inpPrestasiNama').value.trim();
@@ -6523,7 +6806,7 @@
       if (!container) return;
       const count = container.children.length + 1;
       const div = document.createElement('div');
-      div.className = "p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3 animate-fade-in";
+      div.className = "prestasi-card p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3 animate-fade-in";
 
       const hasPhoto = !!tempPrestasiImageBase64;
       const photoHtml = hasPhoto
@@ -6541,7 +6824,7 @@
             <p class="text-[11px] text-slate-500 mt-0.5">${tingkat} - ${bidang} ${hasPhoto ? '<span class="text-teladan-navy font-bold ml-1"><i class="fa-solid fa-paperclip"></i> Foto Terlampir</span>' : ''}</p>
           </div>
         </div>
-        <button type="button" onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat dihapus');" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0">Hapus</button>
+        <button type="button" onclick="deletePrestasiItem(this)" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0 cursor-pointer">Hapus</button>
       `;
 
       container.appendChild(div);
@@ -6612,7 +6895,7 @@
       if (!container) return;
       const count = container.children.length + 1;
       const div = document.createElement('div');
-      div.className = "p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3 animate-fade-in";
+      div.className = "organisasi-card p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3 animate-fade-in";
 
       const hasPhoto = !!tempOrgImageBase64;
       const photoHtml = hasPhoto
@@ -6630,7 +6913,7 @@
             <p class="text-[11px] text-slate-500 mt-0.5">${jabatan} - Periode: ${periode} ${hasPhoto ? '<span class="text-teladan-navy font-bold ml-1"><i class="fa-solid fa-paperclip"></i> Lampiran</span>' : ''}</p>
           </div>
         </div>
-        <button type="button" onclick="this.closest('.p-3\\.5').remove(); showNotification('Pengalaman organisasi dihapus');" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0">Hapus</button>
+        <button type="button" onclick="deleteOrganisasiItem(this)" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0 cursor-pointer">Hapus</button>
       `;
 
       container.appendChild(div);
@@ -7644,6 +7927,10 @@
     }
 
     // Roadmap Editor Modal Functions
+    function openEditRoadmapModal() {
+      openRoadmapEditorModal();
+    }
+
     function openRoadmapEditorModal() {
       const modal = document.getElementById('modalEditRoadmap');
       if (!modal) return;
@@ -8024,12 +8311,7 @@
 
     // 4. Buka Kamera di Bukti Fisik Rapor (Tahap 1)
     function openCameraModal() {
-      if (typeof openLiveCamera === 'function') {
-        openLiveCamera('rapor');
-      } else {
-        const camInput = document.getElementById('cameraRaporInput');
-        if (camInput) camInput.click();
-      }
+      openLiveCamera('rapor');
     }
 
     function appendRaporPhotoToGallery(dataUrl, title) {
@@ -8037,7 +8319,7 @@
       if (!grid) return;
       const addCard = grid.querySelector('label[for="raporGalleryInput"]');
       const card = document.createElement('div');
-      card.className = "group relative rounded-xl border border-slate-200 overflow-hidden bg-slate-50 aspect-[3/4] flex flex-col justify-between p-2 shadow-sm animate-fade-in";
+      card.className = "group relative rounded-xl border border-slate-200 overflow-hidden bg-slate-50 aspect-[3/4] flex flex-col justify-between p-2 shadow-sm animate-fade-in rapor-photo-item";
       card.innerHTML = `
         <div class="w-full h-full rounded-lg overflow-hidden relative bg-slate-100 flex items-center justify-center">
           <img src="${dataUrl}" alt="${title}" class="w-full h-full object-cover">
@@ -8046,10 +8328,10 @@
           </div>
         </div>
         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center space-x-2">
-          <button type="button" class="btn-preview-rapor w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition" title="Lihat Foto">
+          <button type="button" class="btn-preview-rapor w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer" title="Lihat Foto">
             <i class="fa-solid fa-eye"></i>
           </button>
-          <button type="button" onclick="this.closest('.group').remove(); showNotification('Foto rapor berhasil dihapus.');" class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition" title="Hapus Foto">
+          <button type="button" onclick="deleteRaporPhoto(this)" class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer" title="Hapus Foto">
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>

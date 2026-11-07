@@ -868,6 +868,7 @@
       const snapshotEl = document.getElementById('liveCameraSnapshotPreview');
       const liveControls = document.getElementById('cameraLiveControls');
       const snapshotControls = document.getElementById('cameraSnapshotControls');
+      const errorNotice = document.getElementById('cameraErrorNotice');
 
       if (titleEl) {
         if (targetType === 'rapor') {
@@ -889,6 +890,7 @@
       }
       if (liveControls) liveControls.classList.remove('hidden');
       if (snapshotControls) snapshotControls.classList.add('hidden');
+      if (errorNotice) errorNotice.classList.add('hidden');
 
       if (modal) {
         modal.classList.remove('hidden');
@@ -896,39 +898,58 @@
       }
 
       try {
-        const constraints = {
-          video: {
-            facingMode: 'environment',
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
-          },
-          audio: false
-        };
-        activeCameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+        let stream = null;
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: 'environment' } },
+              audio: false
+            });
+          } catch (e1) {
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: true,
+              audio: false
+            });
+          }
+        }
+        if (!stream) {
+          throw new Error("Kamera fisik tidak terdeteksi atau browser membatasi akses.");
+        }
+        activeCameraStream = stream;
         if (videoEl) {
           videoEl.srcObject = activeCameraStream;
-          videoEl.play();
+          videoEl.play().catch(e => console.warn("Video play:", e));
         }
       } catch (err) {
-        console.warn("Gagal membuka kamera:", err);
-        closeLiveCameraModal();
-        if (targetType === 'tka') {
-          const directInp = document.getElementById('inpDirectCameraTka');
-          if (directInp) {
-            showNotification("Mengalihkan ke kamera perangkat...");
-            directInp.click();
-            return;
-          }
-        } else if (targetType === 'rapor') {
-          const camInput = document.getElementById('cameraRaporInput');
-          if (camInput) {
-            showNotification("Mengalihkan ke kamera perangkat...");
-            camInput.click();
-            return;
-          }
-        }
-        showNotification("Tidak dapat mengakses kamera perangkat. Pastikan izin kamera telah diberikan.");
+        console.warn("Kamera video langsung tidak dapat diakses:", err);
+        if (errorNotice) errorNotice.classList.remove('hidden');
+        showNotification("Kamera langsung tidak dapat dimulai otomatis. Gunakan opsi 'Ambil Foto via Kamera Perangkat / Pilih Berkas' di bawah viewfinder.");
       }
+    }
+
+    function handleFallbackCameraFile(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        const videoEl = document.getElementById('liveCameraVideo');
+        const snapshotEl = document.getElementById('liveCameraSnapshotPreview');
+        const liveControls = document.getElementById('cameraLiveControls');
+        const snapshotControls = document.getElementById('cameraSnapshotControls');
+        if (videoEl) videoEl.classList.add('hidden');
+        if (snapshotEl) {
+          snapshotEl.src = dataUrl;
+          snapshotEl.classList.remove('hidden');
+        }
+        if (liveControls) liveControls.classList.add('hidden');
+        if (snapshotControls) {
+          snapshotControls.classList.remove('hidden');
+          snapshotControls.classList.add('flex');
+        }
+        showNotification("Foto berhasil dimuat! Klik 'Gunakan Foto Ini' untuk menyimpan.");
+      };
+      reader.readAsDataURL(file);
     }
 
     function takeLiveSnapshot() {
@@ -996,9 +1017,14 @@
       } else if (activeCameraTarget === 'tka') {
         const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
         const fileNameEl = document.getElementById('tkaDokumenFileName');
+        const attachedCard = document.getElementById('tkaAttachedCard');
+        const attachedName = document.getElementById('tkaAttachedName');
         if (previewContainer) previewContainer.classList.remove('hidden');
         if (fileNameEl) fileNameEl.textContent = 'snapshot_kamera_tka.jpg';
-        showNotification("Foto lembar skor TKA dari kamera berhasil diambil!");
+        if (attachedCard) attachedCard.classList.remove('hidden');
+        if (attachedName) attachedName.textContent = 'snapshot_kamera_tka.jpg';
+        closeUploadTkaModal();
+        showNotification("Foto lembar skor TKA dari kamera berhasil dilampirkan!");
       } else {
         currentOrgProofDataUrl = capturedUrl;
         const imgEl = document.getElementById('orgImagePreviewImg');
@@ -1058,6 +1084,17 @@
       if (fileInput) fileInput.value = '';
       const previewContainer = document.getElementById('tkaDokumenPreviewContainer');
       if (previewContainer) previewContainer.classList.add('hidden');
+      const fileNameEl = document.getElementById('tkaDokumenFileName');
+      if (fileNameEl) fileNameEl.textContent = '';
+    }
+
+    function removeAttachedTkaDoc() {
+      const attachedCard = document.getElementById('tkaAttachedCard');
+      const attachedName = document.getElementById('tkaAttachedName');
+      if (attachedCard) attachedCard.classList.add('hidden');
+      if (attachedName) attachedName.textContent = '';
+      clearTkaDokumenUpload();
+      showNotification('Lampiran bukti dokumen TKA berhasil dihapus.');
     }
 
     function saveTkaDokumenUploaded() {
@@ -2638,6 +2675,30 @@
       if (container) container.classList.add('hidden');
     }
 
+    function deletePrestasiItem(btn) {
+      const card = btn.closest('.prestasi-card') || btn.closest('.p-3\\.5') || btn.closest('.bg-slate-50\\/70') || btn.parentElement;
+      if (card) {
+        card.remove();
+        showNotification('Sertifikat prestasi berhasil dihapus');
+      }
+    }
+
+    function deleteOrganisasiItem(btn) {
+      const card = btn.closest('.organisasi-card') || btn.closest('.p-3\\.5') || btn.closest('.bg-slate-50\\/70') || btn.parentElement;
+      if (card) {
+        card.remove();
+        showNotification('Pengalaman organisasi berhasil dihapus');
+      }
+    }
+
+    function deleteRaporPhoto(btn) {
+      const card = btn.closest('.rapor-photo-item') || btn.closest('.group') || btn.parentElement;
+      if (card) {
+        card.remove();
+        showNotification('Foto lembar rapor dihapus dari galeri');
+      }
+    }
+
     function handleSaveNewPrestasi(e) {
       e.preventDefault();
       const nama = document.getElementById('inpPrestasiNama').value.trim();
@@ -2650,7 +2711,7 @@
       if (!container) return;
       const count = container.children.length + 1;
       const div = document.createElement('div');
-      div.className = "p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3 animate-fade-in";
+      div.className = "prestasi-card p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3 animate-fade-in";
 
       const hasPhoto = !!tempPrestasiImageBase64;
       const photoHtml = hasPhoto
@@ -2668,7 +2729,7 @@
             <p class="text-[11px] text-slate-500 mt-0.5">${tingkat} - ${bidang} ${hasPhoto ? '<span class="text-teladan-navy font-bold ml-1"><i class="fa-solid fa-paperclip"></i> Foto Terlampir</span>' : ''}</p>
           </div>
         </div>
-        <button type="button" onclick="this.closest('.p-3\\.5').remove(); showNotification('Sertifikat dihapus');" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0">Hapus</button>
+        <button type="button" onclick="deletePrestasiItem(this)" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0 cursor-pointer">Hapus</button>
       `;
 
       container.appendChild(div);
@@ -2739,7 +2800,7 @@
       if (!container) return;
       const count = container.children.length + 1;
       const div = document.createElement('div');
-      div.className = "p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3 animate-fade-in";
+      div.className = "organisasi-card p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3 animate-fade-in";
 
       const hasPhoto = !!tempOrgImageBase64;
       const photoHtml = hasPhoto
@@ -2757,7 +2818,7 @@
             <p class="text-[11px] text-slate-500 mt-0.5">${jabatan} - Periode: ${periode} ${hasPhoto ? '<span class="text-teladan-navy font-bold ml-1"><i class="fa-solid fa-paperclip"></i> Lampiran</span>' : ''}</p>
           </div>
         </div>
-        <button type="button" onclick="this.closest('.p-3\\.5').remove(); showNotification('Pengalaman organisasi dihapus');" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0">Hapus</button>
+        <button type="button" onclick="deleteOrganisasiItem(this)" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0 cursor-pointer">Hapus</button>
       `;
 
       container.appendChild(div);
@@ -3771,6 +3832,10 @@
     }
 
     // Roadmap Editor Modal Functions
+    function openEditRoadmapModal() {
+      openRoadmapEditorModal();
+    }
+
     function openRoadmapEditorModal() {
       const modal = document.getElementById('modalEditRoadmap');
       if (!modal) return;
@@ -4151,12 +4216,7 @@
 
     // 4. Buka Kamera di Bukti Fisik Rapor (Tahap 1)
     function openCameraModal() {
-      if (typeof openLiveCamera === 'function') {
-        openLiveCamera('rapor');
-      } else {
-        const camInput = document.getElementById('cameraRaporInput');
-        if (camInput) camInput.click();
-      }
+      openLiveCamera('rapor');
     }
 
     function appendRaporPhotoToGallery(dataUrl, title) {
@@ -4164,7 +4224,7 @@
       if (!grid) return;
       const addCard = grid.querySelector('label[for="raporGalleryInput"]');
       const card = document.createElement('div');
-      card.className = "group relative rounded-xl border border-slate-200 overflow-hidden bg-slate-50 aspect-[3/4] flex flex-col justify-between p-2 shadow-sm animate-fade-in";
+      card.className = "group relative rounded-xl border border-slate-200 overflow-hidden bg-slate-50 aspect-[3/4] flex flex-col justify-between p-2 shadow-sm animate-fade-in rapor-photo-item";
       card.innerHTML = `
         <div class="w-full h-full rounded-lg overflow-hidden relative bg-slate-100 flex items-center justify-center">
           <img src="${dataUrl}" alt="${title}" class="w-full h-full object-cover">
@@ -4173,10 +4233,10 @@
           </div>
         </div>
         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center space-x-2">
-          <button type="button" class="btn-preview-rapor w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition" title="Lihat Foto">
+          <button type="button" class="btn-preview-rapor w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer" title="Lihat Foto">
             <i class="fa-solid fa-eye"></i>
           </button>
-          <button type="button" onclick="this.closest('.group').remove(); showNotification('Foto rapor berhasil dihapus.');" class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition" title="Hapus Foto">
+          <button type="button" onclick="deleteRaporPhoto(this)" class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition cursor-pointer" title="Hapus Foto">
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>

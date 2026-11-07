@@ -198,6 +198,86 @@
   </div>
 
   <!-- MODAL AMBIL FOTO KAMERA LANGSUNG (WEBCAM / HP) -->
+  <div id="modalLiveCamera"
+    class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-slide-up space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teladan-navy text-white flex items-center justify-center font-bold text-sm shadow-xs">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900" id="liveCameraTitle">Ambil Foto Langsung</h3>
+            <p class="text-[11px] text-slate-500">Posisikan bukti fisik di depan kamera secara tegak &amp; jelas</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeLiveCameraModal()"
+          class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Viewfinder Video & Captured Image Canvas/Preview -->
+      <div class="relative w-full aspect-[4/3] bg-black rounded-2xl overflow-hidden border-2 border-slate-300 shadow-inner flex items-center justify-center">
+        <video id="liveCameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
+        <img id="liveCameraSnapshotPreview" src="" alt="Snapshot" class="hidden w-full h-full object-contain bg-slate-950">
+        <canvas id="liveCameraCanvas" class="hidden"></canvas>
+        <div id="cameraStatusBadge"
+          class="absolute top-3 left-3 px-3 py-1 bg-black/60 text-white rounded-full text-[10px] font-semibold backdrop-blur-xs flex items-center space-x-1.5">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          <span>Live Viewfinder</span>
+        </div>
+      </div>
+
+      <!-- Warning Box jika kamera perangkat tidak dapat diakses -->
+      <div id="cameraErrorNotice" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1.5">
+        <div class="flex items-center space-x-1.5 font-bold">
+          <i class="fa-solid fa-circle-exclamation text-amber-600"></i>
+          <span>Kamera video langsung tidak aktif / terdeteksi</span>
+        </div>
+        <p class="text-[11px] text-amber-800 leading-relaxed">
+          Jangan khawatir, kamu bisa langsung mengambil foto menggunakan kamera perangkat native atau memilih file dari galeri di bawah ini:
+        </p>
+      </div>
+
+      <!-- Opsi Fallback Alternatif (Pilih Berkas / Kamera HP) -->
+      <div>
+        <input type="file" id="fallbackCameraFileInput" accept="image/*" capture="environment" class="hidden" onchange="handleFallbackCameraFile(event)">
+        <button type="button" onclick="document.getElementById('fallbackCameraFileInput').click()"
+          class="w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-300 hover:border-teladan-navy bg-slate-50 hover:bg-blue-50/60 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer shadow-2xs">
+          <i class="fa-solid fa-folder-open text-teladan-navy text-xs"></i>
+          <span>Ambil Foto via Kamera Perangkat / Pilih Berkas Galeri</span>
+        </button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+        <button type="button" onclick="closeLiveCameraModal()"
+          class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition cursor-pointer">
+          Batal
+        </button>
+        <div class="flex items-center space-x-2" id="cameraLiveControls">
+          <button type="button" onclick="takeLiveSnapshot()"
+            class="px-5 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs shadow transition flex items-center space-x-2 cursor-pointer active:scale-95">
+            <i class="fa-solid fa-camera"></i>
+            <span>Jepret Foto</span>
+          </button>
+        </div>
+        <div class="hidden items-center space-x-2" id="cameraSnapshotControls">
+          <button type="button" onclick="retakeLiveSnapshot()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition flex items-center space-x-1.5 cursor-pointer">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Foto Ulang</span>
+          </button>
+          <button type="button" onclick="confirmLiveSnapshot()"
+            class="px-5 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs shadow transition flex items-center space-x-1.5 cursor-pointer active:scale-95">
+            <i class="fa-solid fa-check"></i>
+            <span>Gunakan Foto Ini</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
   
   <!-- MODAL IMPORT EXCEL SISWA (ADMIN SMAN 3 JAKARTA) -->
   <div id="modalAdminImportExcel" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
@@ -283,14 +363,13 @@
           <label class="block font-bold text-slate-700 mb-2">Pilih Cara Mengunggah Bukti Fisik TKA:</label>
           <div class="grid grid-cols-2 gap-3">
             <!-- Opsi 1: Kamera Langsung -->
-            <button type="button" onclick="triggerDirectCameraCapture('tka')"
+            <button type="button" onclick="openLiveCamera('tka')"
               class="p-4 border-2 border-slate-200 hover:border-teladan-navy rounded-2xl bg-slate-50 hover:bg-blue-50/60 transition flex flex-col items-center justify-center text-center group cursor-pointer shadow-2xs">
               <div class="w-10 h-10 rounded-xl bg-teladan-navy text-white flex items-center justify-center mb-1.5 group-hover:scale-110 transition shadow-xs">
                 <i class="fa-solid fa-camera text-sm"></i>
               </div>
               <span class="font-extrabold text-slate-800 text-xs">Kamera Langsung</span>
               <span class="text-[10px] text-slate-500 mt-0.5">Jepret via Webcam / HP</span>
-              <input type="file" id="inpDirectCameraTka" accept="image/*" capture="environment" class="hidden" onchange="handleDirectCameraCaptureTka(event)">
             </button>
             <!-- Opsi 2: Galeri Dokumen -->
             <label class="cursor-pointer p-4 border-2 border-slate-200 hover:border-teladan-navy rounded-2xl bg-slate-50 hover:bg-blue-50/60 transition flex flex-col items-center justify-center text-center group shadow-2xs">
@@ -404,5 +483,145 @@
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- MODAL: UBAH DRAF ROADMAP 4 TAHUN -->
+  <div id="modalEditRoadmap" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in flex flex-col max-h-[92vh]">
+      <div class="bg-teladan-navy p-5 text-white flex items-center justify-between">
+        <h3 class="font-extrabold text-sm sm:text-base flex items-center space-x-2">
+          <i class="fa-solid fa-pen-to-square text-teladan-sky text-base"></i>
+          <span>Ubah Draf Peta Jalan 4 Tahun Kuliah</span>
+        </h3>
+        <button type="button" onclick="closeRoadmapEditorModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveRoadmapModal(event)" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700">
+        <p class="text-slate-500 text-[11px] leading-relaxed">
+          Sesuaikan judul kartu, rincian aktivitas, dan capaian kunci untuk masing-masing tahun perkuliahan. Perubahan ini akan langsung terintegrasi ke seluruh tampilan draf dan lembar rekapitulasi:
+        </p>
+
+        <!-- Form Tahun 1 -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-teladan-navy text-white text-[10px] flex items-center justify-center">1</span>
+            Tahun 1 (Fondasi)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Fokus:</label>
+              <input type="text" id="modalInputTitle1" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
+              <input type="text" id="modalInputKey1" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
+            <textarea id="modalInputDesc1" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required></textarea>
+          </div>
+        </div>
+
+        <!-- Form Tahun 2 -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-teladan-navy text-white text-[10px] flex items-center justify-center">2</span>
+            Tahun 2 (Praktik)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Fokus:</label>
+              <input type="text" id="modalInputTitle2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
+              <input type="text" id="modalInputKey2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
+            <textarea id="modalInputDesc2" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required></textarea>
+          </div>
+        </div>
+
+        <!-- Form Tahun 3 -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-teladan-navy text-white text-[10px] flex items-center justify-center">3</span>
+            Tahun 3 (Jangkauan)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Fokus:</label>
+              <input type="text" id="modalInputTitle3" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
+              <input type="text" id="modalInputKey3" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
+            <textarea id="modalInputDesc3" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required></textarea>
+          </div>
+        </div>
+
+        <!-- Form Tahun 4 -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+          <span class="font-extrabold text-red-600 text-xs flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center">4</span>
+            Tahun 4 (Kelulusan)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Judul Fokus:</label>
+              <input type="text" id="modalInputTitle4" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+            <div>
+              <label class="block font-semibold text-[11px] text-slate-600 mb-1">Capaian Kunci (Sidebar):</label>
+              <input type="text" id="modalInputKey4" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[11px] text-slate-600 mb-1">Rincian Deskripsi Kegiatan:</label>
+            <textarea id="modalInputDesc4" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-teladan-sky" required></textarea>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center space-x-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold transition shadow-sm cursor-pointer">
+            Simpan Perubahan Draf
+          </button>
+          <button type="button" onclick="closeRoadmapEditorModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold transition cursor-pointer">
+            Batal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PREVIEW FOTO / DOKUMEN -->
+  <div id="modalPhotoPreview" class="fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="relative bg-slate-900 rounded-3xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl border border-slate-700 space-y-3">
+      <div class="flex items-center justify-between text-white pb-2 border-b border-slate-800">
+        <h4 id="photoPreviewTitle" class="font-extrabold text-sm sm:text-base flex items-center">
+          <i class="fa-solid fa-image text-teladan-sky mr-2"></i> Pratinjau Dokumen
+        </h4>
+        <button type="button" onclick="closePhotoPreviewModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="w-full max-h-[70vh] overflow-auto rounded-2xl bg-black/40 flex items-center justify-center p-2">
+        <img id="photoPreviewImg" src="" alt="Pratinjau" class="max-h-[65vh] max-w-full rounded-xl object-contain shadow-lg">
+      </div>
+      <div class="flex justify-end pt-1">
+        <button type="button" onclick="closePhotoPreviewModal()" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition cursor-pointer">
+          Tutup Pratinjau
+        </button>
+      </div>
     </div>
   </div>
