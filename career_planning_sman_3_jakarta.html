@@ -1548,23 +1548,23 @@
               <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap text-xs font-semibold">
                 <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 shadow-2xs text-slate-700">
                   <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-800 font-black text-[11px] flex items-center justify-center border border-slate-300">1</span>
-                  <span>Sangat Tidak Tertarik</span>
+                  <span>Sangat Tidak Suka</span>
                 </div>
                 <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 shadow-2xs text-slate-700">
                   <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-800 font-black text-[11px] flex items-center justify-center border border-slate-300">2</span>
-                  <span>Tidak Tertarik</span>
+                  <span>Kurang Suka</span>
                 </div>
                 <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 shadow-2xs text-slate-700">
                   <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-800 font-black text-[11px] flex items-center justify-center border border-slate-300">3</span>
-                  <span>Netral / Ragu</span>
+                  <span>Netral</span>
                 </div>
                 <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 shadow-2xs text-slate-700">
                   <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-800 font-black text-[11px] flex items-center justify-center border border-slate-300">4</span>
-                  <span>Tertarik</span>
+                  <span>Suka</span>
                 </div>
                 <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-teladan-navy text-white shadow-2xs">
                   <span class="w-5 h-5 rounded-full bg-teladan-sky text-teladan-navy font-black text-[11px] flex items-center justify-center">5</span>
-                  <span class="font-bold">Sangat Tertarik</span>
+                  <span class="font-bold">Sangat Suka</span>
                 </div>
               </div>
             </div>
@@ -4194,17 +4194,28 @@
         </div>
       </div>
 
-      <!-- Panduan Skala Ringkas 1 Baris (Bukan Kartu Bertumpuk) -->
-      <div class="p-2.5 bg-blue-50/60 rounded-xl border border-blue-100 flex items-center justify-between text-[11px] text-slate-600 flex-shrink-0">
-        <span class="font-bold text-teladan-navy flex items-center gap-1">
-          <i class="fa-solid fa-circle-info"></i> Skala Penilaian:
-        </span>
-        <div class="flex items-center space-x-2 font-semibold">
-          <span>1: Sangat Tidak Suka</span>
-          <span class="text-slate-300">&bull;</span>
-          <span>3: Netral</span>
-          <span class="text-slate-300">&bull;</span>
-          <span>5: Sangat Suka</span>
+      <!-- Panduan Skala Penilaian 1 - 5 Lengkap & Rapi -->
+      <div class="p-3 bg-blue-50/80 rounded-2xl border border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-700 flex-shrink-0 shadow-2xs">
+        <div class="flex items-center space-x-1.5 font-bold text-teladan-navy">
+          <i class="fa-solid fa-circle-info text-teladan-sky"></i>
+          <span>Skala Penilaian:</span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap text-[11px] font-semibold">
+          <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-2xs">
+            <b class="text-teladan-navy font-black">1:</b> Sangat Tidak Suka
+          </span>
+          <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-2xs">
+            <b class="text-teladan-navy font-black">2:</b> Kurang Suka
+          </span>
+          <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-2xs">
+            <b class="text-teladan-navy font-black">3:</b> Netral
+          </span>
+          <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-2xs">
+            <b class="text-teladan-navy font-black">4:</b> Suka
+          </span>
+          <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-teladan-navy text-white shadow-2xs">
+            <b class="text-teladan-sky font-black">5:</b> Sangat Suka
+          </span>
         </div>
       </div>
 
@@ -5560,17 +5571,10 @@
           </div>
           <p class="text-xs text-slate-800 font-semibold leading-snug">${item.text}</p>
           <div class="grid grid-cols-5 gap-1.5 pt-1" data-q="${item.q}" data-type="${item.type}">
-            ${[
-              { val: 1, lbl: 'STS' },
-              { val: 2, lbl: 'KS' },
-              { val: 3, lbl: 'Netral' },
-              { val: 4, lbl: 'Suka' },
-              { val: 5, lbl: 'SS' }
-            ].map(opt => `
-              <button type="button" onclick="selectProfileRiasecScore(this, ${item.q}, '${item.type}', ${opt.val})"
-                class="profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
-                <span class="text-xs font-black">${opt.val}</span>
-                <span class="text-[9px] text-slate-400 font-bold">${opt.lbl}</span>
+            ${[1, 2, 3, 4, 5].map(score => `
+              <button type="button" onclick="selectProfileRiasecScore(this, ${item.q}, '${item.type}', ${score})"
+                class="profile-riasec-btn py-2 text-xs font-black rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer text-center">
+                ${score}
               </button>
             `).join('')}
           </div>
@@ -5584,9 +5588,7 @@
       const isAlreadyActive = btnElement.classList.contains('bg-teladan-navy');
 
       if (isAlreadyActive) {
-        btnElement.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
-        const subLbl = btnElement.querySelector('span:last-child');
-        if (subLbl) subLbl.className = "text-[9px] text-slate-400 font-bold";
+        btnElement.className = "profile-riasec-btn py-2 text-xs font-black rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer text-center";
         delete studentRiasecResponses[qNum];
         if (riasecScores[rType]) riasecScores[rType][qNum] = 0;
         const valText = document.getElementById(`profileRiasecValText_${qNum}`);
@@ -5594,13 +5596,9 @@
       } else {
         const btns = parentGrid.querySelectorAll('.profile-riasec-btn');
         btns.forEach(b => {
-          b.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
-          const sub = b.querySelector('span:last-child');
-          if (sub) sub.className = "text-[9px] text-slate-400 font-bold";
+          b.className = "profile-riasec-btn py-2 text-xs font-black rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer text-center";
         });
-        btnElement.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl bg-teladan-navy text-white shadow-xs border border-teladan-navy transition cursor-pointer";
-        const activeSub = btnElement.querySelector('span:last-child');
-        if (activeSub) activeSub.className = "text-[9px] text-blue-200 font-bold";
+        btnElement.className = "profile-riasec-btn py-2 text-xs font-black rounded-xl bg-teladan-navy text-white shadow-xs border border-teladan-navy transition cursor-pointer text-center";
         studentRiasecResponses[qNum] = score;
         if (riasecScores[rType]) riasecScores[rType][qNum] = score;
         const valText = document.getElementById(`profileRiasecValText_${qNum}`);

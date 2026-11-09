@@ -1465,17 +1465,10 @@
           </div>
           <p class="text-xs text-slate-800 font-semibold leading-snug">${item.text}</p>
           <div class="grid grid-cols-5 gap-1.5 pt-1" data-q="${item.q}" data-type="${item.type}">
-            ${[
-              { val: 1, lbl: 'STS' },
-              { val: 2, lbl: 'KS' },
-              { val: 3, lbl: 'Netral' },
-              { val: 4, lbl: 'Suka' },
-              { val: 5, lbl: 'SS' }
-            ].map(opt => `
-              <button type="button" onclick="selectProfileRiasecScore(this, ${item.q}, '${item.type}', ${opt.val})"
-                class="profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
-                <span class="text-xs font-black">${opt.val}</span>
-                <span class="text-[9px] text-slate-400 font-bold">${opt.lbl}</span>
+            ${[1, 2, 3, 4, 5].map(score => `
+              <button type="button" onclick="selectProfileRiasecScore(this, ${item.q}, '${item.type}', ${score})"
+                class="profile-riasec-btn py-2 text-xs font-black rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer text-center">
+                ${score}
               </button>
             `).join('')}
           </div>
@@ -1489,9 +1482,7 @@
       const isAlreadyActive = btnElement.classList.contains('bg-teladan-navy');
 
       if (isAlreadyActive) {
-        btnElement.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
-        const subLbl = btnElement.querySelector('span:last-child');
-        if (subLbl) subLbl.className = "text-[9px] text-slate-400 font-bold";
+        btnElement.className = "profile-riasec-btn py-2 text-xs font-black rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer text-center";
         delete studentRiasecResponses[qNum];
         if (riasecScores[rType]) riasecScores[rType][qNum] = 0;
         const valText = document.getElementById(`profileRiasecValText_${qNum}`);
@@ -1499,13 +1490,9 @@
       } else {
         const btns = parentGrid.querySelectorAll('.profile-riasec-btn');
         btns.forEach(b => {
-          b.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer";
-          const sub = b.querySelector('span:last-child');
-          if (sub) sub.className = "text-[9px] text-slate-400 font-bold";
+          b.className = "profile-riasec-btn py-2 text-xs font-black rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer text-center";
         });
-        btnElement.className = "profile-riasec-btn py-1.5 px-1 flex flex-col items-center justify-center rounded-xl bg-teladan-navy text-white shadow-xs border border-teladan-navy transition cursor-pointer";
-        const activeSub = btnElement.querySelector('span:last-child');
-        if (activeSub) activeSub.className = "text-[9px] text-blue-200 font-bold";
+        btnElement.className = "profile-riasec-btn py-2 text-xs font-black rounded-xl bg-teladan-navy text-white shadow-xs border border-teladan-navy transition cursor-pointer text-center";
         studentRiasecResponses[qNum] = score;
         if (riasecScores[rType]) riasecScores[rType][qNum] = score;
         const valText = document.getElementById(`profileRiasecValText_${qNum}`);
