@@ -238,7 +238,7 @@ def build_refined_master_report(file_path):
     h2 = doc.add_paragraph()
     h2.paragraph_format.space_before = Pt(14)
     h2.paragraph_format.space_after = Pt(4)
-    r_h2 = h2.add_run("BAB II. MEKANISME DUA JALUR: JALUR MINAT AWAL VS JALUR NILAI RIIL")
+    r_h2 = h2.add_run("BAB II. MEKANISME DUA JALUR: JALUR MINAT AWAL VS JALUR NILAI REALISTIS")
     r_h2.font.size = Pt(12)
     r_h2.font.bold = True
     r_h2.font.color.rgb = RGBColor(0, 0, 0)
@@ -247,32 +247,32 @@ def build_refined_master_report(file_path):
     p.paragraph_format.line_spacing = 1.15
     p.paragraph_format.space_after = Pt(6)
     p.add_run(
-        "Di dalam website kita, Guru BK dan siswa akan menemukan dua tampilan rekomendasi yang berbeda namun saling melengkapi. "
-        "Kedua jalur ini sengaja kami pisahkan agar Guru BK dapat memberikan bimbingan dengan sudut pandang yang lengkap:\n\n"
-        "1. Jalur 1: Rekomendasi Berdasarkan Minat Awal Siswa (Jalur Aspiratif)\n"
-        "Pada jalur ini, sistem bekerja mengikuti cita-cita dan minat awal yang diisi oleh siswa. Misalnya, seorang siswa memilih minat awal "
-        "di bidang Kimia dan Farmasi. Maka sistem secara otomatis akan mengunci penilaiannya pada mata pelajaran yang berhubungan langsung "
-        "dengan kimia (yaitu Kimia dan Matematika, baik pada nilai rapor maupun nilai TKA). Dari sini, sistem menampilkan daftar jurusan yang cocok "
-        "dengan minat tersebut dan mengukur seberapa siap nilai siswa untuk bersaing di jurusan impiannya. Hasil dari jalur ini dijadikan sebagai "
-        "REKOMENDASI PILIHAN 1 (Jurusan Impian / Aspiratif).\n\n"
-        "2. Jalur 2: Rekomendasi Berdasarkan Modal Nilai Riil Tertinggi Siswa (Jalur Realistis)\n"
-        "Pada jalur ini, sistem bekerja secara murni melihat fakta angka tanpa terpengaruh oleh minat awal siswa. Sistem akan menyisir seluruh nilai "
-        "rapor dan nilai TKA siswa untuk mencari mata pelajaran apa yang nilainya PALING BESAR secara nyata. "
-        "Sebagai contoh nyata: Ada siswa yang minat awalnya ingin masuk Teknik Komputer, tetapi nilai Fisika dan Matematikanya biasa saja (misalnya 78), "
-        "sedangkan nilai rapor Bahasa Indonesianya 96, Bahasa Inggrisnya 93, dan TIK-nya 94. Pada Jalur Realistis ini, sistem tidak akan memaksakan jurusan teknik, "
-        "melainkan menampilkan jurusan-jurusan unggulan yang menjadikan Bahasa Indonesia dan TIK sebagai syarat utama (seperti Sistem Informasi, Ilmu Komunikasi, atau Hukum). "
-        "Hasil dari jalur ini dijadikan sebagai REKOMENDASI PILIHAN 2 (Jaring Pengaman / Peluang Kelolosan Sangat Tinggi ≥ 90%)."
+        "Agar Guru BK dan orang tua tidak bingung, sistem membedakan secara tegas antara penilaian berdasarkan "
+        "minat cita-cita siswa (Jalur Aspiratif) dengan penilaian berdasarkan modal nilai riil tertinggi siswa (Jalur Realistis). "
+        "Berikut penjelasan terpisah untuk masing-masing jalur:\n\n"
+        "2.1. Pembobotan Nilai Per-Mapel Sesuai Minat Awal Siswa (Jalur Aspiratif / Pilihan 1 Impian)\n"
+        "• Pertanyaan Kunci: 'Siswa bercita-cita masuk jurusan X. Seberapa kuat nilainya khusus pada mata pelajaran yang disyaratkan jurusan X tersebut?'\n"
+        "• Cara Kerja: Siswa memilih minat awal (misalnya Kedokteran atau Teknik Informatika). Sistem kemudian langsung MENGUNCI mata pelajaran yang relevan dengan minat itu berdasarkan Kepmendikbudristek No. 345/M/2022 (contoh: Biologi & Kimia untuk Kedokteran; Matematika & TIK untuk Informatika).\n"
+        "• Perhitungan: Sistem hanya mengambil nilai Rapor dan nilai TKA pada 2 mapel kunci tersebut dengan bobot seimbang 50% Mapel 1 + 50% Mapel 2. Kemudian digabungkan antara Rapor (50%) dan TKA (50%).\n"
+        "• Peruntukan: Ditetapkan sebagai REKOMENDASI PILIHAN 1 (Jurusan Impian Siswa).\n"
+        "• Sifat Jalur: Mengikuti Hati & Minat Siswa. Jika nilai siswa di mapel tersebut pas-pasan, sistem tetap menampilkannya sembari memberikan catatan gap kesiapan belajar.\n\n"
+        "2.2. Pembobotan Rata-Rata Mapel Keseluruhan & Nilai Riil Tertinggi (Jalur Realistis / Pilihan 2 Jaring Pengaman)\n"
+        "• Pertanyaan Kunci: 'Abaikan dulu cita-citanya. Secara fakta data riil, di mata pelajaran mana siswa ini paling unggul dan jurusan apa yang peluang lolosnya paling tinggi?'\n"
+        "• Cara Kerja: Sistem bersifat agnostik (tidak memedulikan minat awal). Sistem menghitung Rata-Rata Seluruh Mata Pelajaran siswa untuk membuktikan konsistensi belajar umum, kemudian MEMINDAI DUA MATA PELAJARAN DENGAN NILAI TERTINGGI ABSOLUT yang dimiliki siswa dari Rapor dan TKA.\n"
+        "• Perhitungan: Sistem mencocokkan modal nilai terbesar siswa tersebut dengan jurusan-jurusan favorit di PTN yang mensyaratkannya, lalu menghitung indeks kelolosan aman (≥ 90%).\n"
+        "• Peruntukan: Ditetapkan sebagai REKOMENDASI PILIHAN 2 (Jaring Pengaman Kelolosan Maksimal).\n"
+        "• Sifat Jalur: Mengikuti Fakta Data Riil. Tujuannya adalah memastikan siswa memiliki cadangan pilihan yang sangat aman sehingga terhindar dari kegagalan seleksi SNBP."
     )
 
-    # Tabel Perbandingan Dua Jalur
-    dt_table = doc.add_table(rows=5, cols=3)
+    # Tabel Perbandingan Bersandingan (Side-by-Side)
+    dt_table = doc.add_table(rows=6, cols=3)
     dt_table.alignment = WD_TABLE_ALIGNMENT.CENTER
     dt_table.autofit = False
     dt_table.columns[0].width = Inches(1.8)
     dt_table.columns[1].width = Inches(2.4)
     dt_table.columns[2].width = Inches(2.3)
     
-    dt_hdrs = ["Hal yang Dibandingkan", "Jalur 1: Minat Awal (Aspiratif)", "Jalur 2: Nilai Riil Tertinggi (Realistis)"]
+    dt_hdrs = ["Hal yang Dinilai", "Jalur 1: Minat Awal (Aspiratif)", "Jalur 2: Nilai Riil Tertinggi (Realistis)"]
     hdr_row = dt_table.rows[0]
     for i, h_text in enumerate(dt_hdrs):
         set_cell_background(hdr_row.cells[i], "EFEFEF")
@@ -286,10 +286,11 @@ def build_refined_master_report(file_path):
         run.font.color.rgb = RGBColor(0, 0, 0)
         
     dt_data = [
-        ("Titik Fokus Sistem", "Mengikuti minat awal / cita-cita yang dipilih siswa.", "Mengikuti mata pelajaran dengan nilai paling tinggi yang dimiliki siswa."),
-        ("Mapel yang Dinilai", "Hanya mata pelajaran yang linier dengan minat pilihan siswa.", "Dua mata pelajaran rapor & TKA tertinggi siswa secara bebas."),
-        ("Peruntukan di Seleksi", "Ditetapkan sebagai Pilihan 1 SNBP (Jurusan Impian).", "Ditetapkan sebagai Pilihan 2 SNBP (Jaring Pengaman Kelolosan)."),
-        ("Manfaat untuk Guru BK", "Menghargai motivasi anak dan mengetahui kekurangan belajarnya.", "Menyelamatkan siswa agar tidak gagal total di SNBP dengan cadangan aman."),
+        ("Titik Tolak Sistem", "Mengikuti minat awal / cita-cita yang dipilih anak.", "Mengikuti mata pelajaran dengan nilai paling tinggi yang dimiliki siswa."),
+        ("Mapel yang Dinilai", "Khusus 2 mapel yang linier minat (cth: Biologi & Kimia untuk Kedokteran).", "Rata-rata seluruh mapel + 2 mapel dengan nilai riil terbesar (cth: B. Indo & TIK)."),
+        ("Pembobotan Nilai", "50% Mapel Pendukung 1 + 50% Mapel Pendukung 2 (50% Rapor : 50% TKA).", "50% Rata-Rata Umum + 50% Nilai Mapel Tertinggi Riil Siswa."),
+        ("Fungsi di Seleksi", "Ditetapkan sebagai Pilihan 1 SNBP (Jurusan Impian / Target Utama).", "Ditetapkan sebagai Pilihan 2 SNBP (Jaring Pengaman Peluang Tinggi ≥ 90%)."),
+        ("Peran Guru BK", "\"Ayo kita perjuangkan jurusan impianmu di Pilihan 1.\"", "\"Tapi wajib pasang jurusan ini di Pilihan 2 agar kamu aman lolos!\""),
     ]
     
     for row_idx, row_vals in enumerate(dt_data):
@@ -310,6 +311,19 @@ def build_refined_master_report(file_path):
             
     set_table_borders(dt_table, color="000000", sz="6")
     doc.add_paragraph().paragraph_format.space_after = Pt(6)
+
+    # 2.3. Simulasi Kasus Nyata Siswa dalam Bimbingan BK
+    add_callout(
+        doc,
+        "Simulasi Kasus Nyata Siswa dalam Bimbingan Konseling:",
+        [
+            "• Kasus Siswa A (Cita-cita Insinyur Mesin):\n"
+            "  Siswa A memiliki minat awal pada Teknik Mesin. Namun, rekam jejak nilai Fisika dan Matematikanya berada di angka 78 (kategori berisiko ketat). Di sisi lain, siswa memiliki nilai Bahasa Indonesia 96, Bahasa Inggris 92, dan TIK 94.\n"
+            "  - Hasil Jalur 1 (Minat Awal): Sistem menempatkan Teknik Mesin di Pilihan 1 (Indeks kesiapan 78% — perlu penguatan).\n"
+            "  - Hasil Jalur 2 (Realistis): Sistem mendeteksi modal tertinggi pada Bahasa Indonesia & Inggris, lalu merekomendasikan Ilmu Hukum atau Ilmu Komunikasi di Pilihan 2 (Peluang Lolos 98%).\n"
+            "  - Solusi Guru BK: Siswa tetap senang karena cita-cita tekniknya diakomodasi di Pilihan 1, sementara keluarga tenang karena Pilihan 2 memberikan kepastian lolos yang sangat tinggi."
+        ]
+    )
 
     # -------------------------------------------------------------------------
     # BAB III: STRUKTUR PEMBOBOTAN SEIMBANG 50 : 50 (RAPOR & TKA)
@@ -650,3 +664,4 @@ if __name__ == '__main__':
     for t in targets:
         os.makedirs(os.path.dirname(t), exist_ok=True)
         build_refined_master_report(t)
+
