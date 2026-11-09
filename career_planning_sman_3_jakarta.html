@@ -286,6 +286,14 @@
 
       <!-- Quick Actions & Active Role State -->
       <div class="flex items-center space-x-3">
+        <!-- Tombol Unduh Dokumen Master BK (.docx) -->
+        <a href="http://127.0.0.1:8000/download-laporan-lengkap/" target="_blank"
+          class="hidden md:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white transition hover:scale-105"
+          title="Unduh Dokumen Master Pembobotan & Rekomendasi SNBP (.docx)">
+          <i class="fa-solid fa-file-word text-teladan-sky text-xs"></i>
+          <span>Unduh Laporan BK (.docx)</span>
+        </a>
+
         <!-- Student Profile Quick Pill (Clickable) -->
         <button id="topStudentProfileBtn" onclick="jumpToSiswaStep(0)"
           class="hidden items-center space-x-2 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold text-white transition hover:scale-105"
@@ -2924,14 +2932,24 @@
             secara aman (read-only).</p>
         </div>
 
-        <!-- Search Bar -->
-        <div class="relative w-full md:w-80">
-          <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
-            <i class="fa-solid fa-magnifying-glass text-xs"></i>
-          </span>
-          <input type="text" id="bkSearchInput" onkeyup="filterBKSiswaTable()"
-            placeholder="Cari nama siswa atau kelas..."
-            class="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-teladan-sky font-medium">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <!-- Tombol Download Dokumen Master BK -->
+          <a href="http://127.0.0.1:8000/download-laporan-lengkap/" target="_blank"
+            class="px-3.5 py-2 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition hover:scale-102 flex-shrink-0"
+            title="Unduh Dokumen Master Pembobotan & Rekomendasi Prodi SNBP (.docx)">
+            <i class="fa-solid fa-file-word text-teladan-sky"></i>
+            <span>Unduh Laporan Lengkap BK (.docx)</span>
+          </a>
+
+          <!-- Search Bar -->
+          <div class="relative w-full sm:w-64">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+              <i class="fa-solid fa-magnifying-glass text-xs"></i>
+            </span>
+            <input type="text" id="bkSearchInput" onkeyup="filterBKSiswaTable()"
+              placeholder="Cari nama siswa atau kelas..."
+              class="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-teladan-sky font-medium">
+          </div>
         </div>
       </div>
 

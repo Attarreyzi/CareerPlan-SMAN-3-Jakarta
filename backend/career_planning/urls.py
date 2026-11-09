@@ -67,7 +67,28 @@ def download_workflow_saw(request):
             )
     raise Http404('Dokumen Word Struktur & Workflow tidak ditemukan')
 
+def download_laporan_lengkap(request):
+    """Endpoint download Dokumen Master Lengkap Pembobotan & Rekomendasi Prodi SNBP untuk BK"""
+    candidate_paths = [
+        Path(__file__).resolve().parent.parent / 'static' / 'docs' / 'LAPORAN_LENGKAP_PEMBOBOTAN_DAN_REKOMENDASI_PRODI_BK_SMAN3.docx',
+        Path(__file__).resolve().parent.parent.parent / 'LAPORAN_LENGKAP_PEMBOBOTAN_DAN_REKOMENDASI_PRODI_BK_SMAN3.docx',
+        Path(__file__).resolve().parent.parent / 'LAPORAN_LENGKAP_PEMBOBOTAN_DAN_REKOMENDASI_PRODI_BK_SMAN3.docx',
+        Path(__file__).resolve().parent.parent / 'static' / 'docs' / 'Laporan_Pembobotan_dan_Rekomendasi_Prodi_Untuk_Guru_BK.docx',
+    ]
+    for p in candidate_paths:
+        if p.exists():
+            return FileResponse(
+                open(p, 'rb'),
+                as_attachment=True,
+                filename='LAPORAN_LENGKAP_PEMBOBOTAN_DAN_REKOMENDASI_PRODI_BK_SMAN3.docx',
+                content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            )
+    raise Http404('Dokumen Master Word tidak ditemukan')
+
 urlpatterns = [
+    # Download Dokumen Master Lengkap (BK & Metodologi SNBP)
+    path('download-laporan-lengkap/', download_laporan_lengkap, name='download_laporan_lengkap'),
+    path('download-laporan-bk/', download_laporan_lengkap, name='download_laporan_bk'),
     # Download Dokumen Word Laporan Metodologi SAW
     path('download-laporan-saw/', download_laporan_saw, name='download_laporan_saw'),
     # Download Dokumen Word Struktur & Workflow Sistem SAW
