@@ -1844,19 +1844,52 @@
               </div>
             </div>
 
-            <!-- List Peringkat 2 sampai 5 -->
-            <div class="space-y-3 pt-1">
-              <div class="flex items-center justify-between">
-                <div>
-                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Program Studi Pilihan Minat Sejenis (Peringkat 2 &ndash; 5)</h4>
-                  <p class="text-xs text-slate-500">Alternatif program studi dalam rumpun minat yang sama untuk seleksi PTN.</p>
+            <!-- Rekam Jejak Alumni SMAN 3 Jakarta pada Jurusan Pilihan 1 (Data Riil Lulusan) -->
+            <div class="bg-gradient-to-r from-blue-50/90 via-sky-50/50 to-white rounded-3xl p-5 sm:p-6 border-2 border-blue-200 shadow-xs space-y-4">
+              <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-blue-200/70">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center font-bold text-base shadow-xs flex-shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-teladan-sky"></i>
+                  </div>
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-teladan-navy text-white text-[10px] font-black uppercase tracking-wider">
+                      Jejak Alumni Teladan &bull; Angkatan 2024/2025
+                    </span>
+                    <h4 class="text-sm sm:text-base font-black text-slate-900 mt-0.5">
+                      Rekam Jejak Historis Kelolosan SMAN 3 Jakarta di PTN Target
+                    </h4>
+                  </div>
                 </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300">
+                  <i class="fa-solid fa-circle-check text-emerald-600 mr-1.5 text-[11px]"></i>Indeks Sekolah: Sangat Kuat
+                </span>
               </div>
 
-              <div id="top5RemainingCards" class="space-y-2.5">
-                <!-- Diisi dinamis -->
+              <!-- 3 Kartu Jejak Alumni Riil -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1 text-xs">
+                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1">
+                  <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Kampus Target Utama</span>
+                  <p class="text-sm font-black text-teladan-navy">Universitas Indonesia (UI)</p>
+                  <span class="text-[11px] text-emerald-600 font-bold block">8 Siswa Lolos SNBP &bull; 9 PPKB</span>
+                  <p class="text-[10px] text-slate-500 pt-1 border-t border-slate-100 mt-1">Contoh: Darrel R. (XII A) - Ilmu Komputer UI</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1">
+                  <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Kampus Sains &amp; Teknik</span>
+                  <p class="text-sm font-black text-teladan-navy">Institut Teknologi Bandung (ITB)</p>
+                  <span class="text-[11px] text-blue-700 font-bold block">Lolos SNBP (FTTM) &amp; Mandiri (SAPPK)</span>
+                  <p class="text-[10px] text-slate-500 pt-1 border-t border-slate-100 mt-1">Contoh: M. Faqih (XII G) - FTTM ITB</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1">
+                  <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Rasio Keketatan SNBP SMAN 3</span>
+                  <p class="text-sm font-black text-teladan-navy">18 Siswa Diterima</p>
+                  <span class="text-[11px] text-emerald-700 font-bold block">Peluang Sekolah: Tinggi</span>
+                  <p class="text-[10px] text-slate-500 pt-1 border-t border-slate-100 mt-1">Dukungan reputasi akademik sekolah konsisten</p>
+                </div>
               </div>
             </div>
+
+            <!-- Container Tersembunyi untuk kompatibilitas JS -->
+            <div id="top5RemainingCards" class="hidden"></div>
 
             <!-- Card Analisis Khusus Jalur Aspiratif -->
             <div class="p-5 rounded-3xl bg-blue-50/70 border border-blue-200 text-xs text-slate-700 space-y-2">
