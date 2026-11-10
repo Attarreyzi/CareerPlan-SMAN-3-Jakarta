@@ -112,3 +112,4 @@ class Command(BaseCommand):
             count += 1
 
         self.stdout.write(self.style.SUCCESS(f"Berhasil mengimpor {count} data alumni riil SMAN 3 Jakarta."))
+

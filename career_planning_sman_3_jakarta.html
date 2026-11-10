@@ -1749,18 +1749,15 @@
           <div class="bg-white p-2 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center gap-2">
             <button type="button" id="tabBtnAspiratif" onclick="switchPerspectiveTab('aspiratif')"
               class="flex-1 w-full sm:w-auto py-3 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer">
-              <i class="fa-solid fa-bullseye text-sm"></i>
-              <span>1. Pilihan 1: Jurusan Impian (Minat Utama)</span>
+              <span>Pilihan 1 (Jurusan Impian)</span>
             </button>
             <button type="button" id="tabBtnRealistis" onclick="switchPerspectiveTab('realistis')"
               class="flex-1 w-full sm:w-auto py-3 px-4 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
-              <i class="fa-solid fa-chart-line text-blue-600 text-sm"></i>
-              <span>2. Pilihan 2: Jaring Pengaman (Modal Nilai Tertinggi)</span>
+              <span>Pilihan 2 (Jaring Pengaman)</span>
             </button>
             <button type="button" id="tabBtnDual" onclick="switchPerspectiveTab('dual')"
               class="w-full sm:w-auto py-3 px-5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
-              <i class="fa-solid fa-scale-balanced text-sm"></i>
-              <span>3. Formulasi Pilihan PTN (Pilihan 1 &amp; 2)</span>
+              <span>Formulasi Pilihan PTN</span>
             </button>
           </div>
 
@@ -1777,17 +1774,6 @@
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
                 Analisis integratif memadukan minat target siswa dengan modal pencapaian akademik riil (Rapor Semester 1–5 &amp; TKA).
               </p>
-            </div>
-
-            <!-- Banner Ringkas Minat Awal Siswa -->
-            <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center space-x-3 self-start sm:self-auto flex-shrink-0">
-              <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white flex items-center justify-center text-xs font-bold">
-                <i class="fa-solid fa-compass"></i>
-              </div>
-              <div>
-                <span class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider block">Acuan Minat Siswa:</span>
-                <span class="text-xs font-black text-teladan-navy block" id="rekomMinatAwalNama">Teknologi &amp; Komputasi</span>
-              </div>
             </div>
           </div>
 
@@ -1860,47 +1846,36 @@
                     </h4>
                   </div>
                 </div>
-                <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300">
-                  <i class="fa-solid fa-circle-check text-emerald-600 mr-1.5 text-[11px]"></i>Indeks Sekolah: Sangat Kuat
+                <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-100 text-teladan-navy text-xs font-extrabold border border-blue-200">
+                  <i class="fa-solid fa-circle-check text-teladan-sky mr-1.5 text-xs"></i>Indeks Sekolah: Sangat Kuat
                 </span>
               </div>
 
-              <!-- 3 Kartu Jejak Alumni Riil -->
+              <!-- 3 Kartu Jejak Alumni Riil (Warna Seragam Navy & Sky) -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1 text-xs">
-                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1">
+                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1.5">
                   <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Kampus Target Utama</span>
                   <p class="text-sm font-black text-teladan-navy">Universitas Indonesia (UI)</p>
-                  <span class="text-[11px] text-emerald-600 font-bold block">8 Siswa Lolos SNBP &bull; 9 PPKB</span>
-                  <p class="text-[10px] text-slate-500 pt-1 border-t border-slate-100 mt-1">Contoh: Darrel R. (XII A) - Ilmu Komputer UI</p>
+                  <span class="text-xs text-blue-700 font-extrabold block">17 Siswa Lolos Seleksi PTN</span>
+                  <p class="text-[11px] text-slate-500 pt-1 border-t border-slate-100 mt-1">Alumni: Darrel R. (XII A) - Ilmu Komputer UI</p>
                 </div>
-                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1">
+                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1.5">
                   <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Kampus Sains &amp; Teknik</span>
                   <p class="text-sm font-black text-teladan-navy">Institut Teknologi Bandung (ITB)</p>
-                  <span class="text-[11px] text-blue-700 font-bold block">Lolos SNBP (FTTM) &amp; Mandiri (SAPPK)</span>
-                  <p class="text-[10px] text-slate-500 pt-1 border-t border-slate-100 mt-1">Contoh: M. Faqih (XII G) - FTTM ITB</p>
+                  <span class="text-xs text-blue-700 font-extrabold block">Lolos Seleksi SNBP &amp; Mandiri</span>
+                  <p class="text-[11px] text-slate-500 pt-1 border-t border-slate-100 mt-1">Alumni: M. Faqih (XII G) - FTTM ITB</p>
                 </div>
-                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1">
-                  <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Rasio Keketatan SNBP SMAN 3</span>
-                  <p class="text-sm font-black text-teladan-navy">18 Siswa Diterima</p>
-                  <span class="text-[11px] text-emerald-700 font-bold block">Peluang Sekolah: Tinggi</span>
-                  <p class="text-[10px] text-slate-500 pt-1 border-t border-slate-100 mt-1">Dukungan reputasi akademik sekolah konsisten</p>
+                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1.5">
+                  <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Peluang Kuota Sekolah</span>
+                  <p class="text-sm font-black text-teladan-navy">18 Siswa Diterima SNBP</p>
+                  <span class="text-xs text-blue-700 font-extrabold block">Peluang Sekolah: Tinggi</span>
+                  <p class="text-[11px] text-slate-500 pt-1 border-t border-slate-100 mt-1">Kuota eligible 40% SMAN 3 dimanfaatkan optimal</p>
                 </div>
               </div>
             </div>
 
             <!-- Container Tersembunyi untuk kompatibilitas JS -->
             <div id="top5RemainingCards" class="hidden"></div>
-
-            <!-- Card Analisis Khusus Jalur Aspiratif -->
-            <div class="p-5 rounded-3xl bg-blue-50/70 border border-blue-200 text-xs text-slate-700 space-y-2">
-              <div class="flex items-center space-x-2 text-teladan-navy font-black text-sm">
-                <i class="fa-solid fa-lightbulb"></i>
-                <span>Panduan Guru BK untuk Jalur Aspiratif:</span>
-              </div>
-              <p class="leading-relaxed text-slate-600">
-                Pilihan aspiratif merepresentasikan <strong>passion dan cita-cita pribadimu</strong>. Karena persaingan pada pilihan utama sangat kompetitif di tingkat nasional, pastikan kamu mendongkrak nilai ujian TKA pada mata pelajaran kunci yang disyaratkan di atas.
-              </p>
-            </div>
 
           </div>
 
@@ -1910,32 +1885,32 @@
           <div id="viewPerspektifRealistis" class="hidden space-y-6">
             
             <!-- Card Modal Akademik Terbaik Siswa (Seragam Warna Biru Navy) -->
-            <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-blue-50/80 via-sky-50/40 to-white border-2 border-blue-200 space-y-3.5 shadow-xs">
+            <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-blue-50/80 via-sky-50/40 to-white border-2 border-blue-200 space-y-4 shadow-xs">
               <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center font-bold text-base shadow-xs flex-shrink-0">
-                  <i class="fa-solid fa-trophy"></i>
+                  <i class="fa-solid fa-trophy text-teladan-sky"></i>
                 </div>
                 <div>
                   <h4 class="text-sm sm:text-base font-black text-slate-900">Modal Akademik Riil Tertinggi Siswa</h4>
-                  <p class="text-xs text-slate-600">Berdasarkan kalkulasi objektif nilai rapor 5 semester dan ujian TKA terstandar</p>
+                  <p class="text-xs text-slate-600">2 Mata pelajaran rapor pendukung SNBP (Regulasi Kemdikbudristek) &amp; Ujian TKA terstandar</p>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <div class="p-3.5 rounded-2xl bg-white border border-blue-100 shadow-2xs">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1">
                   <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Mapel Rapor Tertinggi #1</span>
-                  <p class="text-sm sm:text-base font-black text-slate-900 mt-0.5" id="realistisTopMapel1">TIK / Informatika (94.8)</p>
-                  <span class="text-[10px] text-blue-600 font-semibold mt-1 block">Kompetensi Sangat Menonjol</span>
+                  <p class="text-sm sm:text-base font-black text-teladan-navy mt-0.5" id="realistisTopMapel1">TIK / Informatika (94.8)</p>
+                  <span class="text-[11px] text-blue-700 font-semibold mt-1 block">Kompetensi Utama Menonjol</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-white border border-blue-100 shadow-2xs">
+                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1">
                   <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Mapel Rapor Tertinggi #2</span>
-                  <p class="text-sm sm:text-base font-black text-slate-900 mt-0.5" id="realistisTopMapel2">Matematika (88.0)</p>
-                  <span class="text-[10px] text-blue-600 font-semibold mt-1 block">Fondasi Logika Kuat</span>
+                  <p class="text-sm sm:text-base font-black text-teladan-navy mt-0.5" id="realistisTopMapel2">Matematika (88.0)</p>
+                  <span class="text-[11px] text-blue-700 font-semibold mt-1 block">Fondasi Logika &amp; Analitik</span>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-white border border-blue-100 shadow-2xs">
+                <div class="p-4 rounded-2xl bg-white border border-blue-100 shadow-2xs space-y-1">
                   <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Skor TKA Terunggul</span>
                   <p class="text-sm sm:text-base font-black text-teladan-navy mt-0.5" id="realistisTopTka">Matematika TKA (88.0)</p>
-                  <span class="text-[10px] text-blue-600 font-semibold mt-1 block">Terstandarisasi Sekolah</span>
+                  <span class="text-[11px] text-blue-700 font-semibold mt-1 block">Terstandarisasi Sekolah SMAN 3</span>
                 </div>
               </div>
             </div>
@@ -2062,43 +2037,39 @@
 
             </div>
 
-            <!-- Card Kesimpulan Formulasi BK -->
-            <div class="p-4 sm:p-5 rounded-3xl bg-blue-50/60 border border-blue-200 text-xs text-slate-700 space-y-1.5">
-              <span class="font-extrabold text-teladan-navy block text-xs">Saran Formulasi Kartu Pendaftaran Guru BK:</span>
-              <p class="text-slate-600 leading-relaxed">
-                Dengan menerapkan skema formulasi di atas, kamu memiliki <strong>dua peluang sukses sekaligus</strong>: kamu tetap memperjuangkan cita-cita utamamu di Pilihan 1, sekaligus memiliki pegangan kursi perguruan tinggi negeri yang sangat kuat di Pilihan 2.
-              </p>
-            </div>
-
-          </div>
-
-          <!-- ========================================================================= -->
-          <!-- STRATEGIC AI ADVISORY & INSIGHT (RINGKAS, BERSIH & SERAGAM NAVY)          -->
-          <!-- ========================================================================= -->
-          <div class="p-5 rounded-3xl hero-gradient-navy text-white shadow-md space-y-3">
-            <div class="flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-xl bg-white/15 text-teladan-sky flex items-center justify-center font-bold text-base flex-shrink-0 shadow-inner">
-                <i class="fa-solid fa-robot"></i>
+            <!-- Catatan Evaluasi Guru BK SMAN 3 Jakarta (Analisis Keselarasan Minat Awal vs Realitas Akademik) -->
+            <div class="p-5 sm:p-6 rounded-3xl hero-gradient-navy text-white shadow-md space-y-3.5">
+              <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-xl bg-white/15 text-teladan-sky flex items-center justify-center font-bold text-base flex-shrink-0 shadow-inner">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                  <span class="px-2 py-0.5 rounded-full bg-teladan-sky text-teladan-navy text-[10px] font-extrabold uppercase tracking-wider">
+                    Catatan Evaluasi Guru BK &bull; SMAN 3 Jakarta
+                  </span>
+                  <h4 class="text-sm sm:text-base font-bold text-white tracking-tight mt-0.5">
+                    Analisis Keselarasan Minat Awal vs Realitas Akademik Siswa
+                  </h4>
+                </div>
               </div>
-              <div>
-                <span class="px-2 py-0.5 rounded-full bg-teladan-sky text-teladan-navy text-[10px] font-extrabold uppercase tracking-wider">
-                  Catatan Evaluasi Guru BK &bull; SMAN 3 Jakarta
-                </span>
-                <h4 class="text-sm sm:text-base font-bold text-white tracking-tight mt-0.5">
-                  Analisis Keselarasan Minat Awal vs Realitas Akademik Siswa
-                </h4>
+
+              <div class="bg-white/10 rounded-2xl p-4 sm:p-5 text-xs text-blue-50 leading-relaxed space-y-3 backdrop-blur-xs border border-white/15">
+                <p id="aiAdvisoryNarrativeText" class="font-medium text-xs sm:text-[13px]">
+                  Kamu memiliki minat awal yang sangat kuat di bidang <strong>Teknologi &amp; Komputasi</strong> dengan cita-cita menjadi <strong>Software Engineer</strong>. Data nilai membuktikan mata pelajaran tertinggi kamu ada di <strong>TIK / Informatika (94.8)</strong> dan <strong>Matematika (88.0)</strong>, dengan skor TKA Matematika sebesar <strong>88.0</strong>.
+                </p>
+                <div id="aiAdvisoryStrategyText" class="pt-2 border-t border-white/15 space-y-2 text-xs">
+                  <div class="p-2.5 rounded-xl bg-white/10 border border-white/10">
+                    <strong class="text-white block font-bold mb-0.5">&bull; Pilihan 1 (Aspiratif Sesuai Minat):</strong>
+                    <span>Prioritaskan prodi impian pada seleksi SNBP/SNBT karena mewakili passion kariermu dan tetap memiliki keselarasan tinggi. Maksimalkan persiapan pada mapel TKA penunjang.</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white/10 border border-white/10">
+                    <strong class="text-white block font-bold mb-0.5">&bull; Pilihan 2 (Jaring Pengaman Realistis):</strong>
+                    <span>Pasang prodi yang secara objektif memberikan peluang kelolosan tertinggi berdasarkan modal nilai riil rapor dan TKA terstandarmu.</span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="bg-white/10 rounded-2xl p-4 text-xs text-blue-50 leading-relaxed space-y-2 backdrop-blur-xs border border-white/15">
-              <p id="aiAdvisoryNarrativeText" class="font-medium">
-                Kamu memiliki minat awal yang sangat kuat di bidang <strong>Teknologi &amp; Komputasi</strong> dengan cita-cita menjadi <strong>Software Engineer</strong>. Data nilai membuktikan mata pelajaran tertinggi kamu ada di <strong>TIK / Informatika (94.8)</strong> dan <strong>Matematika (88.0)</strong>, dengan skor TKA Matematika sebesar <strong>88.0</strong>.
-              </p>
-              <p id="aiAdvisoryStrategyText" class="text-[11px] text-slate-200 pt-1 border-t border-white/10">
-                &bull; <strong>Pilihan 1 (Aspiratif):</strong> Prioritaskan <strong>Teknik Informatika</strong> pada seleksi SNBP/SNBT.<br>
-                &bull; <strong>Pilihan 2 (Realistis):</strong> Pasang <strong>Sistem Informasi / Sains Data</strong> sebagai jaring pengaman peluang kelolosan 96%+.
-              </p>
-            </div>
           </div>
 
           <!-- Section Career Gap untuk Prodi Rekomendasi Utama -->
@@ -5994,8 +5965,14 @@
 
       if (aiStrategy) {
         aiStrategy.innerHTML = `
-          &bull; <strong>Pilihan 1 (Aspiratif Sesuai Minat):</strong> Ajukan <strong>${selectedCatalog.hero.nama}</strong> sebagai prioritas utama karena mewakili impian kariermu dan tetap memiliki keselarasan tinggi (${selectedCatalog.hero.match}%). Maksimalkan sisa persiapan pada penguatan mapel TKA terkait.<br>
-          &bull; <strong>Pilihan 2 (Jaring Pengaman Realistis):</strong> Pasang <strong>${realistis1.nama}</strong> sebagai alternatif pilihan kedua yang secara objektif memberikan peluang kelolosan tertinggi (${realistis1.index}%) berdasarkan modal nilai rilmu.
+          <div class="p-3 rounded-xl bg-white/10 border border-white/10">
+            <strong class="text-white block font-bold mb-0.5">&bull; Pilihan 1 (Aspiratif Sesuai Minat):</strong>
+            <span>Ajukan <b>${selectedCatalog.hero.nama}</b> sebagai prioritas utama karena mewakili impian kariermu dan tetap memiliki keselarasan tinggi (${selectedCatalog.hero.match}%). Maksimalkan sisa persiapan pada penguatan mapel TKA terkait.</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white/10 border border-white/10">
+            <strong class="text-white block font-bold mb-0.5">&bull; Pilihan 2 (Jaring Pengaman Realistis):</strong>
+            <span>Pasang <b>${realistis1.nama}</b> sebagai alternatif pilihan kedua yang secara objektif memberikan peluang kelolosan tertinggi (${realistis1.index}%) berdasarkan modal nilai rilmu.</span>
+          </div>
         `;
       }
 
@@ -7879,29 +7856,80 @@
       }, 700);
     }
 
-    function handleUserChatSubmit(e) {
-      if (e) e.preventDefault();
-      const input = document.getElementById('userChatInput');
-      const userText = input ? input.value.trim() : "";
-      if (!userText) return;
+    function getStudentChatContext() {
+      const prodiUtama = document.getElementById('heroProdiNama')?.textContent?.trim() || 'Teknik Informatika';
+      const fakultasUtama = document.getElementById('heroProdiFakultas')?.textContent?.trim() || 'Fakultas Ilmu Komputer / Teknik';
+      const prodiRealistis = document.getElementById('realistisProdiNama1')?.textContent?.trim() || 'Sistem Informasi';
+      const rumpun = typeof selectedRumpun !== 'undefined' ? selectedRumpun : 'Teknologi & Komputasi';
+      const mapel1 = document.getElementById('realistisTopMapel1')?.textContent?.trim() || 'TIK / Informatika (94.8)';
+      const mapel2 = document.getElementById('realistisTopMapel2')?.textContent?.trim() || 'Matematika (88.0)';
+      const tka = document.getElementById('realistisTopTka')?.textContent?.trim() || 'Matematika TKA (88.0)';
+      return { prodiUtama, fakultasUtama, prodiRealistis, rumpun, mapel1, mapel2, tka };
+    }
 
-      appendUserChatMessage(userText);
-      input.value = "";
+    function generateCounselorAnswer(queryText, ctx) {
+      const qLower = queryText.toLowerCase();
 
-      const lower = userText.toLowerCase();
-      let botAnswer = "";
-
-      if (lower.includes('beasiswa') || lower.includes('biaya')) {
-        botAnswer = `<strong>Informasi Beasiswa & Finansial:</strong><br>Untuk prodi Teknik Informatika di UI, ITB, dan ITS tersedia beasiswa KIP Kuliah, Beasiswa Unggulan Kemendikbud, serta berbagai beasiswa industri teknologi (misal: Djarum Beasiswa Plus, Sea Scholarship).`;
-      } else if (lower.includes('prospek') || lower.includes('gaji') || lower.includes('kerja')) {
-        botAnswer = `<strong>Prospek Karier & Industri:</strong><br>Lulusan Informatika memiliki serapan kerja >92% dalam 6 bulan pertama. Role yang sangat diminati: Software Engineer, Data Engineer, Machine Learning Specialist, dan Cloud Architect.`;
-      } else if (lower.includes('sertifikasi') || lower.includes('portofolio')) {
-        botAnswer = `<strong>Rekomendasi Sertifikasi & Skill:</strong><br>Di tingkat SMA/Awal Kuliah, kamu bisa mulai dengan sertifikasi fundamental: Python for Everybody, Google IT Support, atau AWS Cloud Practitioner. Portofolio proyek nyata di GitHub sangat diperhitungkan!`;
-      } else {
-        botAnswer = `Pertanyaan yang bagus mengenai <em>"${userText}"</em>! Berdasarkan kombinasi nilai Matematika & Fisikamu yang konsisten di atas 90 serta tipe minat Investigative, fokus pada penguatan portofolio algoritma dan proyek nyata akan menjadi kunci daya saingmu.`;
+      // Pertanyaan Preset 1 / Prospek Karier
+      if (qLower.includes("prospek") || qLower.includes("karier") || qLower.includes("karir") || qLower.includes("kerja") || qLower.includes("gaji") || qLower.includes("lulusan")) {
+        return `<strong>Analisis Prospek Karier Lulusan ${ctx.prodiUtama}:</strong><br>
+        1. <strong>Tingkat Keterserapan Industri:</strong> Lulusan ${ctx.prodiUtama} memiliki daya serap tinggi (&gt;92% terserap dalam 3-6 bulan pertama setelah lulus).<br>
+        2. <strong>Peran &amp; Spesialisasi Kunci:</strong> Terbuka luas pada peran profesional strategis (seperti Tech Specialist, System Architect, Consultant, hingga Data/AI Specialist di korporasi multinasional, perbankan, dan tech companies).<br>
+        3. <strong>Proyeksi Jangka Panjang:</strong> Transformasi digital di semua sektor industri nasional memastikan jenjang karier dan eskalasi remunerasi sangat kompetitif.`;
       }
 
-      simulateBotTypingAndReply(botAnswer);
+      // Pertanyaan Preset 2 / Mapel Krusial
+      if (qLower.includes("mata pelajaran") || qLower.includes("mapel") || qLower.includes("krusial") || qLower.includes("ditingkatkan") || qLower.includes("nilai") || qLower.includes("rapor") || qLower.includes("tka")) {
+        return `<strong>Strategi Penguatan Mata Pelajaran SNBP &amp; TKA:</strong><br>
+        1. <strong>Regulasi 2 Mapel Pendukung SNBP:</strong> Berdasarkan Kepmendikbudristek, seleksi SNBP memperhitungkan nilai rata-rata seluruh mapel (50%) + 2 mata pelajaran pendukung linier prodi (50%). Untuk rumpunmu, fokus utamanya adalah <b>${ctx.mapel1}</b> dan <b>${ctx.mapel2}</b>.<br>
+        2. <strong>Ujian TKA Terstandar:</strong> Modal ${ctx.tka} sudah sangat kompetitif. Pertahankan stabilitas di angka &ge; 85 pada simulasi tryout berikutnya.<br>
+        3. <strong>Konsistensi Semester 5:</strong> Hindari penurunan nilai pada semester 5 agar indeks perangkingan kuota eligible 40% SMAN 3 tetap aman di barisan teratas.`;
+      }
+
+      // Pertanyaan Preset 3 / Formulasi Pilihan 1 & Pilihan 2
+      if (qLower.includes("menyusun") || qLower.includes("formulasi") || qLower.includes("pilihan 1") || qLower.includes("pilihan 2") || (qLower.includes("snbp") && (qLower.includes("cara") || qLower.includes("strategi") || qLower.includes("pasang")))) {
+        return `<strong>Panduan Formulasi Strategis SNBP SMAN 3 Jakarta:</strong><br>
+        1. <strong>Pilihan 1 (Jalur Aspiratif / Minat Utama):</strong> Pasang <b>${ctx.prodiUtama}</b> sebagai target impian. Karena persaingan nasional sangat ketat, pilihan ini mewakili cita-cita tertinggimu.<br>
+        2. <strong>Pilihan 2 (Jaring Pengaman Realistis):</strong> Pasang <b>${ctx.prodiRealistis}</b> sebagai penyelamat. Prodi ini memiliki keselarasan tinggi dengan modal nilai rapormu yang sudah terbukti unggul, sehingga memberikan peluang diterima yang jauh lebih aman.<br>
+        3. <strong>Aturan Emas Guru BK:</strong> Jangan memasang dua prodi yang sama-sama berkeketatan ekstrem di kampus yang sama agar kesempatan tidak gugur sekaligus.`;
+      }
+
+      // Pertanyaan Preset 4 / Tahapan Seleksi PTN
+      if (qLower.includes("tahapan") || qLower.includes("seleksi") || qLower.includes("perguruan tinggi") || qLower.includes("ptn") || qLower.includes("jalur masuk")) {
+        return `<strong>Tahapan Resmi Seleksi Masuk PTN (SNPMB):</strong><br>
+        1. <strong>SNBP (Prestasi Rapor):</strong> Kuota eligible SMAN 3 adalah 40% siswa terbaik (Akreditasi A). Pendaftaran dibuka Januari–Februari berdasarkan nilai semester 1–5.<br>
+        2. <strong>UTBK-SNBT (Tes Terstandar):</strong> Menguji Tes Potensi Skolastik (TPS), Literasi B. Indonesia &amp; Inggris, serta Penalaran Matematika. Rekam jejak alumni SMAN 3 meloloskan 46+ siswa via jalur ini.<br>
+        3. <strong>Jalur Prestasi / Mandiri PTN:</strong> Termasuk PPKB UI, Talent Scouting (Kelas Internasional IUP), PBUB UGM, dan SM-ITB sebagai opsi cadangan unggulan.`;
+      }
+
+      // Pertanyaan seputar Beasiswa & Biaya Kuliah
+      if (qLower.includes("beasiswa") || qLower.includes("biaya") || qLower.includes("ukt") || qLower.includes("kip")) {
+        return `<strong>Informasi Beasiswa &amp; Pembiayaan Kuliah di PTN:</strong><br>
+        1. <strong>KIP Kuliah Kemendikbud:</strong> Membebaskan biaya UKT 100% hingga semester 8 dan memberikan bantuan biaya hidup per bulan bagi siswa yang memenuhi kriteria.<br>
+        2. <strong>Beasiswa Unggulan &amp; Indonesia Maju (BIM):</strong> Sangat cocok bagi siswa yang memiliki prestasi sertifikat olimpiade, lomba ilmiah (KoPSI/KIR), atau ajang talenta nasional.<br>
+        3. <strong>Beasiswa Swasta &amp; Mitra Kampus:</strong> Tersedia di semester 2–4 seperti Djarum Beasiswa Plus, Sea Scholarship, BCA Finance, dan Tanoto Foundation.`;
+      }
+
+      // Pertanyaan seputar Kuota / Rekam Jejak Alumni SMAN 3
+      if (qLower.includes("alumni") || qLower.includes("rekam jejak") || qLower.includes("lolos") || qLower.includes("kuota") || qLower.includes("daya tampung") || qLower.includes("keketatan")) {
+        return `<strong>Rekam Jejak Alumni &amp; Daya Saing SMAN 3 Jakarta:</strong><br>
+        1. <strong>Indeks Sekolah Sangat Kuat:</strong> Reputasi alumni SMAN 3 Jakarta di kampus-kampus top nasional (UI, ITB, UGM, Unpad) memberikan faktor pengali indeks sekolah yang prima pada seleksi SNBP.<br>
+        2. <strong>Statistik Kelulusan:</strong> Angkatan tahun lalu mencatatkan 18 siswa lolos SNBP, 9 siswa diterima jalur PPKB UI, dan 46 siswa menembus UTBK-SNBT di prodi favorit.<br>
+        3. <strong>Sebaran Kampus:</strong> Diterima merata di Fasilkom &amp; FK UI, FTTM &amp; STEI ITB, FEB UGM, hingga program IUP.`;
+      }
+
+      // Pertanyaan seputar Sertifikasi / Portofolio
+      if (qLower.includes("sertifikasi") || qLower.includes("portofolio") || qLower.includes("lomba") || qLower.includes("prestasi")) {
+        return `<strong>Rekomendasi Portofolio &amp; Sertifikasi Pendukung:</strong><br>
+        1. <strong>Kompetisi Resmi Puspresnas:</strong> Sertifikat OSN, O2SN, FLS2N, atau KoPSI/KIR memiliki bobot kurasi tertinggi dalam verifikasi pangkalan data SNBP.<br>
+        2. <strong>Sertifikasi Internasional / Industri:</strong> Kursus kredibel di Coursera/edX (Google Career Certificates, AWS Cloud, Python) menjadi nilai tambah portofolio mandiri.<br>
+        3. <strong>Validasi Dokumen di Sistem:</strong> Unggah semua dokumen prestasi pada Tahap 1 Portofolio untuk diverifikasi resmi oleh Guru BK.`;
+      }
+
+      // Fallback cerdas kontekstual Guru BK Teladan
+      return `<strong>Catatan Pendampingan Guru BK SMAN 3 Jakarta:</strong><br>
+      Pertanyaan yang sangat baik mengenai <em>"${queryText}"</em>.<br>
+      Berdasarkan profil nilai rapormu (unggulan pada <b>${ctx.mapel1}</b> &amp; <b>${ctx.mapel2}</b>) serta target prodi <b>${ctx.prodiUtama}</b>, kamu memiliki fondasi yang cukup menjanjikan. Pastikan kamu terus berkonsultasi langsung dengan tim Guru BK di Ruang Bimbingan Konseling SMAN 3 untuk validasi berkas dan strategi pemilihan kuota pendaftaran.`;
     }
 
     function handleQuickQuestion(param, btnElement) {
@@ -7924,34 +7952,54 @@
         btnElement.className = "quick-qa-btn px-4 py-2.5 rounded-2xl bg-teladan-navy text-white text-xs font-bold transition shadow-sm border border-teladan-navy";
       }
 
-      let botAnswer = "";
-      const qLower = queryText.toLowerCase();
+      const ctx = getStudentChatContext();
+      
+      // Coba panggil backend API Chatbot jika tersedia, fallback ke engine lokal cerdas
+      fetch('/api/academic/chatbot/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: queryText, student_context: ctx })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.success && data.answer) {
+          simulateBotTypingAndReply(data.answer);
+        } else {
+          simulateBotTypingAndReply(generateCounselorAnswer(queryText, ctx));
+        }
+      })
+      .catch(() => {
+        simulateBotTypingAndReply(generateCounselorAnswer(queryText, ctx));
+      });
+    }
 
-      if (qLower.includes("prospek") || qLower.includes("karier") || qLower.includes("karir") || qLower.includes("kerja")) {
-        botAnswer = `<strong>Analisis Prospek Karier &amp; Kebutuhan Industri:</strong><br>
-        1. <strong>Software Engineer &amp; Tech Lead:</strong> Tingkat serapan kerja tertinggi dengan proyeksi pertumbuhan 22% hingga 2030.<br>
-        2. <strong>AI / Machine Learning Engineer:</strong> Fokus otomatisasi cerdas di sektor perbankan, manufaktur, dan teknologi global.<br>
-        3. <strong>Data Scientist &amp; Solutions Architect:</strong> Remunerasi awal kompetitif di rentang industri enterprise.`;
-      } else if (qLower.includes("sertifikasi")) {
-        botAnswer = `<strong>Rekomendasi Sertifikasi Resmi Kompetensi:</strong><br>
-        1. <strong>Cloud &amp; Infrastructure:</strong> AWS Certified Cloud Practitioner atau Google Associate Cloud Engineer.<br>
-        2. <strong>Software Development:</strong> Meta Front-End / Back-End Professional Certificate.<br>
-        3. <strong>Cybersecurity &amp; Network:</strong> Cisco Certified Network Associate (CCNA) / CompTIA Security+.`;
-      } else if (qLower.includes("kampus") || qLower.includes("alternatif") || qLower.includes("ptn")) {
-        botAnswer = `<strong>Rujukan Kampus Unggulan Terakreditasi Unggul:</strong><br>
-        1. <strong>Universitas Indonesia (UI)</strong> &amp; <strong>Institut Teknologi Bandung (ITB)</strong> - Kuota SNBP dan daya saing tinggi.<br>
-        2. <strong>Universitas Gadjah Mada (UGM)</strong> &amp; <strong>Institut Teknologi Sepuluh Nopember (ITS)</strong> - Sangat kuat di riset dan kompetisi.<br>
-        3. <strong>Universitas Padjadjaran (Unpad)</strong> &amp; <strong>Universitas Diponegoro (Undip)</strong>.`;
-      } else if (qLower.includes("gap") || qLower.includes("kesiapan")) {
-        botAnswer = `<strong>Rencana Tindak Lanjut Penutupan Gap:</strong><br>
-        1. Optimalkan nilai rapor mata pelajaran pendukung (Matematika &amp; Bahasa Inggris) di semester 5.<br>
-        2. Tingkatkan portofolio dengan sertifikat olimpiade sains/TI tingkat kota/provinsi.<br>
-        3. Konsultasikan draf peta jalan studi ini secara berkala dengan Guru BK SMAN 3 Jakarta.`;
-      } else {
-        botAnswer = `Pertanyaan Anda telah dicocokkan dengan rujukan kurikulum SMAN 3 Jakarta Teladan dan pangkalan data SNBP Kemendikbudristek. Silakan tanyakan informasi spesifik lainnya seputar program studi pilihan Anda.`;
-      }
+    function handleUserChatSubmit(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('userChatInput');
+      const userText = input ? input.value.trim() : "";
+      if (!userText) return;
 
-      simulateBotTypingAndReply(botAnswer);
+      appendUserChatMessage(userText);
+      input.value = "";
+
+      const ctx = getStudentChatContext();
+
+      fetch('/api/academic/chatbot/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: userText, student_context: ctx })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.success && data.answer) {
+          simulateBotTypingAndReply(data.answer);
+        } else {
+          simulateBotTypingAndReply(generateCounselorAnswer(userText, ctx));
+        }
+      })
+      .catch(() => {
+        simulateBotTypingAndReply(generateCounselorAnswer(userText, ctx));
+      });
     }
 
     function clearChatInputField() {
