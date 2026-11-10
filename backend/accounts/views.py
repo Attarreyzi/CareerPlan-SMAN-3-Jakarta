@@ -817,32 +817,419 @@ SMAN 3 Jakarta (Teladan)
                     'email_status': 'mengirim_latar_belakang' if email else 'no_email'
                 })
 
-        # =========================================================================
-        # PENGIRIMAN EMAIL ASINKRON DI LATAR BELAKANG (NON-BLOCKING WORKER)
-        # Menjamin browser Admin langsung selesai dalam < 1 detik meski ada 300 siswa!
-        # =========================================================================
-        def background_send_emails(batch):
-            if not batch:
-                return
-            try:
-                connection = get_connection(fail_silently=True)
-                connection.open()
-                messages = [
-                    EmailMessage(subj, msg, sender, recipients, connection=connection)
-                    for subj, msg, sender, recipients in batch
-                ]
-                connection.send_messages(messages)
-                connection.close()
-                print(f"[BACKGROUND WORKER] Sukses mengirim {len(messages)} email kredensial ke server SMTP.")
-            except Exception as e:
-                print(f"[BACKGROUND WORKER ERROR] Gagal mengirim batch email: {e}")
-
-        if emails_to_send:
-            threading.Thread(target=background_send_emails, args=(emails_to_send,), daemon=True).start()
-
+        # Sesuai instruksi Guru BK: Password awal dibuat otomatis & aman tanpa mengirim email ke Gmail,
+        # sehingga dapat diunduh langsung dalam format Excel atau dicetak dalam format Slip Kredensial.
         return Response({
             'success': True,
-            'message': f'Berhasil mengimpor {len(created_students)} data siswa! Kredensial sedang dikirimkan ke email siswa di latar belakang.',
+            'message': f'Berhasil mengimpor {len(created_students)} data siswa! Password awal telah dibuat otomatis dan dapat diunduh melalui file Excel atau dicetak dalam format Slip Kredensial.',
             'total_imported': len(created_students),
             'students': created_students
         }, status=status.HTTP_201_CREATED)
+
+
+class AdminExportStudentsExcelView(APIView):
+    """
+    Ekspor seluruh data akun siswa (Nama, Kelas, Username, Password Awal, Status Aktivasi)
+    ke dalam file Excel (.xlsx) resmi untuk arsip Guru BK dan Wali Kelas.
+    """
+    def get(self, request):
+        import io
+        import openpyxl
+        from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+        from django.http import HttpResponse
+
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.title = "Kredensial Siswa Kelas XII"
+
+        # Judul Laporan
+        ws.merge_cells("A1:G1")
+        ws["A1"] = "SMA NEGERI 3 JAKARTA (TELADAN) - DAFTAR KREDENSIAL AKUN SISWA"
+        ws["A1"].font = Font(name="Calibri", size=14, bold=True, color="152C6B")
+        ws["A1"].alignment = Alignment(horizontal="center", vertical="center")
+
+        ws.merge_cells("A2:G2")
+        ws["A2"] = "Tahun Ajaran 2026/2027 • Bimbingan Konseling & Kurikulum Persiapan SNBP"
+        ws["A2"].font = Font(name="Calibri", size=10, italic=True, color="64748B")
+        ws["A2"].alignment = Alignment(horizontal="center", vertical="center")
+
+        # Header Tabel
+        headers = ["No", "NISN", "Nama Lengkap Siswa", "Kelas", "Username Portal", "Password Awal Sistem", "Status Akun"]
+        ws.append([])  # Baris 3 kosong
+        ws.append(headers)  # Baris 4 header
+
+        header_font = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
+        header_fill = PatternFill(start_color="152C6B", end_color="152C6B", fill_type="solid")
+        thin_border = Border(
+            left=Side(style='thin', color='CBD5E1'),
+            right=Side(style='thin', color='CBD5E1'),
+            top=Side(style='thin', color='CBD5E1'),
+            bottom=Side(style='thin', color='CBD5E1')
+        )
+
+        for col_num in range(1, len(headers) + 1):
+            cell = ws.cell(row=4, column=col_num)
+            cell.font = header_font
+            cell.fill = header_fill
+            cell.alignment = Alignment(horizontal="center", vertical="center")
+            cell.border = thin_border
+        ws.row_dimensions[4].height = 26
+
+        # Query Siswa
+        students = StudentProfile.objects.select_related('user').all().order_by('kelas', 'user__full_name')
+
+        row_idx = 5
+        for idx, sp in enumerate(students, 1):
+            u = sp.user
+            status_text = "Sudah Aktivasi" if sp.is_activated else "Belum Aktivasi (Perlu Aktivasi)"
+            ws.append([
+                idx,
+                sp.nisn or "-",
+                u.full_name or u.username,
+                sp.kelas,
+                u.username,
+                sp.default_password or "TELADAN-3091",
+                status_text
+            ])
+            for col_num in range(1, len(headers) + 1):
+                c = ws.cell(row=row_idx, column=col_num)
+                c.font = Font(name="Calibri", size=10)
+                c.border = thin_border
+                if col_num in [1, 2, 4, 7]:
+                    c.alignment = Alignment(horizontal="center", vertical="center")
+                elif col_num in [5, 6]:
+                    c.font = Font(name="Consolas", size=10, bold=True, color="0F172A")
+                    c.alignment = Alignment(horizontal="center", vertical="center")
+                else:
+                    c.alignment = Alignment(horizontal="left", vertical="center")
+
+            # Zebra striping
+            if row_idx % 2 == 0:
+                for col_num in range(1, len(headers) + 1):
+                    ws.cell(row=row_idx, column=col_num).fill = PatternFill(start_color="F8FAFC", end_color="F8FAFC", fill_type="solid")
+
+            row_idx += 1
+
+        # Atur lebar kolom
+        col_widths = {1: 6, 2: 16, 3: 32, 4: 16, 5: 22, 6: 24, 7: 24}
+        for col_idx, width in col_widths.items():
+            col_letter = openpyxl.utils.get_column_letter(col_idx)
+            ws.column_dimensions[col_letter].width = width
+
+        output = io.BytesIO()
+        wb.save(output)
+        output.seek(0)
+
+        response = HttpResponse(
+            output.getvalue(),
+            content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        )
+        response['Content-Disposition'] = 'attachment; filename="Kredensial_Akun_Siswa_SMAN3_Jakarta.xlsx"'
+        return response
+
+
+class AdminPrintStudentSlipsView(APIView):
+    """
+    Tampilan cetak lembar slip akun login siswa (siap potong 4 slip per halaman A4)
+    untuk dibagikan langsung oleh Wali Kelas / Guru BK kepada siswa.
+    """
+    def get(self, request):
+        kelas_filter = request.GET.get('kelas', '').strip()
+        qs = StudentProfile.objects.select_related('user').all()
+        if kelas_filter:
+            qs = qs.filter(kelas__iexact=kelas_filter)
+        students = qs.order_by('kelas', 'user__full_name')
+
+        from django.http import HttpResponse
+
+        # Bangun HTML cetak yang elegan dan responsif
+        slips_html = []
+        for s in students:
+            u = s.user
+            slips_html.append(f"""
+            <div class="slip-card">
+              <div class="slip-header">
+                <div class="logo-text">
+                  <h3>SMA NEGERI 3 JAKARTA</h3>
+                  <span>KARTU KREDENSIAL LOGIN &amp; AKTIVASI SISWA</span>
+                </div>
+                <div class="badge-teladan">TELADAN</div>
+              </div>
+              <div class="student-info">
+                <table>
+                  <tr><td class="lbl">Nama Siswa</td><td class="sep">:</td><td class="val-bold">{u.full_name or u.username}</td></tr>
+                  <tr><td class="lbl">Kelas / Peminatan</td><td class="sep">:</td><td class="val">{s.kelas}</td></tr>
+                  <tr><td class="lbl">NISN</td><td class="sep">:</td><td class="val">{s.nisn or '-'}</td></tr>
+                </table>
+              </div>
+              <div class="cred-box">
+                <div class="cred-item">
+                  <span class="cred-lbl">USERNAME</span>
+                  <span class="cred-val">{u.username}</span>
+                </div>
+                <div class="cred-item">
+                  <span class="cred-lbl">PASSWORD AWAL SISTEM</span>
+                  <span class="cred-val pwd">{s.default_password or 'TELADAN-3091'}</span>
+                </div>
+              </div>
+              <div class="instructions">
+                <strong>Petunjuk Aktivasi:</strong><br>
+                1. Buka portal sistem di peramban komputer/ponsel.<br>
+                2. Pilih menu <strong>"Aktivasi Akun Baru"</strong>.<br>
+                3. Masukkan Password Awal di atas, lalu buat password baru pribadi Anda.
+              </div>
+              <div class="slip-footer">
+                <span>Dokumen Resmi Bimbingan Konseling • Bersifat Rahasia Siswa</span>
+              </div>
+            </div>
+            """)
+
+        html_content = f"""<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cetak Slip Kredensial Siswa - SMAN 3 Jakarta</title>
+  <style>
+    @page {{
+      size: A4 portrait;
+      margin: 10mm;
+    }}
+    * {{ box-sizing: border-box; }}
+    body {{
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 10px;
+      color: #0f172a;
+      background: #f1f5f9;
+    }}
+    .no-print-bar {{
+      position: sticky;
+      top: 0;
+      background: #152c6b;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      z-index: 100;
+    }}
+    .no-print-bar button {{
+      background: white;
+      color: #152c6b;
+      font-weight: bold;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }}
+    .no-print-bar button:hover {{ background: #e2e8f0; }}
+    .slips-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }}
+    .slip-card {{
+      background: white;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-inside: avoid;
+      min-height: 250px;
+    }}
+    .slip-header {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #152c6b;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }}
+    .logo-text h3 {{
+      margin: 0;
+      font-size: 12px;
+      font-weight: 900;
+      color: #152c6b;
+      letter-spacing: 0.5px;
+    }}
+    .logo-text span {{
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #64748b;
+      display: block;
+    }}
+    .badge-teladan {{
+      background: #152c6b;
+      color: white;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }}
+    .student-info table {{
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }}
+    .student-info td {{ padding: 2px 0; }}
+    .student-info .lbl {{ width: 95px; color: #475569; font-weight: 600; }}
+    .student-info .sep {{ width: 10px; color: #475569; }}
+    .student-info .val {{ color: #0f172a; }}
+    .student-info .val-bold {{ color: #152c6b; font-weight: 800; font-size: 11px; }}
+    .cred-box {{
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+    }}
+    .cred-item {{ display: flex; flex-direction: column; }}
+    .cred-lbl {{ font-size: 8px; font-weight: 700; color: #64748b; text-transform: uppercase; }}
+    .cred-val {{ font-family: monospace; font-size: 11px; font-weight: 800; color: #0f172a; }}
+    .cred-val.pwd {{ color: #b91c1c; }}
+    .instructions {{
+      font-size: 8.5px;
+      color: #334155;
+      line-height: 1.35;
+      background: #eff6ff;
+      border-left: 2.5px solid #2563eb;
+      padding: 4px 8px;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 6px;
+    }}
+    .slip-footer {{
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 4px;
+      font-size: 7.5px;
+      color: #94a3b8;
+      text-align: right;
+    }}
+    @media print {{
+      body {{ background: white; padding: 0; }}
+      .no-print-bar {{ display: none !important; }}
+      .slips-grid {{ gap: 10px; }}
+    }}
+  </style>
+</head>
+<body>
+  <div class="no-print-bar">
+    <div>
+      <strong>Slip Kredensial Siswa SMAN 3 Jakarta</strong> &bull; Total {len(students)} Siswa
+      <span style="font-size: 11px; opacity: 0.85; margin-left: 10px;">(Format Siap Gunting 4 Slip per A4)</span>
+    </div>
+    <button onclick="window.print()">🖨️ Cetak / Simpan ke PDF</button>
+  </div>
+  <div class="slips-grid">
+    {''.join(slips_html)}
+  </div>
+</body>
+</html>"""
+        return HttpResponse(html_content, content_type="text/html; charset=utf-8")
+
+
+class AdminDownloadStudentSlipsPDFView(APIView):
+    """
+    Menghasilkan file PDF resmi slip kredensial siswa menggunakan ReportLab.
+    """
+    def get(self, request):
+        import io
+        from reportlab.lib.pagesizes import A4
+        from reportlab.lib import colors
+        from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle
+        from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+        from reportlab.lib.units import cm
+        from django.http import HttpResponse
+
+        kelas_filter = request.GET.get('kelas', '').strip()
+        qs = StudentProfile.objects.select_related('user').all()
+        if kelas_filter:
+            qs = qs.filter(kelas__iexact=kelas_filter)
+        students = qs.order_by('kelas', 'user__full_name')
+
+        buffer = io.BytesIO()
+        doc = SimpleDocTemplate(
+            buffer,
+            pagesize=A4,
+            leftMargin=1.0 * cm,
+            rightMargin=1.0 * cm,
+            topMargin=1.0 * cm,
+            bottomMargin=1.0 * cm
+        )
+
+        styles = getSampleStyleSheet()
+        title_style = ParagraphStyle('TitleStyle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=9, textColor=colors.HexColor('#152C6B'), leading=11)
+        body_style = ParagraphStyle('BodyStyle', parent=styles['Normal'], fontName='Helvetica', fontSize=8, leading=10)
+        bold_style = ParagraphStyle('BoldStyle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8, textColor=colors.HexColor('#0F172A'), leading=10)
+        pwd_style = ParagraphStyle('PwdStyle', parent=styles['Normal'], fontName='Courier-Bold', fontSize=9, textColor=colors.HexColor('#B91C1C'), leading=11)
+        inst_style = ParagraphStyle('InstStyle', parent=styles['Normal'], fontName='Helvetica', fontSize=6.5, textColor=colors.HexColor('#334155'), leading=8.5)
+
+        elements = []
+        slip_tables = []
+
+        for s in students:
+            u = s.user
+            nama = u.full_name or u.username
+            kelas = s.kelas
+            nisn = s.nisn or '-'
+            username = u.username
+            password = s.default_password or 'TELADAN-3091'
+
+            data = [
+                [
+                    Paragraph("<b>SMA NEGERI 3 JAKARTA</b><br/><font size=6 color='#64748B'>KARTU LOGIN &amp; AKTIVASI SISWA</font>", title_style),
+                    Paragraph("<font size=7 color='#152C6B'><b>TELADAN</b></font>", ParagraphStyle('R', parent=styles['Normal'], alignment=2))
+                ],
+                [Paragraph(f"Nama: <b>{nama}</b> | Kelas: {kelas} | NISN: {nisn}", body_style), ""],
+                [
+                    Paragraph(f"Username: <b>{username}</b>", bold_style),
+                    Paragraph(f"Password Awal: <font color='#B91C1C'><b>{password}</b></font>", pwd_style)
+                ],
+                [
+                    Paragraph("Petunjuk: Buka portal, pilih <b>Aktivasi Akun Baru</b>, masukkan Password Awal di atas, lalu buat kata sandi baru pribadi Anda.", inst_style),
+                    ""
+                ]
+            ]
+            t = Table(data, colWidths=[6.0 * cm, 2.5 * cm])
+            t.setStyle(TableStyle([
+                ('SPAN', (0, 1), (1, 1)),
+                ('SPAN', (0, 3), (1, 3)),
+                ('BOX', (0, 0), (-1, -1), 1, colors.HexColor('#94A3B8')),
+                ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#F8FAFC')),
+                ('LINEBELOW', (0, 0), (-1, 0), 1, colors.HexColor('#152C6B')),
+                ('TOPPADDING', (0, 0), (-1, -1), 3),
+                ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
+                ('LEFTPADDING', (0, 0), (-1, -1), 5),
+                ('RIGHTPADDING', (0, 0), (-1, -1), 5),
+            ]))
+            slip_tables.append(t)
+
+        # Kelompokkan per 2 kolom
+        paired_rows = []
+        for i in range(0, len(slip_tables), 2):
+            left = slip_tables[i]
+            right = slip_tables[i + 1] if i + 1 < len(slip_tables) else Paragraph("", body_style)
+            paired_rows.append([left, right])
+
+        if paired_rows:
+            grid_table = Table(paired_rows, colWidths=[9.0 * cm, 9.0 * cm])
+            grid_table.setStyle(TableStyle([
+                ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+                ('BOTTOMPADDING', (0, 0), (-1, -1), 12),
+            ]))
+            elements.append(grid_table)
+
+        doc.build(elements)
+        buffer.seek(0)
+
+        response = HttpResponse(buffer.getvalue(), content_type='application/pdf')
+        response['Content-Disposition'] = 'attachment; filename="Slip_Kredensial_Siswa_SMAN3_Jakarta.pdf"'
+        return response

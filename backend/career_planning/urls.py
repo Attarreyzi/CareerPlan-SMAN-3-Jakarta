@@ -15,6 +15,9 @@ from accounts.views import (
     AdminResetPasswordAPIView,
     AdminBKTeachersAPIView,
     AdminImportStudentsExcelAPIView,
+    AdminExportStudentsExcelView,
+    AdminPrintStudentSlipsView,
+    AdminDownloadStudentSlipsPDFView,
 )
 from academic.views import RaporNilaiAPIView, PortofolioAPIView, ValidateDocumentAPIView, ChatbotKonselorAPIView, TkaNilaiAPIView
 from assessment.views import RiasecQuestionsAPIView, RiasecSubmitAPIView, RiasecStudentResultAPIView
@@ -136,6 +139,9 @@ urlpatterns = [
     # 7. Admin Management (Terintegrasi Akun Siswa & BK)
     path('api/admin/students/', AdminStudentsAPIView.as_view(), name='api_admin_students'),
     path('api/admin/students/import-excel/', AdminImportStudentsExcelAPIView.as_view(), name='api_admin_students_import'),
+    path('api/admin/students/export-excel/', AdminExportStudentsExcelView.as_view(), name='api_admin_students_export_excel'),
+    path('api/admin/students/cetak-slip/', AdminPrintStudentSlipsView.as_view(), name='api_admin_students_cetak_slip'),
+    path('api/admin/students/cetak-slip-pdf/', AdminDownloadStudentSlipsPDFView.as_view(), name='api_admin_students_cetak_slip_pdf'),
     path('api/admin/students/reset-password/', AdminResetPasswordAPIView.as_view(), name='api_admin_reset_password'),
     path('api/admin/bk/', AdminBKTeachersAPIView.as_view(), name='api_admin_bk'),
 ]
