@@ -13,3 +13,4 @@ echo.
 echo [BERHASIL] Seluruh proses server dan tunnel telah dimatikan.
 echo.
 pause
+
