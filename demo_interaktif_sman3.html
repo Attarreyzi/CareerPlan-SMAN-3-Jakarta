@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMAN 3 JAKARTA - Career Planning System (Interactive Offline Prototype)</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            teladan: {
+              navy: '#152c6b',
+              navyDark: '#0d1d49',
+              sky: '#70bde7',
+              skyLight: '#e1f1fa',
+              red: '#d32f2f',
+              redHover: '#b71c1c',
+              gold: '#f59e0b',
+              bgLight: '#f8fafc',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+    .hero-navy {
+      background: linear-gradient(135deg, #0d1d49 0%, #152c6b 60%, #1e3a8a 100%);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teladan-sky selection:text-teladan-navy">
+
+  <!-- ============================================================== -->
+  <!-- TOP DEMO NOTICE & ROLE SWITCHER BAR (STANDALONE PROTOTYPE)     -->
+  <!-- ============================================================== -->
+  <aside class="bg-teladan-navyDark text-white border-b border-blue-900/60 sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <!-- Status Badge -->
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-400/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>100% Offline Interactive Demo</span>
+        </span>
+        <span class="hidden md:inline text-slate-300 font-medium">Bisa dibuka langsung tanpa server/backend running</span>
+      </div>
+
+      <!-- Quick Role Action Buttons -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="openCredentialsModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold flex items-center gap-1.5 transition border border-white/10" title="Buka Daftar Akun & Password">
+          <i class="fa-solid fa-key text-teladan-sky"></i>
+          <span>Kredensial Akun</span>
+        </button>
+
+        <span class="text-white/20">|</span>
+
+        <!-- Role Badges -->
+        <button onclick="switchRole('siswa')" id="btnRoleSiswa" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-teladan-sky hover:text-teladan-navy font-bold flex items-center gap-1.5 transition text-slate-200">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>Mode Siswa</span>
+        </button>
+
+        <button onclick="switchRole('bk')" id="btnRoleBK" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-teladan-sky hover:text-teladan-navy font-bold flex items-center gap-1.5 transition text-slate-200">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Mode Guru BK</span>
+        </button>
+
+        <button onclick="switchRole('admin')" id="btnRoleAdmin" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-teladan-sky hover:text-teladan-navy font-bold flex items-center gap-1.5 transition text-slate-200">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Mode Admin</span>
+        </button>
+
+        <button onclick="logoutToPortal()" id="btnLogout" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white font-bold transition flex items-center gap-1" title="Kembali ke Portal Login">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="hidden sm:inline">Logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================== -->
+  <!-- MAIN NAVBAR                                                    -->
+  <!-- ============================================================== -->
+  <header class="bg-white border-b border-slate-200 shadow-xs sticky top-[45px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand & School Logo -->
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchRole('siswa')">
+        <div class="w-10 h-10 rounded-xl bg-teladan-navy text-white flex items-center justify-center font-black text-lg shadow-inner">
+          <i class="fa-solid fa-graduation-cap text-teladan-sky"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-black text-teladan-navy tracking-tight">SMAN 3 JAKARTA</span>
+            <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">TELADAN</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium">Sistem Perencanaan Karir & Rekomendasi Prodi (Metode SAW)</p>
+        </div>
+      </div>
+
+      <!-- Current User Profile Pill -->
+      <div id="currentUserPill" class="flex items-center gap-3">
+        <div class="text-right hidden sm:block">
+          <p id="navUserName" class="text-xs font-bold text-teladan-navy">Raditya Pratama</p>
+          <span id="navUserRole" class="text-[10px] font-semibold text-slate-500">Siswa • XII MIPA 3</span>
+        </div>
+        <div id="navUserAvatar" class="w-9 h-9 rounded-full bg-teladan-skyLight text-teladan-navy border-2 border-teladan-sky flex items-center justify-center font-black text-xs">
+          RP
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- VIEW CONTAINER                                                 -->
+  <!-- ============================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ============================================================ -->
+    <!-- 1. VIEW LOGIN / PORTAL PEMILIH ROLE                           -->
+    <!-- ============================================================ -->
+    <section id="view-portal" class="space-y-6">
+      <!-- Hero Welcome -->
+      <div class="hero-navy text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-white/10 relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-sky-200">
+            <i class="fa-solid fa-compass"></i>
+            <span>Portal Eksplorasi Tim Analis & UI</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+            Selamat Datang di Prototipe Interaktif <br class="hidden sm:inline">
+            <span class="text-teladan-sky">Career Planning SMAN 3 Jakarta</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Halaman ini didesain khusus agar seluruh anggota tim dapat meninjau alur kerja aplikasi, menguji tampilan UI/UX, dan memeriksa formula pembobotan SAW secara bebas <strong>tanpa harus menjalankan server backend di laptop lokal</strong>.
+          </p>
+        </div>
+        <i class="fa-solid fa-graduation-cap absolute -right-6 -bottom-8 text-white/5 text-[180px] pointer-events-none"></i>
+      </div>
+
+      <!-- Quick Access 3 Role Cards -->
+      <div>
+        <h2 class="text-lg font-black text-teladan-navy mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-bolt text-amber-500"></i>
+          <span>Pilih Peran untuk Simulasi Langsung (1-Klik Masuk)</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Card Siswa -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-teladan-navy flex items-center justify-center font-bold text-xl group-hover:scale-110 transition border border-blue-100">
+                <i class="fa-solid fa-user-graduate text-teladan-navy"></i>
+              </div>
+              <div>
+                <span class="badge-pill bg-blue-100 text-blue-800 border border-blue-200">Role Siswa</span>
+                <h3 class="text-base font-black text-teladan-navy mt-1">Raditya Pratama</h3>
+                <p class="text-xs text-slate-500 mt-1">Kelas XII MIPA 3 • NISN: 0067821901</p>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Akses dashboard rekomendasi program studi, kartu nilai rapor 5 semester, tes minat RIASEC, dan simulasi AI konselor karir.
+              </p>
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px] font-mono text-slate-600 space-y-0.5">
+                <div><span class="text-slate-400">User:</span> <strong class="text-slate-800">raditya pratama</strong></div>
+                <div><span class="text-slate-400">Pass:</span> <strong class="text-slate-800">password123</strong></div>
+              </div>
+            </div>
+            <button onclick="switchRole('siswa')" class="mt-5 w-full py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+              <span>Masuk sbg Siswa</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Card Guru BK -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xl group-hover:scale-110 transition border border-emerald-100">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </div>
+              <div>
+                <span class="badge-pill bg-emerald-100 text-emerald-800 border border-emerald-200">Role Guru BK</span>
+                <h3 class="text-base font-black text-teladan-navy mt-1">Budi Santoso, M.Kons.</h3>
+                <p class="text-xs text-slate-500 mt-1">Koordinator BK Kelas XII • NIP: 197805122003122001</p>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Tinjau rekapitulasi data 100 siswa, status verifikasi SNBP, sebaran peminatan PTN, serta validasi catatan rekomendasi konseling.
+              </p>
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px] font-mono text-slate-600 space-y-0.5">
+                <div><span class="text-slate-400">User:</span> <strong class="text-slate-800">197805122003122001</strong></div>
+                <div><span class="text-slate-400">Pass:</span> <strong class="text-slate-800">bk123456</strong></div>
+              </div>
+            </div>
+            <button onclick="switchRole('bk')" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+              <span>Masuk sbg Guru BK</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Card Admin -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center font-bold text-xl group-hover:scale-110 transition border border-purple-100">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <span class="badge-pill bg-purple-100 text-purple-800 border border-purple-200">Role Administrator</span>
+                <h3 class="text-base font-black text-teladan-navy mt-1">Dra. Hj. Ratna Juwita</h3>
+                <p class="text-xs text-slate-500 mt-1">Administrator Sistem & Kurikulum</p>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Kelola parameter pembobotan SAW (C1 s.d. C5), manajemen pengguna multi-role, audit log, dan sinkronisasi standar Kepmendikbud No. 345.
+              </p>
+              <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px] font-mono text-slate-600 space-y-0.5">
+                <div><span class="text-slate-400">User:</span> <strong class="text-slate-800">admin_teladan</strong></div>
+                <div><span class="text-slate-400">Pass:</span> <strong class="text-slate-800">admin123</strong></div>
+              </div>
+            </div>
+            <button onclick="switchRole('admin')" class="mt-5 w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+              <span>Masuk sbg Admin</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Login Form Simulation -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-xl mx-auto">
+        <div class="text-center space-y-1 mb-6">
+          <h3 class="text-lg font-black text-teladan-navy">Form Login Manual (Simulasi Client-Side)</h3>
+          <p class="text-xs text-slate-500">Ketik username & password dari salah satu akun di database untuk menguji alur login</p>
+        </div>
+
+        <form onsubmit="handleManualLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Username / NIP / NISN</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-user text-xs"></i>
+              </span>
+              <input type="text" id="manualUsername" required placeholder="Contoh: raditya pratama atau 197805122003122001"
+                class="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-teladan-sky focus:border-teladan-navy font-medium">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-lock text-xs"></i>
+              </span>
+              <input type="password" id="manualPassword" required placeholder="Masukkan kata sandi..."
+                class="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-teladan-sky focus:border-teladan-navy font-medium">
+            </div>
+          </div>
+
+          <div id="loginAlertBox" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs transition shadow-md flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Masuk ke Sistem</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. VIEW ROLE SISWA                                           -->
+    <!-- ============================================================ -->
+    <section id="view-siswa" class="hidden space-y-6">
+      <!-- Siswa Hero Banner -->
+      <div class="hero-navy text-white rounded-3xl p-6 sm:p-8 shadow-md border border-white/10 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-sky-200">
+              <i class="fa-solid fa-id-card"></i>
+              <span>Profil Siswa Aktif • SMAN 3 Jakarta Teladan</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+              Raditya Pratama
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span><i class="fa-solid fa-graduation-cap text-teladan-sky mr-1"></i> Kelas XII MIPA 3</span>
+              <span><i class="fa-solid fa-fingerprint text-teladan-sky mr-1"></i> NISN: 0067821901</span>
+              <span><i class="fa-solid fa-bullseye text-amber-300 mr-1"></i> Target: Software Engineer & AI Researcher</span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="bg-white/10 backdrop-blur-xs p-3.5 rounded-2xl border border-white/20 text-center">
+              <span class="text-[10px] text-sky-200 font-bold block">Rata-rata Rapor</span>
+              <span class="text-2xl font-black text-white">91.07</span>
+              <span class="text-[9px] text-emerald-300 font-bold block mt-0.5">Top 5% Angkatan</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-xs p-3.5 rounded-2xl border border-white/20 text-center">
+              <span class="text-[10px] text-sky-200 font-bold block">Status SNBP</span>
+              <span class="text-sm font-black text-emerald-300 block mt-1">Eligible SNBP</span>
+              <span class="text-[9px] text-slate-300 font-medium block mt-0.5">Peringkat 3 Paralel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subnav Tab Siswa -->
+      <div class="bg-white rounded-2xl p-2 border border-slate-200 shadow-xs flex items-center gap-2 overflow-x-auto custom-scrollbar">
+        <button onclick="switchSiswaTab('prodi')" id="tabBtnProdi" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-teladan-navy text-white shadow-xs flex-shrink-0">
+          <i class="fa-solid fa-award"></i>
+          <span>Rekomendasi Prodi (SAW)</span>
+        </button>
+        <button onclick="switchSiswaTab('rapor')" id="tabBtnRapor" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-slate-100 flex-shrink-0">
+          <i class="fa-solid fa-file-invoice"></i>
+          <span>Nilai Rapor & TKA</span>
+        </button>
+        <button onclick="switchSiswaTab('riasec')" id="tabBtnRiasec" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-slate-100 flex-shrink-0">
+          <i class="fa-solid fa-compass"></i>
+          <span>Minat Bakat RIASEC</span>
+        </button>
+        <button onclick="switchSiswaTab('konselor')" id="tabBtnKonselor" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-slate-100 flex-shrink-0">
+          <i class="fa-solid fa-robot"></i>
+          <span>Konseling AI & BK</span>
+        </button>
+      </div>
+
+      <!-- TAB CONTENT 1: REKOMENDASI PRODI SAW -->
+      <div id="siswaTabProdi" class="space-y-6">
+        <!-- Top 3 Rekomendasi Cards -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base font-black text-teladan-navy">Top Rekomendasi Program Studi Berdasarkan Algoritma SAW</h2>
+              <p class="text-xs text-slate-500">Dihitung otomatis dari kombinasi Nilai Rapor (C1), TKA (C2), Minat Holland (C3), dan Portofolio (C4)</p>
+            </div>
+            <span class="badge-pill bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <i class="fa-solid fa-check-double"></i> Terverifikasi Guru BK
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Rank 1 -->
+            <div class="bg-white rounded-2xl p-5 border-2 border-teladan-navy shadow-md relative overflow-hidden flex flex-col justify-between">
+              <div class="absolute top-0 right-0 bg-amber-400 text-slate-900 px-3 py-1 text-[11px] font-black rounded-bl-xl shadow-xs">
+                #1 UTAMA SNBP
+              </div>
+              <div class="space-y-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-teladan-navy bg-teladan-skyLight px-2 py-0.5 rounded border border-teladan-sky">Teknologi & Komputasi</span>
+                <div>
+                  <h3 class="text-lg font-black text-teladan-navy">Teknik Informatika</h3>
+                  <p class="text-xs font-semibold text-slate-600">Universitas Indonesia (UI)</p>
+                </div>
+                <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                  <div class="flex justify-between text-xs font-bold">
+                    <span class="text-slate-500">Skor Preferensi (V):</span>
+                    <span class="text-teladan-navy font-mono text-sm">0.942 (94.2%)</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div class="bg-teladan-navy h-full rounded-full" style="width: 94.2%"></div>
+                  </div>
+                  <p class="text-[11px] text-slate-500 leading-tight">
+                    Kesesuaian Mapel Pendukung (Matematika & TIK) berbobot 94.8%, kluster RIASEC Investigative & Realistic cocok 100%.
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl">
+                <span>Rekomendasi BK:</span>
+                <span>Pilihan 1 SNBP</span>
+              </div>
+            </div>
+
+            <!-- Rank 2 -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
+              <div class="absolute top-0 right-0 bg-slate-100 text-slate-700 px-3 py-1 text-[11px] font-black rounded-bl-xl border-l border-b border-slate-200">
+                #2 ALTERNATIF SNBP
+              </div>
+              <div class="space-y-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-teladan-navy bg-teladan-skyLight px-2 py-0.5 rounded border border-teladan-sky">Teknologi & Komputasi</span>
+                <div>
+                  <h3 class="text-lg font-black text-teladan-navy">Ilmu Komputer</h3>
+                  <p class="text-xs font-semibold text-slate-600">Universitas Gadjah Mada (UGM)</p>
+                </div>
+                <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                  <div class="flex justify-between text-xs font-bold">
+                    <span class="text-slate-500">Skor Preferensi (V):</span>
+                    <span class="text-teladan-navy font-mono text-sm">0.915 (91.5%)</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div class="bg-teladan-sky h-full rounded-full" style="width: 91.5%"></div>
+                  </div>
+                  <p class="text-[11px] text-slate-500 leading-tight">
+                    Pilihan kedua yang sangat aman dengan modal rata-rata rapor 91.07 dan rekam jejak alumni Teladan yang solid.
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 bg-slate-50 px-3 py-2 rounded-xl">
+                <span>Rekomendasi BK:</span>
+                <span>Pilihan 2 SNBP</span>
+              </div>
+            </div>
+
+            <!-- Rank 3 -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm relative overflow-hidden flex flex-col justify-between">
+              <div class="absolute top-0 right-0 bg-slate-100 text-slate-700 px-3 py-1 text-[11px] font-black rounded-bl-xl border-l border-b border-slate-200">
+                #3 TARGET SNBT
+              </div>
+              <div class="space-y-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-teladan-navy bg-teladan-skyLight px-2 py-0.5 rounded border border-teladan-sky">Teknik Rekayasa</span>
+                <div>
+                  <h3 class="text-lg font-black text-teladan-navy">Rekayasa Perangkat Lunak</h3>
+                  <p class="text-xs font-semibold text-slate-600">Institut Teknologi Bandung (STEI ITB)</p>
+                </div>
+                <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                  <div class="flex justify-between text-xs font-bold">
+                    <span class="text-slate-500">Skor Preferensi (V):</span>
+                    <span class="text-teladan-navy font-mono text-sm">0.887 (88.7%)</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div class="bg-indigo-500 h-full rounded-full" style="width: 88.7%"></div>
+                  </div>
+                  <p class="text-[11px] text-slate-500 leading-tight">
+                    Target cadangan strategis untuk jalur tes UTBK-SNBT berdasarkan kemampuan analitik numerik yang tinggi.
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-2 rounded-xl">
+                <span>Rekomendasi BK:</span>
+                <span>Prioritas UTBK-SNBT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown Pembobotan SAW (Untuk Bahan Analis) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-black text-teladan-navy mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-chart-pie text-teladan-sky"></i>
+            <span>Rincian Nilai 4 Kriteria Penentu SAW (Siswa: Raditya Pratama)</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                <span>C1: Nilai Rapor</span>
+                <span class="text-teladan-navy">Bobot 45%</span>
+              </div>
+              <div class="text-2xl font-black text-teladan-navy">93.5 <span class="text-xs font-normal text-slate-500">/ 100</span></div>
+              <span class="text-[10px] text-slate-500 font-medium">Matematika & TIK Rata-rata</span>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                <span>C2: Nilai TKA</span>
+                <span class="text-teladan-navy">Bobot 35%</span>
+              </div>
+              <div class="text-2xl font-black text-teladan-navy">91.8 <span class="text-xs font-normal text-slate-500">/ 100</span></div>
+              <span class="text-[10px] text-slate-500 font-medium">Tes Potensi Akademik Saintek</span>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                <span>C3: Keselarasan RIASEC</span>
+                <span class="text-teladan-navy">Bobot 10%</span>
+              </div>
+              <div class="text-2xl font-black text-teladan-navy">96.0 <span class="text-xs font-normal text-slate-500">/ 100</span></div>
+              <span class="text-[10px] text-slate-500 font-medium">Investigative (I) & Realistic (R)</span>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                <span>C4: Portofolio Lomba</span>
+                <span class="text-teladan-navy">Bobot 10%</span>
+              </div>
+              <div class="text-2xl font-black text-teladan-navy">92.0 <span class="text-xs font-normal text-slate-500">/ 100</span></div>
+              <span class="text-[10px] text-slate-500 font-medium">Juara 2 OSN Informatika Kota</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB CONTENT 2: NILAI RAPOR & TKA -->
+      <div id="siswaTabRapor" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-black text-teladan-navy">Transkrip Nilai Rapor Semester 1 s.d. 5</h2>
+              <p class="text-xs text-slate-500">Nilai resmi yang digunakan untuk sinkronisasi Pangkalan Data Sekolah dan Siswa (PDSS)</p>
+            </div>
+            <button onclick="openRaporModal()" class="px-3.5 py-2 rounded-xl bg-teladan-skyLight text-teladan-navy border border-teladan-sky text-xs font-bold hover:bg-teladan-sky hover:text-white transition flex items-center gap-1.5 self-start">
+              <i class="fa-solid fa-table-list"></i>
+              <span>Lihat Detail Mata Pelajaran</span>
+            </button>
+          </div>
+
+          <!-- 5 Semester Grid Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-slate-500 block">Semester 1</span>
+              <span class="text-xl font-black text-teladan-navy mt-1 block">89.40</span>
+              <span class="text-[10px] text-emerald-600 font-bold block mt-0.5">Tuntas KKM</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-slate-500 block">Semester 2</span>
+              <span class="text-xl font-black text-teladan-navy mt-1 block">90.15</span>
+              <span class="text-[10px] text-emerald-600 font-bold block mt-0.5">Tuntas KKM</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-slate-500 block">Semester 3</span>
+              <span class="text-xl font-black text-teladan-navy mt-1 block">91.30</span>
+              <span class="text-[10px] text-emerald-600 font-bold block mt-0.5">Tuntas KKM</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+              <span class="text-[11px] font-bold text-slate-500 block">Semester 4</span>
+              <span class="text-xl font-black text-teladan-navy mt-1 block">91.85</span>
+              <span class="text-[10px] text-emerald-600 font-bold block mt-0.5">Tuntas KKM</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-center">
+              <span class="text-[11px] font-bold text-teladan-navy block">Semester 5</span>
+              <span class="text-xl font-black text-teladan-navy mt-1 block">92.65</span>
+              <span class="text-[10px] text-emerald-600 font-bold block mt-0.5">Tren Naik (+0.80)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB CONTENT 3: RIASEC -->
+      <div id="siswaTabRiasec" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-black text-teladan-navy">Hasil Asesmen Minat Bakat (Holland RIASEC)</h2>
+            <p class="text-xs text-slate-500">6 Dimensi kepribadian karir hasil tes psikometrik siswa SMAN 3 Jakarta</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                  <span>Investigative (I) - Meneliti & Analisis</span>
+                  <span class="text-teladan-navy font-mono">92%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                  <div class="bg-teladan-navy h-full rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                  <span>Realistic (R) - Praktik & Teknologi</span>
+                  <span class="text-teladan-navy font-mono">85%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                  <div class="bg-teladan-sky h-full rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                  <span>Conventional (C) - Terstruktur & Rapi</span>
+                  <span class="text-slate-700 font-mono">78%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                  <div class="bg-slate-400 h-full rounded-full" style="width: 78%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                  <span>Enterprising (E) - Kepemimpinan</span>
+                  <span class="text-slate-700 font-mono">65%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                  <div class="bg-amber-400 h-full rounded-full" style="width: 65%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                  <span>Artistic (A) - Kreativitas</span>
+                  <span class="text-slate-700 font-mono">60%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                  <div class="bg-purple-400 h-full rounded-full" style="width: 60%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                  <span>Social (S) - Pelayanan Publik</span>
+                  <span class="text-slate-700 font-mono">55%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                  <div class="bg-emerald-400 h-full rounded-full" style="width: 55%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+              <span class="badge-pill bg-purple-100 text-purple-800 border border-purple-200">Profil Dominan: IRC</span>
+              <h3 class="text-sm font-black text-teladan-navy">Karakteristik Tipe: "The Tech Scientist"</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Kombinasi <strong>Investigative</strong> yang tinggi menunjukkan daya penalaran logis, ketertarikan mendalam pada problem solving algoritmik, serta sains komputasi. Didukung dimensi <strong>Realistic</strong> untuk ketertarikan implementasi teknis perangkat lunak.
+              </p>
+              <div class="p-3 bg-white rounded-xl border border-slate-200 text-xs font-medium text-slate-700">
+                <i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>
+                Kecocokan Sangat Tinggi dengan Rumpun <strong>Teknologi & Komputasi</strong> (Informatika, Data Science, Sistem Informasi).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB CONTENT 4: AI KONSELOR & BK -->
+      <div id="siswaTabKonselor" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base font-black text-teladan-navy flex items-center gap-2">
+              <i class="fa-solid fa-robot text-teladan-sky"></i>
+              <span>Simulasi Konseling Karir Interaktif (AI Counselor Teladan)</span>
+            </h2>
+            <p class="text-xs text-slate-500">Klik salah satu pertanyaan pemicu di bawah untuk melihat jawaban cerdas konselor</p>
+          </div>
+
+          <!-- Quick Question Pills -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="askAICounselor('Apakah nilai rapor saya aman untuk Fasilkom UI?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-teladan-sky hover:text-teladan-navy text-slate-700 text-xs font-bold transition border border-slate-200">
+              💬 Peluang Fasilkom UI?
+            </button>
+            <button onclick="askAICounselor('Bagaimana strategi pilihan 1 dan pilihan 2 di SNBP?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-teladan-sky hover:text-teladan-navy text-slate-700 text-xs font-bold transition border border-slate-200">
+              💬 Strategi Pilihan 1 & 2 SNBP?
+            </button>
+            <button onclick="askAICounselor('Jika tidak lolos SNBP, apa langkah alternatif di SNBT?')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-teladan-sky hover:text-teladan-navy text-slate-700 text-xs font-bold transition border border-slate-200">
+              💬 Rencana Cadangan UTBK-SNBT?
+            </button>
+          </div>
+
+          <!-- Chat Box -->
+          <div id="aiChatBox" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 h-72 overflow-y-auto space-y-3 custom-scrollbar text-xs">
+            <!-- Pesan Pembuka AI -->
+            <div class="flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-teladan-navy text-white flex items-center justify-center flex-shrink-0 font-bold">
+                <i class="fa-solid fa-robot text-xs text-teladan-sky"></i>
+              </div>
+              <div class="bg-white p-3 rounded-2xl rounded-tl-xs border border-slate-200 max-w-lg shadow-2xs space-y-1">
+                <span class="font-bold text-teladan-navy block">Konselor AI SMAN 3 Jakarta</span>
+                <p class="text-slate-700 leading-relaxed">
+                  Halo Raditya Pratama! Saya telah memproses nilai rapormu (rata-rata 91.07), hasil TKA Saintek, dan profil RIASEC (IRC). Ada yang ingin kamu diskusikan terkait pemilihan jurusan atau strategi SNBP/SNBT 2026?
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. VIEW ROLE GURU BK                                         -->
+    <!-- ============================================================ -->
+    <section id="view-bk" class="hidden space-y-6">
+      <!-- BK Hero Banner -->
+      <div class="hero-navy text-white rounded-3xl p-6 sm:p-8 shadow-md border border-white/10 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-emerald-300">
+              <i class="fa-solid fa-chalkboard-user"></i>
+              <span>Portal Pendampingan Bimbingan Konseling</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+              Budi Santoso, S.Pd., M.Kons.
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span><i class="fa-solid fa-id-badge text-teladan-sky mr-1"></i> NIP: 197805122003122001</span>
+              <span><i class="fa-solid fa-users text-teladan-sky mr-1"></i> Koordinator BK Kelas XII (MIPA & IPS)</span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="exportBKReport()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs flex items-center gap-2 transition shadow-md">
+              <i class="fa-solid fa-file-word"></i>
+              <span>Unduh Laporan Lengkap BK (.docx)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Metrik BK -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+          <span class="text-[11px] font-bold text-slate-500 block uppercase">Total Siswa Bimbingan</span>
+          <p class="text-2xl font-black text-teladan-navy mt-1">100 Siswa</p>
+          <span class="text-[10px] text-emerald-600 font-bold block mt-0.5">10 Rombel (MIPA & IPS)</span>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+          <span class="text-[11px] font-bold text-slate-500 block uppercase">Rekomendasi Terverifikasi</span>
+          <p class="text-2xl font-black text-emerald-600 mt-1">84 Siswa</p>
+          <span class="text-[10px] text-slate-500 font-bold block mt-0.5">84% Progres Lengkap</span>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+          <span class="text-[11px] font-bold text-slate-500 block uppercase">Perlu Konseling Lanjutan</span>
+          <p class="text-2xl font-black text-amber-500 mt-1">16 Siswa</p>
+          <span class="text-[10px] text-amber-700 font-bold block mt-0.5">Pilihan Lintas Jurusan</span>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+          <span class="text-[11px] font-bold text-slate-500 block uppercase">Rata-rata Skor SAW</span>
+          <p class="text-2xl font-black text-teladan-navy mt-1">0.874</p>
+          <span class="text-[10px] text-blue-600 font-bold block mt-0.5">Akurasi Validasi Sangat Tinggi</span>
+        </div>
+      </div>
+
+      <!-- Tabel Siswa & Live Search -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden space-y-4 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-black text-teladan-navy">Daftar Rekapitulasi Pembobotan & Rekomendasi Siswa</h2>
+            <p class="text-xs text-slate-500">Pencarian langsung berdasarkan nama, kelas, atau program studi rekomendasi</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- Filter Dropdown Kelas -->
+            <select id="bkClassFilter" onchange="filterBKTable()" class="px-3 py-2 text-xs rounded-xl border border-slate-300 font-medium focus:ring-2 focus:ring-teladan-sky">
+              <option value="ALL">Semua Kelas</option>
+              <option value="XII MIPA 1">XII MIPA 1</option>
+              <option value="XII MIPA 2">XII MIPA 2</option>
+              <option value="XII MIPA 3">XII MIPA 3</option>
+              <option value="XII IPS 1">XII IPS 1</option>
+            </select>
+
+            <!-- Search Bar -->
+            <div class="relative w-64">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+              </span>
+              <input type="text" id="bkSearchInput" onkeyup="filterBKTable()" placeholder="Cari nama atau NISN..."
+                class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-300 font-medium focus:ring-2 focus:ring-teladan-sky">
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-teladan-navy text-white font-bold uppercase tracking-wider">
+              <tr>
+                <th class="p-3">No</th>
+                <th class="p-3">NISN</th>
+                <th class="p-3">Nama Siswa</th>
+                <th class="p-3">Kelas</th>
+                <th class="p-3">Rata Rapor</th>
+                <th class="p-3">Rekomendasi Utama (SAW)</th>
+                <th class="p-3">Skor Preferensi</th>
+                <th class="p-3">Status Verifikasi</th>
+                <th class="p-3 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="bkTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
+              <!-- Rendered via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. VIEW ROLE ADMIN                                           -->
+    <!-- ============================================================ -->
+    <section id="view-admin" class="hidden space-y-6">
+      <!-- Admin Hero Banner -->
+      <div class="hero-navy text-white rounded-3xl p-6 sm:p-8 shadow-md border border-white/10 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-purple-300">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Portal Administrator & Manajemen Algoritma SAW</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+              Dra. Hj. Ratna Juwita, M.Pd.
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200">
+              Administrator Sistem • Standardisasi Kepmendikbudristek No. 345/M/2022
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="badge-pill bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs">
+              <i class="fa-solid fa-circle-check"></i> Algoritma SAW Aktif
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parameter Pembobotan SAW (Interaktif untuk Tim Analis) -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-black text-teladan-navy">Pengaturan Bobot Kriteria Simple Additive Weighting (SAW)</h2>
+            <p class="text-xs text-slate-500">Geser slider di bawah untuk menguji sensitivitas bobot terhadap hasil kalkulasi</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-bold text-slate-500">Total Akumulasi:</span>
+            <span id="totalWeightBadge" class="text-sm font-black text-emerald-600 ml-1">100%</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+          <!-- C1 Slider -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">C1: Nilai Rapor</span>
+              <span id="valC1" class="text-teladan-navy font-mono">45%</span>
+            </div>
+            <input type="range" id="sliderC1" min="10" max="70" value="45" oninput="updateSAWWeights()" class="w-full accent-teladan-navy cursor-pointer">
+            <p class="text-[10px] text-slate-500 leading-tight">Mapel Pendukung Prodi sesuai Kepmendikbud</p>
+          </div>
+
+          <!-- C2 Slider -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">C2: Nilai TKA</span>
+              <span id="valC2" class="text-teladan-navy font-mono">35%</span>
+            </div>
+            <input type="range" id="sliderC2" min="10" max="60" value="35" oninput="updateSAWWeights()" class="w-full accent-teladan-navy cursor-pointer">
+            <p class="text-[10px] text-slate-500 leading-tight">Potensi Skolastik & Literasi Penalaran</p>
+          </div>
+
+          <!-- C3 Slider -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">C3: Minat RIASEC</span>
+              <span id="valC3" class="text-teladan-navy font-mono">10%</span>
+            </div>
+            <input type="range" id="sliderC3" min="5" max="30" value="10" oninput="updateSAWWeights()" class="w-full accent-teladan-navy cursor-pointer">
+            <p class="text-[10px] text-slate-500 leading-tight">Kesesuaian Tipe Kepribadian Karir</p>
+          </div>
+
+          <!-- C4 Slider -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-700">C4: Portofolio Lomba</span>
+              <span id="valC4" class="text-teladan-navy font-mono">10%</span>
+            </div>
+            <input type="range" id="sliderC4" min="5" max="30" value="10" oninput="updateSAWWeights()" class="w-full accent-teladan-navy cursor-pointer">
+            <p class="text-[10px] text-slate-500 leading-tight">Sertifikat Juara Lomba & Organisasi</p>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="resetSAWWeights()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+            Reset Bobot Default
+          </button>
+          <button onclick="saveSAWWeights()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-teladan-navy hover:bg-teladan-navyDark transition shadow-xs flex items-center gap-1.5">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Perubahan Bobot</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Master User Table -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <h2 class="text-base font-black text-teladan-navy">Ringkasan Akun Pengguna Terdaftar di Database</h2>
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider">
+              <tr>
+                <th class="p-3">Peran (Role)</th>
+                <th class="p-3">Nama Lengkap</th>
+                <th class="p-3">Username</th>
+                <th class="p-3">Password Baku</th>
+                <th class="p-3">Status</th>
+                <th class="p-3 text-center">Aksi Cepat</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 font-medium">
+              <tr>
+                <td class="p-3"><span class="badge-pill bg-purple-100 text-purple-800">Administrator</span></td>
+                <td class="p-3 font-bold text-teladan-navy">Dra. Hj. Ratna Juwita, M.Pd.</td>
+                <td class="p-3 font-mono text-slate-600">admin_teladan</td>
+                <td class="p-3 font-mono font-bold text-slate-800">admin123</td>
+                <td class="p-3"><span class="badge-pill bg-emerald-100 text-emerald-800">Superuser</span></td>
+                <td class="p-3 text-center">
+                  <button onclick="switchRole('admin')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs text-teladan-navy">Buka View</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3"><span class="badge-pill bg-emerald-100 text-emerald-800">Guru BK (Koordinator)</span></td>
+                <td class="p-3 font-bold text-teladan-navy">Budi Santoso, S.Pd., M.Kons.</td>
+                <td class="p-3 font-mono text-slate-600">197805122003122001</td>
+                <td class="p-3 font-mono font-bold text-slate-800">bk123456</td>
+                <td class="p-3"><span class="badge-pill bg-emerald-100 text-emerald-800">Aktif</span></td>
+                <td class="p-3 text-center">
+                  <button onclick="switchRole('bk')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs text-emerald-700">Buka View</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3"><span class="badge-pill bg-emerald-100 text-emerald-800">Guru BK (Anggota)</span></td>
+                <td class="p-3 font-bold text-teladan-navy">Hendra Mulyadi, S.Pd.</td>
+                <td class="p-3 font-mono text-slate-600">198203172008011004</td>
+                <td class="p-3 font-mono font-bold text-slate-800">bk123457</td>
+                <td class="p-3"><span class="badge-pill bg-emerald-100 text-emerald-800">Aktif</span></td>
+                <td class="p-3 text-center">
+                  <button onclick="switchRole('bk')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs text-emerald-700">Buka View</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3"><span class="badge-pill bg-blue-100 text-blue-800">Siswa (Sampel Utama)</span></td>
+                <td class="p-3 font-bold text-teladan-navy">Raditya Pratama</td>
+                <td class="p-3 font-mono text-slate-600">raditya pratama</td>
+                <td class="p-3 font-mono font-bold text-slate-800">password123</td>
+                <td class="p-3"><span class="badge-pill bg-emerald-100 text-emerald-800">Aktif</span></td>
+                <td class="p-3 text-center">
+                  <button onclick="switchRole('siswa')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs text-teladan-navy">Buka View</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3"><span class="badge-pill bg-blue-100 text-blue-800">Siswa (Sampel 2)</span></td>
+                <td class="p-3 font-bold text-teladan-navy">Dewi Sari</td>
+                <td class="p-3 font-mono text-slate-600">Dewi Sari</td>
+                <td class="p-3 font-mono font-bold text-slate-800">TELADAN-8737</td>
+                <td class="p-3"><span class="badge-pill bg-emerald-100 text-emerald-800">Aktif</span></td>
+                <td class="p-3 text-center">
+                  <button onclick="switchRole('siswa')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs text-teladan-navy">Buka View</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3"><span class="badge-pill bg-blue-100 text-blue-800">Siswa (Uji Aktivasi)</span></td>
+                <td class="p-3 font-bold text-teladan-navy">Nabila Halim</td>
+                <td class="p-3 font-mono text-slate-600">Nabila Halim</td>
+                <td class="p-3 font-mono font-bold text-slate-800">TELADAN-7596</td>
+                <td class="p-3"><span class="badge-pill bg-amber-100 text-amber-800">Belum Aktivasi</span></td>
+                <td class="p-3 text-center">
+                  <span class="text-[10px] text-slate-400">Siap Aktivasi</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- FLOATING ACTION BUTTON: REVIEW PANEL TIM ANALIS & UI          -->
+  <!-- ============================================================== -->
+  <aside class="fixed bottom-5 right-5 z-50">
+    <button onclick="toggleSpecDrawer()" class="px-4 py-3 rounded-2xl bg-teladan-navy text-white hover:bg-teladan-navyDark font-bold text-xs shadow-2xl flex items-center gap-2.5 transition border border-white/20 hover:scale-105">
+      <i class="fa-solid fa-code text-teladan-sky text-sm"></i>
+      <span>Catatan Tim Analis & UI</span>
+    </button>
+  </aside>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: KREDENSIAL LENGKAP MULTI-ROLE (POP-UP)                  -->
+  <!-- ============================================================== -->
+  <div id="credentialsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 animate-fadeIn max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teladan-skyLight text-teladan-navy flex items-center justify-center font-bold text-lg">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black text-teladan-navy">Kredensial Akun Login Sistem SMAN 3</h3>
+            <p class="text-xs text-slate-500">Gunakan akun berikut untuk pengujian autentikasi multi-role</p>
+          </div>
+        </div>
+        <button onclick="closeCredentialsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Section Admin -->
+        <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-100 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="badge-pill bg-purple-100 text-purple-800 text-[10px]">Role Administrator</span>
+            <button onclick="copyToClipboard('admin_teladan', 'admin123')" class="text-purple-700 hover:text-purple-900 text-xs font-bold flex items-center gap-1">
+              <i class="fa-solid fa-copy"></i> Salin Kredensial
+            </button>
+          </div>
+          <p class="text-xs font-bold text-teladan-navy">Dra. Hj. Ratna Juwita, M.Pd.</p>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono bg-white p-2 rounded-xl border border-purple-100">
+            <div><span class="text-slate-400">User:</span> <strong>admin_teladan</strong></div>
+            <div><span class="text-slate-400">Pass:</span> <strong>admin123</strong></div>
+          </div>
+        </div>
+
+        <!-- Section Guru BK -->
+        <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-100 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="badge-pill bg-emerald-100 text-emerald-800 text-[10px]">Role Guru BK (Koordinator)</span>
+            <button onclick="copyToClipboard('197805122003122001', 'bk123456')" class="text-emerald-700 hover:text-emerald-900 text-xs font-bold flex items-center gap-1">
+              <i class="fa-solid fa-copy"></i> Salin Kredensial
+            </button>
+          </div>
+          <p class="text-xs font-bold text-teladan-navy">Budi Santoso, S.Pd., M.Kons. (NIP: 197805122003122001)</p>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono bg-white p-2 rounded-xl border border-emerald-100">
+            <div><span class="text-slate-400">User:</span> <strong>197805122003122001</strong></div>
+            <div><span class="text-slate-400">Pass:</span> <strong>bk123456</strong></div>
+          </div>
+        </div>
+
+        <!-- Section Siswa -->
+        <div class="bg-blue-50/60 p-4 rounded-2xl border border-blue-100 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="badge-pill bg-blue-100 text-blue-800 text-[10px]">Role Siswa (Sampel Utama)</span>
+            <button onclick="copyToClipboard('raditya pratama', 'password123')" class="text-blue-700 hover:text-blue-900 text-xs font-bold flex items-center gap-1">
+              <i class="fa-solid fa-copy"></i> Salin Kredensial
+            </button>
+          </div>
+          <p class="text-xs font-bold text-teladan-navy">Raditya Pratama (XII MIPA 3 • NISN: 0067821901)</p>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono bg-white p-2 rounded-xl border border-blue-100">
+            <div><span class="text-slate-400">User:</span> <strong>raditya pratama</strong></div>
+            <div><span class="text-slate-400">Pass:</span> <strong>password123</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="closeCredentialsModal()" class="px-5 py-2.5 rounded-xl bg-teladan-navy text-white font-bold text-xs hover:bg-teladan-navyDark transition">
+          Tutup Jendela
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: DETAIL MATA PELAJARAN (RAPOR)                           -->
+  <!-- ============================================================== -->
+  <div id="raporModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 animate-fadeIn max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div>
+          <h3 class="text-base font-black text-teladan-navy">Detail Nilai Rapor Semester 1 - 5 (Raditya Pratama)</h3>
+          <p class="text-xs text-slate-500">Mata Pelajaran Pendukung Program Studi Teknik Informatika & Ilmu Komputer</p>
+        </div>
+        <button onclick="closeRaporModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-teladan-navy text-white font-bold uppercase">
+            <tr>
+              <th class="p-3">Mata Pelajaran</th>
+              <th class="p-3 text-center">Sem 1</th>
+              <th class="p-3 text-center">Sem 2</th>
+              <th class="p-3 text-center">Sem 3</th>
+              <th class="p-3 text-center">Sem 4</th>
+              <th class="p-3 text-center">Sem 5</th>
+              <th class="p-3 text-center">Rata-rata</th>
+              <th class="p-3 text-center">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 font-medium">
+            <tr>
+              <td class="p-3 font-bold text-teladan-navy">Matematika Peminatan (C1)</td>
+              <td class="p-3 text-center">92</td>
+              <td class="p-3 text-center">94</td>
+              <td class="p-3 text-center">95</td>
+              <td class="p-3 text-center">96</td>
+              <td class="p-3 text-center font-bold text-teladan-navy">98</td>
+              <td class="p-3 text-center font-bold text-emerald-600">95.0</td>
+              <td class="p-3 text-center"><span class="badge-pill bg-emerald-100 text-emerald-800 text-[10px]">Unggul</span></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-teladan-navy">Informatika / TIK (C1)</td>
+              <td class="p-3 text-center">90</td>
+              <td class="p-3 text-center">92</td>
+              <td class="p-3 text-center">94</td>
+              <td class="p-3 text-center">95</td>
+              <td class="p-3 text-center font-bold text-teladan-navy">97</td>
+              <td class="p-3 text-center font-bold text-emerald-600">93.6</td>
+              <td class="p-3 text-center"><span class="badge-pill bg-emerald-100 text-emerald-800 text-[10px]">Unggul</span></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-teladan-navy">Fisika</td>
+              <td class="p-3 text-center">88</td>
+              <td class="p-3 text-center">89</td>
+              <td class="p-3 text-center">90</td>
+              <td class="p-3 text-center">91</td>
+              <td class="p-3 text-center font-bold text-teladan-navy">92</td>
+              <td class="p-3 text-center font-bold text-slate-700">90.0</td>
+              <td class="p-3 text-center"><span class="badge-pill bg-blue-100 text-blue-800 text-[10px]">Tuntas</span></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-teladan-navy">Bahasa Inggris</td>
+              <td class="p-3 text-center">89</td>
+              <td class="p-3 text-center">91</td>
+              <td class="p-3 text-center">91</td>
+              <td class="p-3 text-center">92</td>
+              <td class="p-3 text-center font-bold text-teladan-navy">94</td>
+              <td class="p-3 text-center font-bold text-slate-700">91.4</td>
+              <td class="p-3 text-center"><span class="badge-pill bg-blue-100 text-blue-800 text-[10px]">Tuntas</span></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-teladan-navy">Bahasa Indonesia</td>
+              <td class="p-3 text-center">87</td>
+              <td class="p-3 text-center">88</td>
+              <td class="p-3 text-center">89</td>
+              <td class="p-3 text-center">90</td>
+              <td class="p-3 text-center font-bold text-teladan-navy">90</td>
+              <td class="p-3 text-center font-bold text-slate-700">88.8</td>
+              <td class="p-3 text-center"><span class="badge-pill bg-blue-100 text-blue-800 text-[10px]">Tuntas</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="closeRaporModal()" class="px-5 py-2 rounded-xl bg-teladan-navy text-white font-bold text-xs">
+          Tutup Rincian
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- DRAWER: CATATAN SPESIFIKASI UNTUK TIM ANALIS & UI             -->
+  <!-- ============================================================== -->
+  <div id="specDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end">
+    <div class="bg-white max-w-md w-full h-full p-6 shadow-2xl flex flex-col justify-between overflow-y-auto custom-scrollbar animate-slideLeft">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-teladan-navy text-white flex items-center justify-center font-bold text-sm">
+              <i class="fa-solid fa-code text-teladan-sky"></i>
+            </div>
+            <h3 class="text-sm font-black text-teladan-navy">Catatan Teknis Tim Analis & UI</h3>
+          </div>
+          <button onclick="toggleSpecDrawer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Bagian Tim Analis -->
+        <div class="space-y-3">
+          <span class="badge-pill bg-blue-100 text-blue-800 text-[10px]">Spesifikasi Tim Analis (SAW)</span>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-2">
+            <h4 class="font-bold text-teladan-navy">1. Formula Normalisasi Kriteria (Benefit):</h4>
+            <div class="p-2 bg-white rounded font-mono text-[11px] border border-slate-200 text-slate-700">
+              R[i][j] = X[i][j] / Max(X[j])
+            </div>
+            <h4 class="font-bold text-teladan-navy mt-2">2. Formula Nilai Preferensi (V):</h4>
+            <div class="p-2 bg-white rounded font-mono text-[11px] border border-slate-200 text-slate-700">
+              V[i] = Σ (W[j] * R[i][j])
+            </div>
+            <h4 class="font-bold text-teladan-navy mt-2">3. Distribusi Bobot Standar:</h4>
+            <ul class="list-disc list-inside text-slate-600 space-y-0.5 text-[11px]">
+              <li>C1 (Rapor Mapel Pendukung): <strong>45%</strong></li>
+              <li>C2 (Tes Kemampuan Akademik): <strong>35%</strong></li>
+              <li>C3 (Minat Holland RIASEC): <strong>10%</strong></li>
+              <li>C4 (Portofolio & Prestasi): <strong>10%</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bagian Tim UI / UX -->
+        <div class="space-y-3">
+          <span class="badge-pill bg-purple-100 text-purple-800 text-[10px]">Spesifikasi Tim UI/UX</span>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-2">
+            <h4 class="font-bold text-teladan-navy">1. Skema Warna Resmi Teladan:</h4>
+            <div class="grid grid-cols-2 gap-2 text-[10px] font-bold">
+              <div class="p-2 rounded bg-[#152c6b] text-white">#152c6b (Navy)</div>
+              <div class="p-2 rounded bg-[#0d1d49] text-white">#0d1d49 (Navy Dark)</div>
+              <div class="p-2 rounded bg-[#70bde7] text-slate-900">#70bde7 (Sky Blue)</div>
+              <div class="p-2 rounded bg-[#f59e0b] text-white">#f59e0b (Gold Amber)</div>
+            </div>
+            <h4 class="font-bold text-teladan-navy mt-2">2. Tipografi:</h4>
+            <p class="text-slate-600 text-[11px]">Plus Jakarta Sans (Font Family), Hierarchy: H1 (24-32px Bold/Black), H2 (16-18px Bold), Body (12-14px Regular/Medium).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 text-center text-xs text-slate-400">
+        SMAN 3 Jakarta Teladan • Prototype v2.5
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- JAVASCRIPT: LOGIKA CLIENT-SIDE LENGKAP & DATASET RIIL          -->
+  <!-- ============================================================== -->
+  <script>
+    // -------------------------------------------------------------
+    // DATASET REKAPITULASI 100 SISWA SMAN 3 (SAMPEL RIIL)
+    // -------------------------------------------------------------
+    const SAMPLE_STUDENTS = [
+      { no: 1, nisn: '0067821901', name: 'Raditya Pratama', class: 'XII MIPA 3', avg: 91.07, prodi: 'Teknik Informatika (UI)', score: 0.942, status: 'Terverifikasi' },
+      { no: 2, nisn: '0078921102', name: 'Dewi Sari', class: 'XII MIPA 1', avg: 85.50, prodi: 'Statistika (UGM)', score: 0.915, status: 'Terverifikasi' },
+      { no: 3, nisn: '0071239841', name: 'Hafiz Firmansyah', class: 'XII MIPA 1', avg: 87.20, prodi: 'Teknik Mesin (ITB)', score: 0.908, status: 'Terverifikasi' },
+      { no: 4, nisn: '0074561234', name: 'Aisyah Utami', class: 'XII MIPA 1', avg: 85.30, prodi: 'Sistem Informasi (UI)', score: 0.895, status: 'Terverifikasi' },
+      { no: 5, nisn: '0078901235', name: 'Lintang Maharani', class: 'XII MIPA 1', avg: 84.90, prodi: 'Teknik Elektro (ITB)', score: 0.887, status: 'Terverifikasi' },
+      { no: 6, nisn: '0079988112', name: 'Dimas Kusuma', class: 'XII MIPA 1', avg: 83.10, prodi: 'Akuntansi (UI)', score: 0.882, status: 'Terverifikasi' },
+      { no: 7, nisn: '0073344556', name: 'Aditya Wijaya', class: 'XII MIPA 1', avg: 85.60, prodi: 'Data Science (IPB)', score: 0.879, status: 'Terverifikasi' },
+      { no: 8, nisn: '0071122334', name: 'Vina Maharani', class: 'XII MIPA 1', avg: 82.40, prodi: 'Teknik Sipil (UI)', score: 0.865, status: 'Terverifikasi' },
+      { no: 9, nisn: '0077788990', name: 'Jihan Saputra', class: 'XII MIPA 1', avg: 86.60, prodi: 'Manajemen (UGM)', score: 0.892, status: 'Terverifikasi' },
+      { no: 10, nisn: '0075566778', name: 'Callista Kusuma', class: 'XII MIPA 1', avg: 81.90, prodi: 'Ilmu Komunikasi (UI)', score: 0.854, status: 'Terverifikasi' },
+      { no: 11, nisn: '0074433221', name: 'Salsa Nasution', class: 'XII MIPA 1', avg: 86.50, prodi: 'Kedokteran (UI)', score: 0.935, status: 'Terverifikasi' },
+      { no: 12, nisn: '0076655443', name: 'Aditya Ramadhan', class: 'XII MIPA 1', avg: 86.10, prodi: 'Teknik Industri (ITB)', score: 0.884, status: 'Terverifikasi' },
+      { no: 13, nisn: '0078877665', name: 'Nabila Halim', class: 'XII MIPA 1', avg: 82.70, prodi: 'Akuntansi (Unair)', score: 0.861, status: 'Belum Aktivasi' },
+      { no: 14, nisn: '0079911223', name: 'Fitri Anggraini', class: 'XII MIPA 1', avg: 80.70, prodi: 'Desain Komunikasi Visual (ITB)', score: 0.840, status: 'Belum Aktivasi' },
+      { no: 15, nisn: '0073322119', name: 'Farhan Permana', class: 'XII MIPA 1', avg: 83.30, prodi: 'Hukum (UI)', score: 0.872, status: 'Perlu Konseling' }
+    ];
+
+    // Status State
+    let currentRole = 'portal';
+
+    // -------------------------------------------------------------
+    // ROLE SWITCHING ENGINE
+    // -------------------------------------------------------------
+    function switchRole(role) {
+      currentRole = role;
+
+      // Hide all views
+      document.getElementById('view-portal').classList.add('hidden');
+      document.getElementById('view-siswa').classList.add('hidden');
+      document.getElementById('view-bk').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+
+      // Reset button styles in header
+      const btnSiswa = document.getElementById('btnRoleSiswa');
+      const btnBK = document.getElementById('btnRoleBK');
+      const btnAdmin = document.getElementById('btnRoleAdmin');
+      btnSiswa.className = "px-3 py-1.5 rounded-lg bg-white/10 hover:bg-teladan-sky hover:text-teladan-navy font-bold flex items-center gap-1.5 transition text-slate-200";
+      btnBK.className = "px-3 py-1.5 rounded-lg bg-white/10 hover:bg-teladan-sky hover:text-teladan-navy font-bold flex items-center gap-1.5 transition text-slate-200";
+      btnAdmin.className = "px-3 py-1.5 rounded-lg bg-white/10 hover:bg-teladan-sky hover:text-teladan-navy font-bold flex items-center gap-1.5 transition text-slate-200";
+
+      const navPill = document.getElementById('currentUserPill');
+      const navName = document.getElementById('navUserName');
+      const navRole = document.getElementById('navUserRole');
+      const navAvatar = document.getElementById('navUserAvatar');
+
+      if (role === 'siswa') {
+        document.getElementById('view-siswa').classList.remove('hidden');
+        btnSiswa.className = "px-3 py-1.5 rounded-lg bg-teladan-sky text-teladan-navy font-bold flex items-center gap-1.5 shadow-sm";
+        navPill.classList.remove('hidden');
+        navName.innerText = "Raditya Pratama";
+        navRole.innerText = "Siswa • XII MIPA 3";
+        navAvatar.innerText = "RP";
+        navAvatar.className = "w-9 h-9 rounded-full bg-teladan-skyLight text-teladan-navy border-2 border-teladan-sky flex items-center justify-center font-black text-xs";
+      } else if (role === 'bk') {
+        document.getElementById('view-bk').classList.remove('hidden');
+        btnBK.className = "px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-900 font-bold flex items-center gap-1.5 shadow-sm";
+        navPill.classList.remove('hidden');
+        navName.innerText = "Budi Santoso, M.Kons.";
+        navRole.innerText = "Guru BK • Koordinator Kelas XII";
+        navAvatar.innerText = "BS";
+        navAvatar.className = "w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-400 flex items-center justify-center font-black text-xs";
+        renderBKTable(SAMPLE_STUDENTS);
+      } else if (role === 'admin') {
+        document.getElementById('view-admin').classList.remove('hidden');
+        btnAdmin.className = "px-3 py-1.5 rounded-lg bg-purple-400 text-purple-950 font-bold flex items-center gap-1.5 shadow-sm";
+        navPill.classList.remove('hidden');
+        navName.innerText = "Dra. Hj. Ratna Juwita";
+        navRole.innerText = "Administrator Sistem";
+        navAvatar.innerText = "RJ";
+        navAvatar.className = "w-9 h-9 rounded-full bg-purple-100 text-purple-800 border-2 border-purple-400 flex items-center justify-center font-black text-xs";
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function logoutToPortal() {
+      currentRole = 'portal';
+      document.getElementById('view-portal').classList.remove('hidden');
+      document.getElementById('view-siswa').classList.add('hidden');
+      document.getElementById('view-bk').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+
+      const btnSiswa = document.getElementById('btnRoleSiswa');
+      const btnBK = document.getElementById('btnRoleBK');
+      const btnAdmin = document.getElementById('btnRoleAdmin');
+      btnSiswa.className = "px-3 py-1.5 rounded-lg bg-white/10 hover:bg-teladan-sky hover:text-teladan-navy font-bold flex items-center gap-1.5 transition text-slate-200";
+      btnBK.className = "px-3 py-1.5 rounded-lg bg-white/10 hover:bg-teladan-sky hover:text-teladan-navy font-bold flex items-center gap-1.5 transition text-slate-200";
+      btnAdmin.className = "px-3 py-1.5 rounded-lg bg-white/10 hover:bg-teladan-sky hover:text-teladan-navy font-bold flex items-center gap-1.5 transition text-slate-200";
+
+      document.getElementById('navUserName').innerText = "Portal Multi-Role";
+      document.getElementById('navUserRole').innerText = "SMAN 3 Jakarta";
+      document.getElementById('navUserAvatar').innerText = "S3";
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------
+    // MANUAL LOGIN HANDLER
+    // -------------------------------------------------------------
+    function handleManualLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('manualUsername').value.trim().toLowerCase();
+      const pass = document.getElementById('manualPassword').value.trim();
+      const alertBox = document.getElementById('loginAlertBox');
+
+      alertBox.classList.remove('hidden');
+
+      if ((user === 'admin_teladan' || user === 'admin') && pass === 'admin123') {
+        alertBox.className = "p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200";
+        alertBox.innerText = "Berhasil Login sebagai Administrator! Mengalihkan...";
+        setTimeout(() => switchRole('admin'), 600);
+      } else if ((user === '197805122003122001' || user === 'bk') && pass === 'bk123456') {
+        alertBox.className = "p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200";
+        alertBox.innerText = "Berhasil Login sebagai Guru BK! Mengalihkan...";
+        setTimeout(() => switchRole('bk'), 600);
+      } else if ((user === 'raditya pratama' || user === 'raditya') && (pass === 'password123' || pass === '123456')) {
+        alertBox.className = "p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200";
+        alertBox.innerText = "Berhasil Login sebagai Siswa (Raditya Pratama)! Mengalihkan...";
+        setTimeout(() => switchRole('siswa'), 600);
+      } else {
+        alertBox.className = "p-3 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200";
+        alertBox.innerText = "Username atau password salah! Silakan gunakan tombol Kredensial Akun di atas untuk melihat akun yang valid.";
+      }
+    }
+
+    // -------------------------------------------------------------
+    // SISWA TABS
+    // -------------------------------------------------------------
+    function switchSiswaTab(tab) {
+      document.getElementById('siswaTabProdi').classList.add('hidden');
+      document.getElementById('siswaTabRapor').classList.add('hidden');
+      document.getElementById('siswaTabRiasec').classList.add('hidden');
+      document.getElementById('siswaTabKonselor').classList.add('hidden');
+
+      const tabs = ['tabBtnProdi', 'tabBtnRapor', 'tabBtnRiasec', 'tabBtnKonselor'];
+      tabs.forEach(t => {
+        document.getElementById(t).className = "px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-slate-100 flex-shrink-0";
+      });
+
+      if (tab === 'prodi') {
+        document.getElementById('siswaTabProdi').classList.remove('hidden');
+        document.getElementById('tabBtnProdi').className = "px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-teladan-navy text-white shadow-xs flex-shrink-0";
+      } else if (tab === 'rapor') {
+        document.getElementById('siswaTabRapor').classList.remove('hidden');
+        document.getElementById('tabBtnRapor').className = "px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-teladan-navy text-white shadow-xs flex-shrink-0";
+      } else if (tab === 'riasec') {
+        document.getElementById('siswaTabRiasec').classList.remove('hidden');
+        document.getElementById('tabBtnRiasec').className = "px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-teladan-navy text-white shadow-xs flex-shrink-0";
+      } else if (tab === 'konselor') {
+        document.getElementById('siswaTabKonselor').classList.remove('hidden');
+        document.getElementById('tabBtnKonselor').className = "px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-teladan-navy text-white shadow-xs flex-shrink-0";
+      }
+    }
+
+    // -------------------------------------------------------------
+    // AI COUNSELOR SIMULATION
+    // -------------------------------------------------------------
+    function askAICounselor(question) {
+      const chatBox = document.getElementById('aiChatBox');
+
+      // User Message
+      const userDiv = document.createElement('div');
+      userDiv.className = "flex items-start justify-end gap-2.5";
+      userDiv.innerHTML = `
+        <div class="bg-teladan-navy text-white p-3 rounded-2xl rounded-tr-xs max-w-lg shadow-2xs">
+          <p class="leading-relaxed">${question}</p>
+        </div>
+        <div class="w-8 h-8 rounded-full bg-teladan-sky text-teladan-navy flex items-center justify-center flex-shrink-0 font-bold text-xs">
+          RP
+        </div>
+      `;
+      chatBox.appendChild(userDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // AI Response Generation
+      setTimeout(() => {
+        let answer = "";
+        if (question.includes("Fasilkom UI")) {
+          answer = "Peluangmu di <strong>Teknik Informatika / Ilmu Komputer UI</strong> sangat kuat! Rata-rata rapormu 91.07 berada di top 5% siswa SMAN 3 Jakarta, ditambah nilai Matematika Peminatan (95.0) dan TIK (93.6) yang sangat tinggi. Skor preferensi SAW-mu mencapai <strong>0.942 (94.2%)</strong>. Guru BK telah merekomendasikan prodi ini sebagai Pilihan 1 SNBP.";
+        } else if (question.includes("Pilihan 1")) {
+          answer = "Strategi ideal untuk profilmu: Pasang <strong>Teknik Informatika UI</strong> pada Pilihan 1 (impian utama) dan <strong>Ilmu Komputer UGM</strong> pada Pilihan 2 (alternatif aman dengan rasio keketatan yang seimbang). Kedua prodi ini selaras 100% dengan tipe Holland Investigative-mu!";
+        } else {
+          answer = "Jika belum rezeki di SNBP, jangan khawatir! Kemampuan numerik dan logika analitikmu di TKA (91.8) sangat kompetitif untuk menembus <strong>STEI ITB</strong> atau UI melalui jalur UTBK-SNBT. Pastikan tetap latihan soal TPS dan Penalaran Matematika secara konsisten mulai bulan ini!";
+        }
+
+        const aiDiv = document.createElement('div');
+        aiDiv.className = "flex items-start gap-2.5";
+        aiDiv.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-teladan-navy text-white flex items-center justify-center flex-shrink-0 font-bold">
+            <i class="fa-solid fa-robot text-xs text-teladan-sky"></i>
+          </div>
+          <div class="bg-white p-3 rounded-2xl rounded-tl-xs border border-slate-200 max-w-lg shadow-2xs space-y-1">
+            <span class="font-bold text-teladan-navy block">Konselor AI SMAN 3 Jakarta</span>
+            <p class="text-slate-700 leading-relaxed">${answer}</p>
+          </div>
+        `;
+        chatBox.appendChild(aiDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 500);
+    }
+
+    // -------------------------------------------------------------
+    // GURU BK TABLE RENDER & FILTER
+    // -------------------------------------------------------------
+    function renderBKTable(data) {
+      const tbody = document.getElementById('bkTableBody');
+      tbody.innerHTML = '';
+
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400">Tidak ada data siswa yang cocok dengan kriteria pencarian.</td></tr>`;
+        return;
+      }
+
+      data.forEach(s => {
+        let badgeColor = "bg-emerald-100 text-emerald-800";
+        if (s.status === 'Belum Aktivasi') badgeColor = "bg-amber-100 text-amber-800";
+        if (s.status === 'Perlu Konseling') badgeColor = "bg-rose-100 text-rose-800";
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition";
+        tr.innerHTML = `
+          <td class="p-3 text-slate-400 font-mono">${s.no}</td>
+          <td class="p-3 font-mono text-slate-500">${s.nisn}</td>
+          <td class="p-3 font-bold text-teladan-navy">${s.name}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[11px]">${s.class}</span></td>
+          <td class="p-3 font-bold text-emerald-600 font-mono">${s.avg.toFixed(2)}</td>
+          <td class="p-3 font-semibold text-slate-800">${s.prodi}</td>
+          <td class="p-3 font-mono font-bold text-teladan-navy">${s.score.toFixed(3)}</td>
+          <td class="p-3"><span class="badge-pill ${badgeColor} text-[10px]">${s.status}</span></td>
+          <td class="p-3 text-center">
+            <button onclick="alert('Detail bimbingan konseling untuk siswa: ' + '${s.name}' + ' berhasil dimuat!')" class="px-2.5 py-1 rounded-lg bg-teladan-skyLight hover:bg-teladan-sky text-teladan-navy font-bold text-xs transition">
+              <i class="fa-solid fa-eye mr-1"></i>Detail
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterBKTable() {
+      const search = document.getElementById('bkSearchInput').value.toLowerCase();
+      const cls = document.getElementById('bkClassFilter').value;
+
+      const filtered = SAMPLE_STUDENTS.filter(s => {
+        const matchSearch = s.name.toLowerCase().includes(search) || s.nisn.includes(search) || s.prodi.toLowerCase().includes(search);
+        const matchClass = (cls === 'ALL') || (s.class === cls);
+        return matchSearch && matchClass;
+      });
+
+      renderBKTable(filtered);
+    }
+
+    function exportBKReport() {
+      alert("✅ Laporan Rekapitulasi Pembobotan & Rekomendasi Prodi Guru BK (Format Dokumen Resmi .docx) berhasil diekspor!\n\nDokumen memuat seluruh tabel pembobotan 100 siswa, matriks kriteria C1-C4, dan catatan verifikasi SNBP.");
+    }
+
+    // -------------------------------------------------------------
+    // SAW WEIGHT ENGINE (ADMIN)
+    // -------------------------------------------------------------
+    function updateSAWWeights() {
+      const c1 = parseInt(document.getElementById('sliderC1').value);
+      const c2 = parseInt(document.getElementById('sliderC2').value);
+      const c3 = parseInt(document.getElementById('sliderC3').value);
+      const c4 = parseInt(document.getElementById('sliderC4').value);
+
+      document.getElementById('valC1').innerText = c1 + '%';
+      document.getElementById('valC2').innerText = c2 + '%';
+      document.getElementById('valC3').innerText = c3 + '%';
+      document.getElementById('valC4').innerText = c4 + '%';
+
+      const total = c1 + c2 + c3 + c4;
+      const badge = document.getElementById('totalWeightBadge');
+      badge.innerText = total + '%';
+
+      if (total === 100) {
+        badge.className = "text-sm font-black text-emerald-600 ml-1";
+      } else {
+        badge.className = "text-sm font-black text-rose-600 ml-1";
+      }
+    }
+
+    function resetSAWWeights() {
+      document.getElementById('sliderC1').value = 45;
+      document.getElementById('sliderC2').value = 35;
+      document.getElementById('sliderC3').value = 10;
+      document.getElementById('sliderC4').value = 10;
+      updateSAWWeights();
+    }
+
+    function saveSAWWeights() {
+      const total = parseInt(document.getElementById('totalWeightBadge').innerText);
+      if (total !== 100) {
+        alert("⚠️ Perhatian: Total akumulasi bobot harus tepat 100%! Saat ini total bobot adalah " + total + "%.");
+        return;
+      }
+      alert("✅ Pengaturan Bobot SAW Berhasil Diperbarui!\n\nC1: " + document.getElementById('valC1').innerText + "\nC2: " + document.getElementById('valC2').innerText + "\nC3: " + document.getElementById('valC3').innerText + "\nC4: " + document.getElementById('valC4').innerText + "\n\nSeluruh skor preferensi rekomendasi siswa telah disinkronkan secara otomatis.");
+    }
+
+    // -------------------------------------------------------------
+    // MODALS & DRAWERS
+    // -------------------------------------------------------------
+    function openCredentialsModal() {
+      document.getElementById('credentialsModal').classList.remove('hidden');
+    }
+
+    function closeCredentialsModal() {
+      document.getElementById('credentialsModal').classList.add('hidden');
+    }
+
+    function openRaporModal() {
+      document.getElementById('raporModal').classList.remove('hidden');
+    }
+
+    function closeRaporModal() {
+      document.getElementById('raporModal').classList.add('hidden');
+    }
+
+    function toggleSpecDrawer() {
+      const drawer = document.getElementById('specDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function copyToClipboard(user, pass) {
+      const text = `Username: ${user}\nPassword: ${pass}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert(`✅ Kredensial berhasil disalin ke clipboard:\n${text}`);
+      }).catch(() => {
+        alert(`Kredensial:\nUsername: ${user}\nPassword: ${pass}`);
+      });
+    }
+
+    // Inisialisasi awal tabel BK
+    renderBKTable(SAMPLE_STUDENTS);
+  </script>
+</body>
+</html>
