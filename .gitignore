@@ -44,6 +44,10 @@ Desktop.ini
 $RECYCLE.BIN/
 .DS_Store
 
+# Executables & Binaries
+cloudflared.exe
+*.exe
+
 # Temporary scratch scripts and logs
 scratch/
 *.log
