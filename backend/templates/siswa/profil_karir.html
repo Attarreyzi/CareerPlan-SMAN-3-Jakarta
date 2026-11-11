@@ -69,48 +69,49 @@
       </div>
 
       <!-- KARTU 2: PENENTUAN MINAT AWAL SISWA (ELEGAN, INFORMATIF, BERKELAS) -->
-      <div class="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm space-y-5">
+      <div class="p-6 sm:p-7 bg-white rounded-3xl border border-slate-200/90 shadow-sm space-y-6">
         
         <!-- Header Bagian Minat -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
-          <div class="flex items-center space-x-2.5 text-slate-800">
-            <div class="w-8 h-8 rounded-xl bg-teladan-skyLight text-teladan-navy flex items-center justify-center text-sm font-bold">
-              <i class="fa-solid fa-compass"></i>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center space-x-3 text-slate-800">
+            <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center text-base font-bold shadow-xs">
+              <i class="fa-solid fa-compass text-teladan-sky"></i>
             </div>
             <div>
-              <h4 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">Penentuan Minat Awal &amp; Rumpun Keilmuan</h4>
-              <p class="text-[11px] text-slate-500">Menjadi acuan dasar sistem dalam memfokuskan pembobotan nilai akademikmu</p>
+              <h4 class="text-base sm:text-lg font-black text-slate-900 tracking-tight">Penentuan Minat Awal &amp; Rumpun Keilmuan</h4>
+              <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">Menjadi acuan dasar sistem dalam memfokuskan pembobotan nilai akademik dan rekomendasi prodi</p>
             </div>
           </div>
-          <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-blue-50 text-teladan-navy border border-blue-200 self-start sm:self-auto">
-            Prioritas Seleksi
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-teladan-navy border border-blue-200 self-start sm:self-auto">
+            Prioritas Seleksi SNBP
           </span>
         </div>
 
-        <!-- Pertanyaan Pemantik: Segmented Pill Card Besar & Interaktif -->
-        <div class="p-5 bg-gradient-to-br from-slate-50 to-blue-50/30 rounded-2xl border border-slate-200 space-y-3">
+        <!-- Pertanyaan Pemantik: Segmented Pill Card Besar & Interaktif (Lapis 1) -->
+        <div class="p-6 bg-slate-50/80 rounded-3xl border border-slate-200/90 border-l-4 border-l-teladan-navy space-y-4">
           <div>
-            <h5 class="text-xs sm:text-sm font-black text-slate-900">
+            <span class="px-2.5 py-0.5 rounded-full bg-teladan-navy text-white text-xs font-bold uppercase tracking-wider">Langkah 1: Status Kesiapan</span>
+            <h5 class="text-sm sm:text-base font-black text-slate-900 mt-1.5">
               Apakah kamu sudah memiliki kepastian minat atau jurusan kuliah impian?
             </h5>
-            <p class="text-xs text-slate-600 mt-0.5">
-              Pilih status kesiapanmu di bawah untuk menentukan alur perencanaan studi:
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5 font-medium">
+              Pilih salah satu status kesiapan di bawah untuk menentukan alur perencanaan studi yang tepat:
             </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             
             <!-- Tombol Opsi 1: Sudah Mempunyai Minat -->
             <button type="button" id="btnToggleMinatSudah" onclick="setProfileMinatStatus('sudah')"
-              class="text-left p-4 rounded-2xl border-2 border-teladan-navy bg-teladan-skyLight/30 text-slate-900 transition shadow-sm hover:shadow-md cursor-pointer relative group">
-              <div class="flex items-start space-x-3">
-                <div class="w-7 h-7 rounded-xl bg-teladan-navy text-white flex items-center justify-center text-xs flex-shrink-0 mt-0.5">
-                  <i class="fa-solid fa-circle-check"></i>
+              class="text-left p-5 rounded-2xl border-2 border-teladan-navy bg-blue-50/70 text-slate-900 transition shadow-sm hover:shadow-md cursor-pointer relative group">
+              <div class="flex items-start space-x-3.5">
+                <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white flex items-center justify-center text-sm flex-shrink-0 mt-0.5 shadow-xs">
+                  <i class="fa-solid fa-circle-check text-teladan-sky"></i>
                 </div>
                 <div>
-                  <h6 class="font-extrabold text-xs sm:text-sm text-teladan-navy">Ya, Sudah Mempunyai Minat Awal</h6>
-                  <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
-                    Saya sudah memiliki target prodi/rumpun yang pasti. Langsung pilih rumpun tanpa perlu tes psikometri.
+                  <h6 class="font-black text-sm text-teladan-navy">Ya, Sudah Mempunyai Minat Awal</h6>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed font-medium">
+                    Saya sudah memiliki target prodi dan rumpun yang pasti. Langsung pilih rumpun tanpa perlu tes tambahan.
                   </p>
                 </div>
               </div>
@@ -118,15 +119,15 @@
 
             <!-- Tombol Opsi 2: Belum Yakin / Butuh Asesmen -->
             <button type="button" id="btnToggleMinatBelum" onclick="setProfileMinatStatus('belum')"
-              class="text-left p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 transition hover:border-slate-300 hover:bg-slate-50/80 cursor-pointer relative group">
-              <div class="flex items-start space-x-3">
-                <div class="w-7 h-7 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-xs flex-shrink-0 mt-0.5 group-hover:bg-amber-100 group-hover:text-amber-800 transition">
+              class="text-left p-5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 transition hover:border-teladan-navy/40 hover:bg-slate-50 cursor-pointer relative group">
+              <div class="flex items-start space-x-3.5">
+                <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center text-sm flex-shrink-0 mt-0.5 group-hover:bg-blue-50 group-hover:text-teladan-navy transition">
                   <i class="fa-solid fa-wand-magic-sparkles"></i>
                 </div>
                 <div>
-                  <h6 class="font-bold text-xs sm:text-sm text-slate-800">Belum Yakin (Ikuti Kuis Minat)</h6>
-                  <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                    Saya masih ragu. Bantu saya memetakan minat dan bakat studi melalui 12 pertanyaan kuis potensi diri.
+                  <h6 class="font-black text-sm text-slate-800">Belum Yakin (Ikuti Kuis Minat)</h6>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed font-medium">
+                    Saya masih ragu. Bantu saya memetakan minat dan potensi studi melalui kuis eksplorasi minat terarah.
                   </p>
                 </div>
               </div>
@@ -134,141 +135,141 @@
 
           </div>
 
-          <p id="minatStatusDescription" class="text-[11px] text-slate-500 font-medium italic pt-1 flex items-center gap-1.5">
+          <p id="minatStatusDescription" class="text-xs text-slate-600 font-semibold italic pt-1 flex items-center gap-2">
             <i class="fa-solid fa-circle-info text-teladan-navy"></i>
             <span>Status aktif: Siswa sudah memiliki minat awal. Silakan pilih 1 rumpun keilmuan prioritas di bawah.</span>
           </p>
         </div>
 
         <!-- ============================================================== -->
-        <!-- OPSI A: PANEL JIKA SISWA SUDAH MEMILIKI MINAT AWAL             -->
+        <!-- OPSI A: PANEL JIKA SISWA SUDAH MEMILIKI MINAT AWAL (Lapis 2)    -->
         <!-- ============================================================== -->
         <div id="panelMinatAwalSudah" class="space-y-4 pt-1">
-          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/90 text-xs text-slate-700 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-extrabold text-teladan-navy text-xs flex items-center gap-1.5">
+          <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-200/90 text-xs sm:text-sm text-slate-700 space-y-2">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="font-black text-teladan-navy text-sm flex items-center gap-2">
                 <i class="fa-solid fa-bullseye text-teladan-navy"></i>
-                <span>Pilih 1 Rumpun Keilmuan Target Utama Anda:</span>
+                <span>Langkah 2: Pilih 1 Rumpun Keilmuan Target Utama Anda</span>
               </span>
-              <span class="px-2.5 py-0.5 rounded-full bg-teladan-navy text-white text-[10px] font-extrabold" id="badgeMinatTerpilih">
+              <span class="px-3 py-1 rounded-full bg-teladan-navy text-white text-xs font-black shadow-xs" id="badgeMinatTerpilih">
                 Terpilih: Teknologi &amp; Komputasi
               </span>
             </div>
-            <p class="text-[11px] text-slate-600 leading-relaxed font-normal">
-              Sistem akan mengunci rumpun pilihanmu ini sebagai <strong>referensi utama</strong>. Pada tahap evaluasi nilai nanti, sistem akan memfokuskan pembobotan nilai Rapor dan TKA pada mata pelajaran yang relevan dengan rumpun pilihan ini.
+            <p class="text-xs text-slate-600 leading-relaxed font-medium">
+              Sistem akan mengunci rumpun pilihanmu ini sebagai <strong>referensi utama</strong>. Pada tahap evaluasi nilai nanti, sistem memfokuskan pembobotan nilai Rapor dan TKA pada mata pelajaran yang relevan dengan rumpun pilihan ini.
             </p>
           </div>
 
           <!-- Grid 7 Rumpun Keilmuan Berdesain Eye-Catchy -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             
             <!-- Rumpun 1: Teknologi & Komputasi -->
-            <label onclick="selectRumpunOption('Teknologi & Komputasi')" id="labelRumpunTeknologi" class="relative flex items-start p-4 rounded-2xl border-2 border-teladan-navy bg-teladan-skyLight/30 cursor-pointer transition select-none hover:shadow-xs">
+            <label onclick="selectRumpunOption('Teknologi & Komputasi')" id="labelRumpunTeknologi" class="relative flex items-start p-5 rounded-2xl border-2 border-teladan-navy bg-blue-50/60 cursor-pointer transition select-none hover:shadow-xs">
               <input type="radio" name="rumpunPilihan" value="Teknologi & Komputasi" checked class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
-              <div class="ml-3 space-y-1">
+              <div class="ml-3.5 space-y-1.5">
                 <div class="flex items-center space-x-2">
-                  <span class="text-xs sm:text-sm font-extrabold text-teladan-navy block">Teknologi &amp; Komputasi</span>
-                  <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[9px] font-extrabold">Saintek</span>
+                  <span class="text-sm font-black text-teladan-navy block">Teknologi &amp; Komputasi</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-xs font-bold">Saintek</span>
                 </div>
-                <p class="text-[11px] text-slate-600 font-normal">Informatika, Sains Data, Sistem Informasi, Artificial Intelligence</p>
-                <div class="pt-1 text-[10px] font-semibold text-teladan-navy flex items-center gap-1">
-                  <i class="fa-solid fa-key text-[9px]"></i>
+                <p class="text-xs text-slate-600 font-medium">Informatika, Sains Data, Sistem Informasi, Artificial Intelligence</p>
+                <div class="pt-1 text-xs font-bold text-teladan-navy flex items-center gap-1.5">
+                  <i class="fa-solid fa-key text-teladan-sky"></i>
                   <span>Mapel Kunci: Matematika &amp; TIK / Informatika</span>
                 </div>
               </div>
             </label>
 
             <!-- Rumpun 2: Kesehatan & Kedokteran -->
-            <label onclick="selectRumpunOption('Kesehatan & Kedokteran')" id="labelRumpunKesehatan" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs">
+            <label onclick="selectRumpunOption('Kesehatan & Kedokteran')" id="labelRumpunKesehatan" class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs">
               <input type="radio" name="rumpunPilihan" value="Kesehatan & Kedokteran" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
-              <div class="ml-3 space-y-1">
+              <div class="ml-3.5 space-y-1.5">
                 <div class="flex items-center space-x-2">
-                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Kesehatan &amp; Kedokteran</span>
-                  <span class="px-2 py-0.5 rounded bg-blue-50 text-teladan-navy text-[9px] font-extrabold border border-blue-200">Saintek</span>
+                  <span class="text-sm font-black text-slate-800 block">Kesehatan &amp; Kedokteran</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-teladan-navy text-xs font-bold border border-blue-200">Saintek</span>
                 </div>
-                <p class="text-[11px] text-slate-500 font-normal">Pendidikan Dokter, Farmasi Klinis, Kedokteran Gigi, Ilmu Gizi</p>
-                <div class="pt-1 text-[10px] font-semibold text-teladan-navy flex items-center gap-1">
-                  <i class="fa-solid fa-key text-[9px]"></i>
+                <p class="text-xs text-slate-600 font-medium">Pendidikan Dokter, Farmasi Klinis, Kedokteran Gigi, Ilmu Gizi</p>
+                <div class="pt-1 text-xs font-bold text-teladan-navy flex items-center gap-1.5">
+                  <i class="fa-solid fa-key text-teladan-sky"></i>
                   <span>Mapel Kunci: Biologi &amp; Kimia</span>
                 </div>
               </div>
             </label>
 
             <!-- Rumpun 3: Bisnis & Manajemen Finansial -->
-            <label onclick="selectRumpunOption('Bisnis & Ekonomi')" id="labelRumpunBisnis" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs">
+            <label onclick="selectRumpunOption('Bisnis & Ekonomi')" id="labelRumpunBisnis" class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs">
               <input type="radio" name="rumpunPilihan" value="Bisnis & Ekonomi" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
-              <div class="ml-3 space-y-1">
+              <div class="ml-3.5 space-y-1.5">
                 <div class="flex items-center space-x-2">
-                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Bisnis &amp; Ekonomi</span>
-                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[9px] font-extrabold border border-amber-200">Soshum/Saintek</span>
+                  <span class="text-sm font-black text-slate-800 block">Bisnis &amp; Ekonomi</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 text-xs font-bold border border-amber-200">Soshum/Saintek</span>
                 </div>
-                <p class="text-[11px] text-slate-500 font-normal">Manajemen Bisnis, Akuntansi, Bisnis Digital, Ilmu Ekonomi</p>
-                <div class="pt-1 text-[10px] font-semibold text-amber-700 flex items-center gap-1">
-                  <i class="fa-solid fa-key text-[9px]"></i>
+                <p class="text-xs text-slate-600 font-medium">Manajemen Bisnis, Akuntansi, Bisnis Digital, Ilmu Ekonomi</p>
+                <div class="pt-1 text-xs font-bold text-amber-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-key text-amber-600"></i>
                   <span>Mapel Kunci: Matematika &amp; Ekonomi / Bahasa Inggris</span>
                 </div>
               </div>
             </label>
 
             <!-- Rumpun 4: Sains MIPA & Riset Murni -->
-            <label onclick="selectRumpunOption('Sains MIPA')" id="labelRumpunMipa" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs">
+            <label onclick="selectRumpunOption('Sains MIPA')" id="labelRumpunMipa" class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs">
               <input type="radio" name="rumpunPilihan" value="Sains MIPA" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
-              <div class="ml-3 space-y-1">
+              <div class="ml-3.5 space-y-1.5">
                 <div class="flex items-center space-x-2">
-                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Sains &amp; Matematika (MIPA)</span>
-                  <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-[9px] font-extrabold border border-blue-200">Saintek</span>
+                  <span class="text-sm font-black text-slate-800 block">Sains &amp; Matematika (MIPA)</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 text-xs font-bold border border-blue-200">Saintek</span>
                 </div>
-                <p class="text-[11px] text-slate-500 font-normal">Kimia Murni, Biologi Molekuler, Fisika Terapan, Aktuaria</p>
-                <div class="pt-1 text-[10px] font-semibold text-blue-700 flex items-center gap-1">
-                  <i class="fa-solid fa-key text-[9px]"></i>
+                <p class="text-xs text-slate-600 font-medium">Kimia Murni, Biologi Molekuler, Fisika Terapan, Aktuaria</p>
+                <div class="pt-1 text-xs font-bold text-blue-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-key text-teladan-sky"></i>
                   <span>Mapel Kunci: Kimia &amp; Matematika</span>
                 </div>
               </div>
             </label>
 
             <!-- Rumpun 5: Teknik Rekayasa & Manufaktur -->
-            <label onclick="selectRumpunOption('Teknik Rekayasa')" id="labelRumpunTeknik" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs">
+            <label onclick="selectRumpunOption('Teknik Rekayasa')" id="labelRumpunTeknik" class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs">
               <input type="radio" name="rumpunPilihan" value="Teknik Rekayasa" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
-              <div class="ml-3 space-y-1">
+              <div class="ml-3.5 space-y-1.5">
                 <div class="flex items-center space-x-2">
-                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Teknik &amp; Rekayasa</span>
-                  <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-[9px] font-extrabold border border-blue-200">Saintek</span>
+                  <span class="text-sm font-black text-slate-800 block">Teknik &amp; Rekayasa</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 text-xs font-bold border border-blue-200">Saintek</span>
                 </div>
-                <p class="text-[11px] text-slate-500 font-normal">Teknik Elektro, Mesin, Sipil, Industri, Kimia Proses</p>
-                <div class="pt-1 text-[10px] font-semibold text-slate-700 flex items-center gap-1">
-                  <i class="fa-solid fa-key text-[9px]"></i>
+                <p class="text-xs text-slate-600 font-medium">Teknik Elektro, Mesin, Sipil, Industri, Kimia Proses</p>
+                <div class="pt-1 text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-key text-teladan-sky"></i>
                   <span>Mapel Kunci: Fisika &amp; Matematika</span>
                 </div>
               </div>
             </label>
 
             <!-- Rumpun 6: Sosial, Hukum & Humaniora -->
-            <label onclick="selectRumpunOption('Sosial & Hukum')" id="labelRumpunHukum" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs">
+            <label onclick="selectRumpunOption('Sosial & Hukum')" id="labelRumpunHukum" class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs">
               <input type="radio" name="rumpunPilihan" value="Sosial & Hukum" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
-              <div class="ml-3 space-y-1">
+              <div class="ml-3.5 space-y-1.5">
                 <div class="flex items-center space-x-2">
-                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Sosial, Hukum &amp; Humaniora</span>
-                  <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-800 text-[9px] font-extrabold border border-purple-200">Soshum</span>
+                  <span class="text-sm font-black text-slate-800 block">Sosial, Hukum &amp; Humaniora</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-900 text-xs font-bold border border-purple-200">Soshum</span>
                 </div>
-                <p class="text-[11px] text-slate-500 font-normal">Ilmu Hukum, Hubungan Internasional, Psikologi, Ilmu Komunikasi</p>
-                <div class="pt-1 text-[10px] font-semibold text-purple-700 flex items-center gap-1">
-                  <i class="fa-solid fa-key text-[9px]"></i>
+                <p class="text-xs text-slate-600 font-medium">Ilmu Hukum, Hubungan Internasional, Psikologi, Ilmu Komunikasi</p>
+                <div class="pt-1 text-xs font-bold text-purple-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-key text-purple-600"></i>
                   <span>Mapel Kunci: Bahasa Indonesia &amp; Sosiologi / Sejarah</span>
                 </div>
               </div>
             </label>
 
             <!-- Rumpun 7: Seni, Desain & Industri Kreatif (Full Width) -->
-            <label onclick="selectRumpunOption('Seni & Desain')" id="labelRumpunSeni" class="relative flex items-start p-4 rounded-2xl border border-slate-200 bg-white cursor-pointer transition hover:border-teladan-sky hover:bg-slate-50/70 select-none hover:shadow-xs md:col-span-2">
+            <label onclick="selectRumpunOption('Seni & Desain')" id="labelRumpunSeni" class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs md:col-span-2">
               <input type="radio" name="rumpunPilihan" value="Seni & Desain" class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
-              <div class="ml-3 space-y-1">
+              <div class="ml-3.5 space-y-1.5">
                 <div class="flex items-center space-x-2">
-                  <span class="text-xs sm:text-sm font-extrabold text-slate-800 block">Seni, Desain &amp; Industri Kreatif</span>
-                  <span class="px-2 py-0.5 rounded bg-pink-50 text-pink-800 text-[9px] font-extrabold border border-pink-200">Portofolio</span>
+                  <span class="text-sm font-black text-slate-800 block">Seni, Desain &amp; Industri Kreatif</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-900 text-xs font-bold border border-pink-200">Portofolio</span>
                 </div>
-                <p class="text-[11px] text-slate-500 font-normal">Desain Komunikasi Visual (DKV), Arsitektur, Desain Interior/Produk, Seni Media</p>
-                <div class="pt-1 text-[10px] font-semibold text-pink-700 flex items-center gap-1">
-                  <i class="fa-solid fa-key text-[9px]"></i>
+                <p class="text-xs text-slate-600 font-medium">Desain Komunikasi Visual (DKV), Arsitektur, Desain Interior/Produk, Seni Media</p>
+                <div class="pt-1 text-xs font-bold text-pink-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-key text-pink-600"></i>
                   <span>Mapel Kunci: Portofolio Gambar &amp; Bahasa Inggris</span>
                 </div>
               </div>
@@ -278,58 +279,58 @@
         </div>
 
         <!-- ============================================================== -->
-        <!-- OPSI B: PANEL KUIS PEMETAAN MINAT (EKSPLORASI HOLLAND RIASEC)   -->
+        <!-- OPSI B: PANEL KUIS PEMETAAN MINAT (EKSPLORASI MINAT SISWA)      -->
         <!-- ============================================================== -->
         <div id="panelMinatAwalBelum" class="hidden space-y-4 pt-1">
           
           <!-- Banner Ringkas & Tombol Buka Kuis Eksplorasi Minat -->
-          <div class="p-5 bg-gradient-to-r from-blue-50 via-sky-50/50 to-white border border-blue-200 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
-            <div class="flex items-start space-x-3.5">
-              <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center font-bold text-base flex-shrink-0 mt-0.5 shadow-xs">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <div class="p-6 bg-white border border-slate-200/90 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-sm">
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 rounded-2xl bg-teladan-navy text-white flex items-center justify-center font-bold text-lg flex-shrink-0 mt-0.5 shadow-xs">
+                <i class="fa-solid fa-wand-magic-sparkles text-teladan-sky"></i>
               </div>
               <div class="space-y-1">
-                <h5 class="font-extrabold text-slate-900 text-xs sm:text-sm">Eksplorasi Minat &amp; Potensi Diri (Holland RIASEC)</h5>
-                <p class="text-xs text-slate-600 leading-relaxed font-normal">
-                  Selesaikan 12 butir kuis singkat (1–2 menit) untuk memetakan kecenderungan kepribadian dan menemukan rumpun prodi yang paling cocok dengan potensimu.
+                <h5 class="font-black text-slate-900 text-sm sm:text-base">Kuis Eksplorasi Minat &amp; Potensi Karier</h5>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  Ikuti kuis eksplorasi minat singkat untuk memetakan kecenderungan potensi dirimu dan menemukan rumpun studi yang paling selaras.
                 </p>
               </div>
             </div>
             
             <button type="button" onclick="openRiasecQuizModal()"
-              class="px-5 py-2.5 rounded-2xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-extrabold text-xs flex items-center justify-center space-x-2 shadow-sm transition flex-shrink-0 cursor-pointer">
-              <i class="fa-solid fa-compass"></i>
-              <span id="btnRiasecQuizLabel">Mulai Kuis Eksplorasi (12 Butir)</span>
+              class="px-6 py-3 rounded-2xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-black text-xs sm:text-sm flex items-center justify-center space-x-2 shadow-sm transition flex-shrink-0 cursor-pointer">
+              <i class="fa-solid fa-compass text-teladan-sky"></i>
+              <span id="btnRiasecQuizLabel">Mulai Kuis Minat</span>
             </button>
           </div>
 
           <!-- HASIL PEMETAAN OTOMATIS (Tampil Setelah Siswa Menyelesaikan Kuis) -->
-          <div id="profileRiasecResultCard" class="hidden p-5 rounded-3xl bg-blue-50/80 border-2 border-teladan-navy text-slate-900 space-y-3 shadow-xs">
+          <div id="profileRiasecResultCard" class="hidden p-6 rounded-3xl bg-blue-50/80 border-2 border-teladan-navy text-slate-900 space-y-4 shadow-xs">
             <div class="flex items-center justify-between">
-              <div class="flex items-center space-x-2.5">
-                <div class="w-8 h-8 rounded-full bg-teladan-navy text-white flex items-center justify-center text-sm font-bold shadow-2xs">
-                  <i class="fa-solid fa-circle-check"></i>
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center text-base font-bold shadow-xs">
+                  <i class="fa-solid fa-circle-check text-teladan-sky"></i>
                 </div>
                 <div>
-                  <h5 class="font-extrabold text-xs sm:text-sm text-teladan-navy">Hasil Pemetaan Minat Berhasil Ditemukan!</h5>
-                  <p class="text-[11px] text-slate-600">Analisis profil psikometri Holland RIASEC terverifikasi otomatis</p>
+                  <h5 class="font-black text-sm sm:text-base text-teladan-navy">Hasil Pemetaan Minat Berhasil Ditemukan!</h5>
+                  <p class="text-xs text-slate-600 font-medium">Analisis kecenderungan minat dan bakat studi terverifikasi otomatis</p>
                 </div>
               </div>
-              <span id="profileRiasecCodeText" class="px-3 py-1 rounded-full bg-teladan-navy text-white text-xs font-mono font-black shadow-2xs">
+              <span id="profileRiasecCodeText" class="px-3.5 py-1 rounded-full bg-teladan-navy text-white text-xs font-mono font-black shadow-2xs">
                 Tipe Dominan: IRC
               </span>
             </div>
             
-            <div class="p-3.5 bg-white rounded-2xl border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="p-4 bg-white rounded-2xl border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <p class="text-xs text-slate-800" id="profileRiasecRecommendationText">
-                  Rekomendasi Rumpun Minat Otomatis: <b class="text-teladan-navy text-sm">Teknologi &amp; Komputasi</b>
+                <p class="text-xs sm:text-sm text-slate-800" id="profileRiasecRecommendationText">
+                  Rekomendasi Rumpun Minat Otomatis: <b class="text-teladan-navy text-sm sm:text-base">Teknologi &amp; Komputasi</b>
                 </p>
-                <p class="text-[11px] text-slate-500 mt-0.5">
+                <p class="text-xs text-slate-500 mt-0.5 font-medium">
                   Rumpun ini telah dijadikan acuan prioritas untuk pembobotan nilai Rapor &amp; TKA kamu.
                 </p>
               </div>
-              <button type="button" onclick="openRiasecQuizModal()" class="text-teladan-navy hover:underline text-xs font-bold self-start sm:self-center flex-shrink-0 cursor-pointer">
+              <button type="button" onclick="openRiasecQuizModal()" class="text-teladan-navy hover:underline text-xs sm:text-sm font-black self-start sm:self-center flex-shrink-0 cursor-pointer">
                 Ulangi Kuis
               </button>
             </div>

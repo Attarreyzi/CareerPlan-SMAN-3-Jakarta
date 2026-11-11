@@ -1639,6 +1639,17 @@
       if (realistisM2) realistisM2.textContent = `${top2Rapor[0]} (${top2Rapor[1]})`;
       if (realistisTka) realistisTka.textContent = `Matematika TKA (${tkaMtk.toFixed(1)})`;
 
+      // Hitung rerata rapor dan TKA untuk modal akademik riil siswa
+      const scoreValues = Object.values(scores);
+      const avgRaporVal = scoreValues.length > 0 ? (scoreValues.reduce((a, b) => a + b, 0) / scoreValues.length).toFixed(2) : '88.80';
+      const tkaPilihan = parseFloat(document.getElementById('tkaMapelPilihanNilai')?.value) || 86.0;
+      const avgTkaVal = ((tkaMtk + tkaInd + tkaEng + tkaPilihan) / 4).toFixed(2);
+
+      const realistisRaporAvg = document.getElementById('realistisRataRapor');
+      const realistisTkaAvg = document.getElementById('realistisRataTka');
+      if (realistisRaporAvg) realistisRaporAvg.textContent = avgRaporVal;
+      if (realistisTkaAvg) realistisTkaAvg.textContent = avgTkaVal;
+
       const PRODI_BY_RUMPUN = {
         'Teknologi & Komputasi': {
           fokusMapel: 'Matematika & TIK / Informatika',
@@ -3732,7 +3743,9 @@
       const mapel1 = document.getElementById('realistisTopMapel1')?.textContent?.trim() || 'TIK / Informatika (94.8)';
       const mapel2 = document.getElementById('realistisTopMapel2')?.textContent?.trim() || 'Matematika (88.0)';
       const tka = document.getElementById('realistisTopTka')?.textContent?.trim() || 'Matematika TKA (88.0)';
-      return { prodiUtama, fakultasUtama, prodiRealistis, rumpun, mapel1, mapel2, tka };
+      const rataRapor = document.getElementById('realistisRataRapor')?.textContent?.trim() || '88.80';
+      const rataTka = document.getElementById('realistisRataTka')?.textContent?.trim() || '86.67';
+      return { prodiUtama, fakultasUtama, prodiRealistis, rumpun, mapel1, mapel2, tka, rataRapor, rataTka };
     }
 
     function generateCounselorAnswer(queryText, ctx) {
