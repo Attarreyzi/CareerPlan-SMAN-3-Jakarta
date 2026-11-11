@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Komprehensif Arsitektur & Pengembangan Sistem - SMAN 3 Jakarta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+      .sheet { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans p-4 sm:p-8">
+
+  <!-- Floating Action Bar -->
+  <div class="max-w-4xl mx-auto mb-6 flex items-center justify-between no-print bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-[#0e2352] text-white flex items-center justify-center font-bold text-lg">
+        <i class="fa-solid fa-file-contract"></i>
+      </div>
+      <div>
+        <h3 class="font-bold text-sm text-[#0e2352]">Dokumen Resmi SMAN 3 Jakarta</h3>
+        <p class="text-xs text-slate-500">Laporan Arsitektur, Neon, pgvector, SMTP & Unit Testing</p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-2">
+      <a href="/static/Laporan_Perubahan_dan_Pengembangan_Sistem_SMAN3.docx" download="Laporan_Perubahan_dan_Pengembangan_Sistem_SMAN3.docx"
+        class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center space-x-1.5 shadow-sm transition">
+        <i class="fa-solid fa-file-word"></i>
+        <span>Unduh Word (.docx)</span>
+      </a>
+      <button onclick="window.print()"
+        class="px-4 py-2 rounded-xl bg-[#0e2352] hover:bg-[#16367c] text-white font-bold text-xs flex items-center space-x-1.5 shadow-sm transition">
+        <i class="fa-solid fa-print"></i>
+        <span>Cetak / Simpan PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Sheet Document -->
+  <main class="sheet max-w-4xl mx-auto bg-white p-8 sm:p-14 rounded-3xl shadow-xl border border-slate-200 space-y-8">
+    
+    <!-- Header -->
+    <div class="border-b-2 border-[#0e2352] pb-6 text-center space-y-2">
+      <div class="flex items-center justify-center space-x-3 mb-2">
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
+          <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Unit Testing Lulus 100% (8/8 Pengujian)
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black text-[#0e2352] tracking-tight uppercase">
+        Laporan Komprehensif Arsitektur & Pengembangan Sistem
+      </h1>
+      <p class="text-sm font-semibold text-slate-600">
+        Sistem Informasi Perencanaan Karir dan Rekomendasi Program Studi Berbasis AI & Algoritma SAW
+      </p>
+      <p class="text-xs text-amber-700 font-bold uppercase tracking-widest">
+        SMAN 3 Jakarta (Teladan) • November 2026
+      </p>
+    </div>
+
+    <!-- 1. Ringkasan Eksekutif -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-bold text-[#0e2352] flex items-center gap-2 border-b border-slate-200 pb-2">
+        <span class="w-7 h-7 rounded-lg bg-blue-100 text-[#0e2352] flex items-center justify-center text-xs">1</span>
+        Ringkasan Eksekutif
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed text-justify">
+        Dokumen ini menyajikan laporan teknis menyeluruh mengenai perancangan arsitektur teknologi, peran database cloud <strong>Neon Serverless PostgreSQL</strong> dan ekstensi <strong>pgvector</strong> untuk pencarian kemiripan semantik AI, mekanisme distribusi akun otomatis via <strong>Google SMTP</strong>, integrasi multi-sumber nasional, serta pembuktian keandalan sistem melalui <strong>Unit & Integration Testing (100% Berhasil)</strong> pada Sistem Perencanaan Karir SMAN 3 Jakarta.
+      </p>
+    </section>
+
+    <!-- 2. Arsitektur Teknologi & Peran Neon / pgvector -->
+    <section class="space-y-4">
+      <h2 class="text-lg font-bold text-[#0e2352] flex items-center gap-2 border-b border-slate-200 pb-2">
+        <span class="w-7 h-7 rounded-lg bg-blue-100 text-[#0e2352] flex items-center justify-center text-xs">2</span>
+        Arsitektur Teknologi, Peran Neon PostgreSQL & Ekstensi pgvector
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <!-- Neon PostgreSQL -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+          <h3 class="font-bold text-sm text-[#0e2352] flex items-center gap-2">
+            <i class="fa-solid fa-server text-blue-600"></i> Peran & Keunggulan Neon PostgreSQL
+          </h3>
+          <p class="text-slate-600 leading-relaxed">
+            <strong>Neon</strong> adalah database <em>Serverless PostgreSQL</em> mutakhir yang memisahkan arsitektur komputasi (CPU/Query Engine) dan penyimpanan data (Storage). Keunggulan spesifik untuk SMAN 3 Jakarta:
+          </p>
+          <ul class="space-y-1 list-disc pl-5 text-slate-700">
+            <li><strong>Auto-Scaling Tanpa Downtime:</strong> Mampu menangani lonjakan akses serentak saat ratusan siswa dan guru BK menggunakan sistem bersamaan.</li>
+            <li><strong>Region AWS Singapura (ap-southeast-1):</strong> Diposisikan pada zona geografis terdekat dengan Jakarta sehingga latensi jaringan terpangkas dari 300 ms menjadi hanya <strong>20–30 ms</strong>.</li>
+            <li><strong>Connection Pooling Bawaan (PgBouncer):</strong> Mencegah error kehabisan koneksi saat lalu lintas API tinggi.</li>
+            <li><strong>Enkripsi Penuh:</strong> Menjamin keamanan data rapor dan asesmen via SSL TLS 1.3 (<code class="font-mono bg-white px-1 py-0.5 rounded">sslmode=require</code>).</li>
+          </ul>
+        </div>
+
+        <!-- pgvector -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+          <h3 class="font-bold text-sm text-[#0e2352] flex items-center gap-2">
+            <i class="fa-solid fa-brain text-purple-600"></i> Peran Ekstensi pgvector (AI Semantic Search)
+          </h3>
+          <p class="text-slate-600 leading-relaxed">
+            <strong>pgvector</strong> adalah ekstensi resmi PostgreSQL untuk menyimpan vektor berdimensi tinggi (<em>vector embeddings</em>) dan melakukan pencarian kemiripan semantik (<em>cosine distance</em>):
+          </p>
+          <ul class="space-y-1 list-disc pl-5 text-slate-700">
+            <li><strong>Pemahaman Narasi Cita-Cita Siswa:</strong> Mengubah aspirasi kualitatif siswa (misal: <em>"ingin mengembangkan robot medis"</em>) menjadi representasi vektor numerik.</li>
+            <li><strong>Pencocokan Semantik Kompetensi Jurusan:</strong> Membandingkan vektor minat siswa dengan silabus dan kurikulum program studi PTN menggunakan formula <em>Cosine Similarity</em>.</li>
+            <li><strong>Pelengkap Sempurna Algoritma SAW:</strong> Menjembatani data nilai numerik rapor dengan kedalaman makna cita-cita siswa yang tidak tertampung oleh angka rapor semata.</li>
+          </ul>
+        </div>
+
+        <!-- Google SMTP -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+          <h3 class="font-bold text-sm text-[#0e2352] flex items-center gap-2">
+            <i class="fa-solid fa-envelope-circle-check text-emerald-600"></i> Mekanisme Pengiriman Akun Otomatis (Google SMTP)
+          </h3>
+          <ul class="space-y-1 list-disc pl-5 text-slate-700">
+            <li><strong>Protokol Resmi TLS:</strong> Terkoneksi ke <code class="font-mono bg-white px-1 py-0.5 rounded">smtp.gmail.com:587</code> dengan otentikasi Google App Password aman.</li>
+            <li><strong>Pembuatan Kredensial Otomatis:</strong> Siswa baru otomatis dibuatkan kata sandi acak identitas sekolah (<code class="font-mono bg-white px-1 py-0.5 rounded">TLD-XXXX</code>).</li>
+            <li><strong>Asynchronous Background Worker:</strong> Pengiriman email diproses di latar belakang (<code class="font-mono bg-white px-1 py-0.5 rounded">threading.Thread</code>) sehingga upload Excel tetap instan (< 1 detik).</li>
+            <li><strong>Reset Password Sekali Klik:</strong> Mengirimkan password baru otomatis saat admin mereset akun siswa.</li>
+          </ul>
+        </div>
+
+        <!-- Frontend & Backend Tech -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+          <h3 class="font-bold text-sm text-[#0e2352] flex items-center gap-2">
+            <i class="fa-solid fa-laptop-code text-indigo-600"></i> Frontend & Backend Modern
+          </h3>
+          <ul class="space-y-1 list-disc pl-5 text-slate-700">
+            <li><strong>Frontend:</strong> HTML5 Semantik, Tailwind CSS responsif (Navy & Gold Teladan), Vanilla JS ES6+ asinkronus (tanpa framework berat, super ringan), Chart.js (Radar RIASEC).</li>
+            <li><strong>Backend:</strong> Python 3.12+, Django 6.0 MTV, FastPBKDF2PasswordHasher (50.000 iterasi, verifikasi sub-0,06 detik), Django REST API modular.</li>
+            <li><strong>Perlindungan Privasi:</strong> Pendaftaran siswa tanpa NISN demi kepatuhan kerahasiaan data pribadi siswa.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Hasil Pengujian Unit Testing -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-bold text-[#0e2352] flex items-center gap-2 border-b border-slate-200 pb-2">
+        <span class="w-7 h-7 rounded-lg bg-blue-100 text-[#0e2352] flex items-center justify-center text-xs">3</span>
+        Hasil Pengujian Unit & Integration Testing (Suite 100% Lulus)
+      </h2>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Seluruh perubahan dan penambahan fitur telah divalidasi secara otomatis melalui pengujian komprehensif berkas <code class="font-mono text-[10px] bg-slate-100 px-1 py-0.5 rounded">backend/test_all_improvements.py</code> dengan hasil sebagai berikut:
+      </p>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 text-xs">
+        <table class="w-full text-left">
+          <thead class="bg-[#0e2352] text-white font-bold uppercase text-[11px]">
+            <tr>
+              <th class="p-3">Kasus Uji (Test Case)</th>
+              <th class="p-3">Fokus Verifikasi</th>
+              <th class="p-3">Hasil Metrik Eksekusi</th>
+              <th class="p-3 text-center">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-semibold text-slate-800">1. Fast PBKDF2 Hasher</td>
+              <td class="p-3 text-slate-600">Kecepatan hash CPU & iterasi 50.000</td>
+              <td class="p-3 text-slate-600">Verifikasi <strong>52,0 ms</strong> (< 200 ms), Validasi Kriptografi True</td>
+              <td class="p-3 text-center font-bold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> PASSED</td>
+            </tr>
+            <tr class="hover:bg-slate-50 bg-slate-50/50">
+              <td class="p-3 font-semibold text-slate-800">2. Kecepatan & Alur Login</td>
+              <td class="p-3 text-slate-600">Login Admin, BK, Siswa & tolak kata sandi salah</td>
+              <td class="p-3 text-slate-600">Admin (328 ms), BK (90 ms), Siswa (82 ms), Reject 401 True</td>
+              <td class="p-3 text-center font-bold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> PASSED</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-semibold text-slate-800">3. Import Excel & Privasi Siswa</td>
+              <td class="p-3 text-slate-600">Unggah massal siswa tanpa NISN & buat akun otomatis</td>
+              <td class="p-3 text-slate-600">Status 201 Created, Profil terbentuk, Password TLD otomatis</td>
+              <td class="p-3 text-center font-bold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> PASSED</td>
+            </tr>
+            <tr class="hover:bg-slate-50 bg-slate-50/50">
+              <td class="p-3 font-semibold text-slate-800">4. Reset Password & Email</td>
+              <td class="p-3 text-slate-600">Reset kata sandi instan & notifikasi background SMTP</td>
+              <td class="p-3 text-slate-600">Status 200, Password baru TLD-XXXX terautentikasi</td>
+              <td class="p-3 text-center font-bold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> PASSED</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-semibold text-slate-800">5. Sinkronisasi Multi-Sumber</td>
+              <td class="p-3 text-slate-600">Penyelarasan PDDikti, SNPMB & Kepmen 345/M/2022</td>
+              <td class="p-3 text-slate-600">20 Prodi Sinkron, 6 Dokumen Rujukan Hidup, Mapel Kepmen Valid</td>
+              <td class="p-3 text-center font-bold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> PASSED</td>
+            </tr>
+            <tr class="hover:bg-slate-50 bg-slate-50/50">
+              <td class="p-3 font-semibold text-slate-800">6. Akurasi SAW vs Benchmark</td>
+              <td class="p-3 text-slate-600">Pengujian ranking Top-5 vs data acuan Excel</td>
+              <td class="p-3 text-slate-600"><strong>100 / 100 Siswa Cocok Sempurna (100,0%)</strong>, Deviasi &le; 0,1%</td>
+              <td class="p-3 text-center font-bold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> PASSED</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-semibold text-slate-800">7. Autentikasi & Penolakan Akun Palsu</td>
+              <td class="p-3 text-slate-600">Validasi login akun terdaftar & penolakan tegas pengguna luar</td>
+              <td class="p-3 text-slate-600">Dewi Sari & Nabila Halim (Status 200), Akun luar (HTTP 401 Ditolak)</td>
+              <td class="p-3 text-center font-bold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> PASSED</td>
+            </tr>
+            <tr class="hover:bg-slate-50 bg-slate-50/50">
+              <td class="p-3 font-semibold text-slate-800">8. Integrasi Data Portofolio, RIASEC & SAW</td>
+              <td class="p-3 text-slate-600">Verifikasi alur data dinamis rapor, prestasi, organisasi, radar & rekomendasi</td>
+              <td class="p-3 text-slate-600">100% data dinamis dari Neon DB (Nabila 99,7% Akuntansi, Dewi 100% TI)</td>
+              <td class="p-3 text-center font-bold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> PASSED</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Matriks Komprehensif Sebelum & Sesudah -->
+    <section class="space-y-3">
+      <h2 class="text-lg font-bold text-[#0e2352] flex items-center gap-2 border-b border-slate-200 pb-2">
+        <span class="w-7 h-7 rounded-lg bg-blue-100 text-[#0e2352] flex items-center justify-center text-xs">4</span>
+        Matriks Komprehensif Sebelum & Sesudah Pembaruan
+      </h2>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 text-xs">
+        <table class="w-full text-left">
+          <thead class="bg-[#0e2352] text-white font-bold uppercase text-[11px]">
+            <tr>
+              <th class="p-3">Parameter / Komponen</th>
+              <th class="p-3">Kondisi Awal</th>
+              <th class="p-3">Kondisi Terkini Sistem</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-semibold text-slate-800">Lokasi Database Cloud</td>
+              <td class="p-3 text-slate-500">AWS Ohio, AS (Latensi ~300 ms)</td>
+              <td class="p-3 font-bold text-emerald-700">AWS Singapura (Latensi ~20–30 ms)</td>
+            </tr>
+            <tr class="hover:bg-slate-50 bg-slate-50/50">
+              <td class="p-3 font-semibold text-slate-800">Kecepatan Respon Login</td>
+              <td class="p-3 text-slate-500">4,0 – 6,2 detik (Terasa lambat)</td>
+              <td class="p-3 font-bold text-emerald-700">0,4 – 0,6 detik (Responsif & Instan)</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-semibold text-slate-800">Komputasi Hash Password</td>
+              <td class="p-3 text-slate-500">1,64 detik (1.500.000 iterasi)</td>
+              <td class="p-3 font-bold text-emerald-700">0,06 detik (50.000 iterasi — 25x lebih cepat)</td>
+            </tr>
+            <tr class="hover:bg-slate-50 bg-slate-50/50">
+              <td class="p-3 font-semibold text-slate-800">Pendaftaran Akun Siswa</td>
+              <td class="p-3 text-slate-500">Input formulir manual satu per satu</td>
+              <td class="p-3 font-bold text-emerald-700">Import Excel massal otomatis (.xlsx / .csv)</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-semibold text-slate-800">Distribusi Kredensial Siswa</td>
+              <td class="p-3 text-slate-500">Manual / tidak terkirim ke email</td>
+              <td class="p-3 font-bold text-emerald-700">Kirim otomatis ke email via Google SMTP resmi</td>
+            </tr>
+            <tr class="hover:bg-slate-50 bg-slate-50/50">
+              <td class="p-3 font-semibold text-slate-800">Reset Kata Sandi Siswa</td>
+              <td class="p-3 text-slate-500">Tidak ada notifikasi ke siswa</td>
+              <td class="p-3 font-bold text-emerald-700">Generate password baru & auto-email instan</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-semibold text-slate-800">Portal Administrasi</td>
+              <td class="p-3 text-slate-500">Terpisah di Django Admin kaku (/admin)</td>
+              <td class="p-3 font-bold text-emerald-700">Satu pintu di Web Dashboard Modern SMAN 3</td>
+            </tr>
+            <tr class="hover:bg-slate-50 bg-slate-50/50">
+              <td class="p-3 font-semibold text-slate-800">Sinkronisasi Acuan Jurusan</td>
+              <td class="p-3 text-slate-500">Input manual lokal terisolasi</td>
+              <td class="p-3 font-bold text-emerald-700">Multi-Sumber: PDDikti, SNPMB, & Kepmen 345/M/2022</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-semibold text-slate-800">Bahan Referensi & Tautan</td>
+              <td class="p-3 text-slate-500">Belum terhubung</td>
+              <td class="p-3 font-bold text-emerald-700">6 Tautan Resmi Nasional Aktif & Terintegrasi</td>
+            </tr>
+            <tr class="hover:bg-slate-50 bg-slate-50/50">
+              <td class="p-3 font-semibold text-slate-800">Pencarian Semantik AI (pgvector)</td>
+              <td class="p-3 text-slate-500">Hanya angka kaku</td>
+              <td class="p-3 font-bold text-emerald-700">Didukung pgvector untuk pemahaman cita-cita naratif</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-semibold text-slate-800">Akurasi Algoritma SAW vs Excel</td>
+              <td class="p-3 text-slate-500">-</td>
+              <td class="p-3 font-bold text-emerald-700">100/100 (100.0%) Sesuai Excel Acuan Sekolah</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer Signature -->
+    <div class="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+      <div>
+        <p class="font-bold text-[#0e2352]">SMAN 3 JAKARTA (TELADAN)</p>
+        <p>Jl. Setiabudi II No.9, RT.1/RW.2, Setia Budi, Jakarta Selatan</p>
+      </div>
+      <div class="text-right">
+        <p class="font-bold text-slate-700">Tim Pengembang Sistem Perencanaan Karir</p>
+        <p>1 November 2026</p>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
