@@ -68,36 +68,56 @@ URGENSI_MAPEL_PRODI = {
 }
 
 
+MAPEL_NAME_TO_CODE = {
+    'MATEMATIKA': 'MTK',
+    'FISIKA': 'FIS',
+    'KIMIA': 'KIM',
+    'BIOLOGI': 'BIO',
+    'INFORMATIKA': 'TIK',
+    'TIK': 'TIK',
+    'BAHASA INGGRIS': 'ENG',
+    'BAHASA INDONESIA': 'IND',
+}
+
+def parse_mapel_codes(mapel_str):
+    """Menerjemahkan teks mapel (misal 'Kimia, Biologi') ke list kode mapel ('KIM', 'BIO')"""
+    if not mapel_str:
+        return ['MTK']
+    cleaned = mapel_str.replace(';', ',').replace('dan', ',').replace('/', ',')
+    parts = [p.strip().upper() for p in cleaned.split(',') if p.strip()]
+    codes = []
+    for p in parts:
+        code = MAPEL_NAME_TO_CODE.get(p, p)
+        if code not in codes:
+            codes.append(code)
+    return codes if codes else ['MTK']
+
+
 def get_tka_score_map(profile):
     """Mengambil pemetaan nilai TKA siswa per kode mapel"""
     tka_obj = TkaNilai.objects.filter(student=profile).first()
     if not tka_obj:
         return {
             'MTK': 86.0,
-            'IND': 90.0,
-            'ENG': 86.0,
-            'TIK': 88.0,
-            'FIS': 85.0,
-            'KIM': 88.0,
-            'BIO': 90.0,
-            'DEFAULT': 87.0,
+            'IND': 88.0,
+            'ENG': 91.0,
+            'FIS': 82.0,
+            'KIM': 87.0,
+            'BIO': 85.0,
+            'TIK': 86.0,
+            'DEFAULT': 86.8,
         }
-
-    pilihan_score = float(tka_obj.nilai_mapel_pilihan or 85.0)
-    pilihan_nama = (tka_obj.mapel_pilihan_nama or '').upper()
 
     score_map = {
         'MTK': float(tka_obj.nilai_matematika or 85.0),
-        'IND': float(tka_obj.nilai_bahasa_indonesia or 85.0),
+        'FIS': float(tka_obj.nilai_fisika or (tka_obj.nilai_matematika or 85.0)),
+        'KIM': float(tka_obj.nilai_kimia or (tka_obj.nilai_matematika or 85.0)),
+        'BIO': float(tka_obj.nilai_biologi or 85.0),
+        'TIK': float(tka_obj.nilai_informatika or 85.0),
         'ENG': float(tka_obj.nilai_bahasa_inggris or 85.0),
+        'IND': float(tka_obj.nilai_bahasa_indonesia or 85.0),
         'DEFAULT': float(tka_obj.average_score or 85.0),
     }
-
-    # Asosiasi mapel pilihan TKA
-    score_map['TIK'] = pilihan_score if 'INFORMATIKA' in pilihan_nama or 'TIK' in pilihan_nama else 88.0
-    score_map['FIS'] = pilihan_score if 'FISIKA' in pilihan_nama else pilihan_score
-    score_map['KIM'] = pilihan_score if 'KIMIA' in pilihan_nama else pilihan_score
-    score_map['BIO'] = pilihan_score if 'BIOLOGI' in pilihan_nama else pilihan_score
 
     return score_map
 
@@ -117,7 +137,7 @@ def calculate_student_recommendations(profile):
     sesuai dokumen perancangan:
     - C1: Nilai TKA kelompok relevan (Bobot 60% = 0.60, Benefit)
     - C2: Rata-rata Rapor kelompok relevan semester 1–5 (Bobot 40% = 0.40, Benefit)
-    - Unweighted within group: Seluruh mapel dalam kelompok dihitung rata-rata aritmatika murni.
+    - Dual Perspective: Rekomendasi Realistis (akademik murni) & Rekomendasi Aspiratif (filter minat/RIASEC)
     """
     all_prodi = ProgramStudi.objects.all().order_by('nomor_urut')
     if not all_prodi.exists():
@@ -126,29 +146,43 @@ def calculate_student_recommendations(profile):
     tka_map = get_tka_score_map(profile)
     rapor_map = get_rapor_score_map(profile)
 
-    # 1. Hitung C1 dan C2 untuk setiap Program Studi
-    prodi_calc = []
+    # Ambil kode RIASEC siswa jika ada
+    riasec_obj = RiasecStudentResult.objects.filter(student=profile).order_by('-created_at').first()
+    student_riasec = (riasec_obj.primary_code if riasec_obj else '').upper()
     minat_awal_nama = (profile.minat_awal or '').strip().lower()
 
+    # 1. Hitung C1 dan C2 untuk setiap Program Studi
+    prodi_calc = []
+
     for p in all_prodi:
-        # Parse mapel relevan resmi (Kepmendikbudristek No. 345/M/2022)
-        codes = [c.strip().upper() for c in (p.mapel_relevan or 'MTK, TIK').replace(';', ',').split(',') if c.strip()]
-        if not codes:
-            codes = ['MTK', 'TIK']
+        # Mapel TKA & Rapor relevan
+        tka_codes = parse_mapel_codes(p.mapel_tka_relevan or p.mapel_relevan)
+        rapor_codes = parse_mapel_codes(p.mapel_rapor_relevan or p.mapel_relevan)
 
         # C1: Rata-rata TKA kelompok relevan
-        tka_vals = [tka_map.get(c, tka_map.get('DEFAULT', 85.0)) for c in codes]
+        tka_vals = [tka_map.get(c, tka_map.get('DEFAULT', 85.0)) for c in tka_codes]
         c1 = sum(tka_vals) / len(tka_vals)
 
         # C2: Rata-rata Rapor kelompok relevan
-        rapor_vals = [rapor_map.get(c, rapor_map.get('DEFAULT', 85.0)) for c in codes]
+        rapor_vals = [rapor_map.get(c, rapor_map.get('DEFAULT', 85.0)) for c in rapor_codes]
         c2 = sum(rapor_vals) / len(rapor_vals)
 
-        # Cek apakah prodi ini cocok dengan minat awal siswa (untuk tie-breaker)
+        # Nilai Mentah Gabungan: 60% TKA + 40% Rapor
+        raw_score = (0.60 * c1) + (0.40 * c2)
+
+        # Cek keselarasan RIASEC (misal IS cocok dengan IS, IR, IC, SI)
+        prodi_riasec = (p.kode_riasec_cocok or '').upper()
+        is_riasec_match = False
+        if student_riasec and prodi_riasec:
+            # Cocok jika ada irisan huruf dominan (misal 'I' atau 'S')
+            is_riasec_match = any(char in prodi_riasec for char in student_riasec[:2])
+
+        # Cek apakah prodi ini cocok dengan minat awal siswa
         is_minat_match = (
             minat_awal_nama and (
                 minat_awal_nama in p.nama.lower() or
                 p.nama.lower() in minat_awal_nama or
+                minat_awal_nama in p.bidang.lower() or
                 minat_awal_nama in p.rumpun.nama.lower()
             )
         )
@@ -156,18 +190,19 @@ def calculate_student_recommendations(profile):
         prodi_calc.append({
             'prodi': p,
             'nomor_urut': p.nomor_urut,
-            'codes': codes,
+            'tka_codes': tka_codes,
+            'rapor_codes': rapor_codes,
             'c1': c1,
             'c2': c2,
+            'raw_score': raw_score,
+            'is_riasec_match': is_riasec_match,
             'is_minat_match': is_minat_match,
         })
 
     # 2. Normalisasi Benefit SAW (r = x / max(x))
-    # Menggunakan skala perbandingan relatif sesuai simulasi PDF 1
     max_c1 = max([x['c1'] for x in prodi_calc]) if prodi_calc else 100.0
     max_c2 = max([x['c2'] for x in prodi_calc]) if prodi_calc else 100.0
 
-    # Hindari pembagian dengan nol
     if max_c1 <= 0:
         max_c1 = 100.0
     if max_c2 <= 0:
@@ -189,8 +224,8 @@ def calculate_student_recommendations(profile):
         item['pct'] = score_pct
 
     # 4. Pengurutan Ranking:
-    # Prioritas: 1) Skor Preferensi V (persentase) tertinggi, 2) Keselarasan Minat Awal (tie-break), 3) nomor_urut
-    prodi_calc.sort(key=lambda x: (-x['pct'], not x['is_minat_match'], x['nomor_urut']))
+    # Prioritas: 1) Skor Preferensi V (persentase) tertinggi, 2) Keselarasan Minat/RIASEC (tie-break), 3) nomor_urut
+    prodi_calc.sort(key=lambda x: (-x['pct'], not (x['is_minat_match'] or x['is_riasec_match']), x['nomor_urut']))
 
     # 5. Simpan Top 5 ke Database
     StudentRecommendation.objects.filter(student=profile).delete()
@@ -200,7 +235,8 @@ def calculate_student_recommendations(profile):
     for rank_idx, item in enumerate(top5):
         p = item['prodi']
         pct_val = item['pct']
-        codes_str = ', '.join(item['codes'])
+        tka_str = ', '.join(item['tka_codes'])
+        rapor_str = ', '.join(item['rapor_codes'])
 
         urgensi_info = URGENSI_MAPEL_PRODI.get(p.nama, URGENSI_MAPEL_PRODI['DEFAULT'])
 
@@ -210,11 +246,13 @@ def calculate_student_recommendations(profile):
             rank=rank_idx + 1,
             match_percentage=pct_val,
             alasan_kecocokan=(
-                f"Kesesuaian akademik terhitung dari nilai TKA relevan (C1: {item['c1']:.1f}) dan "
-                f"rata-rata rapor relevan (C2: {item['c2']:.1f}) dengan formula pembobotan 60% TKA : 40% Rapor."
+                f"Kesesuaian akademik dihitung dari TKA (C1: {item['c1']:.1f}) berbobot 60% dan "
+                f"Rapor 5 semester (C2: {item['c2']:.1f}) berbobot 40%. Skor mentah gabungan: {item['raw_score']:.2f}. "
+                f"Kecocokan RIASEC ({p.kode_riasec_cocok}): {'Cocok' if item['is_riasec_match'] else 'Netral'}."
             ),
             analisis_mapel=(
-                f"Mata pelajaran pendukung resmi: {codes_str}. "
+                f"Mapel TKA relevan: {tka_str}. Mapel Rapor relevan: {rapor_str}. "
+                f"Mapel pendukung resmi: {p.mapel_pendukung_resmi or '-'}. "
                 f"Fokus kompetensi: {urgensi_info['kunci']} ({urgensi_info['urgensi']})."
             )
         )

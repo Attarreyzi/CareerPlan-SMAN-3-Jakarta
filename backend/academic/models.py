@@ -64,25 +64,36 @@ class PengalamanOrganisasi(models.Model):
 class TkaNilai(models.Model):
     """
     Model Nilai Tes Kemampuan Akademik (TKA) SMAN 3 Jakarta.
-    Menggunakan mata pelajaran kurikulum standar sekolah:
+    Mendukung seluruh mapel TKA relevan sesuai standar model internal:
     1. Matematika
-    2. Bahasa Indonesia
-    3. Bahasa Inggris
-    4. Mata Pelajaran Peminatan (Fisika, Kimia, Biologi, dll.)
+    2. Fisika
+    3. Kimia
+    4. Biologi
+    5. Informatika
+    6. Bahasa Inggris
+    7. Bahasa Indonesia
     """
     student = models.OneToOneField(StudentProfile, on_delete=models.CASCADE, related_name='tka_score')
-    nilai_matematika = models.DecimalField(max_digits=5, decimal_places=1, default=85.0)
-    nilai_bahasa_indonesia = models.DecimalField(max_digits=5, decimal_places=1, default=85.0)
-    nilai_bahasa_inggris = models.DecimalField(max_digits=5, decimal_places=1, default=85.0)
-    mapel_pilihan_nama = models.CharField(max_length=100, default='Fisika / Sains Peminatan')
-    nilai_mapel_pilihan = models.DecimalField(max_digits=5, decimal_places=1, default=85.0)
+    nilai_matematika = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
+    nilai_fisika = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
+    nilai_kimia = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
+    nilai_biologi = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
+    nilai_informatika = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
+    nilai_bahasa_inggris = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
+    nilai_bahasa_indonesia = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
+    mapel_pilihan_nama = models.CharField(max_length=100, default='Sains Peminatan')
+    nilai_mapel_pilihan = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
     bukti_dokumen_url = models.CharField(max_length=255, blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     @property
     def average_score(self):
-        scores = [self.nilai_matematika, self.nilai_bahasa_indonesia, self.nilai_bahasa_inggris, self.nilai_mapel_pilihan]
+        scores = [
+            self.nilai_matematika, self.nilai_fisika, self.nilai_kimia,
+            self.nilai_biologi, self.nilai_informatika, self.nilai_bahasa_inggris,
+            self.nilai_bahasa_indonesia
+        ]
         valid = [float(s) for s in scores if float(s) > 0]
         if not valid:
             return 0.0
