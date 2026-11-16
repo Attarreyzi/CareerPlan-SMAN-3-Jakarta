@@ -253,18 +253,18 @@
 
                   <div>
                     <h5 class="text-lg font-black text-slate-900" id="dualAspiratif1">1. Teknik Informatika (100%)</h5>
-                    <p class="text-xs text-slate-500 mt-0.5">Sesuai minat awal dan cita-cita karier impianmu</p>
+                    <p class="text-xs text-slate-500 mt-0.5" id="dualAspiratifFakultas">Sesuai minat awal dan cita-cita karier impianmu</p>
                   </div>
 
                   <div class="p-3 bg-blue-50/70 rounded-2xl border border-blue-100 space-y-1 text-xs">
                     <span class="font-bold text-teladan-navy block">Syarat Kesiapan:</span>
-                    <p class="text-[11px] text-slate-600">Maksimalkan skor TKA mata pelajaran Matematika &amp; TIK pada sisa waktu persiapan.</p>
+                    <p class="text-[11px] text-slate-600" id="dualAspiratifSyarat">Maksimalkan skor TKA mata pelajaran Matematika &amp; TIK pada sisa waktu persiapan.</p>
                   </div>
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                   <span class="text-slate-500">Kategori:</span>
-                  <span class="font-extrabold text-teladan-navy">Kompetitif &amp; Bergengsi</span>
+                  <span class="font-extrabold text-teladan-navy" id="dualAspiratifKategori">Kompetitif &amp; Bergengsi</span>
                 </div>
               </div>
 
@@ -280,18 +280,18 @@
 
                   <div>
                     <h5 class="text-lg font-black text-slate-900" id="dualRealistis1">1. Sistem Informasi (Peluang 98%)</h5>
-                    <p class="text-xs text-slate-500 mt-0.5">Paling aman berdasarkan modal nilai tertinggi rapor</p>
+                    <p class="text-xs text-slate-500 mt-0.5" id="dualRealistisFakultas">Paling aman berdasarkan modal nilai tertinggi rapor</p>
                   </div>
 
                   <div class="p-3 bg-blue-50/70 rounded-2xl border border-blue-100 space-y-1 text-xs">
                     <span class="font-bold text-teladan-navy block">Kekuatan Modal:</span>
-                    <p class="text-[11px] text-slate-600">Didukung nilai TIK (94.8) dan Matematika yang sudah terbukti unggul di sekolah.</p>
+                    <p class="text-[11px] text-slate-600" id="dualRealistisModal">Didukung nilai TIK (94.8) dan Matematika yang sudah terbukti unggul di sekolah.</p>
                   </div>
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                   <span class="text-slate-500">Kategori:</span>
-                  <span class="font-extrabold text-teladan-navy">Peluang Kelolosan Sangat Tinggi</span>
+                  <span class="font-extrabold text-teladan-navy" id="dualRealistisKategori">Peluang Kelolosan Sangat Tinggi</span>
                 </div>
               </div>
 
@@ -348,43 +348,46 @@
                   <span class="text-xs font-bold text-teladan-navy bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Evaluasi Rapor &amp; TKA</span>
                 </div>
 
-                <!-- Item 1: Logika matematika diskrit -->
-                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
-                  <div class="flex items-center justify-between text-xs sm:text-sm">
-                    <span class="font-extrabold text-slate-900">Logika Matematika Diskrit</span>
-                    <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">Perlu Diperkuat (65%)</span>
+                <!-- Container Dinamis Kompetensi & Indikator Gap -->
+                <div id="careerGapItemsContainer" class="space-y-4">
+                  <!-- Item 1: Logika matematika / Mapel 1 -->
+                  <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                      <span class="font-extrabold text-slate-900">Mapel Penunjang #1</span>
+                      <span class="text-xs font-bold text-teladan-navy bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Kesiapan Sangat Baik</span>
+                    </div>
+                    <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
+                      <div class="h-full bg-teladan-navy rounded-full" style="width: 88%"></div>
+                      <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 85%" title="Target SNBP: 85%"></span>
+                    </div>
+                    <p class="text-xs text-slate-600 font-medium">Nilai akademik mata pelajaran utama telah memenuhi ambang batas aman seleksi.</p>
                   </div>
-                  <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
-                    <div class="h-full bg-amber-500 rounded-full" style="width: 65%"></div>
-                    <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 80%" title="Target SNBP: 80%"></span>
-                  </div>
-                  <p class="text-xs text-slate-600 font-medium">Prioritaskan latihan intensif logika, himpunan, pembuktian induksi, dan kombinatorika.</p>
-                </div>
 
-                <!-- Item 2: Portofolio proyek perangkat lunak -->
-                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
-                  <div class="flex items-center justify-between text-xs sm:text-sm">
-                    <span class="font-extrabold text-slate-900">Portofolio Proyek Terapan &amp; Lomba</span>
-                    <span class="text-xs font-bold text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200">Perlu Diperkuat (40%)</span>
+                  <!-- Item 2: Mapel Penunjang #2 -->
+                  <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                      <span class="font-extrabold text-slate-900">Mapel Penunjang #2</span>
+                      <span class="text-xs font-bold text-teladan-navy bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Mendekati Target</span>
+                    </div>
+                    <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
+                      <div class="h-full bg-teladan-navy rounded-full" style="width: 85%"></div>
+                      <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 85%" title="Target SNBP: 85%"></span>
+                    </div>
+                    <p class="text-xs text-slate-600 font-medium">Tingkatkan latihan soal materi esensial untuk memaksimalkan peluang lolos.</p>
                   </div>
-                  <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
-                    <div class="h-full bg-red-500 rounded-full" style="width: 40%"></div>
-                    <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 75%" title="Target SNBP: 75%"></span>
-                  </div>
-                  <p class="text-xs text-slate-600 font-medium">Bangun 1–2 karya mandiri atau ikuti kompetisi sains/TIK tingkat kota/provinsi.</p>
-                </div>
 
-                <!-- Item 3: Bahasa Inggris teknis -->
-                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
-                  <div class="flex items-center justify-between text-xs sm:text-sm">
-                    <span class="font-extrabold text-slate-900">Literasi &amp; Bahasa Inggris Teknis</span>
-                    <span class="text-xs font-bold text-teladan-navy bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Sudah Sangat Baik (88%)</span>
+                  <!-- Item 3: Portofolio Proyek Terapan & Lomba -->
+                  <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                      <span class="font-extrabold text-slate-900">Portofolio Proyek Terapan &amp; Prestasi</span>
+                      <span class="text-xs font-bold text-teladan-navy bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Kuat</span>
+                    </div>
+                    <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
+                      <div class="h-full bg-teladan-navy rounded-full" style="width: 80%"></div>
+                      <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 75%" title="Target SNBP: 75%"></span>
+                    </div>
+                    <p class="text-xs text-slate-600 font-medium">Sertifikat dan rekam jejak aktif memberikan nilai tambah kompetitif.</p>
                   </div>
-                  <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
-                    <div class="h-full bg-teladan-navy rounded-full" style="width: 88%"></div>
-                    <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 75%" title="Target SNBP: 75%"></span>
-                  </div>
-                  <p class="text-xs text-slate-600 font-medium">Pertahankan keunggulan lewat pembacaan jurnal, literatur internasional, dan dokumentasi teknis.</p>
                 </div>
 
                 <!-- Legend Indicator -->
@@ -416,14 +419,14 @@
                     <p class="text-xs text-slate-600 mt-0.5">Langkah terukur yang direkomendasikan Guru BK SMAN 3</p>
                   </div>
 
-                  <div class="space-y-3.5">
+                  <div id="careerGapActionPlansContainer" class="space-y-3.5">
                     <!-- Task 1 Card -->
                     <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-start space-x-3.5 hover:border-teladan-navy transition">
                       <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
                         1
                       </div>
                       <div class="space-y-0.5">
-                        <p class="font-black text-xs sm:text-sm text-slate-900">Selesaikan 20 Soal Logika &amp; Matematika Diskrit</p>
+                        <p class="font-black text-xs sm:text-sm text-slate-900">Selesaikan Latihan Soal Terstandar Mapel Penunjang</p>
                         <span class="text-xs text-blue-700 font-bold block">Target: 2 sesi per minggu (Fokus TKA)</span>
                       </div>
                     </div>
@@ -434,8 +437,8 @@
                         2
                       </div>
                       <div class="space-y-0.5">
-                        <p class="font-black text-xs sm:text-sm text-slate-900">Mulai Satu Proyek Terapan Portofolio</p>
-                        <span class="text-xs text-blue-700 font-bold block">Target: Selesai dalam 4–6 minggu</span>
+                        <p class="font-black text-xs sm:text-sm text-slate-900">Konsolidasi Materi Esensial Bersama Guru BK / Mapel</p>
+                        <span class="text-xs text-blue-700 font-bold block">Target: Tuntaskan dalam 3–4 minggu</span>
                       </div>
                     </div>
 

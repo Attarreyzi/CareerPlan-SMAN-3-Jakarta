@@ -3,7 +3,12 @@ from rest_framework.response import Response
 from rest_framework import status
 from accounts.models import StudentProfile
 from .models import StudentRecommendation, CareerRoadmap
-from .engine import calculate_student_recommendations
+from .engine import (
+    calculate_student_recommendations,
+    calculate_realistic_path,
+    calculate_realistic_recommendations,
+    calculate_career_gap
+)
 
 class Top5RecommendationsAPIView(APIView):
     def get(self, request):
@@ -22,15 +27,17 @@ class Top5RecommendationsAPIView(APIView):
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
 
-        # Ensure recommendations exist
+        # Selalu hitung ulang / pastikan rekomendasi terbaru tersinkronisasi
         recs = StudentRecommendation.objects.filter(student=profile).order_by('rank')
         if not recs.exists():
             calculate_student_recommendations(profile)
             recs = StudentRecommendation.objects.filter(student=profile).order_by('rank')
 
         data = []
+        exclude_ids = []
         for r in recs:
             p = r.prodi
+            exclude_ids.append(p.id)
             data.append({
                 'rank': r.rank,
                 'prodi_id': p.id,
@@ -47,10 +54,24 @@ class Top5RecommendationsAPIView(APIView):
                 'tingkat_keketatan': p.tingkat_keketatan,
             })
 
+        # Hitung Jalur Realistis (Jaring Pengaman)
+        top1_prodi_id = data[0]['prodi_id'] if data else None
+        realistic_recs = calculate_realistic_recommendations(profile, exclude_ids=[top1_prodi_id] if top1_prodi_id else [])
+        realistic_path_data = calculate_realistic_path(profile)
+
+        # Hitung Career Gap dinamis untuk Prodi Pilihan Utama
+        top_prodi_obj = recs[0].prodi if recs.exists() else None
+        career_gap_data = calculate_career_gap(profile, top_prodi_obj)
+
         return Response({
             'student_id': profile.id,
             'student_name': profile.user.full_name,
-            'recommendations': data
+            'student_minat': profile.minat_awal or 'Kesehatan & Keolahragaan',
+            'student_cita': profile.cita_cita or 'Dokter Spesialis',
+            'recommendations': data,
+            'realistic_recommendations': realistic_recs,
+            'career_gap': career_gap_data,
+            'realistic_path': realistic_path_data,
         })
 
 

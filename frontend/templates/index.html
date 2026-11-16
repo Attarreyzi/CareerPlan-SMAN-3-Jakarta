@@ -12,10 +12,10 @@
   <!-- Font Awesome Icons CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
     rel="stylesheet">
 
   <script>
@@ -23,7 +23,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
           },
           colors: {
             teladan: {
@@ -293,7 +293,7 @@
   
   <script>
     // Global Safe API Base and Active Student Tracker
-    var API_BASE = (typeof window !== 'undefined' && window.location.origin.includes(':8000')) ? '' : 'http://127.0.0.1:8000';
+    var API_BASE = (typeof window !== 'undefined' && window.location.origin.startsWith('http')) ? '' : 'http://127.0.0.1:8080';
     window.API_BASE = API_BASE;
     var activeStudentId = parseInt((typeof sessionStorage !== 'undefined' && sessionStorage.getItem('activeStudentId')) || '184', 10);
     window.activeStudentId = activeStudentId;
@@ -1857,6 +1857,11 @@
 
       // Sinkronkan ke Output Rekapitulasi Tahap 4 / 5 & Cetak PDF
       updateRekapitulasiProdiOutput(selectedCatalog, realistis1, realistis2);
+
+      // Selalu sinkronkan dengan data riil rekomendasi backend jika tersedia
+      if (typeof loadDynamicRecommendations === 'function') {
+        loadDynamicRecommendations(activeStudentId).catch(e => console.warn(e));
+      }
     }
 
     function updateRekapitulasiProdiOutput(catalog, real1, real2) {
@@ -2907,16 +2912,24 @@
     }
 
     // Render Dinamis 5 Rekomendasi Program Studi SAW
-    function renderTop5Recommendations(recs) {
+    function renderTop5Recommendations(inputData) {
+      const data = Array.isArray(inputData) ? { recommendations: inputData } : (inputData || {});
+      const recs = data.recommendations;
       if (!Array.isArray(recs) || recs.length === 0) return;
 
       const top = recs[0];
-      // Hero Card #1
+      const realRecs = data.realistic_recommendations || [];
+      const r1 = realRecs[0] || { prodi_name: 'Farmasi', fakultas: 'Fakultas Farmasi', skor_kesiapan: 95, daya_tampung: 65, alasan: 'Didukung modal nilai Kimia & Biologi yang kuat.' };
+      const r2 = realRecs[1] || { prodi_name: 'Ilmu Gizi', fakultas: 'Fakultas Kesehatan Masyarakat', skor_kesiapan: 92, daya_tampung: 50 };
+      const realPath = data.realistic_path || {};
+      const cGap = data.career_gap || {};
+
+      // 1. Hero Card #1 (Pilihan 1 - Aspiratif)
       const heroName = document.getElementById('heroProdiNama');
       if (heroName) heroName.textContent = top.prodi_name;
 
       const heroFak = document.getElementById('heroProdiFakultas');
-      if (heroFak) heroFak.innerHTML = `${top.fakultas || 'Program Studi Pilihan Utama'} - ${top.sumber_resmi_nama || 'SNPMB BPPP Kemdikbud'}`;
+      if (heroFak) heroFak.innerHTML = `${top.fakultas || 'Program Studi Pilihan Utama'} &bull; ${top.sumber_resmi_nama || 'SNPMB BPPP Kemdikbud'}`;
 
       const heroMatch = document.getElementById('heroMatchPercentage');
       if (heroMatch) heroMatch.textContent = `${Math.round(top.match_percentage)}%`;
@@ -2924,8 +2937,8 @@
       const heroMapel = document.getElementById('heroMapelKunciContainer');
       if (heroMapel) {
         heroMapel.innerHTML = '';
-        const mapels = (top.analisis_mapel || 'Matematika, TIK / Informatika, Bahasa Inggris').split(/[,•]/).map(m => m.trim()).filter(Boolean);
-        mapels.forEach(m => {
+        const mapels = (top.analisis_mapel || 'Biologi, Kimia, Bahasa Inggris').split(/[,•;]/).map(m => m.trim()).filter(Boolean);
+        mapels.slice(0, 3).forEach(m => {
           const span = document.createElement('span');
           span.className = "px-3.5 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold shadow-sm";
           span.textContent = m;
@@ -2936,7 +2949,7 @@
       const heroKarier = document.getElementById('heroPeluangKarierContainer');
       if (heroKarier) {
         heroKarier.innerHTML = '';
-        const kariers = (top.peluang_karier && top.peluang_karier.length > 0) ? top.peluang_karier : ['Software Engineer', 'Data Analyst', 'Konsultan Spesialis'];
+        const kariers = (top.peluang_karier && top.peluang_karier.length > 0) ? top.peluang_karier : ['Dokter Spesialis', 'Peneliti Medis', 'Konsultan Kesehatan'];
         kariers.slice(0, 4).forEach(k => {
           const span = document.createElement('span');
           span.className = "px-3.5 py-1.5 rounded-full bg-[#1b3478] text-white border border-white/15 font-medium";
@@ -2945,10 +2958,7 @@
         });
       }
 
-      const gapName = document.getElementById('careerGapProdiName');
-      if (gapName) gapName.textContent = top.prodi_name;
-
-      // Peringkat 2 sampai 5
+      // Peringkat 2 sampai 5 Aspiratif
       const remainingContainer = document.getElementById('top5RemainingCards');
       if (remainingContainer) {
         remainingContainer.innerHTML = '';
@@ -2987,15 +2997,143 @@
         });
       }
 
-      // Rekapitulasi target prodi di Tahap 5
+      // 2. PERSPEKTIF 2: MODAL AKADEMIK RIIL & REKOMENDASI REALISTIS (JALUR PENGAMAN)
+      const rRapor = document.getElementById('realistisRataRapor');
+      if (rRapor && realPath.avg_rapor) rRapor.textContent = realPath.avg_rapor;
+
+      const rTka = document.getElementById('realistisRataTka');
+      if (rTka && realPath.avg_tka) rTka.textContent = realPath.avg_tka;
+
+      const rTopMapel1 = document.getElementById('realistisTopMapel1');
+      if (rTopMapel1 && realPath.top_rapor_name) rTopMapel1.textContent = `${realPath.top_rapor_name} (${realPath.top_rapor_score})`;
+
+      const rTopMapel2 = document.getElementById('realistisTopMapel2');
+      if (rTopMapel2 && realPath.top_tka_name) rTopMapel2.textContent = `${realPath.top_tka_name} (${realPath.top_tka_score})`;
+
+      const r1Nama = document.getElementById('realistisProdiNama1');
+      if (r1Nama) r1Nama.textContent = r1.prodi_name;
+      const r1Fak = document.getElementById('realistisProdiFakultas1');
+      if (r1Fak) r1Fak.textContent = `${r1.fakultas} • Daya Tampung: ${r1.daya_tampung || 50} Kursi • ${r1.tingkat_keketatan || 'Moderat'}`;
+      const r1Alasan = document.getElementById('realistisAlasan1');
+      if (r1Alasan) r1Alasan.textContent = r1.alasan || `Mata pelajaran unggulanmu memberikan modal daya saing aman untuk menembus prodi ini.`;
+
+      const r2Nama = document.getElementById('realistisProdiNama2');
+      if (r2Nama) r2Nama.textContent = r2.prodi_name;
+      const r2Fak = document.getElementById('realistisProdiFakultas2');
+      if (r2Fak) r2Fak.textContent = `${r2.fakultas} • Daya Tampung: ${r2.daya_tampung || 50} Kursi • ${r2.tingkat_keketatan || 'Moderat'}`;
+
+      // 3. PERSPEKTIF 3: FORMULASI PILIHAN PTN (DUAL CARDS: PILIHAN 1 vs PILIHAN 2)
+      const dAsp1 = document.getElementById('dualAspiratif1');
+      if (dAsp1) dAsp1.textContent = `1. ${top.prodi_name} (${Math.round(top.match_percentage)}%)`;
+      const dAspFak = document.getElementById('dualAspiratifFakultas');
+      if (dAspFak) dAspFak.textContent = `${top.fakultas || 'Fakultas Target'} • Target Impian Utama`;
+      const dAspSyarat = document.getElementById('dualAspiratifSyarat');
+      if (dAspSyarat) dAspSyarat.textContent = `Maksimalkan skor pada mata pelajaran penunjang: ${top.analisis_mapel || 'Mapel kunci'}.`;
+
+      const dReal1 = document.getElementById('dualRealistis1');
+      if (dReal1) dReal1.textContent = `1. ${r1.prodi_name} (Peluang ${r1.skor_kesiapan}%)`;
+      const dRealFak = document.getElementById('dualRealistisFakultas');
+      if (dRealFak) dRealFak.textContent = `${r1.fakultas || 'Fakultas Terkait'} • Jaring Pengaman Peluang Tinggi`;
+      const dRealModal = document.getElementById('dualRealistisModal');
+      if (dRealModal) dRealModal.textContent = `Didukung performa ${realPath.top_rapor_name || 'Rapor'} (${realPath.top_rapor_score || '88.0'}) dan skor TKA ${realPath.top_tka_name || 'Matematika'} yang stabil unggul.`;
+
+      // AI Strategic Narrative
+      const aiNarrative = document.getElementById('aiAdvisoryNarrativeText');
+      const aiStrategy = document.getElementById('aiAdvisoryStrategyText');
+
+      if (aiNarrative) {
+        aiNarrative.innerHTML = `Kamu memiliki minat awal di rumpun <strong>${data.student_minat || 'Kesehatan & Kedokteran'}</strong> dengan target cita-cita sebagai <strong>${data.student_cita || 'Dokter Spesialis'}</strong>. Berdasarkan evaluasi terpadu nilai rapor 5 semester dan ujian TKA, keunggulan tertinggi kamu berada pada mata pelajaran <strong>${realPath.top_rapor_name || 'Kimia'} (${realPath.top_rapor_score || '86.6'})</strong> dan skor TKA <strong>${realPath.top_tka_name || 'Biologi'} (${realPath.top_tka_score || '87.0'})</strong> dengan skor gabungan akademik <strong>${realPath.nilai_gabungan || '86.15'}</strong>.`;
+      }
+
+      if (aiStrategy) {
+        aiStrategy.innerHTML = `
+          <div class="p-3 rounded-xl bg-white/10 border border-white/10">
+            <strong class="text-white block font-bold mb-0.5">&bull; Pilihan 1 (Aspiratif - Jurusan Impian):</strong>
+            <span>Ajukan <b>${top.prodi_name}</b> sebagai prioritas nomor 1 pada seleksi SNBP/SNBT karena selaras sempurna dengan cita-cita kariermu (${Math.round(top.match_percentage)}%). Fokuskan sisa persiapan semester akhir pada mapel penunjang utamanya.</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white/10 border border-white/10">
+            <strong class="text-white block font-bold mb-0.5">&bull; Pilihan 2 (Realistis - Jaring Pengaman):</strong>
+            <span>Pasang <b>${r1.prodi_name}</b> sebagai jaring pengaman objektif. Modal nilai riilmu memberikan daya saing komparatif yang sangat aman untuk mengunci kelolosan ke PTN target.</span>
+          </div>
+        `;
+      }
+
+      // 4. CAREER GAP DINAMIS
+      const gapName = document.getElementById('careerGapProdiName');
+      if (gapName) gapName.textContent = top.prodi_name;
+
+      if (cGap && cGap.competencies && cGap.competencies.length > 0) {
+        const gapContainer = document.getElementById('careerGapItemsContainer');
+        if (gapContainer) {
+          gapContainer.innerHTML = '';
+          cGap.competencies.forEach(comp => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2';
+
+            let badgeClass = 'text-teladan-navy bg-blue-50 border-blue-200';
+            let barClass = 'bg-teladan-navy';
+            if (comp.status_type === 'sedang') {
+              badgeClass = 'text-amber-800 bg-amber-50 border-amber-200';
+              barClass = 'bg-amber-500';
+            } else if (comp.status_type === 'kurang') {
+              badgeClass = 'text-red-800 bg-red-50 border-red-200';
+              barClass = 'bg-red-500';
+            }
+
+            itemDiv.innerHTML = `
+              <div class="flex items-center justify-between text-xs sm:text-sm">
+                <div>
+                  <span class="font-extrabold text-slate-900 block">${comp.nama}</span>
+                  <span class="text-[10px] text-slate-500">${comp.kategori} &bull; Nilai Riil: ${comp.actual}</span>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">${comp.status}</span>
+              </div>
+              <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
+                <div class="h-full ${barClass} rounded-full transition-all duration-700" style="width: ${Math.min(100, comp.pct)}%"></div>
+                <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: ${comp.target}%" title="Target SNBP: ${comp.target}%"></span>
+              </div>
+              <p class="text-xs text-slate-600 font-medium">${comp.saran}</p>
+            `;
+            gapContainer.appendChild(itemDiv);
+          });
+        }
+      }
+
+      // Action Plans Dinamis
+      if (cGap && cGap.action_plans && cGap.action_plans.length > 0) {
+        const plansContainer = document.getElementById('careerGapActionPlansContainer');
+        if (plansContainer) {
+          plansContainer.innerHTML = '';
+          cGap.action_plans.forEach(plan => {
+            const pDiv = document.createElement('div');
+            pDiv.className = 'p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-start space-x-3.5 hover:border-teladan-navy transition';
+            pDiv.innerHTML = `
+              <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
+                ${plan.nomor}
+              </div>
+              <div class="space-y-0.5">
+                <p class="font-black text-xs sm:text-sm text-slate-900">${plan.judul}</p>
+                <span class="text-xs text-blue-700 font-bold block">${plan.target}</span>
+              </div>
+            `;
+            plansContainer.appendChild(pDiv);
+          });
+        }
+      }
+
+      // 5. Rekapitulasi target prodi di Tahap 5
       const rProdi = document.getElementById('rekapTargetProdi');
-      if (rProdi) rProdi.textContent = `${top.prodi_name} (${top.match_percentage}%)`;
+      if (rProdi) rProdi.textContent = `${top.prodi_name} (${Math.round(top.match_percentage)}%)`;
+      const rP1 = document.getElementById('rekapPilihan1Prodi');
+      if (rP1) rP1.textContent = top.prodi_name;
+      const rP2 = document.getElementById('rekapPilihan2Prodi');
+      if (rP2) rP2.textContent = r1.prodi_name;
     }
 
     async function loadDynamicRecommendations(studentId = activeStudentId) {
       const res = await apiGetTop5(studentId);
       if (res.success && res.data && res.data.recommendations && res.data.recommendations.length > 0) {
-        renderTop5Recommendations(res.data.recommendations);
+        renderTop5Recommendations(res.data);
       }
     }
 

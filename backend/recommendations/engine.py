@@ -223,13 +223,20 @@ def calculate_student_recommendations(profile):
         item['v'] = v
         item['pct'] = score_pct
 
-    # 4. Pengurutan Ranking:
-    # Prioritas: 1) Skor Preferensi V (persentase) tertinggi, 2) Keselarasan Minat/RIASEC (tie-break), 3) nomor_urut
-    prodi_calc.sort(key=lambda x: (-x['pct'], not (x['is_minat_match'] or x['is_riasec_match']), x['nomor_urut']))
+    # 4. Pengurutan Ranking Aspiratif (Pilihan 1 - Berbasis Minat Awal & Keselarasan RIASEC):
+    if minat_awal_nama:
+        aspiratif_candidates = [x for x in prodi_calc if x['is_minat_match']]
+        if not aspiratif_candidates:
+            aspiratif_candidates = [x for x in prodi_calc if x['is_riasec_match']] or prodi_calc
+    else:
+        aspiratif_candidates = [x for x in prodi_calc if x['is_riasec_match']] or prodi_calc
+
+    # Urutkan kandidat aspiratif: 1) RIASEC match, 2) Skor Preferensi SAW (V) tertinggi, 3) nomor_urut
+    aspiratif_candidates.sort(key=lambda x: (not x['is_riasec_match'], -x['pct'], x['nomor_urut']))
 
     # 5. Simpan Top 5 ke Database
     StudentRecommendation.objects.filter(student=profile).delete()
-    top5 = prodi_calc[:5]
+    top5 = aspiratif_candidates[:5]
 
     results = []
     for rank_idx, item in enumerate(top5):
@@ -279,6 +286,202 @@ def calculate_student_recommendations(profile):
         )
 
     return results
+
+
+def calculate_realistic_recommendations(profile, exclude_ids=None):
+    """
+    Menghitung Rekomendasi Program Studi Jalur Realistis (Jaring Pengaman / Pilihan 2):
+    - Diurutkan murni berdasarkan modal nilai akademik tertinggi (skor mentah 60% TKA + 40% Rapor)
+    - Tidak menyertakan prodi Pilihan 1 agar Pilihan 1 dan Pilihan 2 berbeda dan komplementer
+    """
+    if exclude_ids is None:
+        exclude_ids = []
+
+    all_prodi = ProgramStudi.objects.all().order_by('nomor_urut')
+    tka_map = get_tka_score_map(profile)
+    rapor_map = get_rapor_score_map(profile)
+
+    prodi_calc = []
+    for p in all_prodi:
+        if p.id in exclude_ids:
+            continue
+        tka_codes = parse_mapel_codes(p.mapel_tka_relevan or p.mapel_relevan)
+        rapor_codes = parse_mapel_codes(p.mapel_rapor_relevan or p.mapel_relevan)
+        c1 = sum([tka_map.get(c, 85.0) for c in tka_codes]) / len(tka_codes)
+        c2 = sum([rapor_map.get(c, 85.0) for c in rapor_codes]) / len(rapor_codes)
+        raw = (0.60 * c1) + (0.40 * c2)
+        prodi_calc.append({
+            'prodi': p,
+            'c1': c1,
+            'c2': c2,
+            'raw_score': raw,
+            'nomor_urut': p.nomor_urut
+        })
+
+    # Urutkan berdasarkan raw_score tertinggi
+    prodi_calc.sort(key=lambda x: (-x['raw_score'], x['nomor_urut']))
+
+    max_raw = max([x['raw_score'] for x in prodi_calc]) if prodi_calc else 100.0
+    if max_raw <= 0:
+        max_raw = 100.0
+
+    realistic_top = []
+    for rank_idx, item in enumerate(prodi_calc[:2]):
+        p = item['prodi']
+        scaled_score = min(100, int(round((item['raw_score'] / max_raw) * 100.0)))
+        realistic_top.append({
+            'rank': rank_idx + 1,
+            'prodi_id': p.id,
+            'prodi_name': p.nama,
+            'fakultas': p.fakultas,
+            'skor_kesiapan': scaled_score,
+            'raw_score': round(item['raw_score'], 2),
+            'daya_tampung': p.daya_tampung,
+            'tingkat_keketatan': p.tingkat_keketatan,
+            'mapel_pendukung': p.mapel_pendukung_resmi or p.mapel_relevan,
+            'alasan': f"Mata pelajaran unggulanmu pada prodi ini ({p.mapel_relevan}) memberikan modal daya saing akademik yang sangat aman untuk menembus seleksi."
+        })
+
+    return realistic_top
+
+
+MAPEL_FRIENDLY_NAMES = {
+    'MTK': 'Logika & Matematika',
+    'TIK': 'Informatika & Komputasi',
+    'FIS': 'Fisika Terapan',
+    'KIM': 'Kimia & Biokimia',
+    'BIO': 'Biologi & Sains Hayati',
+    'IND': 'Bahasa Indonesia & Literasi',
+    'ENG': 'Bahasa Inggris & Literasi Global',
+}
+
+
+def calculate_career_gap(profile, prodi=None):
+    """
+    Menghitung Career Gap (Kesenjangan Kompetensi) secara dinamis untuk Program Studi target:
+    - Membandingkan nilai riil siswa (Rapor & TKA) dengan target ambang kelolosan SNBP/SNBT
+    - Menghasilkan progress bar, status kesiapan, dan rencana aksi mingguan yang relevan
+    """
+    if not prodi:
+        # Fallback ke rekomendasi peringkat 1
+        rec = StudentRecommendation.objects.filter(student=profile, rank=1).first()
+        prodi = rec.prodi if rec else ProgramStudi.objects.first()
+
+    if not prodi:
+        return {}
+
+    tka_map = get_tka_score_map(profile)
+    rapor_map = get_rapor_score_map(profile)
+
+    tka_codes = parse_mapel_codes(prodi.mapel_tka_relevan or prodi.mapel_relevan)
+    rapor_codes = parse_mapel_codes(prodi.mapel_rapor_relevan or prodi.mapel_relevan)
+
+    code1 = tka_codes[0] if tka_codes else 'MTK'
+    code2 = rapor_codes[1] if len(rapor_codes) > 1 else (tka_codes[1] if len(tka_codes) > 1 else 'ENG')
+
+    # Ambang batas target (88.0 untuk Sangat Ketat, 85.0 untuk lainnya)
+    target_thresh = 88.0 if 'Sangat' in (prodi.tingkat_keketatan or '') else 85.0
+
+    def eval_subject_gap(code, label_role):
+        name = MAPEL_FRIENDLY_NAMES.get(code, code)
+        tka_val = tka_map.get(code, 85.0)
+        rapor_val = rapor_map.get(code, 85.0)
+        actual = round((0.60 * tka_val) + (0.40 * rapor_val), 1)
+        pct = min(100, int(round((actual / target_thresh) * 100)))
+
+        if actual >= target_thresh:
+            status = f"Sudah Sangat Baik ({pct}%)"
+            status_type = "baik"
+            saran = f"Pertahankan keunggulan pada {name} (Rapor: {rapor_val:.1f} | TKA: {tka_val:.1f}) melalui latihan soal analitis lanjutan."
+        elif actual >= target_thresh - 5.0:
+            deficit = round(target_thresh - actual, 1)
+            status = f"Mendekati Target ({pct}%)"
+            status_type = "sedang"
+            saran = f"Tingkatkan latihan intensif materi inti {name} untuk menutup defisit {deficit} poin menuju target kelolosan."
+        else:
+            deficit = round(target_thresh - actual, 1)
+            status = f"Perlu Diperkuat ({pct}%)"
+            status_type = "kurang"
+            saran = f"Fokuskan bimbingan guru dan konsistensi drill soal harian pada mata pelajaran {name} (defisit {deficit} poin)."
+
+        return {
+            'nama': name,
+            'kategori': label_role,
+            'actual': actual,
+            'target': target_thresh,
+            'pct': pct,
+            'status': status,
+            'status_type': status_type,
+            'saran': saran
+        }
+
+    comp1 = eval_subject_gap(code1, "Mata Pelajaran Penunjang Utama #1")
+    comp2 = eval_subject_gap(code2, "Mata Pelajaran Penunjang Utama #2")
+
+    # Evaluasi Portofolio & Prestasi
+    prestasi_count = PrestasiLomba.objects.filter(student=profile).count()
+    org_count = PengalamanOrganisasi.objects.filter(student=profile).count()
+
+    if prestasi_count >= 2:
+        porto_pct = 95
+        porto_status = "Sudah Sangat Baik (95%)"
+        porto_type = "baik"
+        porto_saran = "Portofolio kejuaraan sangat kompetitif dan menjadi nilai tambah signifikan pada seleksi SNBP."
+    elif prestasi_count == 1:
+        porto_pct = 85
+        porto_status = "Kuat (85%)"
+        porto_type = "baik"
+        porto_saran = "Sertifikat terverifikasi memberikan modal tambahan berharga untuk menembus prodi target."
+    elif org_count >= 1:
+        porto_pct = 70
+        porto_status = "Mendekati Target (70%)"
+        porto_type = "sedang"
+        porto_saran = "Lengkapi dengan 1 keikutsertaan kompetisi/karya terapan sebelum pendaftaran final."
+    else:
+        porto_pct = 45
+        porto_status = "Perlu Diperkuat (45%)"
+        porto_type = "kurang"
+        porto_saran = "Bangun 1 karya mandiri atau ikuti perlombaan sains/bidang terkait untuk memperkuat portofolio."
+
+    comp3 = {
+        'nama': "Portofolio Proyek Terapan & Prestasi Kejuaraan",
+        'kategori': "Penguatan Non-Akademik SNBP",
+        'actual': porto_pct,
+        'target': 75.0,
+        'pct': porto_pct,
+        'status': porto_status,
+        'status_type': porto_type,
+        'saran': porto_saran
+    }
+
+    name1 = MAPEL_FRIENDLY_NAMES.get(code1, code1)
+    name2 = MAPEL_FRIENDLY_NAMES.get(code2, code2)
+
+    action_plans = [
+        {
+            'nomor': 1,
+            'judul': f"Selesaikan 20–30 Soal Latihan Terstandar {name1}",
+            'target': "Target: 2 sesi per minggu (Fokus persiapan TKA & UTBK-SNBT)"
+        },
+        {
+            'nomor': 2,
+            'judul': f"Konsolidasi Materi Kunci {name2} Bersama Guru / Konselor BK",
+            'target': "Target: Tuntaskan materi esensial dalam 3–4 minggu"
+        },
+        {
+            'nomor': 3,
+            'judul': f"Cek Jadwal, Keketatan & Kuota Daya Tampung {prodi.nama} di Portal SNPMB",
+            'target': "Target: Validasi resmi mingguan di snpmb.bppp.kemdikbud.go.id"
+        }
+    ]
+
+    return {
+        'prodi_id': prodi.id,
+        'prodi_nama': prodi.nama,
+        'fakultas': prodi.fakultas,
+        'competencies': [comp1, comp2, comp3],
+        'action_plans': action_plans
+    }
 
 
 def calculate_realistic_path(profile):
