@@ -4373,8 +4373,6 @@
       }
 
       function submitAdminImportExcel() {
-        const checkEmail = document.getElementById('checkSendActivationEmail');
-        const isAutoEmail = checkEmail ? checkEmail.checked : true;
         closeModalAdminImportExcel();
 
         // Refresh admin table instantly from 100 students
@@ -4382,11 +4380,7 @@
           loadAdminStudentsFromBackend();
         }
 
-        if (isAutoEmail) {
-          showNotification("Berhasil mengimpor 100 siswa! Kredensial & email aktivasi telah dikirimkan ke seluruh siswa.");
-        } else {
-          showNotification("Berhasil mengimpor 100 siswa ke database SMAN 3 Jakarta!");
-        }
+        showNotification("Berhasil mengimpor data siswa ke sistem SMAN 3 Jakarta! Rekap akun (.xlsx & .pdf) siap diunduh.");
       }
 
       // 2. Fast Render for 100+ Admin Students (Instant DocumentFragment)
