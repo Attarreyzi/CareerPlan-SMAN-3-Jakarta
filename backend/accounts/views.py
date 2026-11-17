@@ -1231,5 +1231,5 @@ class AdminDownloadStudentSlipsPDFView(APIView):
         buffer.seek(0)
 
         response = HttpResponse(buffer.getvalue(), content_type='application/pdf')
-        response['Content-Disposition'] = 'attachment; filename="Slip_Kredensial_Siswa_SMAN3_Jakarta.pdf"'
+        response['Content-Disposition'] = 'attachment; filename="Dokumen_Kredensial_Siswa_SMAN3_Jakarta.pdf"'
         return response
