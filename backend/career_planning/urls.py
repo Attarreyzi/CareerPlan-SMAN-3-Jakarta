@@ -70,6 +70,23 @@ def download_workflow_saw(request):
             )
     raise Http404('Dokumen Word Struktur & Workflow tidak ditemukan')
 
+def download_laporan_kebutuhan(request):
+    """Endpoint download Dokumen Word Laporan Spesifikasi Kebutuhan Fungsional & Non-Fungsional (SRS)"""
+    candidate_paths = [
+        Path(__file__).resolve().parent.parent.parent / 'LAPORAN_KEBUTUHAN_FUNGSIONAL_DAN_NONFUNGSIONAL_SMAN3.docx',
+        Path(__file__).resolve().parent.parent / 'static' / 'docs' / 'LAPORAN_KEBUTUHAN_FUNGSIONAL_DAN_NONFUNGSIONAL_SMAN3.docx',
+        Path(__file__).resolve().parent.parent / 'LAPORAN_KEBUTUHAN_FUNGSIONAL_DAN_NONFUNGSIONAL_SMAN3.docx',
+    ]
+    for p in candidate_paths:
+        if p.exists():
+            return FileResponse(
+                open(p, 'rb'),
+                as_attachment=True,
+                filename='LAPORAN_KEBUTUHAN_FUNGSIONAL_DAN_NONFUNGSIONAL_SMAN3.docx',
+                content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            )
+    raise Http404('Dokumen Word Kebutuhan Sistem tidak ditemukan')
+
 def download_laporan_lengkap(request):
     """Endpoint download Dokumen Master Lengkap Pembobotan & Rekomendasi Prodi SNBP untuk BK"""
     candidate_paths = [
@@ -89,6 +106,8 @@ def download_laporan_lengkap(request):
     raise Http404('Dokumen Master Word tidak ditemukan')
 
 urlpatterns = [
+    # Download Dokumen Spesifikasi Kebutuhan Sistem (SRS Fungsional & Non-Fungsional)
+    path('download-laporan-kebutuhan/', download_laporan_kebutuhan, name='download_laporan_kebutuhan'),
     # Download Dokumen Master Lengkap (BK & Metodologi SNBP)
     path('download-laporan-lengkap/', download_laporan_lengkap, name='download_laporan_lengkap'),
     path('download-laporan-bk/', download_laporan_lengkap, name='download_laporan_bk'),
