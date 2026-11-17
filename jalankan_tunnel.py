@@ -58,7 +58,11 @@ def main():
         for line in cf_proc.stdout:
             match = url_regex.search(line)
             if match and not url_found:
-                url_found = match.group(0)
+                candidate = match.group(0)
+                # Abaikan api.trycloudflare.com karena itu endpoint internal Cloudflare
+                if "api.trycloudflare.com" in candidate.lower():
+                    continue
+                url_found = candidate
                 print("\n" + "=" * 65)
                 print("🎉 BERHASIL TERHUBUNG KE CLOUDFLARE TUNNEL!")
                 print("=" * 65)
@@ -72,6 +76,9 @@ def main():
                 try:
                     webbrowser.open(url_found)
                 except Exception:
+                    pass
+                # Terus kuras buffer stdout agar proses tunnel tidak hang
+                for _ in cf_proc.stdout:
                     pass
                 break
 
