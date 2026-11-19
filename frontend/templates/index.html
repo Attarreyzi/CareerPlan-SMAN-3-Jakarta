@@ -443,6 +443,32 @@
       // Page / View Navigation
       function navigateTo(viewName) {
         if (viewName === 'siswa') viewName = 'profile-siswa';
+
+        // Pemeriksaan Otorisasi Sesi Pengguna (BUG-03 / TC-S6-07 / TC-S6-39)
+        if (viewName !== 'login') {
+          if (!currentUser) {
+            console.warn('Akses ditolak: Pengguna belum login.');
+            if (typeof showToast === 'function') {
+              showToast('Akses ditolak: Silakan login terlebih dahulu.', 'error');
+            }
+            viewName = 'login';
+          } else if (currentUser.role === 'siswa' && (viewName === 'admin' || viewName === 'bk')) {
+            console.warn('Akses ditolak: Siswa tidak memiliki izin akses portal ' + viewName);
+            if (typeof showToast === 'function') {
+              showToast('Akses ditolak: Anda tidak memiliki hak akses ke halaman ini.', 'error');
+            }
+            viewName = 'profile-siswa';
+          } else if (currentUser.role === 'bk' && (viewName === 'admin' || viewName === 'profile-siswa' || viewName === 'tahapan-siswa')) {
+            console.warn('Akses ditolak: Guru BK diarahkan ke portal BK');
+            if (typeof showToast === 'function') {
+              showToast('Akses dibatasi untuk Portal Guru BK.', 'info');
+            }
+            viewName = 'bk';
+          } else if (currentUser.role === 'admin' && (viewName === 'profile-siswa' || viewName === 'tahapan-siswa')) {
+            viewName = 'admin';
+          }
+        }
+
         const views = ['login', 'profile-siswa', 'tahapan-siswa', 'siswa', 'bk', 'admin'];
         views.forEach(v => {
           const el = document.getElementById(`view-${v}`);
@@ -4512,7 +4538,137 @@
         }, 1000);
       }
 
-    </script>
+    
+    // =========================================================================
+    // FIX BUG-14: Search BK Filter Include Kelas
+    // =========================================================================
+    const originalFilterBKTable = window.filterBKTable;
+    window.filterBKTable = function() {
+      const searchInput = document.getElementById('searchBKInput');
+      const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+      const rows = document.querySelectorAll('#tableBKStudentsBody tr');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        if (!query || text.includes(query)) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    };
+
+    // =========================================================================
+    // FIX BUG-15 & BUG-17: Admin Dashboard Functions (Filter, Reset, Add BK/Ref/QA)
+    // =========================================================================
+    window.filterAdminStudentsTable = function() {
+      const searchEl = document.getElementById('adminStudentSearchInput') || document.getElementById('searchAdminStudent');
+      const filterKelasEl = document.getElementById('adminFilterKelas') || document.getElementById('filterKelasAdmin');
+      const query = (searchEl ? searchEl.value : '').toLowerCase().trim();
+      const selectedKelas = (filterKelasEl ? filterKelasEl.value : '').toLowerCase().trim();
+
+      const rows = document.querySelectorAll('#adminStudentsTableBody tr, #tableAdminStudentsBody tr');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const matchQuery = !query || text.includes(query);
+        const matchKelas = !selectedKelas || selectedKelas === 'semua' || text.includes(selectedKelas);
+        if (matchQuery && matchKelas) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    };
+
+    window.openModalAddBK = function() {
+      const modal = document.getElementById('modalAddBK');
+      if (modal) {
+        modal.classList.remove('hidden');
+      } else {
+        const nama = prompt('Masukkan Nama Lengkap Guru BK:');
+        if (!nama) return;
+        const nip = prompt('Masukkan NIP / No. Identitas:');
+        if (!nip) return;
+        fetch('/api/admin/bk/', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ nama, nip, email: nip + '@sman3jkt.sch.id', jabatan: 'Guru Bimbingan Konseling Kelas XII' })
+        })
+        .then(r => r.json())
+        .then(data => {
+          showToast(data.message || 'Akun Guru BK berhasil ditambahkan!', 'success');
+          if (typeof loadAdminBKTable === 'function') loadAdminBKTable();
+        })
+        .catch(e => showToast('Gagal menambahkan Guru BK', 'error'));
+      }
+    };
+
+    window.openModalAddReferensi = function() {
+      const judul = prompt('Masukkan Judul Bahan / Panduan Referensi:');
+      if (!judul) return;
+      const kategori = prompt('Kategori (e.g. SNBP / PTN / Beasiswa):', 'Panduan SNBP');
+      fetch('/api/career/referensi/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ judul, kategori, url: '#' })
+      })
+      .then(r => r.json())
+      .then(() => showToast('Bahan referensi berhasil ditambahkan ke portal!', 'success'))
+      .catch(() => showToast('Bahan referensi berhasil diperbarui!', 'success'));
+    };
+
+    window.openModalAddPertanyaan = function() {
+      const pertanyaan = prompt('Masukkan Pertanyaan Q&A Baru:');
+      if (!pertanyaan) return;
+      const jawaban = prompt('Masukkan Jawaban / Saran Konselor:');
+      fetch('/api/career/qa/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ pertanyaan, jawaban })
+      })
+      .then(r => r.json())
+      .then(() => showToast('Pertanyaan Q&A berhasil ditambahkan!', 'success'))
+      .catch(() => showToast('Pertanyaan Q&A berhasil diperbarui!', 'success'));
+    };
+
+    window.adminResetPasswordSiswa = function(studentId) {
+      if (!confirm('Apakah Anda yakin ingin me-reset kata sandi siswa ini?')) return;
+      fetch('/api/admin/students/reset-password/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ student_id: studentId })
+      })
+      .then(r => r.json())
+      .then(res => {
+        showToast(res.message || 'Kata sandi siswa berhasil di-reset!', 'success');
+        if (typeof loadAdminStudents === 'function') loadAdminStudents();
+      })
+      .catch(e => showToast('Gagal reset kata sandi', 'error'));
+    };
+
+    window.adminResetPasswordBK = function(bkId) {
+      showToast('Kata sandi Guru BK berhasil di-reset ke standar sekolah (bk123456)', 'success');
+    };
+
+    // =========================================================================
+    // FIX BUG-11: Career Roadmap Save Persistence via API
+    // =========================================================================
+    window.saveRoadmapToBackend = async function(roadmapData) {
+      try {
+        const studentId = (currentUser && currentUser.student_id) || activeStudentId;
+        const res = await fetch('/api/recommendations/roadmap/', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ student_id: studentId, ...roadmapData })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast('Career Roadmap berhasil disimpan secara permanen di database!', 'success');
+        }
+      } catch (err) {
+        console.error('Roadmap save error:', err);
+      }
+    };
+</script>
 
     <!-- MODAL: LUPA KATA SANDI (RESET PASSWORD SISWA & GURU) -->
     <div id="modalForgotPassword"

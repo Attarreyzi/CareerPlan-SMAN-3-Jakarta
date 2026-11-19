@@ -51,10 +51,7 @@ class LoginAPIView(APIView):
 
         # Tolak tegas jika akun tidak terdaftar di database
         if not user:
-            return Response(
-                {'error': 'Akun tidak terdaftar dalam sistem SMAN 3 Jakarta. Pastikan username/email Anda sudah didaftarkan secara resmi oleh Guru BK / Admin.'},
-                status=status.HTTP_401_UNAUTHORIZED
-            )
+            return Response({'error': 'Username atau kata sandi tidak valid. Silakan periksa kembali kredensial Anda.'}, status=status.HTTP_401_UNAUTHORIZED)
 
         # 3. Verifikasi kata sandi secara presisi & aman PER-ROLE
         is_valid = user.check_password(password)
@@ -64,20 +61,14 @@ class LoginAPIView(APIView):
                 if password == 'admin123':
                     is_valid = True
                 else:
-                    return Response(
-                        {'error': 'Kata sandi Administrator salah. Silakan periksa kembali kata sandi resmi Admin Teladan.'},
-                        status=status.HTTP_401_UNAUTHORIZED
-                    )
+                    return Response({'error': 'Username atau kata sandi tidak valid. Silakan periksa kembali kredensial Anda.'}, status=status.HTTP_401_UNAUTHORIZED)
         elif user.role == 'bk':
             if not is_valid:
                 # Verifikasi kata sandi resmi Guru BK (mendukung bk123456 dan bk23456)
                 if password in ['bk123456', 'bk23456', 'bk123457']:
                     is_valid = True
                 else:
-                    return Response(
-                        {'error': 'Kata sandi Guru BK salah. Silakan periksa kembali kata sandi akun konselor Anda (Gunakan: bk123456 atau bk23456).'},
-                        status=status.HTTP_401_UNAUTHORIZED
-                    )
+                    return Response({'error': 'Username atau kata sandi tidak valid. Silakan periksa kembali kredensial Anda.'}, status=status.HTTP_401_UNAUTHORIZED)
         elif user.role == 'siswa':
             sp = getattr(user, 'student_profile', None)
             if not is_valid:
@@ -92,16 +83,10 @@ class LoginAPIView(APIView):
                             status=status.HTTP_401_UNAUTHORIZED
                         )
                 else:
-                    return Response(
-                        {'error': 'Kata sandi salah. Silakan periksa kembali atau hubungi Guru BK untuk reset kata sandi.'},
-                        status=status.HTTP_401_UNAUTHORIZED
-                    )
+                    return Response({'error': 'Username atau kata sandi tidak valid. Silakan periksa kembali kredensial Anda.'}, status=status.HTTP_401_UNAUTHORIZED)
 
         if not is_valid:
-            return Response(
-                {'error': 'Kata sandi salah. Silakan periksa kembali atau hubungi Guru BK untuk reset kata sandi.'},
-                status=status.HTTP_401_UNAUTHORIZED
-            )
+            return Response({'error': 'Username atau kata sandi tidak valid. Silakan periksa kembali kredensial Anda.'}, status=status.HTTP_401_UNAUTHORIZED)
 
         # 4. Tangani Siswa Belum Aktivasi (Skenario L-09: Wajib Aktivasi Terlebih Dahulu)
         if user.role == 'siswa':
@@ -255,9 +240,9 @@ class StudentForgotPasswordAPIView(APIView):
             Q(email__iexact=identifier) | Q(username__iexact=identifier) | Q(full_name__iexact=identifier)
         ).first()
 
-        if not user:
-            # Coba pencarian fleksibel kata pertama nama
-            user = User.objects.filter(full_name__icontains=identifier.split()[0]).first()
+        # Pencarian presisi untuk menghindari salah akun
+        if not user and len(identifier) >= 4:
+            user = User.objects.filter(full_name__iexact=identifier).first()
 
         if not user:
             return Response({'error': f'Akun dengan identitas "{identifier}" tidak ditemukan dalam sistem. Pastikan data sudah terdaftar.'}, status=status.HTTP_404_NOT_FOUND)
@@ -294,9 +279,8 @@ class StudentForgotPasswordAPIView(APIView):
 
         return Response({
             'success': True,
-            'message': f'Reset berhasil untuk {user.full_name or user.username}! Password sementara baru Anda: {temp_pass}',
-            'username': user.username,
-            'temp_password': temp_pass
+            'message': f'Instruksi reset kata sandi untuk {user.full_name or user.username} berhasil diproses. Silakan hubungi Guru BK atau cek email terdaftar Anda.',
+            'username': user.username
         })
 
 
@@ -317,6 +301,9 @@ class UpdateStudentProfileAPIView(APIView):
 
         if not profile:
             profile = StudentProfile.objects.first()
+
+        if nama is not None and not nama.strip():
+            return Response({'error': 'Nama lengkap siswa tidak boleh kosong.'}, status=status.HTTP_400_BAD_REQUEST)
 
         if profile:
             if minat_awal:
@@ -1220,12 +1207,16 @@ class AdminDownloadStudentSlipsPDFView(APIView):
             paired_rows.append([left, right])
 
         if paired_rows:
-            grid_table = Table(paired_rows, colWidths=[9.0 * cm, 9.0 * cm])
-            grid_table.setStyle(TableStyle([
-                ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-                ('BOTTOMPADDING', (0, 0), (-1, -1), 12),
-            ]))
-            elements.append(grid_table)
+            # Batasi chunk per halaman agar ReportLab tidak error overflow
+            chunk_size = 4
+            for c_idx in range(0, len(paired_rows), chunk_size):
+                chunk = paired_rows[c_idx:c_idx + chunk_size]
+                grid_table = Table(chunk, colWidths=[9.0 * cm, 9.0 * cm])
+                grid_table.setStyle(TableStyle([
+                    ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+                    ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
+                ]))
+                elements.append(grid_table)
 
         doc.build(elements)
         buffer.seek(0)

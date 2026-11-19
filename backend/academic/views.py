@@ -82,16 +82,20 @@ class RaporNilaiAPIView(APIView):
             mapel_code = item.get('mapel_code')
             if not mapel_code:
                 continue
+            mapel_name = item.get('mapel_name')
+            defaults = {
+                'semester_1': item.get('sem1', 0),
+                'semester_2': item.get('sem2', 0),
+                'semester_3': item.get('sem3', 0),
+                'semester_4': item.get('sem4', 0),
+                'semester_5': item.get('sem5', 0),
+            }
+            if mapel_name:
+                defaults['mapel_name'] = mapel_name
             RaporNilai.objects.update_or_create(
                 student=profile,
                 mapel_code=mapel_code,
-                defaults={
-                    'semester_1': item.get('sem1', 0),
-                    'semester_2': item.get('sem2', 0),
-                    'semester_3': item.get('sem3', 0),
-                    'semester_4': item.get('sem4', 0),
-                    'semester_5': item.get('sem5', 0),
-                }
+                defaults=defaults
             )
 
         return Response({
@@ -282,6 +286,21 @@ class TkaNilaiAPIView(APIView):
 
     def post(self, request):
         student_id = request.data.get('student_id')
+        tka_data = request.data.get('tka')
+
+        if not tka_data or not isinstance(tka_data, dict) or len(tka_data) == 0:
+            return Response({'error': 'Data nilai TKA wajib diisi lengkap.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Validasi rentang nilai 0 - 100
+        for key in ['matematika', 'bahasa_indonesia', 'bahasa_inggris', 'mapel_pilihan_nilai']:
+            if key in tka_data:
+                try:
+                    val = float(tka_data[key])
+                    if val < 0 or val > 100:
+                        return Response({'error': f'Nilai {key} harus berada di antara 0 sampai 100.'}, status=status.HTTP_400_BAD_REQUEST)
+                except (ValueError, TypeError):
+                    return Response({'error': f'Nilai {key} tidak valid.'}, status=status.HTTP_400_BAD_REQUEST)
+
         profile = None
         if student_id:
             try:
@@ -296,7 +315,6 @@ class TkaNilaiAPIView(APIView):
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
 
-        tka_data = request.data.get('tka', {})
         tka, _ = TkaNilai.objects.get_or_create(student=profile)
 
         if 'matematika' in tka_data:

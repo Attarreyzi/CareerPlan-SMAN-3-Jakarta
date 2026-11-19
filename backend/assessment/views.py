@@ -104,7 +104,10 @@ class RiasecStudentResultAPIView(APIView):
 class RiasecSubmitAPIView(APIView):
     def post(self, request):
         student_id = request.data.get('student_id')
-        answers = request.data.get('answers', {}) # e.g. {"1": 4, "2": 4, "3": 5, ...} or {"R": {"1": 4, "2": 4}, ...}
+        answers = request.data.get('answers')
+
+        if not answers or not isinstance(answers, dict) or len(answers) == 0:
+            return Response({'error': 'Jawaban kuesioner RIASEC wajib diisi dan tidak boleh kosong.'}, status=status.HTTP_400_BAD_REQUEST)
 
         profile = None
         if student_id:
@@ -114,11 +117,9 @@ class RiasecSubmitAPIView(APIView):
                 profile = None
         if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
             profile = request.user.student_profile
-        if not profile:
-            profile = StudentProfile.objects.first()
 
         if not profile:
-            return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'error': 'Profil siswa tidak ditemukan atau ID siswa tidak valid.'}, status=status.HTTP_404_NOT_FOUND)
 
         # Questions mapping
         questions = {q.nomor: q.riasec_type for q in RiasecQuestion.objects.all()}
