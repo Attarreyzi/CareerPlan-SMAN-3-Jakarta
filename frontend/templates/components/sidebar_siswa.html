@@ -1,0 +1,168 @@
+<!-- ========================================================================= -->
+<!-- SIDEBAR DASHBOARD SISWA (COLLAPSIBLE: ICON-ONLY SAAT DITUTUP & DIBUKA MELEBAR) -->
+<!-- ========================================================================= -->
+<aside id="studentSidebarDashboard" class="student-sidebar hidden" aria-label="Navigasi Alur Siswa">
+
+  <!-- Header Bagian Atas: Brand Sekolah & Tombol Tutup Silang di Layar Mobile -->
+  <div class="sidebar-header">
+    <div class="sidebar-brand-wrap">
+      <div class="sidebar-brand-text">
+        <span class="brand-title">SMAN 3 TELADAN</span>
+        <span id="sidebarBrandSub" class="brand-sub">Portal Karier Siswa</span>
+      </div>
+    </div>
+    <!-- Tombol Tutup (X) khusus mobile screen (< 1024px) -->
+    <button type="button" onclick="toggleStudentSidebar(false)"
+      class="lg:hidden w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 text-white/80 hover:text-white flex items-center justify-center transition cursor-pointer flex-shrink-0"
+      aria-label="Tutup Menu">
+      <i class="fa-solid fa-xmark text-sm"></i>
+    </button>
+  </div>
+
+  <!-- Menu Navigasi Alur Perencanaan Karier (SISWA) -->
+  <nav class="sidebar-menu" id="studentSidebarMenu">
+    <!-- Background Putih Meluncur Aktif (Sesuai Desain Referensi PinHome) -->
+    <div id="sidebarActivePill" class="sidebar-sliding-indicator" aria-hidden="true"></div>
+
+    <div class="menu-section-label">Alur Perencanaan</div>
+
+    <!-- Menu 0: Profil & Minat Awal Siswa -->
+    <button type="button" id="sideNavProfile" onclick="navToStudentSection('profile')"
+      class="sidebar-nav-item active" data-tooltip="Profil &amp; Minat Awal">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Profil &amp; Minat Awal</span>
+      </div>
+    </button>
+
+    <!-- Menu 1: Tahap 1 Nilai Rapor & Portofolio Prestasi -->
+    <button type="button" id="sideNavStep1" onclick="navToStudentSection(1)"
+      class="sidebar-nav-item" data-tooltip="Nilai Rapor &amp; Prestasi">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-file-waveform"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Nilai &amp; Portofolio</span>
+      </div>
+    </button>
+
+    <!-- Menu 2: Tahap 2 Rekomendasi Program Studi AI -->
+    <button type="button" id="sideNavStep2" onclick="navToStudentSection(2)"
+      class="sidebar-nav-item" data-tooltip="Rekomendasi Prodi AI">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Rekomendasi Prodi</span>
+      </div>
+    </button>
+
+    <!-- Menu 3: Tahap 3 Career Roadmap 4 Tahun -->
+    <button type="button" id="sideNavStep3" onclick="navToStudentSection(3)"
+      class="sidebar-nav-item" data-tooltip="Career Roadmap 4 Tahun">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-route"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Career Roadmap</span>
+      </div>
+    </button>
+
+    <!-- Menu 4: Tahap 4 Rekapitulasi Portofolio & Cetak -->
+    <button type="button" id="sideNavStep4" onclick="navToStudentSection(4)"
+      class="sidebar-nav-item" data-tooltip="Rekapitulasi &amp; Cetak">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-print"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Rekapitulasi &amp; Cetak</span>
+      </div>
+    </button>
+  </nav>
+
+  <!-- Menu Navigasi Pengelolaan Sistem (ADMIN) -->
+  <nav class="sidebar-menu hidden" id="adminSidebarMenu">
+    <!-- Background Putih Meluncur Aktif -->
+    <div id="adminSidebarActivePill" class="sidebar-sliding-indicator" aria-hidden="true"></div>
+
+    <div class="menu-section-label">Pengelolaan Admin</div>
+
+    <!-- Menu 1: Kelola Akun Siswa -->
+    <button type="button" id="sideNavAdminSiswa" onclick="switchAdminSubTab('siswa')"
+      class="sidebar-nav-item active" data-tooltip="Kelola Akun Siswa">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-users"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Kelola Akun Siswa</span>
+      </div>
+    </button>
+
+    <!-- Menu 2: Kelola Akun BK -->
+    <button type="button" id="sideNavAdminBk" onclick="switchAdminSubTab('bk')"
+      class="sidebar-nav-item" data-tooltip="Kelola Akun BK">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-user-tie"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Kelola Akun BK</span>
+      </div>
+    </button>
+
+    <!-- Menu 3: Data Jurusan & Mapel -->
+    <button type="button" id="sideNavAdminJurusan" onclick="switchAdminSubTab('jurusan')"
+      class="sidebar-nav-item" data-tooltip="Data Jurusan &amp; Mapel">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Data Jurusan &amp; Mapel</span>
+      </div>
+    </button>
+
+    <!-- Menu 4: Bahan Referensi & Tautan -->
+    <button type="button" id="sideNavAdminReferensi" onclick="switchAdminSubTab('referensi')"
+      class="sidebar-nav-item" data-tooltip="Bahan Referensi &amp; Tautan">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-book-bookmark"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Bahan Referensi &amp; Tautan</span>
+      </div>
+    </button>
+
+    <!-- Menu 5: Pertanyaan Tes & Q&A -->
+    <button type="button" id="sideNavAdminPertanyaan" onclick="switchAdminSubTab('pertanyaan')"
+      class="sidebar-nav-item" data-tooltip="Pertanyaan Tes &amp; Q&amp;A">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-clipboard-question"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Pertanyaan Tes &amp; Q&amp;A</span>
+      </div>
+    </button>
+  </nav>
+
+  <!-- Bagian Bawah: Profil Singkat & Tombol Keluar (Khusus Mobile Drawer, Tersembunyi di Desktop) -->
+  <div class="sidebar-footer lg:hidden">
+    <div class="sidebar-user-card" onclick="if(window.currentRole==='admin'){navigateTo('admin');}else{navToStudentSection('profile');}" title="Profil Pengguna">
+      <div id="sideUserAvatar" class="sidebar-user-avatar">NH</div>
+      <div class="sidebar-user-info">
+        <span id="sideUserNameText" class="user-name">Nabila Halim</span>
+        <span id="sideUserClassText" class="user-role">Kelas XII MIPA 1</span>
+      </div>
+    </div>
+    <button type="button" onclick="doLogout()" class="sidebar-logout-btn" title="Keluar dari Akun Siswa">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span class="logout-text">Keluar Akun</span>
+    </button>
+  </div>
+
+</aside>
+
+<!-- Backdrop Gelap di Mobile Saat Sidebar Terbuka Penuh -->
+<div id="studentSidebarBackdrop" onclick="toggleStudentSidebar(false)"
+  class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden transition-opacity duration-300 opacity-0 lg:hidden"
+  aria-hidden="true"></div>

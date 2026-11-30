@@ -1,117 +1,112 @@
-<section id="view-bk" class="hidden animate-slide-up space-y-6">
 
-  <!-- Top Title -->
-  <div
-    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
-    <div>
-      <span
-        class="px-3 py-1 bg-teladan-skyLight text-teladan-navy text-xs font-bold rounded-full border border-teladan-sky">Portal
-        Pendampingan Guru BK</span>
-      <h2 class="text-2xl font-bold text-teladan-navy mt-1">Daftar Siswa Kelas XII (Hanya Lihat)</h2>
-      <p class="text-xs text-slate-500">Sesuai flowchart Guru BK: lihat daftar kelas, cari siswa, dan pantau detail
-        secara aman (read-only).</p>
-    </div>
+  <section id="view-bk" class="hidden animate-slide-up space-y-6">
 
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-wrap">
-      <!-- Tombol Download Dokumen Kebutuhan Sistem SRS -->
-      <a href="/download-laporan-kebutuhan/" target="_blank"
-        class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition hover:scale-102 flex-shrink-0"
-        title="Unduh Dokumen Laporan Spesifikasi Kebutuhan Fungsional & Non-Fungsional Sistem (.docx)">
-        <i class="fa-solid fa-file-word text-blue-600"></i>
-        <span>Laporan Kebutuhan Sistem (.docx)</span>
-      </a>
+      <!-- Top Title -->
+      <div
+        class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span
+            class="px-3 py-1 bg-teladan-skyLight text-teladan-navy text-xs font-bold rounded-full border border-teladan-sky">Portal
+            Pendampingan Guru BK</span>
+          <h2 class="text-2xl font-black text-teladan-navy mt-1">Daftar Siswa Kelas XII (Hanya Lihat)</h2>
+          <p class="text-xs text-slate-500">Sesuai flowchart Guru BK: lihat daftar kelas, cari siswa, dan pantau detail
+            secara aman (read-only).</p>
+        </div>
 
-      <!-- Tombol Download Dokumen Master BK -->
-      <a href="/download-laporan-lengkap/" target="_blank"
-        class="px-3.5 py-2 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition hover:scale-102 flex-shrink-0"
-        title="Unduh Dokumen Master Pembobotan & Rekomendasi Prodi SNBP (.docx)">
-        <i class="fa-solid fa-file-word text-teladan-sky"></i>
-        <span>Unduh Laporan Lengkap BK (.docx)</span>
-      </a>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <!-- Tombol Download Dokumen Master BK -->
+          <a href="/download-laporan-lengkap/" target="_blank"
+            class="px-3.5 py-2 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition hover:scale-102 flex-shrink-0"
+            title="Unduh Dokumen Master Pembobotan & Rekomendasi Prodi SNBP (.docx)">
+            <i class="fa-solid fa-file-word text-teladan-sky"></i>
+            <span>Unduh Laporan Lengkap BK (.docx)</span>
+          </a>
 
-      <!-- Search Bar -->
-      <div class="relative w-full sm:w-64">
-        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
-          <i class="fa-solid fa-magnifying-glass text-xs"></i>
-        </span>
-        <input type="text" id="bkSearchInput" onkeyup="filterBKSiswaTable()" placeholder="Cari nama siswa atau kelas..."
-          class="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-teladan-sky font-medium">
+          <!-- Search Bar -->
+          <div class="relative w-full sm:w-64">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+              <i class="fa-solid fa-magnifying-glass text-xs"></i>
+            </span>
+            <input type="text" id="bkSearchInput" onkeyup="filterBKSiswaTable()"
+              placeholder="Cari nama siswa atau kelas..."
+              class="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-teladan-sky font-medium">
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Students Table -->
-  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-    <div class="overflow-x-auto">
-      <table class="w-full text-left text-xs">
-        <thead class="bg-teladan-navy text-white font-bold uppercase tracking-wider">
-          <tr>
-            <th class="p-3.5">NISN / No</th>
-            <th class="p-3.5">Nama Siswa</th>
-            <th class="p-3.5">Kelas</th>
-            <th class="p-3.5">Rata Rapor</th>
-            <th class="p-3.5">Rekomendasi Utama (AI)</th>
-            <th class="p-3.5">Status Progres</th>
-            <th class="p-3.5 text-center">Aksi (Read-Only)</th>
-          </tr>
-        </thead>
-        <tbody id="bkTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
-          <tr class="hover:bg-blue-50/50 transition">
-            <td class="p-3.5 font-mono text-slate-500">0067821901</td>
-            <td class="p-3.5 font-bold text-teladan-navy">raditya pratama</td>
-            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">XII MIPA
-                3</span></td>
-            <td class="p-3.5 font-bold text-emerald-600">91.07</td>
-            <td class="p-3.5 font-semibold">Ilmu Komputer (UI / ITB)</td>
-            <td class="p-3.5"><span
-                class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Lengkap
-                100%</span></td>
-            <td class="p-3.5 text-center">
-              <button
-                onclick="openBKDetailModal('raditya pratama', 'XII MIPA 3', '91.07', 'Ilmu Komputer', 'Software Engineer', 'Siap SNBP & SNBT')"
-                class="px-3 py-1.5 rounded-lg bg-teladan-sky/20 hover:bg-teladan-sky/40 text-teladan-navy font-bold text-xs transition">
-                <i class="fa-solid fa-eye mr-1"></i>Detail
-              </button>
-            </td>
-          </tr>
-          <tr class="hover:bg-blue-50/50 transition">
-            <td class="p-3.5 font-mono text-slate-500">0067821902</td>
-            <td class="p-3.5 font-bold text-teladan-navy">Adinda Putri Kinanti</td>
-            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">XII MIPA
-                1</span></td>
-            <td class="p-3.5 font-bold text-emerald-600">93.40</td>
-            <td class="p-3.5 font-semibold">Pendidikan Dokter (FK UI)</td>
-            <td class="p-3.5"><span
-                class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Lengkap
-                100%</span></td>
-            <td class="p-3.5 text-center">
-              <button
-                onclick="openBKDetailModal('Adinda Putri Kinanti', 'XII MIPA 1', '93.40', 'Kedokteran Umum', 'Dokter Spesialis', 'Portofolio lengkap')"
-                class="px-3 py-1.5 rounded-lg bg-teladan-sky/20 hover:bg-teladan-sky/40 text-teladan-navy font-bold text-xs transition">
-                <i class="fa-solid fa-eye mr-1"></i>Detail
-              </button>
-            </td>
-          </tr>
-          <tr class="hover:bg-blue-50/50 transition">
-            <td class="p-3.5 font-mono text-slate-500">0067821903</td>
-            <td class="p-3.5 font-bold text-teladan-navy">Bima Sakti Nugraha</td>
-            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">XII IPS
-                2</span></td>
-            <td class="p-3.5 font-bold text-emerald-600">89.80</td>
-            <td class="p-3.5 font-semibold">Ilmu Hubungan Internasional (UGM)</td>
-            <td class="p-3.5"><span
-                class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">Menunggu
-                Tes</span></td>
-            <td class="p-3.5 text-center">
-              <button
-                onclick="openBKDetailModal('Bima Sakti Nugraha', 'XII IPS 2', '89.80', 'Hubungan Internasional', 'Diplomat RI', 'Menunggu finalisasi roadmap')"
-                class="px-3 py-1.5 rounded-lg bg-teladan-sky/20 hover:bg-teladan-sky/40 text-teladan-navy font-bold text-xs transition">
-                <i class="fa-solid fa-eye mr-1"></i>Detail
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
+      <!-- Students Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-teladan-navy text-white font-bold uppercase tracking-wider">
+              <tr>
+                <th class="p-3.5">NISN / No</th>
+                <th class="p-3.5">Nama Siswa</th>
+                <th class="p-3.5">Kelas</th>
+                <th class="p-3.5">Rata Rapor</th>
+                <th class="p-3.5">Rekomendasi Utama (AI)</th>
+                <th class="p-3.5">Status Progres</th>
+                <th class="p-3.5 text-center">Aksi (Read-Only)</th>
+              </tr>
+            </thead>
+            <tbody id="bkTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
+              <tr class="hover:bg-blue-50/50 transition">
+                <td class="p-3.5 font-mono text-slate-500">0067821901</td>
+                <td class="p-3.5 font-bold text-teladan-navy">raditya pratama</td>
+                <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">XII MIPA
+                    3</span></td>
+                <td class="p-3.5 font-bold text-emerald-600">91.07</td>
+                <td class="p-3.5 font-semibold">Ilmu Komputer (UI / ITB)</td>
+                <td class="p-3.5"><span
+                    class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Lengkap
+                    100%</span></td>
+                <td class="p-3.5 text-center">
+                  <button
+                    onclick="openBKDetailModal('raditya pratama', 'XII MIPA 3', '91.07', 'Ilmu Komputer', 'Software Engineer', 'Siap SNBP & SNBT')"
+                    class="px-3 py-1.5 rounded-lg bg-teladan-sky/20 hover:bg-teladan-sky/40 text-teladan-navy font-bold text-xs transition">
+                    <i class="fa-solid fa-eye mr-1"></i>Detail
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50/50 transition">
+                <td class="p-3.5 font-mono text-slate-500">0067821902</td>
+                <td class="p-3.5 font-bold text-teladan-navy">Adinda Putri Kinanti</td>
+                <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">XII MIPA
+                    1</span></td>
+                <td class="p-3.5 font-bold text-emerald-600">93.40</td>
+                <td class="p-3.5 font-semibold">Pendidikan Dokter (FK UI)</td>
+                <td class="p-3.5"><span
+                    class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Lengkap
+                    100%</span></td>
+                <td class="p-3.5 text-center">
+                  <button
+                    onclick="openBKDetailModal('Adinda Putri Kinanti', 'XII MIPA 1', '93.40', 'Kedokteran Umum', 'Dokter Spesialis', 'Portofolio lengkap')"
+                    class="px-3 py-1.5 rounded-lg bg-teladan-sky/20 hover:bg-teladan-sky/40 text-teladan-navy font-bold text-xs transition">
+                    <i class="fa-solid fa-eye mr-1"></i>Detail
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-blue-50/50 transition">
+                <td class="p-3.5 font-mono text-slate-500">0067821903</td>
+                <td class="p-3.5 font-bold text-teladan-navy">Bima Sakti Nugraha</td>
+                <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">XII IPS
+                    2</span></td>
+                <td class="p-3.5 font-bold text-emerald-600">89.80</td>
+                <td class="p-3.5 font-semibold">Ilmu Hubungan Internasional (UGM)</td>
+                <td class="p-3.5"><span
+                    class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold">Menunggu
+                    Tes</span></td>
+                <td class="p-3.5 text-center">
+                  <button
+                    onclick="openBKDetailModal('Bima Sakti Nugraha', 'XII IPS 2', '89.80', 'Hubungan Internasional', 'Diplomat RI', 'Menunggu finalisasi roadmap')"
+                    class="px-3 py-1.5 rounded-lg bg-teladan-sky/20 hover:bg-teladan-sky/40 text-teladan-navy font-bold text-xs transition">
+                    <i class="fa-solid fa-eye mr-1"></i>Detail
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+

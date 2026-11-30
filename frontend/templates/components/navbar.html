@@ -1,49 +1,64 @@
-  <header id="mainAppHeader"
-    class="hidden bg-teladan-navy text-white sticky top-0 z-40 shadow-md border-b-2 border-teladan-sky/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+<header id="mainAppHeader"
+  class="hidden bg-teladan-navy text-white sticky top-0 z-40 shadow-md border-b border-teladan-sky/30">
+  <div class="w-full px-3 sm:px-5 lg:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
 
-      <!-- Brand & School Logo -->
-      <div class="flex items-center space-x-3 select-none">
-        <div class="w-10 h-12 flex-shrink-0">
-          <!-- Mini SVG Logo -->
-          <svg viewBox="0 0 200 240" class="w-full h-full drop-shadow">
-            <path d="M10 15C10 15 100 5 100 5C100 5 190 15 190 15V135C190 190 100 230 100 230C100 230 10 190 10 135V15Z"
-              fill="#152c6b" stroke="#70bde7" stroke-width="8" />
-            <path
-              d="M22 26C22 26 100 18 100 18C100 18 178 26 178 26V130C178 175 100 215 100 215C100 215 22 175 22 130V26Z"
-              fill="#70bde7" />
-            <circle cx="100" cy="115" r="32" fill="#d32f2f" />
-          </svg>
+    <!-- Brand & School Logo -->
+    <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0 cursor-pointer select-none"
+      onclick="if(window.currentRole==='admin'||localStorage.getItem('currentRole')==='admin'){navigateTo('admin');}else if(window.currentRole==='bk'||localStorage.getItem('currentRole')==='bk'){navigateTo('bk');}else{navigateTo('profile-siswa');}" title="Beranda Portal Karier">
+      <!-- Logo SMAN 3 Jakarta Resmi -->
+      <img src="/static/img/logo_sman3.png" alt="Logo SMAN 3 Jakarta"
+        class="h-8 sm:h-9 w-auto object-contain flex-shrink-0 drop-shadow">
+
+      <div class="leading-tight flex-shrink-0">
+        <div class="flex items-center space-x-1 sm:space-x-1.5">
+          <span class="font-extrabold text-xs sm:text-sm tracking-tight text-white flex-shrink-0">SMAN 3 <span
+              class="hidden sm:inline">JAKARTA</span></span>
+          <span
+            class="bg-teladan-red text-[8px] sm:text-[9px] font-black uppercase px-1 sm:px-1.5 py-0.5 rounded text-white tracking-wider flex-shrink-0">TELADAN</span>
         </div>
-        <div>
-          <div class="flex items-center space-x-2">
-            <span class="font-bold text-base tracking-wide text-white">SMAN 3 JAKARTA</span>
-            <span
-              class="bg-teladan-red text-[10px] font-bold uppercase px-2 py-0.5 rounded text-white tracking-wider">TELADAN</span>
-          </div>
-          <p class="text-[11px] text-teladan-sky font-medium">Sistem Bimbingan & Rencana Karier Siswa</p>
-        </div>
+        <p class="text-[9px] sm:text-xs text-teladan-sky font-medium truncate max-w-[120px] sm:max-w-none">
+          Portal Bimbingan Karier &amp; Perencanaan Studi
+        </p>
       </div>
-
-      <!-- Quick Actions & Active Role State -->
-      <div class="flex items-center space-x-3">
-        <!-- Student Profile Quick Pill (Clickable) -->
-        <button id="topStudentProfileBtn" onclick="jumpToSiswaStep(0)"
-          class="hidden items-center space-x-2 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold text-white transition hover:scale-105"
-          title="Buka Halaman Akun & Profil Siswa">
-          <span id="navUserInitial"
-            class="w-6 h-6 rounded-full bg-teladan-sky text-teladan-navy font-bold text-[11px] flex items-center justify-center">RP</span>
-          <span id="navStudentLabel">raditya pratama (XII MIPA 1)</span>
-          <i class="fa-solid fa-user-gear text-teladan-sky text-xs ml-1"></i>
-        </button>
-
-        <!-- Logout / Switch Screen Button -->
-        <button id="logoutBtn" onclick="doLogout()"
-          class="hidden px-3.5 py-1.5 rounded-lg bg-teladan-red hover:bg-teladan-redHover text-white text-xs font-bold shadow transition flex items-center space-x-1.5">
-          <i class="fa-solid fa-right-from-bracket"></i>
-          <span>Keluar</span>
-        </button>
-      </div>
-
     </div>
-  </header>
+
+    <!-- Navigasi & Aksi Versi DESKTOP (Hanya tampil di layar desktop / >= 1024px) -->
+    <div class="hidden lg:flex items-center space-x-2.5 lg:space-x-3 flex-shrink-0">
+      <!-- Student / Admin / BK Profile Quick Pill (Clickable) -->
+      <button id="topStudentProfileBtn" onclick="handleTopProfileBtnClick()"
+        class="hidden items-center space-x-2 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white transition active:scale-95 flex-shrink-0 cursor-pointer overflow-hidden shadow-xs"
+        title="Buka Halaman Akun & Profil Siswa">
+        <span id="navUserInitial"
+          class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-teladan-sky text-teladan-navy font-black text-xs flex items-center justify-center flex-shrink-0 shadow-xs">RP</span>
+        <span id="navStudentLabel"
+          class="text-xs font-bold text-white tracking-tight truncate max-w-[140px] lg:max-w-[200px] whitespace-nowrap inline-block select-none">raditya pratama</span>
+      </button>
+
+      <!-- Logout / Keluar Button -->
+      <button id="logoutBtn" onclick="doLogout()"
+        class="hidden px-3.5 py-2 rounded-xl bg-teladan-red hover:bg-teladan-redHover text-white text-xs font-bold shadow transition flex items-center space-x-1.5 flex-shrink-0 active:scale-95"
+        title="Keluar dari Akun">
+        <i class="fa-solid fa-right-from-bracket text-xs"></i>
+        <span>Keluar</span>
+      </button>
+    </div>
+
+    <!-- Tombol Hamburger Menu Versi MOBILE (Tampil di layar mobile & tablet / < 1024px) -->
+    <div class="flex lg:hidden items-center space-x-1.5">
+      <!-- Quick User Avatar Mini di Header Mobile -->
+      <button id="mobileTopAvatarBtn" onclick="toggleStudentSidebar()"
+        class="hidden w-8 h-8 rounded-full bg-teladan-sky text-teladan-navy font-black text-xs items-center justify-center shadow-xs border border-white/30 active:scale-95 cursor-pointer"
+        title="Buka Menu Alur Karier">
+        <span id="mobileTopUserInitial">NH</span>
+      </button>
+
+      <!-- Hamburger Button untuk Membuka/Menutup Sidebar Alur Karier di Mobile -->
+      <button id="mobileMenuBtn" onclick="toggleStudentSidebar()"
+        class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/20 text-white flex items-center justify-center shadow-xs transition cursor-pointer"
+        aria-label="Buka Menu Navigasi Alur">
+        <i id="mobileMenuIcon" class="fa-solid fa-bars text-base transition-transform duration-200"></i>
+      </button>
+    </div>
+
+  </div>
+</header>
