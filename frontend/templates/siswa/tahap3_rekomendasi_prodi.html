@@ -5,15 +5,15 @@
           <!-- ============================================================== -->
           <div class="bg-white p-2 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center gap-2">
             <button type="button" id="tabBtnAspiratif" onclick="switchPerspectiveTab('aspiratif')"
-              class="flex-1 w-full sm:w-auto py-3 px-4 rounded-xl bg-teladan-navy text-white font-bold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer">
+              class="flex-1 w-full sm:w-auto py-3 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer">
               <span>Pilihan 1 (Jurusan Impian)</span>
             </button>
             <button type="button" id="tabBtnRealistis" onclick="switchPerspectiveTab('realistis')"
-              class="flex-1 w-full sm:w-auto py-3 px-4 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-bold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
+              class="flex-1 w-full sm:w-auto py-3 px-4 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
               <span>Pilihan 2 (Jaring Pengaman)</span>
             </button>
             <button type="button" id="tabBtnDual" onclick="switchPerspectiveTab('dual')"
-              class="w-full sm:w-auto py-3 px-5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-bold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
+              class="w-full sm:w-auto py-3 px-5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
               <span>Formulasi Pilihan PTN</span>
             </button>
           </div>
@@ -25,7 +25,7 @@
                 <i class="fa-solid fa-graduation-cap text-teladan-sky"></i>
                 <span>Tahap 2: Rekomendasi Program Studi</span>
               </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+              <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 Hasil Rekomendasi Program Studi &amp; Rujukan Resmi
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 mt-1">
@@ -40,7 +40,7 @@
           <div id="viewPerspektifAspiratif" class="space-y-8">
             
             <!-- Hero Card Pilihan Utama Aspiratif #1 -->
-            <div class="hero-gradient-navy rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+            <div class="hero-gradient-navy rounded-3xl p-4 sm:p-8 text-white shadow-xl relative overflow-hidden">
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
                 <div class="space-y-4 max-w-xl">
                   
@@ -50,7 +50,7 @@
                   </div>
 
                   <div>
-                    <h2 id="heroProdiNama" class="text-2xl sm:text-4xl font-bold text-white leading-tight">Teknik Informatika</h2>
+                    <h2 id="heroProdiNama" class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">Teknik Informatika</h2>
                     <p id="heroProdiFakultas" class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
                       Fakultas Ilmu Komputer / Teknik &bull; Terakreditasi Unggul (Saintek)
                     </p>
@@ -80,7 +80,7 @@
                 <!-- Gauge Lingkaran Match Percentage -->
                 <div class="flex flex-col items-center justify-center self-center md:self-auto flex-shrink-0">
                   <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full border-4 border-[#38bdf8] flex flex-col items-center justify-center bg-white/5 backdrop-blur-sm shadow-inner relative">
-                    <span id="heroMatchPercentage" class="text-3xl sm:text-4xl font-bold text-white">100%</span>
+                    <span id="heroMatchPercentage" class="text-3xl sm:text-4xl font-black text-white tracking-tight">100%</span>
                     <span class="text-xs text-slate-300 mt-0.5 text-center px-2">Keselarasan Minat</span>
                   </div>
                 </div>
@@ -95,15 +95,15 @@
                     <i class="fa-solid fa-graduation-cap text-teladan-sky"></i>
                   </div>
                   <div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-teladan-navy text-white text-xs font-semibold uppercase tracking-wider">
+                    <span class="px-2.5 py-0.5 rounded-full bg-teladan-navy text-white text-xs font-black uppercase tracking-wider">
                       Jejak Alumni Teladan &bull; Angkatan 2024/2025
                     </span>
-                    <h4 class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+                    <h4 class="text-base sm:text-lg font-black text-slate-900 mt-1">
                       Rekam Jejak Historis Kelolosan SMAN 3 Jakarta di PTN Target
                     </h4>
                   </div>
                 </div>
-                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-blue-100 text-teladan-navy text-xs font-bold border border-blue-200">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-blue-100 text-teladan-navy text-xs font-extrabold border border-blue-200">
                   <i class="fa-solid fa-circle-check text-teladan-sky mr-1.5 text-xs"></i>Indeks Sekolah: Sangat Kuat
                 </span>
               </div>
@@ -112,18 +112,18 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
                 <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs space-y-1.5">
                   <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Kampus Target Utama</span>
-                  <p class="text-base font-bold text-teladan-navy">Universitas Indonesia (UI)</p>
-                  <span class="text-sm text-blue-700 font-semibold block">17 Siswa Lolos Seleksi PTN</span>
+                  <p class="text-base font-black text-teladan-navy">Universitas Indonesia (UI)</p>
+                  <span class="text-sm text-blue-700 font-extrabold block">17 Siswa Lolos Seleksi PTN</span>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs space-y-1.5">
                   <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Kampus Sains &amp; Teknik</span>
-                  <p class="text-base font-bold text-teladan-navy">Institut Teknologi Bandung (ITB)</p>
-                  <span class="text-sm text-blue-700 font-semibold block">Lolos Seleksi SNBP &amp; Mandiri</span>
+                  <p class="text-base font-black text-teladan-navy">Institut Teknologi Bandung (ITB)</p>
+                  <span class="text-sm text-blue-700 font-extrabold block">Lolos Seleksi SNBP &amp; Mandiri</span>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs space-y-1.5">
                   <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Indeks Prestasi Sekolah</span>
-                  <p class="text-base font-bold text-teladan-navy">SMAN 3 Jakarta</p>
-                  <span class="text-sm text-blue-700 font-semibold block">18 Siswa Diterima SNBP</span>
+                  <p class="text-base font-black text-teladan-navy">SMAN 3 Jakarta</p>
+                  <span class="text-sm text-blue-700 font-extrabold block">18 Siswa Diterima SNBP</span>
                 </div>
               </div>
             </div>
@@ -145,7 +145,7 @@
                   <i class="fa-solid fa-trophy text-teladan-sky"></i>
                 </div>
                 <div>
-                  <h4 class="text-base sm:text-lg font-bold text-slate-900">Modal Akademik Riil Siswa (Rapor &amp; Ujian TKA)</h4>
+                  <h4 class="text-base sm:text-lg font-black text-slate-900">Modal Akademik Riil Siswa (Rapor &amp; Ujian TKA)</h4>
                   <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Komponen evaluasi resmi SNBP Kemendikbudristek: Rata-rata rapor total + 2 mapel pendukung linier prodi</p>
                 </div>
               </div>
@@ -154,22 +154,22 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
                 <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs space-y-1">
                   <span class="text-xs font-bold text-slate-500 block uppercase tracking-wider">Rata-Rata Rapor Sem 1–5</span>
-                  <p class="text-lg font-bold text-teladan-navy mt-1" id="realistisRataRapor">88.80</p>
+                  <p class="text-lg font-black text-teladan-navy mt-1" id="realistisRataRapor">88.80</p>
                   <span class="text-xs text-blue-700 font-bold mt-1 block">Fondasi Kuota Eligible 40%</span>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs space-y-1">
                   <span class="text-xs font-bold text-slate-500 block uppercase tracking-wider">Rata-Rata Ujian TKA</span>
-                  <p class="text-lg font-bold text-teladan-navy mt-1" id="realistisRataTka">86.67</p>
+                  <p class="text-lg font-black text-teladan-navy mt-1" id="realistisRataTka">86.67</p>
                   <span class="text-xs text-blue-700 font-bold mt-1 block">Terstandarisasi Sekolah SMAN 3</span>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs space-y-1">
                   <span class="text-xs font-bold text-slate-500 block uppercase tracking-wider">Mapel Pendukung SNBP #1</span>
-                  <p class="text-base font-bold text-teladan-navy mt-1" id="realistisTopMapel1">TIK / Informatika (94.8)</p>
+                  <p class="text-base font-black text-teladan-navy mt-1" id="realistisTopMapel1">TIK / Informatika (94.8)</p>
                   <span class="text-xs text-blue-700 font-bold mt-1 block">Kompetensi Utama Menonjol</span>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 shadow-2xs space-y-1">
                   <span class="text-xs font-bold text-slate-500 block uppercase tracking-wider">Mapel Pendukung SNBP #2</span>
-                  <p class="text-base font-bold text-teladan-navy mt-1" id="realistisTopMapel2">Matematika (88.0)</p>
+                  <p class="text-base font-black text-teladan-navy mt-1" id="realistisTopMapel2">Matematika (88.0)</p>
                   <span class="text-xs text-blue-700 font-bold mt-1 block">Fondasi Logika &amp; Analitik</span>
                 </div>
               </div>
@@ -177,24 +177,24 @@
 
             <!-- List Rekomendasi Realistis (Warna Biru / Navy) -->
             <div class="space-y-3">
-              <h4 class="text-sm sm:text-base font-bold text-slate-900">Daftar Rekomendasi Program Studi Berpeluang Tertinggi</h4>
+              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">Daftar Rekomendasi Program Studi Berpeluang Tertinggi</h4>
               
               <div id="realistisRecommendationsList" class="space-y-3">
                 <!-- Item Realistis 1 -->
                 <div class="p-5 sm:p-6 rounded-3xl bg-white border-2 border-teladan-navy shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div class="space-y-1.5">
                     <div class="flex items-center space-x-2 flex-wrap">
-                      <span class="px-2.5 py-0.5 rounded-md bg-blue-100 text-teladan-navy text-[10px] font-semibold uppercase">Rekomendasi Realistis #1</span>
-                      <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-semibold">Kesiapan Nilai: Sangat Kuat (98/100)</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-blue-100 text-teladan-navy text-[10px] font-black uppercase">Rekomendasi Realistis #1</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-extrabold">Kesiapan Nilai: Sangat Kuat (98/100)</span>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-bold text-slate-900" id="realistisProdiNama1">Sistem &amp; Teknologi Informasi</h3>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900" id="realistisProdiNama1">Sistem &amp; Teknologi Informasi</h3>
                     <p class="text-xs text-slate-500" id="realistisProdiFakultas1">Fakultas Ilmu Komputer &bull; Keketatan Moderat (1:9)</p>
                     <p class="text-xs text-slate-700 mt-1 leading-relaxed" id="realistisAlasan1">
                       Mata pelajaran unggulanmu (TIK &amp; Matematika) memberikan daya saing komparatif yang sangat aman untuk menembus prodi ini.
                     </p>
                   </div>
                   <div class="text-right flex-shrink-0 self-end md:self-auto">
-                    <span class="text-3xl font-bold text-teladan-navy block">98/100</span>
+                    <span class="text-3xl font-black text-teladan-navy block">98/100</span>
                     <span class="text-[10px] text-slate-400 font-medium">Skor Kesiapan Nilai</span>
                   </div>
                 </div>
@@ -204,9 +204,9 @@
                   <div class="space-y-1">
                     <div class="flex items-center space-x-2">
                       <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold uppercase">Rekomendasi Realistis #2</span>
-                      <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-semibold">Kesiapan Nilai: Kuat (94/100)</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">Kesiapan Nilai: Kuat (94/100)</span>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900" id="realistisProdiNama2">Sains Data &amp; Statistika Terapan</h3>
+                    <h3 class="text-base font-extrabold text-slate-900" id="realistisProdiNama2">Sains Data &amp; Statistika Terapan</h3>
                     <p class="text-xs text-slate-500" id="realistisProdiFakultas2">Fakultas MIPA / Komputasi &bull; Daya Tampung 45 Kursi</p>
                   </div>
                   <div class="text-right flex-shrink-0 self-end md:self-auto">
@@ -230,7 +230,7 @@
                 <i class="fa-solid fa-scale-balanced"></i>
                 <span>Strategi Formulasi Pilihan SNBP / UTBK-SNBT SMAN 3 Jakarta</span>
               </div>
-              <h4 class="text-base sm:text-lg font-bold text-white">
+              <h4 class="text-base sm:text-lg font-black text-white">
                 Kombinasi Strategis: Pilihan 1 (Aspiratif) &amp; Pilihan 2 (Realistis)
               </h4>
               <p class="text-xs text-slate-200 leading-relaxed font-normal">
@@ -245,26 +245,26 @@
               <div class="p-6 rounded-3xl bg-white border-2 border-teladan-navy shadow-md space-y-4 flex flex-col justify-between">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="px-2.5 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-semibold uppercase tracking-wider">
+                    <span class="px-2.5 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-black uppercase tracking-wider">
                       PILIHAN 1 (TARGET UTAMA)
                     </span>
                     <span class="text-xs font-bold text-teladan-navy">Jalur Aspiratif</span>
                   </div>
 
                   <div>
-                    <h5 class="text-lg font-bold text-slate-900" id="dualAspiratif1">1. Teknik Informatika (100%)</h5>
-                    <p class="text-xs text-slate-500 mt-0.5" id="dualAspiratifFakultas">Sesuai minat awal dan cita-cita karier impianmu</p>
+                    <h5 class="text-lg font-black text-slate-900" id="dualAspiratif1">1. Teknik Informatika (100%)</h5>
+                    <p class="text-xs text-slate-500 mt-0.5">Sesuai minat awal dan cita-cita karier impianmu</p>
                   </div>
 
                   <div class="p-3 bg-blue-50/70 rounded-2xl border border-blue-100 space-y-1 text-xs">
                     <span class="font-bold text-teladan-navy block">Syarat Kesiapan:</span>
-                    <p class="text-[11px] text-slate-600" id="dualAspiratifSyarat">Maksimalkan skor TKA mata pelajaran Matematika &amp; TIK pada sisa waktu persiapan.</p>
+                    <p class="text-[11px] text-slate-600">Maksimalkan skor TKA mata pelajaran Matematika &amp; TIK pada sisa waktu persiapan.</p>
                   </div>
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                   <span class="text-slate-500">Kategori:</span>
-                  <span class="font-bold text-teladan-navy" id="dualAspiratifKategori">Kompetitif &amp; Bergengsi</span>
+                  <span class="font-extrabold text-teladan-navy">Kompetitif &amp; Bergengsi</span>
                 </div>
               </div>
 
@@ -272,26 +272,26 @@
               <div class="p-6 rounded-3xl bg-white border-2 border-teladan-navy shadow-md space-y-4 flex flex-col justify-between">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span class="px-2.5 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-semibold uppercase tracking-wider">
+                    <span class="px-2.5 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-black uppercase tracking-wider">
                       PILIHAN 2 (JARING PENGAMAN)
                     </span>
                     <span class="text-xs font-bold text-teladan-navy">Jalur Realistis</span>
                   </div>
 
                   <div>
-                    <h5 class="text-lg font-bold text-slate-900" id="dualRealistis1">1. Sistem Informasi (Peluang 98%)</h5>
-                    <p class="text-xs text-slate-500 mt-0.5" id="dualRealistisFakultas">Paling aman berdasarkan modal nilai tertinggi rapor</p>
+                    <h5 class="text-lg font-black text-slate-900" id="dualRealistis1">1. Sistem Informasi (Peluang 98%)</h5>
+                    <p class="text-xs text-slate-500 mt-0.5">Paling aman berdasarkan modal nilai tertinggi rapor</p>
                   </div>
 
                   <div class="p-3 bg-blue-50/70 rounded-2xl border border-blue-100 space-y-1 text-xs">
                     <span class="font-bold text-teladan-navy block">Kekuatan Modal:</span>
-                    <p class="text-[11px] text-slate-600" id="dualRealistisModal">Didukung nilai TIK (94.8) dan Matematika yang sudah terbukti unggul di sekolah.</p>
+                    <p class="text-[11px] text-slate-600">Didukung nilai TIK (94.8) dan Matematika yang sudah terbukti unggul di sekolah.</p>
                   </div>
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                   <span class="text-slate-500">Kategori:</span>
-                  <span class="font-bold text-teladan-navy" id="dualRealistisKategori">Peluang Kelolosan Sangat Tinggi</span>
+                  <span class="font-extrabold text-teladan-navy">Peluang Kelolosan Sangat Tinggi</span>
                 </div>
               </div>
 
@@ -304,7 +304,7 @@
                   <i class="fa-solid fa-graduation-cap"></i>
                 </div>
                 <div>
-                  <span class="px-2 py-0.5 rounded-full bg-teladan-sky text-teladan-navy text-[10px] font-semibold uppercase tracking-wider">
+                  <span class="px-2 py-0.5 rounded-full bg-teladan-sky text-teladan-navy text-[10px] font-extrabold uppercase tracking-wider">
                     Catatan Evaluasi Guru BK &bull; SMAN 3 Jakarta
                   </span>
                   <h4 class="text-sm sm:text-base font-bold text-white tracking-tight mt-0.5">
@@ -335,7 +335,7 @@
           <!-- Section Career Gap untuk Prodi Rekomendasi Utama -->
           <div class="space-y-4 pt-4">
             <div>
-              <h4 class="text-base sm:text-lg font-bold text-slate-900">Career Gap untuk <span id="careerGapProdiName" class="text-teladan-navy">Teknik Informatika</span></h4>
+              <h4 class="text-base sm:text-lg font-black text-slate-900 tracking-tight">Career Gap untuk <span id="careerGapProdiName" class="text-teladan-navy">Teknik Informatika</span></h4>
               <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Indikator garis merah menandai ambang batas profil kelulusan yang dibutuhkan pada seleksi SNBP/SNBT.</p>
             </div>
 
@@ -344,50 +344,47 @@
               <!-- Kolom Kiri: Posisi Kamu Sekarang (7 Kolom) -->
               <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm space-y-6">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <h5 class="font-bold text-sm sm:text-base text-slate-900">Posisi Kesiapan Kompetensi Siswa</h5>
+                  <h5 class="font-black text-sm sm:text-base text-slate-900">Posisi Kesiapan Kompetensi Siswa</h5>
                   <span class="text-xs font-bold text-teladan-navy bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Evaluasi Rapor &amp; TKA</span>
                 </div>
 
-                <!-- Container Dinamis Kompetensi & Indikator Gap -->
-                <div id="careerGapItemsContainer" class="space-y-4">
-                  <!-- Item 1: Logika matematika / Mapel 1 -->
-                  <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
-                    <div class="flex items-center justify-between text-xs sm:text-sm">
-                      <span class="font-bold text-slate-900">Mapel Penunjang #1</span>
-                      <span class="text-xs font-bold text-teladan-navy bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Kesiapan Sangat Baik</span>
-                    </div>
-                    <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
-                      <div class="h-full bg-teladan-navy rounded-full" style="width: 88%"></div>
-                      <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 85%" title="Target SNBP: 85%"></span>
-                    </div>
-                    <p class="text-xs text-slate-600 font-medium">Nilai akademik mata pelajaran utama telah memenuhi ambang batas aman seleksi.</p>
+                <!-- Item 1: Logika matematika diskrit -->
+                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+                  <div class="flex items-center justify-between text-xs sm:text-sm">
+                    <span class="font-extrabold text-slate-900">Logika Matematika Diskrit</span>
+                    <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">Perlu Diperkuat (65%)</span>
                   </div>
+                  <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
+                    <div class="h-full bg-amber-500 rounded-full" style="width: 65%"></div>
+                    <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 80%" title="Target SNBP: 80%"></span>
+                  </div>
+                  <p class="text-xs text-slate-600 font-medium">Prioritaskan latihan intensif logika, himpunan, pembuktian induksi, dan kombinatorika.</p>
+                </div>
 
-                  <!-- Item 2: Mapel Penunjang #2 -->
-                  <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
-                    <div class="flex items-center justify-between text-xs sm:text-sm">
-                      <span class="font-bold text-slate-900">Mapel Penunjang #2</span>
-                      <span class="text-xs font-bold text-teladan-navy bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Mendekati Target</span>
-                    </div>
-                    <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
-                      <div class="h-full bg-teladan-navy rounded-full" style="width: 85%"></div>
-                      <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 85%" title="Target SNBP: 85%"></span>
-                    </div>
-                    <p class="text-xs text-slate-600 font-medium">Tingkatkan latihan soal materi esensial untuk memaksimalkan peluang lolos.</p>
+                <!-- Item 2: Portofolio proyek perangkat lunak -->
+                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+                  <div class="flex items-center justify-between text-xs sm:text-sm">
+                    <span class="font-extrabold text-slate-900">Portofolio Proyek Terapan &amp; Lomba</span>
+                    <span class="text-xs font-bold text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200">Perlu Diperkuat (40%)</span>
                   </div>
+                  <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
+                    <div class="h-full bg-red-500 rounded-full" style="width: 40%"></div>
+                    <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 75%" title="Target SNBP: 75%"></span>
+                  </div>
+                  <p class="text-xs text-slate-600 font-medium">Bangun 1–2 karya mandiri atau ikuti kompetisi sains/TIK tingkat kota/provinsi.</p>
+                </div>
 
-                  <!-- Item 3: Portofolio Proyek Terapan & Lomba -->
-                  <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
-                    <div class="flex items-center justify-between text-xs sm:text-sm">
-                      <span class="font-bold text-slate-900">Portofolio Proyek Terapan &amp; Prestasi</span>
-                      <span class="text-xs font-bold text-teladan-navy bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Kuat</span>
-                    </div>
-                    <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
-                      <div class="h-full bg-teladan-navy rounded-full" style="width: 80%"></div>
-                      <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 75%" title="Target SNBP: 75%"></span>
-                    </div>
-                    <p class="text-xs text-slate-600 font-medium">Sertifikat dan rekam jejak aktif memberikan nilai tambah kompetitif.</p>
+                <!-- Item 3: Bahasa Inggris teknis -->
+                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+                  <div class="flex items-center justify-between text-xs sm:text-sm">
+                    <span class="font-extrabold text-slate-900">Literasi &amp; Bahasa Inggris Teknis</span>
+                    <span class="text-xs font-bold text-teladan-navy bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Sudah Sangat Baik (88%)</span>
                   </div>
+                  <div class="relative h-3 rounded-full bg-slate-200 overflow-hidden">
+                    <div class="h-full bg-teladan-navy rounded-full" style="width: 88%"></div>
+                    <span class="absolute top-0 bottom-0 w-1 bg-red-600 shadow-sm" style="left: 75%" title="Target SNBP: 75%"></span>
+                  </div>
+                  <p class="text-xs text-slate-600 font-medium">Pertahankan keunggulan lewat pembacaan jurnal, literatur internasional, dan dokumentasi teknis.</p>
                 </div>
 
                 <!-- Legend Indicator -->
@@ -415,40 +412,40 @@
               <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm space-y-5 flex flex-col justify-between">
                 <div class="space-y-4">
                   <div class="pb-3 border-b border-slate-100">
-                    <h5 class="font-bold text-sm sm:text-base text-slate-900">Rencana Aksi Mulai Minggu Ini</h5>
+                    <h5 class="font-black text-sm sm:text-base text-slate-900">Rencana Aksi Mulai Minggu Ini</h5>
                     <p class="text-xs text-slate-600 mt-0.5">Langkah terukur yang direkomendasikan Guru BK SMAN 3</p>
                   </div>
 
-                  <div id="careerGapActionPlansContainer" class="space-y-3.5">
+                  <div class="space-y-3.5">
                     <!-- Task 1 Card -->
                     <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-start space-x-3.5 hover:border-teladan-navy transition">
-                      <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
+                      <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
                         1
                       </div>
                       <div class="space-y-0.5">
-                        <p class="font-semibold text-xs sm:text-sm text-slate-900">Selesaikan Latihan Soal Terstandar Mapel Penunjang</p>
+                        <p class="font-black text-xs sm:text-sm text-slate-900">Selesaikan 20 Soal Logika &amp; Matematika Diskrit</p>
                         <span class="text-xs text-blue-700 font-bold block">Target: 2 sesi per minggu (Fokus TKA)</span>
                       </div>
                     </div>
 
                     <!-- Task 2 Card -->
                     <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-start space-x-3.5 hover:border-teladan-navy transition">
-                      <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
+                      <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
                         2
                       </div>
                       <div class="space-y-0.5">
-                        <p class="font-semibold text-xs sm:text-sm text-slate-900">Konsolidasi Materi Esensial Bersama Guru BK / Mapel</p>
-                        <span class="text-xs text-blue-700 font-bold block">Target: Tuntaskan dalam 3–4 minggu</span>
+                        <p class="font-black text-xs sm:text-sm text-slate-900">Mulai Satu Proyek Terapan Portofolio</p>
+                        <span class="text-xs text-blue-700 font-bold block">Target: Selesai dalam 4–6 minggu</span>
                       </div>
                     </div>
 
                     <!-- Task 3 Card -->
                     <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-start space-x-3.5 hover:border-teladan-navy transition">
-                      <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
+                      <div class="w-8 h-8 rounded-xl bg-teladan-navy text-white font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
                         3
                       </div>
                       <div class="space-y-0.5">
-                        <p class="font-semibold text-xs sm:text-sm text-slate-900">Cek Jadwal &amp; Kuota SNBP di Portal SNPMB</p>
+                        <p class="font-black text-xs sm:text-sm text-slate-900">Cek Jadwal &amp; Kuota SNBP di Portal SNPMB</p>
                         <span class="text-xs text-blue-700 font-bold block">Target: Validasi resmi mingguan</span>
                       </div>
                     </div>
@@ -478,7 +475,7 @@
                   <i class="fa-solid fa-comments text-teladan-sky"></i>
                 </div>
                 <div>
-                  <h4 class="font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                  <h4 class="font-black text-base sm:text-lg text-slate-900 tracking-tight flex items-center gap-2">
                     <span>Ruang Konsultasi Rencana Studi SMAN 3</span>
                     <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-teladan-navy text-xs font-bold border border-blue-200">Pendamping Guru BK</span>
                   </h4>
@@ -557,7 +554,7 @@
           <!-- Section Rujukan Resmi dan Validasi Kampus -->
           <div class="space-y-4 pt-4">
             <div>
-              <h4 class="text-base sm:text-lg font-bold text-slate-900">Rujukan Resmi dan Validasi Kampus</h4>
+              <h4 class="text-base sm:text-lg font-black text-slate-900 tracking-tight">Rujukan Resmi dan Validasi Kampus</h4>
               <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Cek ulang data akreditasi, daya tampung, dan regulasi di portal resmi pemerintah sebelum menetapkan pilihan final.</p>
             </div>
 
@@ -570,7 +567,7 @@
                   </div>
                   <div>
                     <div class="flex items-center space-x-2">
-                      <span class="font-bold text-base text-slate-900">PDDikti Kemendiktisaintek</span>
+                      <span class="font-black text-base text-slate-900">PDDikti Kemendiktisaintek</span>
                       <span class="px-2 py-0.5 rounded-full bg-blue-50 text-teladan-navy text-xs font-bold border border-blue-200">Resmi</span>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">Cek status akreditasi program studi, rekam jejak dosen, dan kurikulum nasional.</p>
@@ -590,7 +587,7 @@
                   </div>
                   <div>
                     <div class="flex items-center space-x-2">
-                      <span class="font-bold text-base text-slate-900">Portal SNPMB BPPP</span>
+                      <span class="font-black text-base text-slate-900">Portal SNPMB BPPP</span>
                       <span class="px-2 py-0.5 rounded-full bg-blue-50 text-teladan-navy text-xs font-bold border border-blue-200">Resmi</span>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">Kuota eligible sekolah, daya tampung, dan jadwal resmi SNBP serta SNBT 2026.</p>
@@ -610,7 +607,7 @@
                   </div>
                   <div>
                     <div class="flex items-center space-x-2">
-                      <span class="font-bold text-base text-slate-900">Seleksi Mandiri PTN</span>
+                      <span class="font-black text-base text-slate-900">Seleksi Mandiri PTN</span>
                       <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">Direktori</span>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">Direktori ujian mandiri PTN ternama (SIMAK UI, UTUL UGM, SM-ITB, SM-UNAIR).</p>
@@ -626,11 +623,11 @@
           </div>
 
           <!-- Bottom Navigation Step 2 (Langkah 2 ke Langkah 1 dan Langkah 3) -->
-          <div class="flex items-center justify-between pt-4 border-t border-slate-200">
-            <button type="button" onclick="jumpToSiswaStep(1)" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition cursor-pointer">
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 pt-4 border-t border-slate-200">
+            <button type="button" onclick="jumpToSiswaStep(1)" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition text-center justify-center cursor-pointer">
               &larr; Kembali ke Nilai Rapor &amp; TKA
             </button>
-            <button type="button" onclick="jumpToSiswaStep(3)" class="px-6 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs shadow transition flex items-center space-x-2 cursor-pointer">
+            <button type="button" onclick="jumpToSiswaStep(3)" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs sm:text-sm shadow transition flex items-center justify-center space-x-2 cursor-pointer">
               <span>Lanjut ke Peta Jalan Karier</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </button>

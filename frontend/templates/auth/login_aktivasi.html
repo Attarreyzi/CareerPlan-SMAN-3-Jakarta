@@ -1,211 +1,1211 @@
-<!-- ========================================== -->
-<!-- VIEW 1: AUTHENTICATION & LOGIN (Multi-Role) -->
-<!-- ========================================== -->
-<section id="view-login"
-  class="animate-slide-up w-full max-w-7xl mx-auto min-h-[calc(100vh-4rem)] flex items-center justify-center p-2 sm:p-6 lg:p-8">
+<!-- ========================================================= -->
+<!-- VIEW 1: AUTHENTICATION & LOGIN (Multi-Role)               -->
+<!-- Full-Screen Immersive HD with S-Curve Wave & 60fps Slide  -->
+<!-- ========================================================= -->
+<section id="view-login" class="animate-fade-in" aria-labelledby="authCardHeaderTitle">
 
-  <!-- Split-Screen Container Lebar, Elegan, & Rapi Sesuai Foto Referensi -->
-  <div id="authSplitWrapper"
-    class="w-full max-w-6xl flex flex-col lg:flex-row min-h-[620px] rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 bg-white transition-all duration-500">
+  <style>
+    /* =========================================================
+       PALET RESMI: GRADASI BIRU TELADAN (SMAN 3 JAKARTA)
+       ========================================================= */
+    :root {
+      --accent-primary: #1d5290;
+      --accent-primary-light: #3b82d6;
+      --accent-primary-dark: #133966;
+      --accent-soft-1: #eef6ff;
+      --accent-soft-2: #d6e9ff;
+      --accent-border: #d8e6f7;
+      --accent-ring: rgb(59 130 214 / 22%);
+      --accent-shadow: rgb(29 82 144 / 30%);
 
-    <!-- PANEL BIRU: Latar Gelembung & Logo SMAN 3 Jakarta Teladan -->
-    <div id="authBluePanel"
-      class="lg:w-5/12 bubble-backdrop p-8 sm:p-12 lg:p-16 flex flex-col items-center justify-center text-center relative overflow-hidden order-1 transition-all duration-500">
-      <!-- Dekorasi Gelembung Bulat 3D Sesuai Foto -->
-      <div class="bubble-sphere w-52 h-52 -top-10 -left-12 opacity-75"></div>
-      <div class="bubble-sphere w-36 h-36 top-16 -right-10 opacity-80"></div>
-      <div class="bubble-sphere w-56 h-56 -bottom-16 -left-10 opacity-70"></div>
-      <div class="bubble-sphere w-40 h-40 bottom-8 -right-8 opacity-85"></div>
-      <div class="bubble-sphere w-28 h-28 top-1/2 left-6 -translate-y-1/2 opacity-60"></div>
+      /* Aksen Glow Kiri Atas & Blob Organik */
+      --glow-corner-1: rgb(164 208 255 / 80%);
+      --glow-corner-2: rgb(224 240 255 / 28%);
+      --blob-1-start: rgb(186 218 255 / 55%);
+      --blob-1-end: rgb(125 178 242 / 26%);
+      --blob-2-start: rgb(142 192 248 / 34%);
+      --blob-2-end: rgb(219 236 255 / 0%);
 
-      <!-- Logo SMAN 3 Jakarta Teladan di Tengah Panel Biru -->
-      <div class="relative z-10 w-48 sm:w-56 h-60 sm:h-72 filter drop-shadow-2xl animate-float">
-        <svg viewBox="0 0 200 240" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Outer Shield Navy Border -->
-          <path d="M10 15C10 15 100 5 100 5C100 5 190 15 190 15V135C190 190 100 230 100 230C100 230 10 190 10 135V15Z"
-            fill="#152c6b" stroke="#0d1d49" stroke-width="4" />
-          <!-- Inner Sky Blue Layer -->
+      /* Lapisan Rim Gelombang SVG Lebih Lebar & Halus */
+      --rim-stop-1: rgb(155 192 236 / 78%);
+      --rim-stop-2: rgb(192 218 248 / 55%);
+      --rim-stop-3: rgb(222 238 255 / 22%);
+
+      /* Overlay Foto Seimbang (Gelap halus di area teks, cerah di tengah gedung) */
+      --overlay-text-edge: rgb(8 23 46 / 80%);
+      --overlay-mid: rgb(10 27 52 / 40%);
+      --overlay-open: rgb(10 27 52 / 8%);
+      --overlay-bottom: rgb(7 20 40 / 78%);
+
+      --feature-icon: #bde0ff;
+      --text-main: #122845;
+      --text-muted: #506580;
+      --ease-slide: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-slide: 850ms;
+    }
+
+    /* =========================================================
+       LAYOUT FULL-SCREEN EDGE-TO-EDGE
+       ========================================================= */
+    #view-login {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100svh;
+      z-index: 50;
+      background: #ffffff;
+      overflow: hidden;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex;
+    }
+
+    #view-login.hidden {
+      display: none !important;
+    }
+
+    .career-auth {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
+      background: #ffffff;
+      overflow: hidden;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Lapisan Blob Organik di Latar Putih */
+    .career-auth-blobs {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .blob-layer {
+      position: absolute;
+      will-change: transform;
+      transition: transform var(--dur-slide) var(--ease-slide), background 360ms ease;
+    }
+
+    .blob-1 {
+      width: clamp(22rem, 38vw, 42rem);
+      aspect-ratio: 1.15;
+      bottom: -15%;
+      right: -6%;
+      border-radius: 58% 42% 38% 62% / 52% 48% 52% 48%;
+      background: linear-gradient(145deg, var(--blob-1-start), var(--blob-1-end));
+      transform: translate3d(0, 0, 0) rotate(-24deg);
+    }
+
+    .blob-2 {
+      width: clamp(16rem, 28vw, 30rem);
+      aspect-ratio: 1.1;
+      bottom: -12%;
+      right: 8%;
+      border-radius: 44% 56% 62% 38% / 58% 42% 58% 42%;
+      background: linear-gradient(168deg, var(--blob-2-start), var(--blob-2-end) 85%);
+      transform: translate3d(0, 0, 0) rotate(26deg);
+    }
+
+    /* =========================================================
+       PANEL FOTO SEKOLAH (54% LEBAR PADA DESKTOP)
+       ========================================================= */
+    .career-auth-school {
+      position: relative;
+      isolation: isolate;
+      z-index: 5;
+      color: #ffffff;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .career-auth-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      margin: 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .career-auth-photo img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 36%;
+      filter: contrast(1.05) saturate(1.06) brightness(1.01);
+      transform: scale(1.02);
+      transition: transform 950ms var(--ease-slide);
+    }
+
+    .career-auth.is-activating .career-auth-photo img {
+      transform: scale(1.05) translate3d(-1.5%, 0, 0);
+    }
+
+    /* Overlay Gradasi Foto: Dual Layer Lebar & Miring untuk Transisi Halus Kiri <-> Kanan */
+    .career-auth-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity var(--dur-slide) var(--ease-slide);
+    }
+
+    .overlay-login {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse 70% 60% at 5% 0%, var(--glow-corner-1) 0%, var(--glow-corner-2) 48%, transparent 80%),
+        linear-gradient(114deg, 
+          rgba(8, 23, 46, 0.86) 0%, 
+          rgba(10, 27, 52, 0.55) 28%, 
+          rgba(10, 27, 52, 0.15) 52%, 
+          rgba(200, 226, 255, 0.25) 75%, 
+          rgba(255, 255, 255, 0.70) 88%, 
+          #ffffff 98%, 
+          #ffffff 100%
+        ),
+        linear-gradient(0deg, var(--overlay-bottom) 0%, transparent 45%);
+    }
+
+    .overlay-aktivasi {
+      opacity: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 95% 0%, var(--glow-corner-1) 0%, var(--glow-corner-2) 48%, transparent 80%),
+        linear-gradient(246deg, 
+          rgba(8, 23, 46, 0.86) 0%, 
+          rgba(10, 27, 52, 0.55) 28%, 
+          rgba(10, 27, 52, 0.15) 52%, 
+          rgba(200, 226, 255, 0.25) 75%, 
+          rgba(255, 255, 255, 0.70) 88%, 
+          #ffffff 98%, 
+          #ffffff 100%
+        ),
+        linear-gradient(0deg, var(--overlay-bottom) 0%, transparent 45%);
+    }
+
+    .career-auth.is-activating .overlay-login {
+      opacity: 0;
+    }
+
+    .career-auth.is-activating .overlay-aktivasi {
+      opacity: 1;
+    }
+
+    /* Gelombang S-Curve Vektor Ultra-HD Sesuai Referensi + Rim Semi-Transparan */
+    .wave-curtain {
+      display: none;
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      height: calc(100% + 4px);
+      width: clamp(350px, 36vw, 680px);
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition: transform var(--dur-slide) var(--ease-slide), opacity 450ms ease;
+    }
+
+    .wave-curtain svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wave-curtain-right {
+      right: -4px;
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    .wave-curtain-left {
+      left: -4px;
+      transform: translate3d(-100%, 0, 0);
+      opacity: 0;
+    }
+
+    /* Konten di dalam Panel Foto */
+    .career-auth-school-inner {
+      position: relative;
+      z-index: 4;
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas: "brand" "welcome" "features";
+      align-items: center;
+      gap: clamp(1.5rem, 3.5vh, 2.75rem);
+      padding: clamp(2rem, 5vh, 4rem) clamp(2rem, 5vw, 5rem);
+      transition: padding var(--dur-slide) var(--ease-slide);
+    }
+
+    .career-auth-brand,
+    .career-auth-welcome,
+    .career-auth-features {
+      will-change: transform, opacity;
+      transition: transform 650ms var(--ease-slide), opacity 480ms ease;
+    }
+
+    /* Efek Subtle Parallax saat Panel Bergeser */
+    .career-auth.is-shifting .career-auth-brand {
+      opacity: 0.72;
+      transform: translate3d(var(--parallax-dir, 16px), 0, 0);
+    }
+
+    .career-auth.is-shifting .career-auth-welcome {
+      opacity: 0.65;
+      transform: translate3d(calc(var(--parallax-dir, 16px) * 1.5), 0, 0);
+    }
+
+    .career-auth.is-shifting .career-auth-features {
+      opacity: 0.7;
+      transform: translate3d(calc(var(--parallax-dir, 16px) * 1.1), 0, 0);
+    }
+
+    .career-auth-brand {
+      grid-area: brand;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-shadow: 0 2px 14px rgb(6 18 38 / 48%);
+    }
+
+    .brand-emblem {
+      width: 3.75rem;
+      height: 3.75rem;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .career-auth-brand-text {
+      display: grid;
+      gap: 0.15rem;
+    }
+
+    .career-auth-brand-text strong {
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .career-auth-brand-text small {
+      color: #bde0ff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .career-auth-welcome {
+      grid-area: welcome;
+    }
+
+    .career-auth-welcome .welcome-eyebrow {
+      color: #d6e9ff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgb(6 18 38 / 42%);
+    }
+
+    .career-auth-welcome h2 {
+      max-width: 18ch;
+      margin: 0.45rem 0 0;
+      font-size: clamp(2.1rem, 3.8vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.038em;
+      color: #ffffff;
+      text-shadow: 0 6px 26px rgb(6 18 38 / 48%);
+    }
+
+    .career-auth-welcome .welcome-desc {
+      max-width: 44ch;
+      margin: 0.85rem 0 0;
+      color: #eef6ff;
+      font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+      line-height: 1.6;
+      font-weight: 500;
+      text-shadow: 0 2px 14px rgb(6 18 38 / 42%);
+    }
+
+    .career-auth-features {
+      grid-area: features;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.1rem 0 0;
+      margin: 0;
+      list-style: none;
+      border-top: 1px solid rgb(255 255 255 / 24%);
+      font-size: clamp(0.78rem, 1vw, 0.9rem);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .career-auth-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      line-height: 1.35;
+      text-shadow: 0 1px 8px rgb(6 18 38 / 42%);
+    }
+
+    .feature-icon-box {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.65rem;
+      background: rgb(255 255 255 / 16%);
+      border: 1px solid rgb(255 255 255 / 26%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      color: var(--feature-icon);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       PANEL FORM (42% LEBAR PADA DESKTOP)
+       ========================================================= */
+    .career-auth-form {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: clamp(2rem, 5vh, 4rem) clamp(1.5rem, 3.5vw, 3.5rem);
+      background: transparent;
+      overflow-y: auto;
+    }
+
+    .career-auth-card-wrap {
+      width: min(100%, 34.5rem);
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    /* Kartu Glassmorphism Ultra-Tajam: Lebih Lebar, Rapi, & Tidak Terlalu Panjang */
+    .career-auth-card {
+      position: relative;
+      width: 100%;
+      padding: clamp(1.35rem, 2.2vw, 1.85rem) clamp(1.75rem, 2.8vw, 2.5rem);
+      border-radius: 1.5rem;
+      background: rgb(255 255 255 / 96%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--accent-border);
+      box-shadow:
+        0 1px 2px rgb(16 38 68 / 4%),
+        0 10px 28px rgb(16 38 68 / 6%),
+        0 28px 64px rgb(16 38 68 / 11%),
+        inset 0 1px 0 rgb(255 255 255 / 95%);
+      transition: border-color 280ms ease, box-shadow 280ms ease;
+    }
+
+    /* Container Konten Form untuk Transisi Staggered */
+    .card-content-stage {
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .card-content-stage.is-fading-out {
+      opacity: 0;
+      transform: translate3d(var(--card-exit-x, -14px), 0, 0);
+    }
+
+    .career-auth-card-header {
+      margin-bottom: 0.95rem;
+      text-align: center;
+    }
+
+    .career-auth-icon {
+      display: inline-grid;
+      width: 2.75rem;
+      height: 2.75rem;
+      place-items: center;
+      margin-bottom: 0.45rem;
+      border-radius: 0.95rem;
+      color: var(--accent-primary);
+      background: linear-gradient(145deg, var(--accent-soft-1), var(--accent-soft-2));
+      border: 1px solid rgb(255 255 255 / 90%);
+      box-shadow: 0 6px 18px rgb(20 43 74 / 8%), inset 0 1px 0 #ffffff;
+      transition: color 280ms ease, background 280ms ease;
+    }
+
+    .career-auth-card-header h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 1.85vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+    }
+
+    /* Form & Input Fields */
+    .career-auth-login {
+      display: grid;
+      gap: 0.72rem;
+    }
+
+    /* Aturan Ketat Pemisahan Form */
+    #formLogin {
+      display: grid;
+    }
+
+    #formLogin.hidden-form {
+      display: none !important;
+    }
+
+    #formAktivasiInline {
+      display: none !important;
+    }
+
+    #formAktivasiInline.active-form {
+      display: grid !important;
+    }
+
+    .career-auth-login label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .career-auth-field {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 2.75rem;
+      padding-inline: 0.85rem 0.45rem;
+      border: 1px solid #cbd9eb;
+      border-radius: 0.75rem;
+      color: #5b7494;
+      background: #f8fbff;
+      font-size: 0.91rem;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    .career-auth-field:hover {
+      border-color: #afc5e0;
+    }
+
+    .career-auth-field:focus-within {
+      background: #ffffff;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3.5px var(--accent-ring);
+      color: var(--accent-primary);
+    }
+
+    .career-auth-field input {
+      flex: 1;
+      min-width: 0;
+      padding-block: 0.45rem;
+      color: var(--text-main);
+      background: transparent;
+      border: 0;
+      outline: 0;
+      font-weight: 600;
+    }
+
+    .career-auth-field input::placeholder {
+      color: #92a4bc;
+      font-weight: 400;
+    }
+
+    .btn-eye-toggle {
+      flex: 0 0 2.2rem;
+      height: 2.2rem;
+      border-radius: 0.55rem;
+      display: grid;
+      place-items: center;
+      color: #647c99;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .btn-eye-toggle:hover {
+      background: var(--accent-soft-1);
+      color: var(--accent-primary);
+    }
+
+    .btn-eye-toggle:focus-visible {
+      outline: 2px solid var(--accent-primary-light);
+      outline-offset: 2px;
+    }
+
+    /* Tombol Submit Bergradasi dengan Shimmer & Lift */
+    .career-auth-submit {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 2.85rem;
+      margin-top: 0.15rem;
+      padding: 0.6rem 1rem;
+      border: 0;
+      border-radius: 0.75rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-primary-light) 0%, var(--accent-primary) 100%);
+      box-shadow: 0 10px 24px var(--accent-shadow), inset 0 1px 0 rgb(255 255 255 / 26%);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 200ms ease, filter 180ms ease;
+    }
+
+    .career-auth-submit::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / 26%) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 550ms ease;
+    }
+
+    .career-auth-submit:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 28px var(--accent-shadow), inset 0 1px 0 rgb(255 255 255 / 32%);
+      filter: brightness(1.03);
+    }
+
+    .career-auth-submit:hover::after {
+      transform: translateX(120%);
+    }
+
+    .career-auth-submit:active {
+      transform: translateY(0);
+    }
+
+    .career-auth-submit:disabled {
+      opacity: 0.85;
+      cursor: wait;
+      transform: none;
+    }
+
+    .career-auth-back {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.75rem;
+      border: 0;
+      border-radius: 0.55rem;
+      background: transparent;
+      color: var(--accent-primary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .career-auth-back:hover {
+      background: var(--accent-soft-1);
+    }
+
+    .preview-status {
+      margin: 0.85rem 0 0;
+      padding-top: 0.75rem;
+      border-top: 1px solid #ebf1f8;
+      color: var(--text-muted);
+      font-size: 0.77rem;
+      font-weight: 500;
+      line-height: 1.45;
+      text-align: center;
+      transition: color 200ms ease;
+    }
+
+    .career-auth-credit {
+      text-align: center;
+      color: #6b7f99;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    /* Staggered Animation */
+    @keyframes staggerIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .animate-stagger .stagger-item {
+      opacity: 0;
+      animation: staggerIn 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-stagger .stagger-1 {
+      animation-delay: 30ms;
+    }
+
+    .animate-stagger .stagger-2 {
+      animation-delay: 80ms;
+    }
+
+    .animate-stagger .stagger-3 {
+      animation-delay: 130ms;
+    }
+
+    .animate-stagger .stagger-4 {
+      animation-delay: 180ms;
+    }
+
+    .animate-stagger .stagger-5 {
+      animation-delay: 230ms;
+    }
+
+    .animate-stagger .stagger-6 {
+      animation-delay: 280ms;
+    }
+
+    .animate-stagger .stagger-7 {
+      animation-delay: 330ms;
+    }
+
+    /* =========================================================
+       DESKTOP (>= 900px): SLIDING 60FPS PANEL DENGAN KARTU FLOATING
+       ========================================================= */
+    @media (min-width: 900px) {
+      .career-auth {
+        height: 100vh;
+        height: 100svh;
+      }
+
+      .wave-curtain {
+        display: block;
+      }
+
+      /* Panel Foto 74% — Diperlebar & digeser ke arah kotak sehingga foto & garis lengkungan berada tumpang tindih di atas area kotak */
+      .career-auth-school {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 74%;
+        height: 100%;
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+        transition: transform var(--dur-slide) var(--ease-slide);
+        border: none;
+        outline: none;
+        background: #ffffff;
+      }
+
+      .career-auth-school-inner {
+        padding-inline-start: clamp(2.5rem, 5vw, 5.5rem);
+        padding-inline-end: clamp(18rem, 28vw, 32rem);
+      }
+
+      .career-auth-features {
+        width: min(94%, 32rem);
+      }
+
+      /* Panel Form — Kotak di pojok dengan foto & gradasi berada sedikit di bawahnya */
+      .career-auth-form {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-end;
+        z-index: 10;
+        padding-right: clamp(2.5rem, 5vw, 6rem);
+        padding-left: clamp(2.5rem, 5vw, 6rem);
+        padding-block: 2rem;
+        pointer-events: none;
+        overflow-y: auto;
+        border: none;
+        outline: none;
+        background: transparent;
+      }
+
+      .career-auth-card-wrap {
+        pointer-events: auto;
+        width: min(100%, 34.5rem);
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+        transition: transform var(--dur-slide) var(--ease-slide);
+      }
+
+      /* STATE AKTIVASI: MELUNCUR BERSAMAAN 60FPS */
+      /* Panel foto geser ke kanan: (100% - 74%) / 74% * 100% = 35.1351% */
+      .career-auth.is-activating .career-auth-school {
+        transform: translate3d(35.1351%, 0, 0);
+      }
+
+      /* Kotak form meluncur ke pojok kiri: foto & gradasi kini berada sedikit di bawah sisi kanannya */
+      .career-auth.is-activating .career-auth-card-wrap {
+        transform: translate3d(calc(-100vw + 34.5rem + 2 * clamp(2.5rem, 5vw, 6rem)), 0, 0);
+      }
+
+      .career-auth.is-activating .career-auth-school-inner {
+        padding-inline-start: clamp(18rem, 28vw, 32rem);
+        padding-inline-end: clamp(2.5rem, 5vw, 5.5rem);
+      }
+
+      .career-auth.is-activating .wave-curtain-right {
+        transform: translate3d(100%, 0, 0);
+        opacity: 0;
+      }
+
+      .career-auth.is-activating .wave-curtain-left {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+
+      .career-auth.is-activating .blob-1 {
+        transform: translate3d(-66vw, 0, 0) rotate(24deg);
+      }
+
+      .career-auth.is-activating .blob-2 {
+        transform: translate3d(-58vw, 0, 0) rotate(-26deg);
+      }
+    }
+
+    /* =========================================================
+       MOBILE & TABLET (< 900px)
+       ========================================================= */
+    @media (max-width: 899px) {
+      #view-login {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100svh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 50;
+        background: #ffffff;
+      }
+
+      .career-auth {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100%;
+      }
+
+      .career-auth-school {
+        width: 100%;
+        min-height: 24rem;
+        border-bottom-left-radius: 2rem;
+        border-bottom-right-radius: 2rem;
+      }
+
+      .career-auth-school-inner {
+        padding-top: 2.75rem;
+        padding-bottom: 2rem;
+      }
+
+      .career-auth-features {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      .career-auth-features li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+
+      .career-auth-form {
+        width: 100%;
+        flex: 1;
+        padding: 1.75rem 1.25rem 2.5rem;
+      }
+    }
+  </style>
+
+  <!-- Split-Screen Container Lebar, Elegan, & Rapi Sesuai File Upload -->
+  <div id="authSplitWrapper" class="career-auth">
+
+    <!-- LAPISAN BLOB ORGANIK LATAR PUTIH -->
+    <div class="career-auth-blobs" aria-hidden="true">
+      <div class="blob-layer blob-1"></div>
+      <div class="blob-layer blob-2"></div>
+    </div>
+
+    <!-- PANEL FOTO SEKOLAH (58% LEBAR PADA DESKTOP) -->
+    <aside id="authSchoolPanel" class="career-auth-school">
+      <figure class="career-auth-photo">
+        <!-- Foto Gedung Resmi SMA Negeri 3 Teladan Jakarta (Upload User) -->
+        <img src="/static/img/gedung_sman3.jpg?v=2" alt="Gedung SMA Negeri 3 Teladan Jakarta" loading="eager"
+          decoding="async">
+      </figure>
+
+      <!-- Dual Overlay Gradasi untuk Perpindahan Arah yang Halus -->
+      <div class="career-auth-overlay overlay-login" aria-hidden="true"></div>
+      <div class="career-auth-overlay overlay-aktivasi" aria-hidden="true"></div>
+
+      <!-- Tepi Gelombang S-Curve SVG Vektor Presisi Tinggi Sesuai Gambar Referensi (Sisi Kanan — Mode Login) -->
+      <div class="wave-curtain wave-curtain-right" aria-hidden="true">
+        <svg viewBox="0 0 500 1000" preserveAspectRatio="none" shape-rendering="geometricPrecision">
+          <defs>
+            <linearGradient id="rimGradRight" x1="0.1" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="rgba(165, 205, 245, 0.65)" />
+              <stop offset="45%" stop-color="rgba(185, 218, 248, 0.45)" />
+              <stop offset="80%" stop-color="rgba(215, 235, 255, 0.26)" />
+              <stop offset="100%" stop-color="rgba(235, 246, 255, 0.10)" />
+            </linearGradient>
+          </defs>
+          <!-- Lapisan Rim Semi-Transparan Mengikuti Kontur S-Curve Digeser ke Arah Kotak -->
           <path
-            d="M18 22C18 22 100 13 100 13C100 13 182 22 182 22V132C182 181 100 220 100 220C100 220 18 181 18 132V22Z"
-            fill="#70bde7" />
-          <!-- Inner Double Contour Line -->
+            d="M 405,0 C 335,110 295,230 305,360 C 315,440 400,460 395,520 C 385,640 225,840 85,1000 L 120,1000 C 260,840 420,640 430,520 C 435,460 350,440 340,360 C 330,230 370,110 440,0 Z"
+            fill="url(#rimGradRight)" />
+          <!-- Kurva Pemotong Putih Bersih Menyatu Mulus dengan Sisi Kanan Digeser ke Arah Kotak -->
           <path
-            d="M26 29C26 29 100 21 100 21C100 21 174 29 174 29V129C174 172 100 208 100 208C100 208 26 172 26 129V29Z"
-            stroke="#152c6b" stroke-width="3" fill="#88caf0" />
-
-          <!-- Text: SMAN 3 -->
-          <text x="100" y="58" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="900" font-size="20"
-            fill="#152c6b" letter-spacing="1">SMAN 3</text>
-          <!-- Text: JAKARTA -->
-          <text x="100" y="78" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="800" font-size="16"
-            fill="#152c6b" letter-spacing="3">JAKARTA</text>
-
-          <!-- Teladan Red Flower Motif -->
-          <g transform="translate(100, 126)">
-            <!-- Central bud -->
-            <path d="M0 -22 C10 -15 14 0 0 16 C-14 0 -10 -15 0 -22Z" fill="#d32f2f" stroke="#152c6b"
-              stroke-width="2.5" />
-            <!-- Left upper petal -->
-            <path d="M-6 -6 C-24 -24 -46 -14 -42 2 C-32 10 -18 3 -6 4 Z" fill="#d32f2f" stroke="#152c6b"
-              stroke-width="2.5" />
-            <!-- Right upper petal -->
-            <path d="M6 -6 C24 -24 46 -14 42 2 C32 10 18 3 6 4 Z" fill="#d32f2f" stroke="#152c6b" stroke-width="2.5" />
-            <!-- Left wing / lower ribbon petal -->
-            <path d="M-10 6 C-34 10 -52 18 -50 26 C-40 28 -24 16 -8 13 Z" fill="#d32f2f" stroke="#152c6b"
-              stroke-width="2.5" />
-            <!-- Right wing / lower ribbon petal -->
-            <path d="M10 6 C34 10 52 18 50 26 C40 28 24 16 8 13 Z" fill="#d32f2f" stroke="#152c6b" stroke-width="2.5" />
-          </g>
-
-          <!-- Text TELADAN Curved Banner -->
-          <path id="curveTeladanSplit" d="M35 186 C65 204 135 204 165 186" fill="none" />
-          <text font-family="'Inter', sans-serif" font-weight="900" font-size="15" fill="#152c6b" letter-spacing="4">
-            <textPath href="#curveTeladanSplit" startOffset="50%" text-anchor="middle">TELADAN</textPath>
-          </text>
+            d="M 440,0 C 370,110 330,230 340,360 C 350,440 435,460 430,520 C 420,640 260,840 120,1000 L 520,1000 L 520,0 Z"
+            fill="#ffffff" />
         </svg>
       </div>
 
-      <p class="relative z-10 text-xs sm:text-sm font-bold text-[#7cb5e8] tracking-[0.25em] mt-8 uppercase">
-        SMAN 3 JAKARTA TELADAN
-      </p>
-    </div>
+      <!-- Tepi Gelombang S-Curve SVG Vektor Presisi Tinggi Sesuai Gambar Referensi (Sisi Kiri — Mode Aktivasi) -->
+      <div class="wave-curtain wave-curtain-left" aria-hidden="true">
+        <svg viewBox="0 0 500 1000" preserveAspectRatio="none" shape-rendering="geometricPrecision">
+          <defs>
+            <linearGradient id="rimGradLeft" x1="0.9" y1="0" x2="0.2" y2="1">
+              <stop offset="0%" stop-color="rgba(165, 205, 245, 0.65)" />
+              <stop offset="45%" stop-color="rgba(185, 218, 248, 0.45)" />
+              <stop offset="80%" stop-color="rgba(215, 235, 255, 0.26)" />
+              <stop offset="100%" stop-color="rgba(235, 246, 255, 0.10)" />
+            </linearGradient>
+          </defs>
+          <!-- Lapisan Rim Semi-Transparan Simetris Digeser ke Arah Kotak -->
+          <path
+            d="M 95,0 C 165,110 205,230 195,360 C 185,440 100,460 105,520 C 115,640 275,840 415,1000 L 380,1000 C 240,840 80,640 70,520 C 65,460 150,440 160,360 C 170,230 130,110 60,0 Z"
+            fill="url(#rimGradLeft)" />
+          <!-- Kurva Pemotong Putih Bersih Simetris Digeser ke Arah Kotak -->
+          <path
+            d="M 60,0 C 130,110 170,230 160,360 C 150,440 65,460 70,520 C 80,640 240,840 380,1000 L -20,1000 L -20,0 Z"
+            fill="#ffffff" />
+        </svg>
+      </div>
 
-    <!-- PANEL PUTIH: Kartu Formulir Luas, Rapi & Nyaman Sesuai Foto -->
-    <div id="authFormPanel"
-      class="lg:w-7/12 bg-white p-6 sm:p-10 lg:p-14 flex flex-col justify-center order-2 transition-all duration-500">
-
-      <!-- Floating Card Container Luas (Tidak Mepet) -->
-      <div
-        class="w-full max-w-[480px] sm:max-w-[500px] mx-auto auth-card-shadow rounded-2xl border border-slate-100 overflow-hidden bg-white shadow-2xl shadow-slate-300/70">
-
-        <!-- Bilah Header Biru Gelap di Atas Kartu (Persis Foto) -->
-        <div class="h-16 sm:h-18 bg-[#1a356e] flex items-center justify-between px-7 text-white rounded-t-2xl">
-          <div class="font-bold text-base sm:text-lg tracking-wider flex items-center space-x-3">
-            <i class="fa-solid fa-graduation-cap text-xl text-white"></i>
-            <span id="authCardHeaderTitle">LOGIN</span>
+      <!-- Konten Panel Foto -->
+      <div class="career-auth-school-inner">
+        <!-- Brand Sekolah Resmi SMAN 3 Jakarta Teladan -->
+        <div class="career-auth-brand">
+          <div class="brand-emblem">
+            <!-- Logo Resmi SMA Negeri 3 Jakarta Teladan -->
+            <img src="/static/img/logo_sman3.png" alt="Logo Resmi SMAN 3 Jakarta Teladan"
+              class="w-full h-full object-contain drop-shadow">
           </div>
-          <div class="text-xs sm:text-sm text-[#7cb5e8] font-bold tracking-[0.2em]">
-            TELADAN
+          <div class="career-auth-brand-text">
+            <strong>SMA Negeri 3 Jakarta</strong>
+            <small>TELADAN</small>
+            <div
+              class="flex items-center gap-1.5 mt-0.5 px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 w-fit">
+              <img src="/static/img/logo_gunadarma.png" alt="Logo Gunadarma"
+                class="w-3.5 h-3.5 object-contain rounded bg-white p-0.5">
+              <span class="text-[10.5px] text-white/95 font-semibold">Kolaborasi Univ. Gunadarma</span>
+            </div>
           </div>
         </div>
 
-        <!-- Konten Kartu Form -->
-        <div class="p-6 sm:p-8 space-y-5">
-
-          <!-- FORM 1: LOGIN SISWA / GURU BK / ADMIN (Sesuai Gambar 1) -->
-          <form id="formLogin" onsubmit="event.preventDefault(); handleLoginSubmit(event); return false;"
-            class="space-y-4 sm:space-y-5">
-
-            <!-- Banner Block Biru Muda Sesuai Gambar 1 -->
-            <div
-              class="p-4 rounded-2xl border border-slate-200 bg-slate-50/80 text-slate-800 flex items-center space-x-4">
-              <div
-                class="w-11 h-11 rounded-xl bg-[#14295e] text-white flex items-center justify-center font-bold text-base flex-shrink-0 shadow-sm">
-                <i class="fa-solid fa-user-check"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wide text-[#14295e]">PORTAL
-                  BIMBINGAN KARIER SISWA</h4>
-                <p class="text-xs text-slate-500 font-medium mt-0.5">Masukan nama lengkap &amp; Password dari sistem
-                </p>
-              </div>
-            </div>
-
-            <!-- Input Username -->
-            <div>
-              <input type="text" id="loginUsername" required placeholder="Username"
-                class="w-full px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl border border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm font-semibold text-slate-800 transition placeholder:text-slate-400">
-            </div>
-
-            <!-- Input Password -->
-            <div>
-              <input type="password" id="loginPassword" required placeholder="Password"
-                class="w-full px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm font-semibold text-slate-800 transition placeholder:text-slate-400">
-            </div>
-
-            <!-- Checkbox Ingat Sesi -->
-            <div class="flex items-center text-xs sm:text-sm pt-0.5">
-              <label class="flex items-center text-slate-600 cursor-pointer text-xs font-medium select-none">
-                <input type="checkbox" checked
-                  class="w-4 h-4 rounded border-slate-300 text-[#14295e] focus:ring-[#14295e] mr-2">
-                Ingat sesi ini
-              </label>
-            </div>
-
-            <!-- Tombol Login Tunggal (Pintu Masuk Terpadu, Bersih & Otomatis) -->
-            <div class="pt-2">
-              <button type="button" id="btnLoginSubmit" onclick="handleLoginSubmit(event)"
-                class="w-full py-3.5 px-6 rounded-xl bg-[#14295e] hover:bg-[#0e1d45] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition text-center flex items-center justify-center space-x-2 cursor-pointer">
-                <span>Login</span>
-                <i class="fa-solid fa-arrow-right text-xs"></i>
-              </button>
-            </div>
-          </form>
-
-          <!-- FORM 2: AKTIVASI AKUN SISWA BARU (Sesuai Gambar 2) -->
-          <form id="formAktivasiInline" onsubmit="handleInlineAktivasiSubmit(event)" class="hidden space-y-4">
-
-            <!-- Banner Block Kuning/Gold Sesuai Gambar 2 -->
-            <div
-              class="p-4 rounded-2xl border border-slate-200 bg-slate-50/80 text-slate-800 flex items-center space-x-4">
-              <div
-                class="w-11 h-11 rounded-xl bg-[#d98b2b] text-white flex items-center justify-center font-bold text-base flex-shrink-0 shadow-sm">
-                <i class="fa-solid fa-key"></i>
-              </div>
-              <div>
-                <h4 class="font-bold text-xs sm:text-sm uppercase tracking-wide text-[#14295e]">AKTIVASI AKUN
-                  SISWA BARU</h4>
-                <p class="text-xs text-slate-500 font-medium mt-0.5">Ganti password awal sistem (Hanya 1 kali
-                  aktivasi)</p>
-              </div>
-            </div>
-
-            <!-- Input: Password Awal dari Sekolah --><!-- Input 3: Password Awal dari Sekolah -->
-            <div>
-              <input type="text" id="inlineAktPassSistem" required
-                placeholder="Password Awal Sekolah (Contoh: TELADAN-3091)"
-                class="w-full px-4 sm:px-5 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm font-semibold text-slate-800 transition placeholder:text-slate-400">
-            </div>
-
-            <!-- Input 4: Password Baru -->
-            <div>
-              <input type="password" id="inlineAktPassBaru" required placeholder="Password Baru"
-                class="w-full px-4 sm:px-5 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm font-semibold text-slate-800 transition placeholder:text-slate-400">
-            </div>
-
-            <!-- Input 5: Konfirmasi Password Baru -->
-            <div>
-              <input type="password" id="inlineAktPassKonfirmasi" required placeholder="Konfirmasi Password Baru"
-                class="w-full px-4 sm:px-5 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm font-semibold text-slate-800 transition placeholder:text-slate-400">
-            </div>
-
-            <!-- Checkbox Persetujuan Sesuai Gambar 2 -->
-            <div class="flex items-center text-xs sm:text-sm pt-0.5">
-              <label class="flex items-center text-slate-600 cursor-pointer text-xs font-medium">
-                <input type="checkbox" required checked
-                  class="w-4 h-4 rounded border-slate-300 text-[#14295e] focus:ring-[#14295e] mr-2">
-                Saya menyetujui aktivitas akun resmi
-              </label>
-            </div>
-
-            <!-- Dua Tombol Berdampingan: Primary Navy (Aktivasi Password) & Secondary Light (Login) -->
-            <div class="pt-2 flex items-center space-x-3">
-              <button type="submit"
-                class="flex-1 py-3.5 px-6 rounded-xl bg-[#14295e] hover:bg-[#0e1d45] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition text-center flex items-center justify-center space-x-2 cursor-pointer">
-                <span>Simpan &amp; Aktifkan Akun</span>
-                <i class="fa-solid fa-check text-xs"></i>
-              </button>
-              <button type="button" onclick="setAuthLayoutMode('login')"
-                class="px-5 py-3.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs sm:text-sm transition text-center cursor-pointer"
-                title="Kembali ke formulir login">
-                Kembali
-              </button>
-            </div>
-          </form>
-
+        <!-- Teks Sambutan Hangat & Menginspirasi -->
+        <div class="career-auth-welcome">
+          <p class="welcome-eyebrow">Selamat datang di</p>
+          <h2>SMA Negeri 3 Jakarta</h2>
+          <p class="welcome-desc">Raih masa depan terbaik dengan bimbingan dan perencanaan karier yang tepat.</p>
         </div>
+
+        <!-- 3 Fitur Utama dengan Ikon SVG Vektor Tajam -->
+        <ul class="career-auth-features">
+          <li>
+            <span class="feature-icon-box" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+              </svg>
+            </span>
+            <span>Kenali minat</span>
+          </li>
+          <li>
+            <span class="feature-icon-box" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+            </span>
+            <span>Temukan jurusan</span>
+          </li>
+          <li>
+            <span class="feature-icon-box" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+              </svg>
+            </span>
+            <span>Rencanakan karier</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- PANEL FORM LOGIN & AKTIVASI (42% LEBAR PADA DESKTOP) -->
+    <div id="authFormPanel" class="career-auth-form">
+      <div class="career-auth-card-wrap">
+        <div class="career-auth-card">
+          <div id="cardContentStage" class="card-content-stage animate-stagger">
+
+            <!-- Header Kartu -->
+            <header class="career-auth-card-header">
+              <span class="career-auth-icon stagger-item stagger-1" aria-hidden="true">
+                <!-- Ikon Login -->
+                <svg id="iconHeaderLogin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                  <polyline points="10 17 15 12 10 7" />
+                  <line x1="15" y1="12" x2="3" y2="12" />
+                </svg>
+                <!-- Ikon Aktivasi -->
+                <svg id="iconHeaderAktivasi" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <h1 id="authCardHeaderTitle" class="stagger-item stagger-2">Login Akun</h1>
+              <p class="text-xs text-slate-500 font-medium mt-1 stagger-item stagger-2">Portal Bimbingan Karier &amp;
+                Perencanaan Masa Depan</p>
+            </header>
+
+            <!-- ============================================== -->
+            <!-- FORM 1: LOGIN SISWA / GURU BK / ADMIN          -->
+            <!-- (Hanya form ini yang tampil di halaman login)  -->
+            <!-- ============================================== -->
+            <form id="formLogin" onsubmit="event.preventDefault(); handleLoginSubmit(event); return false;"
+              class="career-auth-login">
+              <div class="stagger-item stagger-3">
+                <label for="loginUsername">Nama Pengguna / Username</label>
+                <div class="career-auth-field">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  <input type="text" id="loginUsername" autocomplete="username" required
+                    placeholder="Contoh: Dewi Sari atau raditya.pratama">
+                </div>
+              </div>
+
+              <div class="stagger-item stagger-4">
+                <label for="loginPassword">Kata Sandi</label>
+                <div class="career-auth-field">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <input type="password" id="loginPassword" autocomplete="current-password" required
+                    placeholder="Masukkan kata sandi">
+                  <button type="button" class="btn-eye-toggle" onclick="togglePasswordVisibility('loginPassword', this)"
+                    aria-label="Tampilkan kata sandi" aria-controls="loginPassword" aria-pressed="false">
+                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Checkbox Ingat Sesi & Link Menuju Aktivasi -->
+              <div class="flex items-center justify-between text-xs pt-0.5 stagger-item stagger-4">
+                <label class="flex items-center text-slate-600 cursor-pointer font-medium select-none">
+                  <input type="checkbox" checked
+                    class="w-4 h-4 rounded border-slate-300 text-[#1d5290] focus:ring-[#1d5290] mr-2">
+                  Ingat sesi ini
+                </label>
+                <button type="button" onclick="setAuthLayoutMode('aktivasi')"
+                  class="text-[#1d5290] hover:underline font-bold transition">Aktivasi Siswa Baru?</button>
+              </div>
+
+              <button type="submit" id="btnLoginSubmit" class="career-auth-submit stagger-item stagger-5">
+                <span id="loginBtnLabel">Login</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+
+            </form>
+
+            <!-- ============================================== -->
+            <!-- FORM 2: AKTIVASI AKUN SISWA BARU               -->
+            <!-- (Benar-benar tersembunyi saat di halaman login) -->
+            <!-- ============================================== -->
+            <form id="formAktivasiInline"
+              onsubmit="event.preventDefault(); handleInlineAktivasiSubmit(event); return false;"
+              class="career-auth-login hidden-form" style="display: none !important;">
+              <!-- Hidden Identifier Siswa (Otomatis Terisi dari Sesi Login) -->
+              <input type="hidden" id="inlineAktNama" value="">
+
+              <!-- Input 1: Password Awal dari Sekolah -->
+              <div class="stagger-item stagger-3">
+                <label for="inlineAktPassSistem">Password Awal dari Sekolah</label>
+                <div class="career-auth-field">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                  </svg>
+                  <input type="text" id="inlineAktPassSistem" required placeholder="Contoh: TELADAN-3091">
+                </div>
+              </div>
+
+              <!-- Field Kata Sandi Baru -->
+              <div class="stagger-item stagger-4">
+                <label for="inlineAktPassBaru">Kata Sandi Baru Pribadi</label>
+                <div class="career-auth-field">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <input type="password" id="inlineAktPassBaru" autocomplete="new-password" minlength="6" required
+                    placeholder="Minimal 6 karakter">
+                  <button type="button" class="btn-eye-toggle"
+                    onclick="togglePasswordVisibility('inlineAktPassBaru', this)" aria-label="Tampilkan kata sandi baru"
+                    aria-controls="inlineAktPassBaru" aria-pressed="false">
+                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Field Konfirmasi Kata Sandi Baru -->
+              <div class="stagger-item stagger-5">
+                <label for="inlineAktPassKonfirmasi">Konfirmasi Kata Sandi Baru</label>
+                <div class="career-auth-field">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <input type="password" id="inlineAktPassKonfirmasi" autocomplete="new-password" minlength="6" required
+                    placeholder="Ulangi kata sandi baru">
+                  <button type="button" class="btn-eye-toggle"
+                    onclick="togglePasswordVisibility('inlineAktPassKonfirmasi', this)"
+                    aria-label="Tampilkan konfirmasi kata sandi" aria-controls="inlineAktPassKonfirmasi"
+                    aria-pressed="false">
+                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Checkbox Persetujuan -->
+              <div class="flex items-center text-xs pt-0.5 stagger-item stagger-5">
+                <label class="flex items-center text-slate-600 cursor-pointer font-medium select-none">
+                  <input type="checkbox" required checked
+                    class="w-4 h-4 rounded border-slate-300 text-[#1d5290] focus:ring-[#1d5290] mr-2">
+                  Saya menyetujui aktivasi akun resmi SMAN 3 Jakarta
+                </label>
+              </div>
+
+              <button type="submit" id="btnAktivasiSubmit" class="career-auth-submit stagger-item stagger-6">
+                <span id="aktivasiBtnLabel">Simpan &amp; Aktifkan Akun</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+
+              <button type="button" id="btnBackToLogin" onclick="setAuthLayoutMode('login')"
+                class="career-auth-back stagger-item stagger-7">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+                <span>Kembali ke login</span>
+              </button>
+            </form>
+
+            <!-- Teks Status / Feedback -->
+            <p id="previewStatus" class="preview-status" role="status">Silakan masukkan akun Anda untuk masuk ke sistem.
+            </p>
+          </div>
+        </div>
+
+        <!-- Footer Kredit Kecil di Bawah Kartu Form -->
+        <footer class="career-auth-credit">CareerPlan · SMA Negeri 3 Jakarta TELADAN</footer>
       </div>
     </div>
 
   </div>
+
+  <script>
+    // Utilitas Toggle Visibilitas Kata Sandi
+    function togglePasswordVisibility(targetId, btn) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const show = target.type === 'password';
+      target.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(show));
+      const eyeOpen = btn.querySelector('.eye-open');
+      const eyeClosed = btn.querySelector('.eye-closed');
+      if (eyeOpen) eyeOpen.classList.toggle('hidden', show);
+      if (eyeClosed) eyeClosed.classList.toggle('hidden', !show);
+    }
+  </script>
 </section>
