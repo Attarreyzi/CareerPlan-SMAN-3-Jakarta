@@ -119,106 +119,80 @@
   <div id="rekap-charts" class="rekap-panel" role="tabpanel" aria-labelledby="rekap-tab-charts" tabindex="0" hidden>
           <!-- DIAGRAM ANALISIS (CHART.JS) -->
           <div class="rekap-chart-grid">
-            <div class="rekap-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <div class="flex items-center space-x-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-blue-50 text-teladan-navy flex items-center justify-center font-bold text-sm">
-                      <i class="fa-solid fa-chart-pie text-teladan-sky"></i>
-                    </div>
-                    <div>
-                      <h4 class="text-sm sm:text-base font-black text-slate-900">Hasil Kuis Minat</h4>
-                      <p class="text-xs text-slate-600 font-medium mt-0.5">Pemetaan kecenderungan profesi berdasarkan hasil kuis minat &amp; potensi</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="rekap-chart-area relative h-64 w-full mt-4 flex items-center justify-center">
-                  <canvas id="chartRiasecRadar" role="img" aria-label="Grafik hasil kuis minat"></canvas>
-                  <p id="rekapRiasecEmpty" class="rekap-chart-empty" hidden>Belum ada hasil kuis minat untuk ditampilkan.</p>
-                </div>
+            <div class="rekap-card rekap-chart-card">
+              <div class="rekap-chart-header">
+                <h4>Hasil Kuis Minat</h4>
+                <p>Pemetaan kecenderungan profesi berdasarkan hasil kuis minat &amp; potensi</p>
+              </div>
+              <div class="rekap-chart-area relative h-72 w-full flex items-center justify-center">
+                <canvas id="chartRiasecRadar" role="img" aria-label="Grafik hasil kuis minat"></canvas>
+                <p id="rekapRiasecEmpty" class="rekap-chart-empty" hidden>Belum ada hasil kuis minat untuk ditampilkan.</p>
               </div>
             </div>
 
-            <div class="rekap-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <div class="flex items-center space-x-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-blue-50 text-teladan-navy flex items-center justify-center font-bold text-sm">
-                      <i class="fa-solid fa-chart-column text-teladan-sky"></i>
-                    </div>
-                    <div>
-                      <h4 class="text-sm sm:text-base font-black text-slate-900">Nilai Rapor per Mata Pelajaran</h4>
-                      <p class="text-xs text-slate-600 font-medium mt-0.5">Rerata nilai semester 1 hingga semester 5 untuk SNBP</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="rekap-chart-area relative h-64 w-full mt-4 flex items-center justify-center">
-                  <canvas id="chartSubjectRapor" role="img" aria-label="Grafik rata-rata nilai rapor per mata pelajaran"></canvas>
-                  <p id="rekapRaporEmpty" class="rekap-chart-empty" hidden>Belum ada nilai rapor untuk ditampilkan.</p>
-                </div>
+            <div class="rekap-card rekap-chart-card">
+              <div class="rekap-chart-header">
+                <h4>Nilai Rapor per Mata Pelajaran</h4>
+                <p>Rerata nilai semester 1 hingga semester 5 untuk SNBP</p>
+              </div>
+              <div class="rekap-chart-area relative h-72 w-full flex items-center justify-center">
+                <canvas id="chartSubjectRapor" role="img" aria-label="Grafik rata-rata nilai rapor per mata pelajaran"></canvas>
+                <p id="rekapRaporEmpty" class="rekap-chart-empty" hidden>Belum ada nilai rapor untuk ditampilkan.</p>
               </div>
             </div>
           </div>
-
   </div>
   <div id="rekap-roadmap" class="rekap-panel" role="tabpanel" aria-labelledby="rekap-tab-roadmap" tabindex="0" hidden>
             <!-- Roadmap Rekap 4 Tahun Kuliah -->
-            <div class="rekap-card flex flex-col justify-between space-y-4">
-              <div>
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <h4 class="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2.5">
-                    <i class="fa-solid fa-timeline text-teladan-sky text-base"></i>
-                    <span>Peta Jalan Karier (4 Tahun)</span>
-                  </h4>
-                  <button type="button" onclick="openRoadmapEditorModal()" class="text-xs font-bold text-teladan-navy hover:text-teladan-red no-print flex items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-pen-to-square text-xs"></i>
-                    <span>Ubah Draf</span>
-                  </button>
+            <div class="rekap-card rekap-roadmap-card">
+              <div class="rekap-roadmap-header">
+                <h4>Peta Jalan Karier (4 Tahun)</h4>
+                <button type="button" onclick="openRoadmapEditorModal()" class="rekap-roadmap-edit no-print">
+                  Ubah Draf
+                </button>
+              </div>
+
+              <div class="rekap-roadmap-timeline">
+                <div class="rekap-roadmap-item">
+                  <span class="rekap-roadmap-node">1</span>
+                  <div class="rekap-roadmap-box">
+                    <span id="rekapRmTitle1">Tahun I: Fokus akademik dan komunitas</span>
+                    <p id="rekapRm1">
+                      Fokus IPK > 3.6 di Teknik Informatika, kuasai algoritma dasar &amp; aktif di klub riset informatika kampus.
+                    </p>
+                  </div>
                 </div>
 
-                <div class="space-y-4 relative before:absolute before:inset-0 before:left-3.5 before:w-0.5 before:bg-slate-200 text-xs pl-1 mt-4">
-                  <div class="relative flex items-start space-x-3.5">
-                    <span class="relative z-10 w-7 h-7 rounded-full bg-teladan-navy text-white text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-sm">1</span>
-                    <div class="bg-slate-50/80 p-3.5 rounded-2xl border border-slate-200/80 flex-1 space-y-1">
-                      <span class="font-black text-teladan-navy text-xs sm:text-sm block" id="rekapRmTitle1">Tahun I: Fokus akademik dan komunitas</span>
-                      <p class="text-slate-700 text-xs sm:text-sm leading-relaxed font-normal" id="rekapRm1">
-                        Fokus IPK > 3.6 di Teknik Informatika, kuasai algoritma dasar &amp; aktif di klub riset informatika kampus.
-                      </p>
-                    </div>
+                <div class="rekap-roadmap-item">
+                  <span class="rekap-roadmap-node">2</span>
+                  <div class="rekap-roadmap-box">
+                    <span id="rekapRmTitle2">Tahun II: Magang, sertifikasi, dan lomba</span>
+                    <p id="rekapRm2">
+                      Magang riset lab, ambil sertifikasi Cloud / Machine Learning, ikut lomba hackathon nasional.
+                    </p>
                   </div>
+                </div>
 
-                  <div class="relative flex items-start space-x-3.5">
-                    <span class="relative z-10 w-7 h-7 rounded-full bg-teladan-navy text-white text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-sm">2</span>
-                    <div class="bg-slate-50/80 p-3.5 rounded-2xl border border-slate-200/80 flex-1 space-y-1">
-                      <span class="font-black text-teladan-navy text-xs sm:text-sm block" id="rekapRmTitle2">Tahun II: Magang, sertifikasi, dan lomba</span>
-                      <p class="text-slate-700 text-xs sm:text-sm leading-relaxed font-normal" id="rekapRm2">
-                        Magang riset lab, ambil sertifikasi Cloud / Machine Learning, ikut lomba hackathon nasional.
-                      </p>
-                    </div>
+                <div class="rekap-roadmap-item">
+                  <span class="rekap-roadmap-node">3</span>
+                  <div class="rekap-roadmap-box">
+                    <span id="rekapRmTitle3">Tahun III: Pertukaran atau magang industri</span>
+                    <p id="rekapRm3">
+                      Program pertukaran pelajar (IISMA) atau magang industri di top tech company (Software Engineer Intern).
+                    </p>
                   </div>
+                </div>
 
-                  <div class="relative flex items-start space-x-3.5">
-                    <span class="relative z-10 w-7 h-7 rounded-full bg-teladan-navy text-white text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-sm">3</span>
-                    <div class="bg-slate-50/80 p-3.5 rounded-2xl border border-slate-200/80 flex-1 space-y-1">
-                      <span class="font-black text-teladan-navy text-xs sm:text-sm block" id="rekapRmTitle3">Tahun III: Pertukaran atau magang industri</span>
-                      <p class="text-slate-700 text-xs sm:text-sm leading-relaxed font-normal" id="rekapRm3">
-                        Program pertukaran pelajar (IISMA) atau magang industri di top tech company (Software Engineer Intern).
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="relative flex items-start space-x-3.5">
-                    <span class="relative z-10 w-7 h-7 rounded-full bg-teladan-navy text-white text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-sm">4</span>
-                    <div class="bg-slate-50/80 p-3.5 rounded-2xl border border-slate-200/80 flex-1 space-y-1">
-                      <span class="font-black text-teladan-navy text-xs sm:text-sm block" id="rekapRmTitle4">Tahun IV: Tugas akhir dan penempatan kerja</span>
-                      <p class="text-slate-700 text-xs sm:text-sm leading-relaxed font-normal" id="rekapRm4">
-                        Tugas akhir implementasi rekayasa perangkat lunak / sistem informasi terapan, wisuda tepat waktu dan lanjut karier profesional.
-                      </p>
-                    </div>
+                <div class="rekap-roadmap-item">
+                  <span class="rekap-roadmap-node">4</span>
+                  <div class="rekap-roadmap-box">
+                    <span id="rekapRmTitle4">Tahun IV: Tugas akhir dan penempatan kerja</span>
+                    <p id="rekapRm4">
+                      Tugas akhir implementasi rekayasa perangkat lunak / sistem informasi terapan, wisuda tepat waktu dan lanjut karier profesional.
+                    </p>
                   </div>
                 </div>
               </div>
-
             </div>
   </div>
   <nav class="student-stage-nav no-print" aria-label="Navigasi halaman siswa">

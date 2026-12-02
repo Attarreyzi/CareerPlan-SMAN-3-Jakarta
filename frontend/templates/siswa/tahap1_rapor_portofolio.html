@@ -199,28 +199,16 @@
         </table>
       </div>
 
-      <!-- Rangkuman Rata-rata Keseluruhan & Mapel Unggulan (2 Kolom Card) -->
+      <!-- Rangkuman Rata-rata Keseluruhan & Mapel Unggulan (2 Kolom Card Gradasi Teladan) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Rata-rata Rapor Keseluruhan:</span>
-            <p class="text-2xl font-black text-teladan-navy mt-0.5" id="valOverallRapor">88.8</p>
-          </div>
-          <div
-            class="w-10 h-10 rounded-xl bg-teladan-skyLight text-teladan-navy flex items-center justify-center font-bold">
-            <i class="fa-solid fa-calculator text-base"></i>
-          </div>
+        <div class="stage1-stat-card stage1-stat-card--primary">
+          <span class="stage1-stat-label">Rata-rata Rapor Keseluruhan</span>
+          <p class="stage1-stat-value" id="valOverallRapor">88.8</p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Mata Pelajaran Unggulan:</span>
-            <p class="text-base sm:text-lg font-black text-teladan-navy mt-0.5" id="valTopSubject">TIK / Informatika
-              (94.8)</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
-            <i class="fa-solid fa-trophy text-base"></i>
-          </div>
+        <div class="stage1-stat-card stage1-stat-card--sky">
+          <span class="stage1-stat-label">Mata Pelajaran Unggulan</span>
+          <p class="stage1-stat-value stage1-stat-value--sm" id="valTopSubject">TIK / Informatika (94.8)</p>
         </div>
       </div>
 
@@ -272,7 +260,6 @@
             <div class="flex items-center space-x-1.5 flex-shrink-0">
               <button type="button" onclick="openUploadTkaModal()"
                 class="px-2.5 sm:px-3 py-1.5 rounded-lg border border-teladan-navy text-teladan-navy hover:bg-blue-50 font-bold text-xs transition flex items-center space-x-1 shadow-2xs cursor-pointer">
-                <i class="fa-solid fa-cloud-arrow-up text-[10px]"></i>
                 <span class="hidden sm:inline">Unggah Bukti</span>
               </button>
               <button type="button" onclick="toggleTkaSection()" id="btnToggleTka"
@@ -384,18 +371,12 @@
           </div>
 
           <!-- POSISI BARU: RATA-RATA TKA (AVERAGE SCORE) DI BAWAH GRID MAPEL -->
-          <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
-            <div class="flex items-center space-x-2.5">
-              <div class="w-8 h-8 rounded-xl bg-blue-100 text-teladan-navy flex items-center justify-center font-bold">
-                <i class="fa-solid fa-calculator text-xs"></i>
-              </div>
-              <div>
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Rata-rata Skor TKA:</span>
-                <span class="font-extrabold text-slate-800 text-xs sm:text-sm">Rata-rata 5 Mapel Ujian Terstandar</span>
-              </div>
+          <div class="stage1-tka-summary">
+            <div>
+              <span class="stage1-tka-summary-label">Rata-rata Skor TKA</span>
+              <span class="stage1-tka-summary-sub">Rata-rata 5 Mapel Ujian Terstandar</span>
             </div>
-            <span class="px-3.5 py-1.5 rounded-xl bg-teladan-navy text-white font-black text-sm font-mono shadow-2xs"
-              id="tkaAverageBadge">
+            <span class="stage1-tka-avg-pill" id="tkaAverageBadge">
               Avg: 86.2
             </span>
           </div>
@@ -432,9 +413,8 @@
           </div>
           <div class="flex items-center space-x-1.5 flex-shrink-0">
             <button type="button" onclick="openAddPrestasiModal()"
-              class="px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition flex items-center space-x-1 shadow-2xs cursor-pointer">
-              <i class="fa-solid fa-plus text-xs"></i>
-              <span class="hidden sm:inline">Tambah Piagam</span>
+              class="px-3 py-1.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs transition flex items-center shadow-xs cursor-pointer">
+              <span>Tambah Piagam</span>
             </button>
             <button type="button" onclick="togglePrestasiSection()" id="btnTogglePrestasi"
               class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs transition flex items-center space-x-1 shadow-2xs cursor-pointer"
@@ -482,9 +462,9 @@
           </div><!-- /#prestasiFormContent -->
         </div>
 
-        <div
-          class="pt-3 border-t border-slate-100 mt-4 flex items-center justify-between text-xs text-slate-600 font-medium">
-          <span>Piagam kejuaraan memperkuat daya saing akademik pada jurusan pilihanmu.</span>
+        <div class="stage1-prestasi-footer">
+          <span class="stage1-tka-summary-label">Catatan Portofolio</span>
+          <span class="stage1-tka-summary-sub">Piagam kejuaraan memperkuat daya saing akademik pada jurusan pilihanmu.</span>
         </div>
       </div>
     </div><!-- /#kartuKananPrestasi -->

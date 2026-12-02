@@ -344,12 +344,12 @@
     }
 
     /* =========================================================
-       ANIMASI HALAMAN BARU SANTAI, SMOOTH & ELEGAN (RELAXED FLOW)
+       TRANSISI HALAMAN & TAB: SMOOTH HORIZONTAL SWIPE (60FPS)
        ========================================================= */
-    @keyframes simplePageFadeIn {
+    @keyframes pageSwipeInRight {
       0% {
-        opacity: 0;
-        transform: translate3d(0, 18px, 0);
+        opacity: 0.72;
+        transform: translate3d(32px, 0, 0);
       }
 
       100% {
@@ -358,47 +358,32 @@
       }
     }
 
-    /* Efek Gerakan Halaman Santai & Halus (620ms) */
+    @keyframes pageSwipeInLeft {
+      0% {
+        opacity: 0.72;
+        transform: translate3d(-32px, 0, 0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Satu kesatuan halaman meluncur (swipe) halus tanpa menghilang */
     .play-page-entrance,
     #view-profile-siswa.play-card-stagger {
-      animation: simplePageFadeIn 620ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+      animation: pageSwipeInRight 340ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
       will-change: transform, opacity;
     }
 
-    /* Kotak-kotak konten di dalam halaman meluncur santai tanpa terburu-buru */
-    .play-page-entrance>div,
-    .play-page-entrance>section,
-    .play-page-entrance .stagger-card,
-    #view-profile-siswa.play-card-stagger .student-card-box,
-    #view-profile-siswa.play-card-stagger>div {
-      animation: simplePageFadeIn 650ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
-      will-change: transform, opacity;
+    .play-page-entrance.swipe-from-left {
+      animation: pageSwipeInLeft 340ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
     }
 
-    /* Delay bertingkat yang santai & teratur */
-    .play-page-entrance>div:nth-child(1),
-    #view-profile-siswa.play-card-stagger .box-stagger-1 {
-      animation-delay: 60ms !important;
-    }
-
-    .play-page-entrance>div:nth-child(2),
-    #view-profile-siswa.play-card-stagger .box-stagger-2 {
-      animation-delay: 150ms !important;
-    }
-
-    .play-page-entrance>div:nth-child(3),
-    #view-profile-siswa.play-card-stagger .box-stagger-3 {
-      animation-delay: 240ms !important;
-    }
-
-    .play-page-entrance>div:nth-child(4),
-    #view-profile-siswa.play-card-stagger .box-stagger-4 {
-      animation-delay: 330ms !important;
-    }
-
-    .play-page-entrance>div:nth-child(n+5),
-    #view-profile-siswa.play-card-stagger .box-stagger-5 {
-      animation-delay: 420ms !important;
+    /* Smooth tactile press on interactive buttons */
+    button:not(:disabled):active {
+      transform: scale(0.98);
     }
 
     /* =========================================================
@@ -3195,6 +3180,7 @@
     }
 
     // Switcher Tab Perspektif Rekomendasi (Aspiratif vs Realistis vs Dual)
+    let lastPerspectiveIdx = 0;
     function switchPerspectiveTab(tab) {
       const perspectives = {
         aspiratif: ['tabBtnAspiratif', 'viewPerspektifAspiratif'],
@@ -3202,14 +3188,47 @@
         dual: ['tabBtnDual', 'viewPerspektifDual'],
       };
       if (!perspectives[tab]) return;
+      const order = ['aspiratif', 'realistis', 'dual'];
+      const nextIdx = order.indexOf(tab);
+      const fromLeft = nextIdx < lastPerspectiveIdx;
+      lastPerspectiveIdx = nextIdx;
       for (const [key, [buttonId, viewId]] of Object.entries(perspectives)) {
         const selected = key === tab;
         const view = document.getElementById(viewId);
         document.getElementById(buttonId).setAttribute('aria-pressed', String(selected));
         view.classList.toggle('hidden', !selected);
-        if (selected) triggerPageEntranceAnim(view);
+        if (selected) {
+          view.classList.toggle('swipe-from-left', fromLeft);
+          triggerPageEntranceAnim(view);
+        }
       }
+      syncAllRekapTabSliders();
     }
+
+    function syncAllRekapTabSliders() {
+      document.querySelectorAll('.rekap-tabs').forEach(container => {
+        const activeBtn = container.querySelector('button[aria-pressed="true"], button[aria-selected="true"]');
+        if (!activeBtn || activeBtn.offsetWidth === 0) return;
+        let slider = container.querySelector('.rekap-tab-slider');
+        if (!slider) {
+          slider = document.createElement('span');
+          slider.className = 'rekap-tab-slider';
+          slider.setAttribute('aria-hidden', 'true');
+          container.prepend(slider);
+          container.classList.add('has-slider');
+        }
+        slider.style.width = `${activeBtn.offsetWidth}px`;
+        slider.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+      });
+    }
+
+    window.addEventListener('resize', () => requestAnimationFrame(syncAllRekapTabSliders));
+    document.addEventListener('click', event => {
+      if (event.target.closest('.rekap-tabs button') || event.target.closest('.student-sidebar') || event.target.closest('.student-stage-nav')) {
+        requestAnimationFrame(() => requestAnimationFrame(syncAllRekapTabSliders));
+      }
+    });
+    document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(syncAllRekapTabSliders));
 
     function updateHeroMatch(value) {
       const score = Number.parseFloat(value);
