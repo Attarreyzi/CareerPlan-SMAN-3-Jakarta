@@ -1,11 +1,11 @@
 <section id="view-profile-siswa" class="hidden" aria-labelledby="student-profile-title">
-  <div class="profile-page-heading">
-    <h1 id="student-profile-title">Profil &amp; Minat Awal</h1>
-  </div>
   <header class="profile-intro">
-    <div>
-      <p id="studentKelasText" class="profile-class"></p>
-      <h2>Halo, <span id="studentInfoName"></span>.</h2>
+    <div class="profile-intro-main">
+      <div class="profile-intro-top">
+        <h1 id="student-profile-title" class="profile-intro-title">Profil &amp; Minat Awal</h1>
+        <p id="studentKelasText" class="profile-class"></p>
+      </div>
+      <h2>Halo, <span id="studentInfoName"></span></h2>
       <p class="profile-intro-description">Lengkapi profil untuk menyiapkan rekomendasi program studi dan rencana kariermu.</p>
     </div>
     <div class="profile-illustration" aria-hidden="true">
@@ -33,8 +33,10 @@
   <section id="profile-identity" class="profile-card" tabindex="-1" aria-labelledby="profile-identity-title">
     <header class="profile-card-heading profile-accent-heading">
       <div>
-        <h2 id="profile-identity-title">Identitas Siswa</h2>
-        <p>Periksa nama dan kelas yang akan tampil di rekap perencanaan.</p>
+        <div>
+          <h2 id="profile-identity-title">Identitas Siswa</h2>
+          <p>Periksa nama dan kelas yang akan tampil di rekap perencanaan.</p>
+        </div>
       </div>
       <div class="profile-actions">
         <button type="button" class="profile-clear-action" data-clear-profile="identity" aria-label="Kosongkan Identitas Siswa" title="Kosongkan Identitas Siswa">Kosongkan</button>
@@ -78,8 +80,10 @@
   <section id="profile-goal" class="profile-card" tabindex="-1" aria-labelledby="profile-goal-title">
     <header class="profile-card-heading profile-accent-heading">
       <div>
-        <h2 id="profile-goal-title">Tujuan Karier</h2>
-        <p>Tuliskan profesi atau bidang yang ingin kamu tekuni.</p>
+        <div>
+          <h2 id="profile-goal-title">Tujuan Karier</h2>
+          <p>Tuliskan profesi atau bidang yang ingin kamu tekuni.</p>
+        </div>
       </div>
       <div class="profile-actions">
         <button type="button" class="profile-clear-action" data-clear-profile="goal" aria-label="Kosongkan Tujuan Karier" title="Kosongkan Tujuan Karier">Kosongkan</button>
@@ -91,7 +95,6 @@
       <input type="text" id="inputCitaCita" aria-labelledby="profile-goal-title"
         aria-describedby="profile-goal-note" placeholder="Contoh: Pengembang aplikasi mobile">
       <p id="profile-goal-note" class="profile-goal-note">
-        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
         <span>Cita-cita ini akan dipadukan dengan rekomendasi program studi dan penyusunan Roadmap Karier 4 Tahun.</span>
       </p>
     </div>
@@ -102,8 +105,10 @@
   <section id="profile-interests" class="profile-card" tabindex="-1" aria-labelledby="profile-interests-title">
     <header class="profile-card-heading profile-accent-heading">
       <div>
-        <h2 id="profile-interests-title">Minat Awal</h2>
-        <p>Pilihan ini membantu menentukan mata pelajaran yang dipertimbangkan dalam rekomendasi prodi.</p>
+        <div>
+          <h2 id="profile-interests-title">Minat Awal</h2>
+          <p>Pilihan ini membantu menentukan mata pelajaran yang dipertimbangkan dalam rekomendasi prodi.</p>
+        </div>
       </div>
       <div class="profile-actions">
         <button type="button" class="profile-clear-action" data-clear-profile="interests" aria-label="Kosongkan Minat Awal" title="Kosongkan Minat Awal">Kosongkan</button>
@@ -112,66 +117,86 @@
     </header>
 
     <div class="profile-interest-choice">
-      <h3>Sudah punya pilihan bidang studi?</h3>
+      <div class="profile-interest-choice-head">
+        <h3>Tentukan Minat Bidang Studimu</h3>
+        <span class="profile-interest-hint">Pilih salah satu metode</span>
+      </div>
       <div class="profile-option-grid">
 
         <button type="button" id="btnToggleMinatSudah" onclick="setProfileMinatStatus('sudah'); openProfileFieldPicker();"
-          aria-pressed="false" aria-haspopup="dialog" aria-controls="modalProfileFields" class="profile-option">
-          <span class="profile-option-marker" aria-hidden="true"></span>
-          <span>
+          aria-pressed="false" data-filled="false" aria-haspopup="dialog" aria-controls="modalProfileFields" class="profile-option profile-option--field">
+          <span class="profile-option-copy">
             <strong>Sudah punya pilihan</strong>
-            <small>Pilih bidang studi yang kamu minati.</small>
+            <small>Pilih langsung rumpun bidang studi yang kamu minati.</small>
           </span>
+          <span id="badgeStatusSudah" class="profile-option-radio" aria-hidden="true"></span>
         </button>
+
         <button type="button" id="btnToggleMinatBelum" onclick="setProfileMinatStatus('belum'); openProfileRiasecQuiz();"
-          aria-pressed="false" aria-haspopup="dialog" aria-controls="modalRiasecQuiz" class="profile-option">
-          <span class="profile-option-marker" aria-hidden="true"></span>
-          <span>
-            <strong>Masih mencari minat</strong>
-            <small>Jawab 12 pertanyaan untuk mengenali minatmu.</small>
+          aria-pressed="false" data-filled="false" aria-haspopup="dialog" aria-controls="modalRiasecQuiz" class="profile-option profile-option--quiz">
+          <span class="profile-option-copy">
+            <strong>Kuis minat RIASEC</strong>
+            <small>Jawab 12 pertanyaan singkat untuk memetakan kecenderungan minatmu.</small>
           </span>
+          <span id="badgeStatusBelum" class="profile-option-radio" aria-hidden="true"></span>
         </button>
       </div>
 
-      <p id="minatStatusDescription" role="status" class="text-sm text-slate-600">Pilih salah satu untuk melanjutkan.</p>
+      <p id="minatStatusDescription" role="status" class="profile-interest-status-text">Pilih salah satu metode untuk menentukan minat awalmu.</p>
     </div>
 
-    <div id="profileSelectedFieldResult" class="hidden space-y-3 pt-1">
-      <section class="profile-field-result" id="profileSelectedFieldCard" tabindex="-1" aria-labelledby="profileSelectedFieldName">
-        <header class="profile-field-result-header">
-          <div>
-            <p><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Bidang studi pilihanmu</p>
+    <!-- HASIL MINAT AWAL: MENDUKUNG TAMPILAN TUNGGAL MAUPUN PERBANDINGAN KEDUANYA SEKALIGUS -->
+    <div id="profileInterestResultsGrid" class="profile-results-grid hidden">
+      <div id="profileSelectedFieldResult" class="hidden profile-result-slot">
+        <section class="profile-field-result" id="profileSelectedFieldCard" tabindex="-1" aria-labelledby="profileSelectedFieldName">
+          <header class="profile-field-result-header">
+            <div class="profile-result-top-row">
+              <p class="profile-result-pill profile-result-pill--field">Pilihan bidang studi</p>
+              <button type="button" class="profile-result-edit-btn" onclick="openProfileFieldPicker()" aria-haspopup="dialog" aria-controls="modalProfileFields">
+                Ubah pilihan
+              </button>
+            </div>
             <h3 id="profileSelectedFieldName"></h3>
+          </header>
+          <div class="profile-field-result-details">
+            <div class="profile-field-examples-box">
+              <h4>Contoh program studi</h4>
+              <ul id="profileSelectedFieldExamples"></ul>
+            </div>
+            <div class="profile-field-subjects-box">
+              <h4>Mapel kunci</h4>
+              <p id="profileSelectedFieldSubjects"></p>
+            </div>
           </div>
-          <button type="button" onclick="openProfileFieldPicker()" aria-haspopup="dialog" aria-controls="modalProfileFields">
-            <i class="fa-solid fa-pen" aria-hidden="true"></i> Ubah pilihan
-          </button>
-        </header>
-        <div class="profile-field-result-details">
-          <div><h4>Contoh program studi</h4><ul id="profileSelectedFieldExamples"></ul></div>
-          <div><h4>Mapel kunci</h4><p id="profileSelectedFieldSubjects"></p></div>
-        </div>
-      </section>
-    </div>
-    <!-- ============================================================== -->
-    <!-- OPSI B: PANEL KUIS PEMETAAN MINAT (EKSPLORASI MINAT SISWA)      -->
-    <!-- ============================================================== -->
-    <div id="panelMinatAwalBelum" class="hidden space-y-3 pt-1">
-      <div id="profileRiasecResultCard" class="hidden profile-quiz-result" tabindex="-1" aria-labelledby="profileRiasecRecommendationText">
-        <p class="profile-quiz-result-label"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Hasil kuis RIASEC</p>
-        <div class="profile-quiz-result-grid">
-          <div>
+        </section>
+      </div>
+
+      <!-- OPSI B: PANEL HASIL KUIS PEMETAAN MINAT RIASEC -->
+      <div id="panelMinatAwalBelum" class="hidden profile-result-slot">
+        <div id="profileRiasecResultCard" class="hidden profile-quiz-result" tabindex="-1" aria-labelledby="profileRiasecRecommendationText">
+          <header class="profile-quiz-result-header">
+            <div class="profile-result-top-row">
+              <p class="profile-quiz-result-label">Hasil kuis RIASEC</p>
+              <button type="button" onclick="openProfileRiasecQuiz()" class="profile-result-edit-btn">
+                Ulangi kuis
+              </button>
+            </div>
             <p class="profile-result-subtitle">Bidang yang disarankan</p>
             <h3 id="profileRiasecRecommendationText"></h3>
-            <p class="profile-quiz-result-note">Bidang ini membantu menentukan mata pelajaran yang dipertimbangkan dalam rekomendasi prodi.</p>
-          </div>
-          <div class="profile-result-traits">
-            <p class="profile-result-subtitle">Profil minat <strong id="profileRiasecCodeText" class="profile-quiz-result-code"></strong></p>
-            <dl id="profileRiasecTraitText" class="profile-trait-list"></dl>
+          </header>
+          <div class="profile-quiz-result-body">
+            <div class="profile-result-traits">
+              <div class="profile-traits-head">
+                <p class="profile-result-subtitle">Profil minat dominan</p>
+                <strong id="profileRiasecCodeText" class="profile-quiz-result-code"></strong>
+              </div>
+              <dl id="profileRiasecTraitText" class="profile-trait-list"></dl>
+            </div>
+            <p class="profile-quiz-result-note">Hasil pemetaan ini membantu membandingkan kecenderungan minatmu dengan mata pelajaran pendukung rekomendasi prodi.</p>
           </div>
         </div>
+        <button type="button" onclick="openProfileRiasecQuiz()" class="profile-quiz-reopen">Lanjutkan kuis RIASEC</button>
       </div>
-      <button type="button" onclick="openProfileRiasecQuiz()" class="profile-quiz-reopen"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Buka kembali kuis</button>
     </div>
   </section>
     </div>

@@ -98,14 +98,28 @@
       border: 1px solid rgba(226, 232, 240, 0.8);
     }
 
-    /* Responsive Header Layout (Mobile & Desktop) */
+    /* Cegah efek overscroll / tarik ke bawah yang memunculkan celah putih di atas navbar */
+    html,
+    body {
+      overscroll-behavior-y: none;
+    }
+
+    /* Responsive Header Layout (Mobile & Desktop) — Fixed di atas layar */
     #mainAppHeader {
       min-height: 56px;
+    }
+
+    body:has(#mainAppHeader:not(.hidden)) {
+      padding-top: 3.5rem;
     }
 
     @media (min-width: 640px) {
       #mainAppHeader {
         min-height: 64px;
+      }
+
+      body:has(#mainAppHeader:not(.hidden)) {
+        padding-top: 4rem;
       }
     }
 
@@ -2670,6 +2684,8 @@
     // ========================================================
     function openProfileFieldPicker() {
       const modal = document.getElementById('modalProfileFields');
+      const panelSudah = document.getElementById('panelMinatAwalSudah');
+      panelSudah?.classList.remove('hidden');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.getElementById('profile-field-close').focus();
@@ -2696,19 +2712,65 @@
       const result = document.getElementById('profileSelectedFieldResult');
       const show = window.profileMinatStatus === 'sudah' && profileInterestChosen && Boolean(radio);
       result.classList.toggle('hidden', !show);
-      if (!show) return;
+      if (show) {
+        const field = radio.closest('label');
+        document.getElementById('profileSelectedFieldName').textContent =
+          field.querySelector('.profile-field-title span')?.textContent.trim() || radio.value;
+        const examples = field.querySelector('p').textContent.trim().replace(/\s+/g, ' ').split(/,\s*/);
+        document.getElementById('profileSelectedFieldExamples').replaceChildren(...examples.map(name => {
+          const item = document.createElement('li');
+          item.textContent = name;
+          return item;
+        }));
+        document.getElementById('profileSelectedFieldSubjects').textContent =
+          field.querySelector('.profile-subjects').textContent.trim().replace(/^Mapel Kunci:\s*/i, '').replace(/\s+/g, ' ');
+      }
+      syncProfileInterestDisplay();
+    }
 
-      const field = radio.closest('label');
-      document.getElementById('profileSelectedFieldName').textContent =
-        field.querySelector('.profile-field-title span')?.textContent.trim() || radio.value;
-      const examples = field.querySelector('p').textContent.trim().replace(/\s+/g, ' ').split(/,\s*/);
-      document.getElementById('profileSelectedFieldExamples').replaceChildren(...examples.map(name => {
-        const item = document.createElement('li');
-        item.textContent = name;
-        return item;
-      }));
-      document.getElementById('profileSelectedFieldSubjects').textContent =
-        field.querySelector('.profile-subjects').textContent.trim().replace(/^Mapel Kunci:\s*/i, '').replace(/\s+/g, ' ');
+    function syncProfileInterestDisplay() {
+      const isSudah = window.profileMinatStatus === 'sudah';
+      const isBelum = window.profileMinatStatus === 'belum';
+      const hasChosenField = isSudah && profileInterestChosen && Boolean(document.querySelector('#panelMinatAwalSudah input[name="rumpunPilihan"]:checked'));
+      const hasFinishedQuiz = isBelum && profileInterestQuizFinished;
+      const btnSudah = document.getElementById('btnToggleMinatSudah');
+      const btnBelum = document.getElementById('btnToggleMinatBelum');
+      const panelSudahResult = document.getElementById('profileSelectedFieldResult');
+      const panelBelum = document.getElementById('panelMinatAwalBelum');
+      const riasecCard = document.getElementById('profileRiasecResultCard');
+      const resultsGrid = document.getElementById('profileInterestResultsGrid');
+      const descText = document.getElementById('minatStatusDescription');
+      const badgeSudah = document.getElementById('badgeStatusSudah');
+      const badgeBelum = document.getElementById('badgeStatusBelum');
+
+      btnSudah?.setAttribute('aria-pressed', String(isSudah));
+      btnBelum?.setAttribute('aria-pressed', String(isBelum));
+      btnSudah?.setAttribute('data-filled', String(hasChosenField));
+      btnBelum?.setAttribute('data-filled', String(hasFinishedQuiz));
+
+      panelSudahResult?.classList.toggle('hidden', !hasChosenField);
+      panelBelum?.classList.toggle('hidden', !isBelum);
+      riasecCard?.classList.toggle('hidden', !hasFinishedQuiz);
+
+      if (resultsGrid) {
+        const anyVisible = hasChosenField || isBelum;
+        resultsGrid.classList.toggle('hidden', !anyVisible);
+        resultsGrid.classList.remove('has-both-results');
+      }
+
+      if (descText) {
+        if (hasChosenField) {
+          descText.textContent = 'Bidang studi pilihanmu sudah tersimpan dan ditampilkan di bawah.';
+        } else if (hasFinishedQuiz) {
+          descText.textContent = 'Hasil kuis RIASEC sudah siap dan ditampilkan di bawah.';
+        } else if (isBelum) {
+          descText.textContent = 'Jawab 12 pertanyaan singkat untuk menemukan bidang studi yang cocok.';
+        } else if (isSudah) {
+          descText.textContent = 'Pilih bidang studi yang paling kamu minati.';
+        } else {
+          descText.textContent = 'Pilih salah satu metode untuk menentukan minat awalmu.';
+        }
+      }
     }
 
     let profileQuizTrigger = null;
@@ -2756,6 +2818,7 @@
       }
       calculateProfileRiasecResult();
       profileInterestQuizFinished = true;
+      syncProfileInterestDisplay();
       updateProfileCompletion();
       closeProfileRiasecQuiz(false);
       const result = document.getElementById('profileRiasecResultCard');
@@ -2953,31 +3016,18 @@
 
     function setProfileMinatStatus(status) {
       window.profileMinatStatus = status;
-      const btnSudah = document.getElementById('btnToggleMinatSudah');
-      const btnBelum = document.getElementById('btnToggleMinatBelum');
       const panelSudah = document.getElementById('panelMinatAwalSudah');
-      const panelBelum = document.getElementById('panelMinatAwalBelum');
-      const descText = document.getElementById('minatStatusDescription');
-
       const hasInterest = status === 'sudah';
       const exploringInterest = status === 'belum';
-      btnSudah?.setAttribute('aria-pressed', String(hasInterest));
-      btnBelum?.setAttribute('aria-pressed', String(exploringInterest));
-      panelSudah?.classList.toggle('hidden', !hasInterest);
-      panelBelum?.classList.toggle('hidden', !exploringInterest);
-      if (descText) {
-        descText.textContent = hasInterest
-          ? 'Pilih bidang studi yang paling kamu minati.'
-          : exploringInterest
-            ? 'Jawab 12 pertanyaan singkat untuk menemukan bidang studi yang cocok.'
-            : 'Pilih salah satu untuk melanjutkan.';
+
+      if (hasInterest) {
+        panelSudah?.classList.remove('hidden');
+        const checked = panelSudah?.querySelector('input[name="rumpunPilihan"]:checked');
+        if (checked) selectedRumpun = checked.value;
       }
       if (exploringInterest) {
         renderProfileRiasecQuestions();
         if (profileInterestQuizFinished) calculateProfileRiasecResult();
-      } else if (hasInterest) {
-        const checked = panelSudah.querySelector('input[name="rumpunPilihan"]:checked');
-        if (checked) selectedRumpun = checked.value;
       }
       updateProfileSelectedFieldResult();
       updateProfileCompletion();
@@ -3086,6 +3136,7 @@
       riasecScores[rType][qNum] = isAlreadyActive ? 0 : score;
       document.getElementById(`profileRiasecValText_${qNum}`).textContent = isAlreadyActive ? '–' : `Skor: ${score}`;
       document.getElementById('profileRiasecResultCard').classList.add('hidden');
+      syncProfileInterestDisplay();
       updateProfileQuizProgress();
       updateProfileCompletion();
     }
