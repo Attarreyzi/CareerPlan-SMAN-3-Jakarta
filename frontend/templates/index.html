@@ -761,6 +761,7 @@
         padding-left: calc(4.5rem + 1.5rem) !important;
       }
 
+      body.student-sidebar-active .portal-footer,
       body.student-sidebar-active.sidebar-is-open main {
         padding-left: calc(13.75rem + 1.5rem) !important;
       }
@@ -914,8 +915,7 @@
       .no-print,
       button,
       #aiChatFloatingWrapper,
-      #desktopStageStepper,
-      #stageNavSubbar {
+      #desktopStageStepper {
         display: none !important;
       }
 
@@ -926,6 +926,8 @@
     }
   </style>
 
+  <link rel="stylesheet" href="/static/css/student-profile.css?v=field-result-layout">
+  <link rel="stylesheet" href="/static/css/student-rekap.css?v=realistic-layout">
 </head>
 
 <body
@@ -951,7 +953,6 @@
       <section id="view-tahapan-siswa" class="hidden animate-slide-up space-y-4 sm:space-y-6">
 
         <!-- SUB-NAVBAR ALUR -->
-        {% include "siswa/subnav_stepper.html" %}
         {% include "siswa/tahap1_rapor_portofolio.html" %}
         {% include "siswa/tahap2_asesmen_riasec.html" %}
         {% include "siswa/tahap3_rekomendasi_prodi.html" %}
@@ -967,9 +968,9 @@
     </main>
 
     <!-- FOOTER RESMI (RESPONSIF MOBILE & DESKTOP DENGAN LOGO GUNADARMA & SMAN 3) -->
-    <footer class="bg-white border-t border-slate-200 mt-auto py-4 sm:py-5 px-3 sm:px-6 lg:px-8 no-print">
+    <footer class="portal-footer bg-white border-t border-slate-200 mt-auto py-4 sm:py-5 px-3 sm:px-6 lg:px-8 no-print">
       <div
-        class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-3 text-xs text-slate-500">
+        class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:flex-wrap items-center justify-between text-center sm:text-left gap-x-5 gap-y-3 text-xs text-slate-500">
 
         <div class="flex items-center space-x-2.5">
           <img src="/static/img/logo_sman3.png" alt="Logo SMAN 3 Jakarta"
@@ -1001,13 +1002,13 @@
 
   <script>
     // Global Safe API Base and Active Student Tracker
-    var API_BASE = (typeof window !== 'undefined' && window.location.origin.includes(':8000')) ? '' : 'http://127.0.0.1:8000';
+    var API_BASE = '';
     window.API_BASE = API_BASE;
     var activeStudentId = parseInt((typeof sessionStorage !== 'undefined' && sessionStorage.getItem('activeStudentId')) || '184', 10);
     window.activeStudentId = activeStudentId;
   </script>
 
-  <script src="/static/js/api.js"
+  <script src="/static/js/api.js?v=same-origin"
     onerror="if(!window.apiLogin){var s=document.createElement('script');s.src='backend/static/js/api.js';document.head.appendChild(s);}"></script>
 
   <script>
@@ -1211,8 +1212,6 @@
       // Sinkronisasi avatar & inisial
       const navUserInitial = document.getElementById('navUserInitial');
       if (navUserInitial) navUserInitial.textContent = initials;
-      const studentAvatarInitial = document.getElementById('studentAvatarInitial');
-      if (studentAvatarInitial) studentAvatarInitial.textContent = initials;
       const drawerAvatarInitial = document.getElementById('drawerAvatarInitial');
       if (drawerAvatarInitial) drawerAvatarInitial.textContent = initials;
       const mobileTopUserInitial = document.getElementById('mobileTopUserInitial');
@@ -1235,9 +1234,15 @@
 
       // Form inputs
       if (document.getElementById('inputNamaLengkap')) document.getElementById('inputNamaLengkap').value = sName;
-      if (document.getElementById('inputKelasRombel')) document.getElementById('inputKelasRombel').value = sKelas;
+      const classField = document.getElementById('inputKelasRombel');
+      if (!Array.from(classField.options).some(option => option.value === sKelas)) {
+        classField.add(new Option(sKelas, sKelas));
+      }
+      classField.value = sKelas;
+      const entryRoute = document.getElementById('inputJalurMasuk');
+      entryRoute.value = user.jalur_masuk ?? entryRoute.defaultValue;
       if (document.getElementById('inputNisn')) document.getElementById('inputNisn').value = sNisn;
-      if (document.getElementById('inputCitaCita')) document.getElementById('inputCitaCita').value = user.cita_cita || 'Software Engineer';
+      if (document.getElementById('inputCitaCita')) document.getElementById('inputCitaCita').value = user.cita_cita || '';
 
       // Rekapitulasi Tahap 4 / 5
       const rekapNamaSiswa = document.getElementById('rekapNamaSiswa');
@@ -1247,7 +1252,13 @@
       const badgeActiveJurusan = document.getElementById('badgeActiveJurusan');
       if (badgeActiveJurusan) badgeActiveJurusan.textContent = `Kelas ${sKelas} - Mapel dan Portofolio`;
 
-      if (user.minat_awal) selectRumpunOption(user.minat_awal);
+      profileInterestQuizFinished = false;
+      const confirmedInterest = user.minat_awal && (
+        user.minat_awal !== defaultProfileInterest ||
+        sessionStorage.getItem(`confirmed-profile-interest:${activeStudentId}`) === user.minat_awal
+      );
+      setProfileMinatStatus(null);
+      selectRumpunOption(confirmedInterest ? user.minat_awal : '', Boolean(confirmedInterest), false);
 
       // Deteksi otomatis kurikulum MIPA vs IPS berdasarkan kelas
       const isIps = sKelas.toUpperCase().includes('IPS');
@@ -1604,6 +1615,147 @@
     }
 
     // Page / View Navigation
+    const profileSaveButton = document.getElementById('profile-save');
+    const profileClearButtons = Array.from(document.querySelectorAll('[data-clear-profile]'));
+    const profileSectionSaveButtons = Array.from(document.querySelectorAll('[data-save-profile-section]'));
+    const profileActionButtons = [profileSaveButton, ...profileClearButtons, ...profileSectionSaveButtons];
+
+    function readProfileFields() {
+      return {
+        nama: document.getElementById('inputNamaLengkap').value.trim(),
+        kelas: document.getElementById('inputKelasRombel').value.trim(),
+        jalur_masuk: document.getElementById('inputJalurMasuk').value.trim(),
+        cita_cita: document.getElementById('inputCitaCita').value.trim(),
+      };
+    }
+
+    async function saveProfileFields(fields) {
+      const result = await apiSaveProfile(fields);
+      if (!result.success || !result.data?.profile) {
+        showNotification(result.data?.error || 'Profil belum tersimpan. Coba lagi.');
+        return false;
+      }
+      for (const storage of [sessionStorage, localStorage]) {
+        const currentUser = JSON.parse(storage.getItem('currentUser') || 'null');
+        if (currentUser?.student_id === activeStudentId) {
+          storage.setItem('currentUser', JSON.stringify({ ...currentUser, ...result.data.profile }));
+        }
+      }
+      return true;
+    }
+
+    async function saveAndContinueProfile() {
+      const fields = readProfileFields();
+      const missingField = !fields.nama ? 'inputNamaLengkap'
+        : !fields.kelas ? 'inputKelasRombel'
+        : !fields.cita_cita ? 'inputCitaCita'
+        : null;
+      if (missingField) {
+        showNotification('Lengkapi isian yang ditandai sebelum melanjutkan.');
+        document.getElementById(missingField).focus();
+        return;
+      }
+      profileActionButtons.forEach(control => { control.disabled = true; });
+      try {
+        await startCareerStagesFromProfile();
+      } finally {
+        profileActionButtons.forEach(control => { control.disabled = false; });
+      }
+    }
+
+    profileSaveButton.addEventListener('click', saveAndContinueProfile);
+
+    async function saveProfileSection(section) {
+      const { nama, kelas, jalur_masuk, cita_cita } = readProfileFields();
+      const required = section === 'identity' ? [['inputNamaLengkap', nama], ['inputKelasRombel', kelas]]
+        : section === 'goal' ? [['inputCitaCita', cita_cita]] : [];
+      const missing = required.find(([, value]) => !value);
+      if (missing) {
+        showNotification('Lengkapi isian yang ditandai sebelum menyimpan.');
+        document.getElementById(missing[0]).focus();
+        return;
+      }
+      if (section === 'interests' && !validateProfileInterest()) return;
+
+      const fields = section === 'identity' ? { nama, kelas, jalur_masuk }
+        : section === 'goal' ? { cita_cita } : { minat_awal: selectedRumpun };
+      profileActionButtons.forEach(control => { control.disabled = true; });
+      try {
+        if (await saveProfileFields(fields)) {
+          syncProfileDataToAllViews();
+          const title = document.getElementById(`profile-${section}-title`).textContent;
+          showNotification(`${title} berhasil disimpan.`);
+        }
+      } finally {
+        profileActionButtons.forEach(control => { control.disabled = false; });
+      }
+    }
+
+    profileSectionSaveButtons.forEach(button => {
+      button.addEventListener('click', () => saveProfileSection(button.dataset.saveProfileSection));
+    });
+
+    function clearProfileSection(section) {
+      if (section === 'interests') {
+        profileInterestQuizFinished = false;
+        Object.keys(studentRiasecResponses).forEach(question => { delete studentRiasecResponses[question]; });
+        Object.values(riasecScores).forEach(scores => {
+          Object.keys(scores).forEach(question => { scores[question] = 0; });
+        });
+        document.getElementById('profileRiasecQuestionsGrid').replaceChildren();
+        document.getElementById('profileRiasecResultCard').classList.add('hidden');
+        const progress = document.getElementById('profileRiasecProgressBadge');
+        progress.textContent = '0 / 12 Terisi';
+        setProfileMinatStatus(null);
+        selectRumpunOption('', false, false);
+        document.getElementById('btnToggleMinatSudah').focus();
+      } else {
+        const fields = document.querySelectorAll(`#profile-${section} input[type="text"]:not([readonly]), #profile-${section} select`);
+        fields.forEach(field => { field.value = ''; });
+        updateProfileCompletion();
+        fields[0]?.focus();
+      }
+      showNotification('Isian dikosongkan. Kamu bisa mengisinya kembali.');
+    }
+
+    profileClearButtons.forEach(button => {
+      button.addEventListener('click', () => clearProfileSection(button.dataset.clearProfile));
+    });
+
+    const profileSectionLinks = Array.from(document.querySelectorAll('.profile-nav a'));
+    let profileInterestChosen = false;
+    let profileInterestQuizFinished = false;
+
+    function updateProfileCompletion() {
+      const filled = id => Boolean(document.getElementById(id)?.value.trim());
+      const completed = {
+        '#profile-identity': filled('inputNamaLengkap') && filled('inputKelasRombel'),
+        '#profile-goal': filled('inputCitaCita'),
+        '#profile-interests': window.profileMinatStatus === 'belum'
+          ? profileInterestQuizFinished
+          : window.profileMinatStatus === 'sudah' && profileInterestChosen && Boolean(document.querySelector('#panelMinatAwalSudah input[name="rumpunPilihan"]:checked')),
+      };
+      profileSectionLinks.forEach((link, index) => {
+        const done = completed[link.hash];
+        link.dataset.complete = String(done);
+        link.querySelector('.profile-step-number').textContent = done ? '✓' : String(index + 1);
+        link.querySelector('.profile-step-status').textContent = done ? ' — lengkap' : ' — belum lengkap';
+      });
+    }
+
+    document.getElementById('view-profile-siswa').addEventListener('input', updateProfileCompletion);
+    document.getElementById('inputKelasRombel').addEventListener('change', updateProfileCompletion);
+
+    function updateProfileSectionLink() {
+      const current = profileSectionLinks.find(link => link.hash === window.location.hash) || profileSectionLinks[0];
+      profileSectionLinks.forEach(link => {
+        if (link === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange', updateProfileSectionLink);
+    updateProfileSectionLink();
+
     function navigateTo(viewName) {
       if (viewName === 'siswa') viewName = 'profile-siswa';
       if (typeof localStorage !== 'undefined' && viewName !== 'login') {
@@ -1625,8 +1777,6 @@
           const activeStageId = (typeof stepToStageMap !== 'undefined' && stepToStageMap[window.currentSiswaStep || 1]) || `stageContent${window.currentSiswaStep || 1}`;
           const stageEl = document.getElementById(activeStageId);
           if (stageEl) triggerPageEntranceAnim(stageEl);
-          const stageNavSubbar = document.getElementById('stageNavSubbar');
-          if (stageNavSubbar) triggerPageEntranceAnim(stageNavSubbar);
         } else if (viewName === 'admin') {
           triggerPageEntranceAnim(target);
           const subbar = document.getElementById('adminNavSubbar');
@@ -1917,7 +2067,7 @@
       }
 
       if (typeof apiLogin !== 'function') {
-        showNotification('Modul API autentikasi belum siap. Pastikan server Django aktif di http://127.0.0.1:8000/', 'error');
+        showNotification('Modul login belum termuat. Muat ulang halaman dan coba lagi.', 'error');
         return;
       }
 
@@ -2085,35 +2235,6 @@
         localStorage.setItem('currentSiswaStep', String(stepNumber));
       }
       if (typeof updateStudentSidebarActiveItem === 'function') updateStudentSidebarActiveItem();
-
-      const badgeStepNum = document.getElementById('badgeActiveStepNum');
-      const badgeStepTitle = document.getElementById('badgeActiveStepTitle');
-      const stepNavSubbar = document.getElementById('stageNavSubbar');
-      const profileBtnInSubbar = document.getElementById('profileBtnInSubbar');
-
-      const stepTitles = {
-        1: "Nilai Rapor, TKA & Portofolio Prestasi",
-        2: "Hasil Rekomendasi Program Studi & Rujukan Resmi",
-        3: "Peta Jalan Rencana Karier 4 Tahun",
-        4: "Rekapitulasi Portofolio & Kartu Karier"
-      };
-
-      if (badgeStepNum) badgeStepNum.textContent = `Langkah ${stepNumber} / 4`;
-      if (badgeStepTitle && stepTitles[stepNumber]) {
-        badgeStepTitle.textContent = stepTitles[stepNumber];
-      }
-
-      // Subbar Navigasi Tahapan: Konsisten Putih Bersih di Semua Tahap 1 s.d. 4
-      if (stepNavSubbar) {
-        stepNavSubbar.className = "bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/90 flex items-center justify-between gap-3 transition-colors duration-200";
-        if (badgeStepNum) badgeStepNum.className = "px-2.5 py-0.5 rounded-md bg-teladan-skyLight text-teladan-navy font-extrabold text-[10px] tracking-wider uppercase flex-shrink-0 border border-teladan-sky/30";
-        if (badgeStepTitle) badgeStepTitle.className = "text-xs sm:text-sm font-extrabold text-slate-800 tracking-wide truncate";
-        const subp = stepNavSubbar.querySelector('p');
-        if (subp) subp.className = "text-[11px] text-slate-500 font-medium hidden sm:block truncate mt-0.5";
-        if (profileBtnInSubbar) profileBtnInSubbar.className = "px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200/90 text-slate-700 font-bold text-xs transition flex items-center space-x-1.5 shadow-xs";
-      }
-
-
 
       // Map 4 steps to content IDs:
       // 1 -> stageContent1 (Nilai Rapor, TKA & Prestasi)
@@ -2474,35 +2595,99 @@
     // ========================================================
     // MODUL MODAL KUIS EKSPLORASI HOLLAND RIASEC (12 BUTIR)
     // ========================================================
-    function openRiasecQuizModal() {
-      renderProfileRiasecQuestions();
-      const m = document.getElementById('modalRiasecQuiz');
-      if (m) {
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      }
+    function openProfileFieldPicker() {
+      const modal = document.getElementById('modalProfileFields');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('profile-field-close').focus();
     }
 
-    function closeRiasecQuizModal() {
-      const m = document.getElementById('modalRiasecQuiz');
-      if (m) {
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      }
+    function closeProfileFieldPicker() {
+      const modal = document.getElementById('modalProfileFields');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('btnToggleMinatSudah').focus();
     }
 
-    function finishRiasecQuizModal() {
-      const answeredCount = Object.keys(studentRiasecResponses).length;
-      if (answeredCount < 6) {
-        showNotification("Harap jawab minimal 6 pertanyaan untuk mendapatkan hasil pemetaan minat.");
+    function finishProfileFieldPicker() {
+      if (!document.querySelector('#panelMinatAwalSudah input[name="rumpunPilihan"]:checked')) {
+        document.querySelector('#panelMinatAwalSudah input[name="rumpunPilihan"]').focus();
         return;
       }
-      closeRiasecQuizModal();
-      const resCard = document.getElementById('profileRiasecResultCard');
-      if (resCard) resCard.classList.remove('hidden');
-      const btnLabel = document.getElementById('btnRiasecQuizLabel');
-      if (btnLabel) btnLabel.textContent = "Kuis Selesai (Ulangi / Edit)";
-      showNotification(`Eksplorasi minat selesai! Rumpun keilmuan: ${selectedRumpun}`);
+      closeProfileFieldPicker();
+      document.getElementById('profileSelectedFieldCard').focus();
+    }
+
+    function updateProfileSelectedFieldResult() {
+      const radio = document.querySelector('#panelMinatAwalSudah input[name="rumpunPilihan"]:checked');
+      const result = document.getElementById('profileSelectedFieldResult');
+      const show = window.profileMinatStatus === 'sudah' && profileInterestChosen && Boolean(radio);
+      result.classList.toggle('hidden', !show);
+      if (!show) return;
+
+      const field = radio.closest('label');
+      document.getElementById('profileSelectedFieldName').textContent =
+        field.querySelector('.profile-field-title span')?.textContent.trim() || radio.value;
+      const examples = field.querySelector('p').textContent.trim().replace(/\s+/g, ' ').split(/,\s*/);
+      document.getElementById('profileSelectedFieldExamples').replaceChildren(...examples.map(name => {
+        const item = document.createElement('li');
+        item.textContent = name;
+        return item;
+      }));
+      document.getElementById('profileSelectedFieldSubjects').textContent =
+        field.querySelector('.profile-subjects').textContent.trim().replace(/^Mapel Kunci:\s*/i, '').replace(/\s+/g, ' ');
+    }
+
+    let profileQuizTrigger = null;
+    function openProfileRiasecQuiz() {
+      renderProfileRiasecQuestions();
+      profileQuizTrigger = document.activeElement;
+      const modal = document.getElementById('modalRiasecQuiz');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('profile-quiz-close').focus();
+    }
+
+    function closeProfileRiasecQuiz(restoreFocus = true) {
+      const modal = document.getElementById('modalRiasecQuiz');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (restoreFocus) profileQuizTrigger?.focus();
+    }
+
+    for (const [id, close] of [['modalRiasecQuiz', closeProfileRiasecQuiz], ['modalProfileFields', closeProfileFieldPicker]]) {
+      document.getElementById(id).addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          close();
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const controls = [...event.currentTarget.querySelectorAll('button:not([disabled]), input:not([disabled])')];
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+    }
+
+    function finishProfileRiasecQuiz() {
+      const answeredCount = Object.keys(studentRiasecResponses).length;
+      if (answeredCount < RIASEC_PROMPTS.length) {
+        showNotification(`Jawab semua pertanyaan untuk menyelesaikan kuis (${answeredCount}/${RIASEC_PROMPTS.length} terisi).`);
+        return;
+      }
+      calculateProfileRiasecResult();
+      profileInterestQuizFinished = true;
+      updateProfileCompletion();
+      closeProfileRiasecQuiz(false);
+      const result = document.getElementById('profileRiasecResultCard');
+      result.classList.remove('hidden');
+      result.focus();
     }
 
     // ========================================================
@@ -2689,8 +2874,9 @@
     }
 
     // Profile Selection Helpers & Status Minat Awal
-    let selectedRumpun = 'Teknologi & Komputasi';
-    window.profileMinatStatus = 'sudah';
+    const defaultProfileInterest = 'Teknologi & Komputasi';
+    let selectedRumpun = defaultProfileInterest;
+    window.profileMinatStatus = null;
 
     function setProfileMinatStatus(status) {
       window.profileMinatStatus = status;
@@ -2700,41 +2886,32 @@
       const panelBelum = document.getElementById('panelMinatAwalBelum');
       const descText = document.getElementById('minatStatusDescription');
 
-      if (status === 'sudah') {
-        if (btnSudah) {
-          btnSudah.className = "p-3.5 rounded-xl border-2 border-teladan-navy bg-teladan-skyLight/30 text-teladan-navy font-bold text-xs flex items-center justify-center space-x-2 transition shadow-xs cursor-pointer";
-          const icon = btnSudah.querySelector('i');
-          if (icon) icon.className = "fa-solid fa-circle-check text-teladan-navy text-sm";
-        }
-        if (btnBelum) {
-          btnBelum.className = "p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs flex items-center justify-center space-x-2 transition hover:bg-slate-50 cursor-pointer";
-          const icon = btnBelum.querySelector('i');
-          if (icon) icon.className = "fa-solid fa-compass text-slate-400 text-sm";
-        }
-        if (panelSudah) panelSudah.classList.remove('hidden');
-        if (panelBelum) panelBelum.classList.add('hidden');
-        if (descText) descText.textContent = "Siswa sudah memiliki minat awal. Pilih salah satu rumpun keilmuan di bawah sebagai acuan sistem.";
-      } else {
-        if (btnSudah) {
-          btnSudah.className = "p-3.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs flex items-center justify-center space-x-2 transition hover:bg-slate-50 cursor-pointer";
-          const icon = btnSudah.querySelector('i');
-          if (icon) icon.className = "fa-solid fa-circle text-slate-300 text-sm";
-        }
-        if (btnBelum) {
-          btnBelum.className = "p-3.5 rounded-xl border-2 border-teladan-navy bg-teladan-skyLight/30 text-teladan-navy font-bold text-xs flex items-center justify-center space-x-2 transition shadow-xs cursor-pointer";
-          const icon = btnBelum.querySelector('i');
-          if (icon) icon.className = "fa-solid fa-compass text-teladan-navy text-sm";
-        }
-        if (panelSudah) panelSudah.classList.add('hidden');
-        if (panelBelum) panelBelum.classList.remove('hidden');
-        if (descText) descText.textContent = "Siswa belum yakin minat awal. Silakan selesaikan 12 butir asesmen Holland RIASEC di bawah untuk memetakan rumpun otomatis.";
-        renderProfileRiasecQuestions();
+      const hasInterest = status === 'sudah';
+      const exploringInterest = status === 'belum';
+      btnSudah?.setAttribute('aria-pressed', String(hasInterest));
+      btnBelum?.setAttribute('aria-pressed', String(exploringInterest));
+      panelSudah?.classList.toggle('hidden', !hasInterest);
+      panelBelum?.classList.toggle('hidden', !exploringInterest);
+      if (descText) {
+        descText.textContent = hasInterest
+          ? 'Pilih bidang studi yang paling kamu minati.'
+          : exploringInterest
+            ? 'Jawab 12 pertanyaan singkat untuk menemukan bidang studi yang cocok.'
+            : 'Pilih salah satu untuk melanjutkan.';
       }
+      if (exploringInterest) {
+        renderProfileRiasecQuestions();
+        if (profileInterestQuizFinished) calculateProfileRiasecResult();
+      } else if (hasInterest) {
+        const checked = panelSudah.querySelector('input[name="rumpunPilihan"]:checked');
+        if (checked) selectedRumpun = checked.value;
+      }
+      updateProfileSelectedFieldResult();
+      updateProfileCompletion();
     }
 
-    function selectRumpunOption(value) {
-      if (!value) return;
-      selectedRumpun = value;
+    function selectRumpunOption(value, confirmed = true, remember = true) {
+      selectedRumpun = value || defaultProfileInterest;
       const options = [
         { id: 'labelRumpunTeknologi', val: 'Teknologi & Komputasi' },
         { id: 'labelRumpunKesehatan', val: 'Kesehatan & Kedokteran' },
@@ -2754,10 +2931,10 @@
         const titleSpan = el.querySelector('.ml-3 span:first-child');
 
         const optLower = opt.val.toLowerCase();
-        const isMatch = opt.val === value ||
+        const isMatch = Boolean(value) && (opt.val === value ||
           optLower.includes(vLower) ||
           vLower.includes(optLower) ||
-          (opt.id === 'labelRumpunBisnis' && (vLower.includes('bisnis') || vLower.includes('ekonomi')));
+          (opt.id === 'labelRumpunBisnis' && (vLower.includes('bisnis') || vLower.includes('ekonomi'))));
 
         if (isMatch) {
           el.className = "relative flex items-center p-3.5 rounded-xl border-2 border-teladan-navy bg-teladan-skyLight/30 cursor-pointer transition select-none" + (opt.id === 'labelRumpunSeni' ? ' md:col-span-2' : '');
@@ -2771,7 +2948,13 @@
       });
 
       const badgeMinat = document.getElementById('badgeMinatTerpilih');
-      if (badgeMinat) badgeMinat.textContent = `Terpilih: ${value}`;
+      if (badgeMinat) badgeMinat.textContent = value ? `Terpilih: ${value}` : '';
+      profileInterestChosen = confirmed;
+      if (confirmed && remember) {
+        sessionStorage.setItem(`confirmed-profile-interest:${activeStudentId}`, value);
+      }
+      updateProfileSelectedFieldResult();
+      updateProfileCompletion();
     }
 
     const RIASEC_PROMPTS = [
@@ -2795,17 +2978,18 @@
 
       RIASEC_PROMPTS.forEach(item => {
         const div = document.createElement('div');
+        const currentScore = studentRiasecResponses[item.q];
         div.className = "p-3.5 bg-slate-50/80 hover:bg-blue-50/40 rounded-xl border border-slate-200/90 shadow-2xs space-y-2 transition";
         div.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-extrabold text-teladan-navy uppercase tracking-wider">${item.q}. ${item.typeName}</span>
-            <span class="text-[10px] font-bold text-slate-400" id="profileRiasecValText_${item.q}">-</span>
+            <span class="text-[10px] font-bold text-slate-400" id="profileRiasecValText_${item.q}">${currentScore ? `Skor: ${currentScore}` : '–'}</span>
           </div>
           <p class="text-xs text-slate-800 font-semibold leading-snug">${item.text}</p>
-          <div class="grid grid-cols-5 gap-1.5 pt-1" data-q="${item.q}" data-type="${item.type}">
+          <div class="grid grid-cols-5 gap-1.5 pt-1" data-profile-question="${item.q}">
             ${[1, 2, 3, 4, 5].map(score => `
               <button type="button" onclick="selectProfileRiasecScore(this, ${item.q}, '${item.type}', ${score})"
-                class="profile-riasec-btn py-2 text-xs font-black rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer text-center">
+                aria-pressed="${score === currentScore}" class="profile-riasec-btn">
                 ${score}
               </button>
             `).join('')}
@@ -2813,45 +2997,32 @@
         `;
         container.appendChild(div);
       });
+      updateProfileQuizProgress();
     }
 
     function selectProfileRiasecScore(btnElement, qNum, rType, score) {
+      profileInterestQuizFinished = false;
       const parentGrid = btnElement.parentElement;
-      const isAlreadyActive = btnElement.classList.contains('bg-teladan-navy');
+      const isAlreadyActive = btnElement.getAttribute('aria-pressed') === 'true';
 
-      if (isAlreadyActive) {
-        btnElement.className = "profile-riasec-btn py-2 text-xs font-black rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer text-center";
-        delete studentRiasecResponses[qNum];
-        if (riasecScores[rType]) riasecScores[rType][qNum] = 0;
-        const valText = document.getElementById(`profileRiasecValText_${qNum}`);
-        if (valText) valText.textContent = '-';
-      } else {
-        const btns = parentGrid.querySelectorAll('.profile-riasec-btn');
-        btns.forEach(b => {
-          b.className = "profile-riasec-btn py-2 text-xs font-black rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer text-center";
-        });
-        btnElement.className = "profile-riasec-btn py-2 text-xs font-black rounded-xl bg-teladan-navy text-white shadow-xs border border-teladan-navy transition cursor-pointer text-center";
-        studentRiasecResponses[qNum] = score;
-        if (riasecScores[rType]) riasecScores[rType][qNum] = score;
-        const valText = document.getElementById(`profileRiasecValText_${qNum}`);
-        if (valText) valText.textContent = `Skor: ${score}`;
-      }
+      parentGrid.querySelectorAll('button').forEach(button => {
+        button.setAttribute('aria-pressed', String(button === btnElement && !isAlreadyActive));
+      });
+      if (isAlreadyActive) delete studentRiasecResponses[qNum];
+      else studentRiasecResponses[qNum] = score;
+      riasecScores[rType][qNum] = isAlreadyActive ? 0 : score;
+      document.getElementById(`profileRiasecValText_${qNum}`).textContent = isAlreadyActive ? '–' : `Skor: ${score}`;
+      document.getElementById('profileRiasecResultCard').classList.add('hidden');
+      updateProfileQuizProgress();
+      updateProfileCompletion();
+    }
 
-      const answeredCount = Object.keys(studentRiasecResponses).length;
-      const progressBadge = document.getElementById('profileRiasecProgressBadge');
-      if (progressBadge) {
-        progressBadge.textContent = `${answeredCount} / 12 Terisi`;
-        if (answeredCount >= 6) {
-          progressBadge.className = "px-3 py-1 rounded-full bg-teladan-navy text-white text-xs font-black shadow-xs";
-        }
-      }
-      if (progressBadge) {
-        progressBadge.textContent = `${answeredCount} / 12 Terisi`;
-        if (answeredCount === 12) {
-          progressBadge.className = "px-2.5 py-0.5 rounded-full bg-teladan-navy text-white text-[10px] font-bold";
-        }
-      }
+    function updateProfileQuizProgress() {
+      const count = Object.keys(studentRiasecResponses).length;
+      document.getElementById('profileRiasecProgressBadge').textContent = `${count} / ${RIASEC_PROMPTS.length} Terisi`;
+    }
 
+    function calculateProfileRiasecResult() {
       // Calculate RIASEC Type & Dominant Rumpun
       const dimTotals = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
       RIASEC_PROMPTS.forEach(p => {
@@ -2876,66 +3047,51 @@
 
       selectedRumpun = mappedRumpun;
 
-      const resultCard = document.getElementById('profileRiasecResultCard');
-      const codeText = document.getElementById('profileRiasecCodeText');
-      const recText = document.getElementById('profileRiasecRecommendationText');
-
-      if (answeredCount >= 6 && resultCard) {
-        resultCard.classList.remove('hidden');
-        if (codeText) codeText.textContent = `Tipe Dominan: ${dominantCode}`;
-        if (recText) recText.innerHTML = `Rekomendasi Rumpun Minat Otomatis: <b>${mappedRumpun}</b>`;
-      }
+      const traits = {
+        R: ['Realistic', 'Praktis. Suka bekerja langsung dengan alat, mesin, atau benda nyata.'],
+        I: ['Investigative', 'Analitis. Suka mencari tahu cara kerja sesuatu dan memecahkan masalah.'],
+        A: ['Artistic', 'Kreatif. Suka mengekspresikan ide melalui seni, desain, tulisan, atau karya lain.'],
+        S: ['Social', 'Sosial. Suka membantu, mengajar, atau mendampingi orang lain.'],
+        E: ['Enterprising', 'Persuasif. Suka memimpin, meyakinkan orang, atau memulai proyek.'],
+        C: ['Conventional', 'Terstruktur. Suka mengatur data dan mengikuti proses yang jelas.'],
+      };
+      document.getElementById('profileRiasecCodeText').textContent = dominantCode;
+      const traitList = document.getElementById('profileRiasecTraitText');
+      traitList.replaceChildren(...[...dominantCode].map(code => {
+        const [name, description] = traits[code];
+        const row = document.createElement('div');
+        const term = document.createElement('dt');
+        const explanation = document.createElement('dd');
+        term.textContent = `${code} · ${name}`;
+        explanation.textContent = description;
+        row.append(term, explanation);
+        return row;
+      }));
+      document.getElementById('profileRiasecRecommendationText').textContent = mappedRumpun;
     }
 
     // Switcher Tab Perspektif Rekomendasi (Aspiratif vs Realistis vs Dual)
     function switchPerspectiveTab(tab) {
-      const btnAspiratif = document.getElementById('tabBtnAspiratif');
-      const btnRealistis = document.getElementById('tabBtnRealistis');
-      const btnDual = document.getElementById('tabBtnDual');
-
-      const viewAspiratif = document.getElementById('viewPerspektifAspiratif');
-      const viewRealistis = document.getElementById('viewPerspektifRealistis');
-      const viewDual = document.getElementById('viewPerspektifDual');
-
-      const defaultBtn = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer";
-      const activeBtnAspiratif = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
-      const activeBtnRealistis = "flex-1 w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
-      const activeBtnDual = "w-full sm:w-auto py-2.5 px-4 rounded-xl bg-teladan-navy text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center space-x-2 cursor-pointer";
-
-      if (tab === 'aspiratif') {
-        if (viewAspiratif) {
-          viewAspiratif.classList.remove('hidden');
-          triggerPageEntranceAnim(viewAspiratif);
-        }
-        if (viewRealistis) viewRealistis.classList.add('hidden');
-        if (viewDual) viewDual.classList.add('hidden');
-
-        if (btnAspiratif) btnAspiratif.className = activeBtnAspiratif;
-        if (btnRealistis) btnRealistis.className = defaultBtn;
-        if (btnDual) btnDual.className = defaultBtn.replace('flex-1 ', '');
-      } else if (tab === 'realistis') {
-        if (viewAspiratif) viewAspiratif.classList.add('hidden');
-        if (viewRealistis) {
-          viewRealistis.classList.remove('hidden');
-          triggerPageEntranceAnim(viewRealistis);
-        }
-        if (viewDual) viewDual.classList.add('hidden');
-
-        if (btnAspiratif) btnAspiratif.className = defaultBtn;
-        if (btnRealistis) btnRealistis.className = activeBtnRealistis;
-        if (btnDual) btnDual.className = defaultBtn.replace('flex-1 ', '');
-      } else if (tab === 'dual') {
-        if (viewAspiratif) viewAspiratif.classList.add('hidden');
-        if (viewRealistis) viewRealistis.classList.add('hidden');
-        if (viewDual) {
-          viewDual.classList.remove('hidden');
-          triggerPageEntranceAnim(viewDual);
-        }
-
-        if (btnAspiratif) btnAspiratif.className = defaultBtn;
-        if (btnRealistis) btnRealistis.className = defaultBtn;
-        if (btnDual) btnDual.className = activeBtnDual;
+      const perspectives = {
+        aspiratif: ['tabBtnAspiratif', 'viewPerspektifAspiratif'],
+        realistis: ['tabBtnRealistis', 'viewPerspektifRealistis'],
+        dual: ['tabBtnDual', 'viewPerspektifDual'],
+      };
+      if (!perspectives[tab]) return;
+      for (const [key, [buttonId, viewId]] of Object.entries(perspectives)) {
+        const selected = key === tab;
+        const view = document.getElementById(viewId);
+        document.getElementById(buttonId).setAttribute('aria-pressed', String(selected));
+        view.classList.toggle('hidden', !selected);
+        if (selected) triggerPageEntranceAnim(view);
       }
+    }
+
+    function updateHeroMatch(value) {
+      const score = Number.parseFloat(value);
+      const percentage = Number.isFinite(score) ? Math.round(Math.min(100, Math.max(0, score))) : null;
+      document.getElementById('heroMatchPercentage').textContent = percentage === null ? '—' : `${percentage}%`;
+      document.getElementById('heroMatchIndicator').style.setProperty('--match-progress', `${percentage ?? 0}%`);
     }
 
     // Kalkulasi Rekomendasi Dual-Perspective (Aspiratif Sesuai Minat Awal vs Realistis Objektif)
@@ -3078,8 +3234,7 @@
       if (heroName) heroName.textContent = selectedCatalog.hero.nama;
       const heroFak = document.getElementById('heroProdiFakultas');
       if (heroFak) heroFak.textContent = selectedCatalog.hero.fakultas;
-      const heroMatch = document.getElementById('heroMatchPercentage');
-      if (heroMatch) heroMatch.textContent = `${selectedCatalog.hero.match}%`;
+      updateHeroMatch(selectedCatalog.hero.match);
 
       const heroMapel = document.getElementById('heroMapelKunciContainer');
       if (heroMapel) {
@@ -3102,9 +3257,6 @@
           heroKarier.appendChild(span);
         });
       }
-
-      const gapName = document.getElementById('careerGapProdiName');
-      if (gapName) gapName.textContent = selectedCatalog.hero.nama;
 
       // Render Remaining Aspiratif Peringkat 2 - 5
       const remainingContainer = document.getElementById('top5RemainingCards');
@@ -3167,6 +3319,14 @@
       if (r2Nama) r2Nama.textContent = realistis2.nama;
       const r2Fak = document.getElementById('realistisProdiFakultas2');
       if (r2Fak) r2Fak.textContent = realistis2.fakultas;
+      const r2Alasan = document.getElementById('realistisAlasan2');
+      if (r2Alasan) r2Alasan.textContent = realistis2.alasan;
+
+      [realistis1, realistis2].forEach((prodi, index) => {
+        const score = document.getElementById(`realistisSkor${index + 1}`);
+        if (score) score.textContent = `${prodi.index}/100`;
+      });
+
 
       // Dual Grid Values
       const dAsp1 = document.getElementById('dualAspiratif1');
@@ -3339,13 +3499,13 @@
       const cita = document.getElementById('inputCitaCita') ? document.getElementById('inputCitaCita').value.trim() : 'Software Engineer';
       const initials = nama.split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase() || 'RP';
 
-      await apiSaveProfile({ nama, kelas, minat_awal: selectedRumpun, cita_cita: cita });
+      const jalur_masuk = document.getElementById('inputJalurMasuk').value.trim();
+      const saved = await saveProfileFields({ nama, kelas, jalur_masuk, minat_awal: selectedRumpun, cita_cita: cita });
+      if (!saved) return false;
 
       // Sinkronkan inisial & avatar
       const navUserInitial = document.getElementById('navUserInitial');
       if (navUserInitial) navUserInitial.textContent = initials;
-      const studentAvatarInitial = document.getElementById('studentAvatarInitial');
-      if (studentAvatarInitial) studentAvatarInitial.textContent = initials;
 
       // Sinkronkan nama & rombel kelas
       const studentInfoName = document.getElementById('studentInfoName');
@@ -3376,8 +3536,7 @@
         loadPresetRapor(isIps ? 'ips' : 'mipa', false);
       }
 
-      showNotification('Profil & Akun Siswa berhasil disimpan! Melanjutkan ke Nilai Rapor.');
-      jumpToSiswaStep(1);
+      return true;
     }
 
     // Global State for Rapor Presets & Dynamic Table
@@ -4270,6 +4429,8 @@
 
     // Interactive RIASEC Score Selection with Click-to-Select and Double-Click-to-Deselect
     function selectRiasecScore(btnElement, score) {
+      profileInterestQuizFinished = false;
+      updateProfileCompletion();
       const parentGrid = btnElement.parentElement;
       const rType = parentGrid.getAttribute('data-riasec');
       const qNum = parseInt(parentGrid.getAttribute('data-q'), 10);
@@ -4354,8 +4515,7 @@
       const heroFak = document.getElementById('heroProdiFakultas');
       if (heroFak) heroFak.innerHTML = `${top.fakultas || 'Program Studi Pilihan Utama'} - ${top.sumber_resmi_nama || 'SNPMB BPPP Kemdikbud'}`;
 
-      const heroMatch = document.getElementById('heroMatchPercentage');
-      if (heroMatch) heroMatch.textContent = `${Math.round(top.match_percentage)}%`;
+      updateHeroMatch(top.match_percentage);
 
       const heroMapel = document.getElementById('heroMapelKunciContainer');
       if (heroMapel) {
@@ -4380,9 +4540,6 @@
           heroKarier.appendChild(span);
         });
       }
-
-      const gapName = document.getElementById('careerGapProdiName');
-      if (gapName) gapName.textContent = top.prodi_name;
 
       // Peringkat 2 sampai 5
       const remainingContainer = document.getElementById('top5RemainingCards');
@@ -4473,6 +4630,7 @@
           });
         }
 
+        updateProfileCompletion();
         const hollandEl = document.getElementById('rekapCardHollandCode');
         if (hollandEl && res.data.primary_code) {
           hollandEl.textContent = res.data.primary_code;
@@ -4920,19 +5078,30 @@
       jumpToSiswaStep(stepNumber);
     }
 
+    function validateProfileInterest() {
+      if (!window.profileMinatStatus) {
+        showNotification('Pilih cara menentukan minat awal sebelum melanjutkan.');
+        document.getElementById('btnToggleMinatSudah').focus();
+        return false;
+      }
+      if (window.profileMinatStatus === 'belum' && !profileInterestQuizFinished) {
+        showNotification('Selesaikan kuis minat sebelum melanjutkan.');
+        document.querySelector('#panelMinatAwalBelum button')?.focus();
+        return false;
+      }
+      if (window.profileMinatStatus !== 'belum' && !profileInterestChosen) {
+        showNotification('Pilih bidang studi sebelum melanjutkan.');
+        openProfileFieldPicker();
+        return false;
+      }
+      return true;
+    }
+
     async function startCareerStagesFromProfile() {
-      if (window.profileMinatStatus === 'belum') {
-        const answered = Object.keys(studentRiasecResponses || {}).length;
-        if (answered < 12) {
-          showNotification(`Harap selesaikan seluruh 12 butir kuesioner RIASEC (${answered}/12 terisi) terlebih dahulu.`);
-          return;
-        }
-      }
+      if (!validateProfileInterest()) return;
+      if (!await saveProfileAndJumpToRapor()) return;
       syncProfileDataToAllViews();
-      if (typeof saveProfileAndJumpToRapor === 'function') {
-        await saveProfileAndJumpToRapor();
-      }
-      showNotification('Profil & minat awal berhasil disimpan! Masuk ke Nilai Rapor, TKA & Prestasi.');
+      showNotification('Profil berhasil disimpan. Lanjut ke nilai dan portofolio.');
       navigateTo('tahapan-siswa');
       jumpToSiswaStep(1);
     }
@@ -4957,17 +5126,49 @@
 
       const avgEl = document.getElementById('rekapCardRaporAvg');
       if (avgEl) {
-        const calcAvg = (typeof calculateOverallRaporScore === 'function') ? calculateOverallRaporScore() : 88.80;
-        avgEl.textContent = Number(calcAvg).toFixed(2);
+        const grades = Array.from(document.querySelectorAll('#raporTableBody .rapor-input'))
+          .map(input => Number(input.value))
+          .filter(value => Number.isFinite(value) && value > 0);
+        const average = grades.length ? grades.reduce((total, grade) => total + grade, 0) / grades.length : 0;
+        avgEl.textContent = grades.length ? average.toFixed(2) : '—';
       }
       const hollandEl = document.getElementById('rekapCardHollandCode');
       if (hollandEl) {
-        hollandEl.textContent = "Investigatif - Realistis";
+        hollandEl.textContent = 'Belum ada hasil kuis';
       }
     }
 
+    const rekapTabs = Array.from(document.querySelectorAll('.rekap-tabs [role="tab"]'));
+
+    function selectRekapTab(tab) {
+      rekapTabs.forEach(button => {
+        const selected = button === tab;
+        button.setAttribute('aria-selected', String(selected));
+        button.tabIndex = selected ? 0 : -1;
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+      });
+      if (tab.id === 'rekap-tab-charts') requestAnimationFrame(renderModernCharts);
+    }
+
+    rekapTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectRekapTab(tab));
+      tab.addEventListener('keydown', event => {
+        const last = rekapTabs.length - 1;
+        const next = {
+          ArrowRight: index === last ? 0 : index + 1,
+          ArrowLeft: index === 0 ? last : index - 1,
+          Home: 0,
+          End: last,
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        selectRekapTab(rekapTabs[next]);
+        rekapTabs[next].focus();
+      });
+    });
+
     function renderModernCharts() {
-      if (typeof Chart === 'undefined') return;
+      const canDrawCharts = typeof Chart !== 'undefined' && !document.getElementById('rekap-charts').hidden;
 
       // Helper hitung jumlah skor tiap dimensi RIASEC dengan aman (mencegah NaN)
       const sumScores = (dim) => {
@@ -4975,12 +5176,12 @@
         return Object.values(dim).reduce((acc, val) => acc + (parseFloat(val) || 0), 0);
       };
 
-      const scoreR = (typeof riasecScores !== 'undefined' && sumScores(riasecScores.R)) ? sumScores(riasecScores.R) : 8;
-      const scoreI = (typeof riasecScores !== 'undefined' && sumScores(riasecScores.I)) ? sumScores(riasecScores.I) : 10;
-      const scoreA = (typeof riasecScores !== 'undefined' && sumScores(riasecScores.A)) ? sumScores(riasecScores.A) : 6;
-      const scoreS = (typeof riasecScores !== 'undefined' && sumScores(riasecScores.S)) ? sumScores(riasecScores.S) : 6;
-      const scoreE = (typeof riasecScores !== 'undefined' && sumScores(riasecScores.E)) ? sumScores(riasecScores.E) : 8;
-      const scoreC = (typeof riasecScores !== 'undefined' && sumScores(riasecScores.C)) ? sumScores(riasecScores.C) : 6;
+      const scoreR = sumScores(riasecScores.R);
+      const scoreI = sumScores(riasecScores.I);
+      const scoreA = sumScores(riasecScores.A);
+      const scoreS = sumScores(riasecScores.S);
+      const scoreE = sumScores(riasecScores.E);
+      const scoreC = sumScores(riasecScores.C);
 
       // Update Holland code in summary cards
       const dimArray = [
@@ -4994,12 +5195,15 @@
       dimArray.sort((a, b) => b.score - a.score);
       const topCode = dimArray.slice(0, 3).map(d => d.code).join('');
       const hollandCard = document.getElementById('rekapCardHollandCode');
-      if (hollandCard) hollandCard.textContent = topCode;
+      const hasRiasecScores = dimArray.some(dimension => dimension.score > 0);
+      if (hollandCard) hollandCard.textContent = hasRiasecScores ? topCode : 'Belum ada hasil kuis';
 
       const dataRiasec = [scoreR, scoreI, scoreA, scoreS, scoreE, scoreC];
 
       const ctxRadar = document.getElementById('chartRiasecRadar');
-      if (ctxRadar) {
+      document.getElementById('rekapRiasecEmpty').hidden = hasRiasecScores;
+      if (ctxRadar) ctxRadar.hidden = !hasRiasecScores;
+      if (ctxRadar && hasRiasecScores && canDrawCharts) {
         if (chartRadarInstance) {
           chartRadarInstance.destroy();
         }
@@ -5079,17 +5283,21 @@
         const title = titleEl ? titleEl.innerText.trim() : "";
         const avgCol = row.querySelector('.row-avg');
         const avgText = avgCol ? avgCol.textContent.trim() : "0";
-        if (title && !title.toLowerCase().includes('tambah')) {
+        const average = parseFloat(avgText);
+        if (title && !title.toLowerCase().includes('tambah') && Number.isFinite(average) && average > 0) {
           mapelLabels.push(title);
-          mapelValues.push(parseFloat(avgText) || 88);
+          mapelValues.push(average);
         }
       });
 
-      const finalLabels = mapelLabels.length > 0 ? mapelLabels : ['Matematika', 'Fisika', 'Kimia', 'Biologi', 'B. Indonesia', 'B. Inggris', 'Informatika'];
-      const finalValues = mapelValues.length > 0 ? mapelValues : [90, 89, 92, 88, 91, 93, 95];
+      const finalLabels = mapelLabels;
+      const finalValues = mapelValues;
+      const hasRaporScores = finalValues.length > 0;
 
       const ctxBar = document.getElementById('chartSubjectRapor');
-      if (ctxBar) {
+      document.getElementById('rekapRaporEmpty').hidden = hasRaporScores;
+      if (ctxBar) ctxBar.hidden = !hasRaporScores;
+      if (ctxBar && hasRaporScores && canDrawCharts) {
         if (chartBarInstance) {
           chartBarInstance.destroy();
         }
@@ -5826,7 +6034,7 @@
       if (pName) pName.textContent = sName;
       if (pSign) pSign.textContent = sName;
 
-      const avgEl = document.getElementById('rekapAvgAll');
+      const avgEl = document.getElementById('rekapCardRaporAvg');
       const pAvg = document.getElementById('printRaporOverallAvg');
       if (avgEl && pAvg) pAvg.textContent = avgEl.textContent.trim();
 

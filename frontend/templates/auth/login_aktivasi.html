@@ -140,7 +140,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 36%;
+      object-position: 90% 42%;
       filter: contrast(1.05) saturate(1.06) brightness(1.01);
       transform: scale(1.02);
       transition: transform 950ms var(--ease-slide);
@@ -754,6 +754,33 @@
         transition: transform var(--dur-slide) var(--ease-slide);
       }
 
+      /* Keep the full school sign inside the space left of the login card. */
+      .career-auth:not(.is-activating) .career-auth-school {
+        width: calc(100% - min(42vw, 34.5rem) - clamp(2.5rem, 5vw, 6rem) - 1.25rem);
+      }
+
+      .career-auth:not(.is-activating) .career-auth-card-wrap {
+        width: min(42vw, 34.5rem);
+      }
+
+      .career-auth:not(.is-activating) .career-auth-school-inner {
+        padding-inline-end: clamp(1.5rem, 3vw, 3rem);
+      }
+
+      .career-auth:not(.is-activating) .career-auth-photo {
+        background: linear-gradient(160deg, #30486a, #172b46);
+      }
+
+      .career-auth:not(.is-activating) .career-auth-photo img {
+        object-fit: contain;
+        object-position: center top;
+        transform: none;
+      }
+
+      .career-auth:not(.is-activating) .wave-curtain-right {
+        display: none;
+      }
+
       /* STATE AKTIVASI: MELUNCUR BERSAMAAN 60FPS */
       /* Panel foto geser ke kanan: (100% - 74%) / 74% * 100% = 35.1351% */
       .career-auth.is-activating .career-auth-school {
@@ -856,7 +883,7 @@
     <aside id="authSchoolPanel" class="career-auth-school">
       <figure class="career-auth-photo">
         <!-- Foto Gedung Resmi SMA Negeri 3 Teladan Jakarta (Upload User) -->
-        <img src="/static/img/gedung_sman3.jpg?v=2" alt="Gedung SMA Negeri 3 Teladan Jakarta" loading="eager"
+        <img src="/static/img/gedung_sman3_login.png" alt="Gedung SMA Negeri 3 Teladan Jakarta" loading="eager"
           decoding="async">
       </figure>
 

@@ -1,33 +1,22 @@
-        <div id="stageContent4" class="hidden space-y-8 max-w-5xl mx-auto">
-          <!-- Hero Header Card Biru Tahap 4: Career Roadmap -->
-          <div class="hero-gradient-navy text-white rounded-3xl p-4 sm:p-8 shadow-xl relative overflow-hidden mb-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
-              <div class="space-y-2">
-                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-white backdrop-blur-xs">
-                  <i class="fa-solid fa-map-location-dot text-teladan-sky"></i>
-                  <span>Panduan Studi 4 Tahun &amp; Rujukan Kampus SMAN 3 Jakarta</span>
-                </div>
-                <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-tight">
-                  Peta Jalan Rencana Karier &amp; Studi Lanjut (4 Tahun)
-                </h2>
-                <p class="text-xs sm:text-sm text-blue-100 max-w-2xl font-medium leading-relaxed">
-                  Rencana studi terstruktur 8 semester dari jenjang sarjana hingga kesiapan memasuki industri dan karier profesional impianmu.
-                </p>
-              </div>
-              <div class="flex-shrink-0">
-                <button type="button" onclick="openEditRoadmapModal()" class="px-5 py-2.5 rounded-2xl bg-white text-teladan-navy hover:bg-blue-50 font-black text-xs sm:text-sm transition shadow-md flex items-center space-x-2 cursor-pointer active:scale-95">
-                  <i class="fa-solid fa-pen-to-square text-teladan-navy"></i>
-                  <span>Ubah Draf Roadmap</span>
-                </button>
-              </div>
-            </div>
-          </div>
+        <div id="stageContent4" class="hidden student-stage-page space-y-5">
+  <header>
+    <div class="profile-page-heading"><h1>Peta Jalan Karier</h1></div>
+    <div class="profile-intro student-stage-intro">
+      <div>
+        <h2>Rencana studi empat tahun</h2>
+        <p class="profile-intro-description">Susun target perkuliahan dan persiapan karier dari tahun pertama hingga lulus.</p>
+      </div>
+      <button type="button" class="student-stage-action" onclick="openEditRoadmapModal()">
+        <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Ubah draf
+      </button>
+    </div>
+  </header>
 
           <!-- Main Grid: Left Column Timeline 4 Tahun & Right Column Sidebar -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
             <!-- KOLOM KIRI: Rencana empat tahun kuliah (Timeline Vertikal Bersambung) (8 Kolom) -->
-            <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm space-y-6">
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm space-y-6 student-stage-card">
               
               <!-- Section Header -->
               <div class="pb-3 border-b border-slate-100">
@@ -40,10 +29,10 @@
               </div>
 
               <!-- Container Timeline Vertikal -->
-              <div class="relative pl-1 sm:pl-2 space-y-8 before:absolute before:top-4 before:bottom-6 before:left-14 sm:before:left-16 before:w-[2px] before:bg-slate-200">
+              <div class="relative pl-1 sm:pl-2 space-y-4 before:absolute before:top-4 before:bottom-6 before:left-14 sm:before:left-16 before:w-[2px] before:bg-slate-200">
                 
                 <!-- TAHUN 1: FONDASI -->
-                <div class="relative flex items-start space-x-3 sm:space-x-4">
+                <div class="relative flex items-start student-roadmap-year space-x-3 sm:space-x-4">
                   <!-- Label & Node Icon Bersambung -->
                   <div class="flex items-center space-x-2.5 sm:space-x-3 w-24 sm:w-28 flex-shrink-0 pt-2">
                     <div class="text-right flex-1">
@@ -57,7 +46,7 @@
                   </div>
 
                   <!-- Kartu Konten Tahun 1 -->
-                  <div class="flex-1 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-teladan-navy/40 transition space-y-3">
+                  <div class="flex-1 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-teladan-navy/40 transition space-y-3 student-stage-card">
                     <h4 class="font-black text-slate-900 text-sm sm:text-base" id="rmTitle1">
                       Fokus Akademik dan Komunitas
                     </h4>
@@ -72,7 +61,7 @@
                 </div>
 
                 <!-- TAHUN 2: PRAKTIK -->
-                <div class="relative flex items-start space-x-3 sm:space-x-4">
+                <div class="relative flex items-start student-roadmap-year space-x-3 sm:space-x-4">
                   <div class="flex items-center space-x-2.5 sm:space-x-3 w-24 sm:w-28 flex-shrink-0 pt-2">
                     <div class="text-right flex-1">
                       <span class="font-black text-teladan-navy text-xs sm:text-sm block leading-none">Thn 2</span>
@@ -84,7 +73,7 @@
                   </div>
 
                   <!-- Kartu Konten Tahun 2 -->
-                  <div class="flex-1 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-teladan-navy/40 transition space-y-3">
+                  <div class="flex-1 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-teladan-navy/40 transition space-y-3 student-stage-card">
                     <h4 class="font-black text-slate-900 text-sm sm:text-base" id="rmTitle2">
                       Magang, Sertifikasi, dan Kompetisi
                     </h4>
@@ -100,7 +89,7 @@
                 </div>
 
                 <!-- TAHUN 3: JANGKAUAN -->
-                <div class="relative flex items-start space-x-3 sm:space-x-4">
+                <div class="relative flex items-start student-roadmap-year space-x-3 sm:space-x-4">
                   <div class="flex items-center space-x-2.5 sm:space-x-3 w-24 sm:w-28 flex-shrink-0 pt-2">
                     <div class="text-right flex-1">
                       <span class="font-black text-teladan-navy text-xs sm:text-sm block leading-none">Thn 3</span>
@@ -112,7 +101,7 @@
                   </div>
 
                   <!-- Kartu Konten Tahun 3 -->
-                  <div class="flex-1 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-teladan-navy/40 transition space-y-3">
+                  <div class="flex-1 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-teladan-navy/40 transition space-y-3 student-stage-card">
                     <h4 class="font-black text-slate-900 text-sm sm:text-base" id="rmTitle3">
                       Pertukaran Internasional atau Magang Industri
                     </h4>
@@ -127,7 +116,7 @@
                 </div>
 
                 <!-- TAHUN 4: KELULUSAN (NODE AKSEN BIRU TELADAN) -->
-                <div class="relative flex items-start space-x-3 sm:space-x-4">
+                <div class="relative flex items-start student-roadmap-year space-x-3 sm:space-x-4">
                   <div class="flex items-center space-x-2.5 sm:space-x-3 w-24 sm:w-28 flex-shrink-0 pt-2">
                     <div class="text-right flex-1">
                       <span class="font-black text-teladan-navy text-xs sm:text-sm block leading-none">Thn 4</span>
@@ -140,7 +129,7 @@
                   </div>
 
                   <!-- Kartu Konten Tahun 4 -->
-                  <div class="flex-1 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-teladan-navy/40 transition space-y-3">
+                  <div class="flex-1 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-teladan-navy/40 transition space-y-3 student-stage-card">
                     <h4 class="font-black text-slate-900 text-sm sm:text-base" id="rmTitle4">
                       Tugas Akhir dan Penempatan Kerja Profesional
                     </h4>
@@ -162,7 +151,7 @@
             <div class="lg:col-span-4 space-y-5">
               
               <!-- KARTU 1: TARGET PROGRAM STUDI (HERO GRADIENT TELADAN) -->
-              <div class="hero-gradient-navy rounded-3xl p-6 text-white shadow-md space-y-3.5">
+              <div class="student-stage-banner rounded-3xl p-6 text-white shadow-md space-y-3.5">
                 <span class="text-xs text-slate-300 block font-semibold uppercase tracking-wider">Target Program Studi</span>
                 <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white" id="rmSidebarProdi">
                   Teknik Informatika
@@ -176,7 +165,7 @@
               </div>
 
               <!-- KARTU 2: CAPAIAN KUNCI -->
-              <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-5">
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-5 student-stage-card">
                 <div class="pb-3 border-b border-slate-100">
                   <h4 class="font-black text-base text-slate-900">
                     Capaian Kunci 4 Tahun
@@ -226,16 +215,10 @@
             </div>
           </div>
 
-          <!-- Bottom Navigation Step 3 (Langkah 3 ke Langkah 2 dan Langkah 4) -->
-          <div class="w-full flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 pt-6 border-t border-slate-200 mt-8">
-            <button type="button" onclick="jumpToSiswaStep(2)" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition text-center justify-center cursor-pointer">
-              &larr; Kembali ke Rekomendasi Prodi
-            </button>
-            <button type="button" onclick="jumpToSiswaStep(4)" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold text-xs sm:text-sm shadow transition flex items-center justify-center space-x-2 cursor-pointer">
-              <span>Lanjut ke Rekapitulasi Lengkap</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </button>
-          </div>
+  <nav class="student-stage-nav no-print" aria-label="Navigasi halaman siswa">
+    <button type="button" onclick="jumpToSiswaStep(2)" aria-label="Sebelumnya: Rekomendasi Program Studi"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Sebelumnya</button>
+    <button type="button" onclick="jumpToSiswaStep(4)" aria-label="Lanjut: Rekapitulasi &amp; Cetak">Lanjut <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+  </nav>
 
         </div>
 
