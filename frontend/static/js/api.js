@@ -3,7 +3,7 @@
  * Connects Frontend UI with Django REST Framework backend
  */
 
-var API_BASE = (typeof window !== 'undefined' && window.location.origin.includes(':8000')) ? '' : 'http://127.0.0.1:8000';
+var API_BASE = '';
 window.API_BASE = API_BASE;
 
 var activeStudentId = parseInt((typeof sessionStorage !== 'undefined' && sessionStorage.getItem('activeStudentId')) || '184', 10);
@@ -42,7 +42,7 @@ async function apiLogin(username, password, role) {
     console.error('Koneksi autentikasi gagal:', err);
     return { 
       success: false, 
-      error: 'Tidak dapat terhubung ke server autentikasi backend Django SMAN 3. Pastikan server aktif di http://127.0.0.1:8000/.' 
+      error: 'Tidak dapat terhubung ke server CareerPlan. Muat ulang halaman dan coba lagi.'
     };
   }
 }

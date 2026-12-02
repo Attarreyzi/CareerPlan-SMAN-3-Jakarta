@@ -419,81 +419,177 @@
   </div>
 
   <!-- MODAL: KUIS EKSPLORASI MINAT HOLLAND RIASEC (12 BUTIR BERSIH & RAPI) -->
-  <div id="modalRiasecQuiz" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 animate-slide-up space-y-4 max-h-[92vh] flex flex-col">
-      
-      <!-- Header Modal -->
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3 flex-shrink-0">
-        <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-2xl bg-teladan-navy text-white flex items-center justify-center font-bold text-base shadow-xs">
-            <i class="fa-solid fa-compass"></i>
+  <div id="modalProfileFields" role="dialog" aria-modal="true" aria-labelledby="profile-field-picker-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3 sm:p-4">
+    <div class="profile-quiz-dialog">
+      <header class="profile-quiz-header">
+        <div><h3 id="profile-field-picker-title">Pilih bidang studi</h3><p>Pilih satu bidang yang paling kamu minati.</p></div>
+        <button type="button" id="profile-field-close" onclick="closeProfileFieldPicker()" aria-label="Tutup pilihan bidang">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div id="panelMinatAwalSudah" class="hidden space-y-4 pt-1">
+      <div class="profile-choice-heading">
+        <h3>Pilih satu bidang studi</h3>
+        <span id="badgeMinatTerpilih" class="sr-only" role="status"></span>
+      </div>
+      <!-- Grid 7 Rumpun Keilmuan Berdesain Eye-Catchy -->
+      <div class="profile-field-list">
+
+        <!-- Rumpun 1: Teknologi & Komputasi -->
+        <label onclick="selectRumpunOption('Teknologi & Komputasi')" id="labelRumpunTeknologi"
+          class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition select-none hover:shadow-xs">
+          <input type="radio" name="rumpunPilihan" value="Teknologi & Komputasi"
+            class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+          <div class="ml-3.5 space-y-1.5">
+            <div class="profile-field-title">
+              <span class="text-sm font-black text-teladan-navy block">Teknologi &amp; Komputasi</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-xs font-bold">Saintek</span>
+            </div>
+            <p class="text-xs text-slate-600 font-medium">Informatika, Sains Data, Sistem Informasi, Artificial
+              Intelligence</p>
+            <div class="profile-subjects pt-1 text-xs font-bold text-teladan-navy flex items-center gap-1.5">
+              <span>Mapel Kunci: Matematika &amp; TIK / Informatika</span>
+            </div>
           </div>
-          <div>
-            <h3 class="font-black text-sm sm:text-base text-slate-900">Eksplorasi Minat Holland RIASEC</h3>
-            <p class="text-xs text-slate-500">12 butir pertanyaan singkat untuk pemetaan potensi studi</p>
+        </label>
+
+        <!-- Rumpun 2: Kesehatan & Kedokteran -->
+        <label onclick="selectRumpunOption('Kesehatan & Kedokteran')" id="labelRumpunKesehatan"
+          class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs">
+          <input type="radio" name="rumpunPilihan" value="Kesehatan & Kedokteran"
+            class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+          <div class="ml-3.5 space-y-1.5">
+            <div class="profile-field-title">
+              <span class="text-sm font-black text-slate-800 block">Kesehatan &amp; Kedokteran</span>
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-blue-50 text-teladan-navy text-xs font-bold border border-blue-200">Saintek</span>
+            </div>
+            <p class="text-xs text-slate-600 font-medium">Pendidikan Dokter, Farmasi Klinis, Kedokteran Gigi, Ilmu Gizi
+            </p>
+            <div class="profile-subjects pt-1 text-xs font-bold text-teladan-navy flex items-center gap-1.5">
+              <span>Mapel Kunci: Biologi &amp; Kimia</span>
+            </div>
           </div>
-        </div>
-        
-        <div class="flex items-center space-x-2">
-          <span id="profileRiasecProgressBadge" class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-teladan-navy text-xs font-black">
-            0 / 12 Terisi
-          </span>
-          <button type="button" onclick="closeRiasecQuizModal()"
-            class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition cursor-pointer">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-      </div>
+        </label>
 
-      <!-- Panduan Skala Penilaian 1 - 5 Lengkap & Rapi -->
-      <div class="p-3 bg-blue-50/80 rounded-2xl border border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-700 flex-shrink-0 shadow-2xs">
-        <div class="flex items-center space-x-1.5 font-bold text-teladan-navy">
-          <i class="fa-solid fa-circle-info text-teladan-sky"></i>
-          <span>Skala Penilaian:</span>
-        </div>
-        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap text-[11px] font-semibold">
-          <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-2xs">
-            <b class="text-teladan-navy font-black">1:</b> Sangat Tidak Suka
-          </span>
-          <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-2xs">
-            <b class="text-teladan-navy font-black">2:</b> Kurang Suka
-          </span>
-          <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-2xs">
-            <b class="text-teladan-navy font-black">3:</b> Netral
-          </span>
-          <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-2xs">
-            <b class="text-teladan-navy font-black">4:</b> Suka
-          </span>
-          <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-teladan-navy text-white shadow-2xs">
-            <b class="text-teladan-sky font-black">5:</b> Sangat Suka
-          </span>
-        </div>
-      </div>
+        <!-- Rumpun 3: Bisnis & Manajemen Finansial -->
+        <label onclick="selectRumpunOption('Bisnis & Ekonomi')" id="labelRumpunBisnis"
+          class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs">
+          <input type="radio" name="rumpunPilihan" value="Bisnis & Ekonomi"
+            class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+          <div class="ml-3.5 space-y-1.5">
+            <div class="profile-field-title">
+              <span class="text-sm font-black text-slate-800 block">Bisnis &amp; Ekonomi</span>
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 text-xs font-bold border border-amber-200">Soshum/Saintek</span>
+            </div>
+            <p class="text-xs text-slate-600 font-medium">Manajemen Bisnis, Akuntansi, Bisnis Digital, Ilmu Ekonomi</p>
+            <div class="profile-subjects pt-1 text-xs font-bold text-amber-800 flex items-center gap-1.5">
+              <span>Mapel Kunci: Matematika &amp; Ekonomi / Bahasa Inggris</span>
+            </div>
+          </div>
+        </label>
 
-      <!-- Container Scroll Pertanyaan -->
-      <div class="flex-1 overflow-y-auto pr-1 space-y-3">
-        <div id="profileRiasecQuestionsGrid" class="space-y-3 text-xs">
-          <!-- Diisi secara dinamis oleh JavaScript -->
-        </div>
-      </div>
+        <!-- Rumpun 4: Sains MIPA & Riset Murni -->
+        <label onclick="selectRumpunOption('Sains MIPA')" id="labelRumpunMipa"
+          class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs">
+          <input type="radio" name="rumpunPilihan" value="Sains MIPA"
+            class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+          <div class="ml-3.5 space-y-1.5">
+            <div class="profile-field-title">
+              <span class="text-sm font-black text-slate-800 block">Sains &amp; Matematika (MIPA)</span>
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 text-xs font-bold border border-blue-200">Saintek</span>
+            </div>
+            <p class="text-xs text-slate-600 font-medium">Kimia Murni, Biologi Molekuler, Fisika Terapan, Aktuaria</p>
+            <div class="profile-subjects pt-1 text-xs font-bold text-blue-800 flex items-center gap-1.5">
+              <span>Mapel Kunci: Kimia &amp; Matematika</span>
+            </div>
+          </div>
+        </label>
 
-      <!-- Footer Modal -->
-      <div class="pt-3 border-t border-slate-100 flex items-center justify-between flex-shrink-0">
-        <span class="text-[11px] text-slate-500 italic">
-          *Pilihanmu langsung memetakan rekomendasi rumpun keilmuan.
-        </span>
-        <div class="flex items-center space-x-2">
-          <button type="button" onclick="closeRiasecQuizModal()"
-            class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition cursor-pointer">
-            Tutup
-          </button>
-          <button type="button" onclick="finishRiasecQuizModal()"
-            class="px-5 py-2.5 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-extrabold text-xs transition shadow-sm cursor-pointer">
-            Simpan &amp; Tetapkan Minat
-          </button>
-        </div>
-      </div>
+        <!-- Rumpun 5: Teknik Rekayasa & Manufaktur -->
+        <label onclick="selectRumpunOption('Teknik Rekayasa')" id="labelRumpunTeknik"
+          class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs">
+          <input type="radio" name="rumpunPilihan" value="Teknik Rekayasa"
+            class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+          <div class="ml-3.5 space-y-1.5">
+            <div class="profile-field-title">
+              <span class="text-sm font-black text-slate-800 block">Teknik &amp; Rekayasa</span>
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-900 text-xs font-bold border border-blue-200">Saintek</span>
+            </div>
+            <p class="text-xs text-slate-600 font-medium">Teknik Elektro, Mesin, Sipil, Industri, Kimia Proses</p>
+            <div class="profile-subjects pt-1 text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <span>Mapel Kunci: Fisika &amp; Matematika</span>
+            </div>
+          </div>
+        </label>
 
+        <!-- Rumpun 6: Sosial, Hukum & Humaniora -->
+        <label onclick="selectRumpunOption('Sosial & Hukum')" id="labelRumpunHukum"
+          class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs">
+          <input type="radio" name="rumpunPilihan" value="Sosial & Hukum"
+            class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+          <div class="ml-3.5 space-y-1.5">
+            <div class="profile-field-title">
+              <span class="text-sm font-black text-slate-800 block">Sosial, Hukum &amp; Humaniora</span>
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-900 text-xs font-bold border border-purple-200">Soshum</span>
+            </div>
+            <p class="text-xs text-slate-600 font-medium">Ilmu Hukum, Hubungan Internasional, Psikologi, Ilmu Komunikasi
+            </p>
+            <div class="profile-subjects pt-1 text-xs font-bold text-purple-800 flex items-center gap-1.5">
+              <span>Mapel Kunci: Bahasa Indonesia &amp; Sosiologi / Sejarah</span>
+            </div>
+          </div>
+        </label>
+
+        <!-- Rumpun 7: Seni, Desain & Industri Kreatif (Full Width) -->
+        <label onclick="selectRumpunOption('Seni & Desain')" id="labelRumpunSeni"
+          class="relative flex items-start p-5 rounded-2xl border border-slate-200/90 bg-white cursor-pointer transition hover:border-teladan-navy/40 hover:bg-slate-50/70 select-none hover:shadow-xs md:col-span-2">
+          <input type="radio" name="rumpunPilihan" value="Seni & Desain"
+            class="w-4 h-4 text-teladan-navy focus:ring-teladan-sky border-slate-300 mt-1">
+          <div class="ml-3.5 space-y-1.5">
+            <div class="profile-field-title">
+              <span class="text-sm font-black text-slate-800 block">Seni, Desain &amp; Industri Kreatif</span>
+              <span
+                class="px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-900 text-xs font-bold border border-pink-200">Portofolio</span>
+            </div>
+            <p class="text-xs text-slate-600 font-medium">Desain Komunikasi Visual (DKV), Arsitektur, Desain
+              Interior/Produk, Seni Media</p>
+            <div class="profile-subjects pt-1 text-xs font-bold text-pink-800 flex items-center gap-1.5">
+              <span>Mapel Kunci: Portofolio Gambar &amp; Bahasa Inggris</span>
+            </div>
+          </div>
+        </label>
+
+      </div>
+    </div>
+      <footer class="profile-actions profile-final-actions">
+        <button type="button" onclick="finishProfileFieldPicker()">Gunakan pilihan</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modalRiasecQuiz" role="dialog" aria-modal="true" aria-labelledby="profile-quiz-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3 sm:p-4">
+    <div class="profile-quiz-dialog">
+      <header class="profile-quiz-header">
+        <div>
+          <h3 id="profile-quiz-title">Kuis minat RIASEC</h3>
+          <p>Pilih angka 1–5. 1 berarti sangat tidak suka, 3 netral, dan 5 sangat suka.</p>
+        </div>
+        <button type="button" id="profile-quiz-close" onclick="closeProfileRiasecQuiz()" aria-label="Tutup kuis">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+      <p id="profileRiasecProgressBadge" class="profile-quiz-progress" role="status">0 / 12 Terisi</p>
+      <div id="profileRiasecQuestionsGrid" class="profile-riasec-grid"></div>
+      <footer class="profile-actions profile-final-actions">
+        <button type="button" onclick="finishProfileRiasecQuiz()">Selesai dan lihat hasil</button>
+      </footer>
     </div>
   </div>
 
