@@ -1,3 +1,44 @@
+<div id="modalAddCustomMapel"
+  class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+  <div
+    class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-slide-up space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div class="flex items-center space-x-2.5">
+        <div class="w-9 h-9 rounded-xl bg-teladan-navy text-white flex items-center justify-center font-bold text-sm">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base text-slate-900">Tambah Mata Pelajaran</h3>
+          <p class="text-[11px] text-slate-500">Tambahkan mata pelajaran pilihan ke tabel nilai rapor</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeAddCustomMapelModal()"
+        class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center transition cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form onsubmit="handleSaveCustomMapel(event)" class="space-y-3.5 text-xs">
+      <div>
+        <label for="customMapelName" class="block font-bold text-slate-700 mb-1">Nama Mata Pelajaran:</label>
+        <input type="text" id="customMapelName" required placeholder="Contoh: Bahasa Jepang / Antropologi / Teknik Mesin"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teladan-sky font-semibold text-slate-800">
+      </div>
+      <div>
+        <label for="customMapelCode" class="block font-bold text-slate-700 mb-1">Kode Singkat Mapel:</label>
+        <input type="text" id="customMapelCode" required maxlength="10" placeholder="Contoh: BJP / ANT"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teladan-sky font-semibold text-slate-800 uppercase">
+      </div>
+      <div class="flex items-center justify-end space-x-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="closeAddCustomMapelModal()"
+          class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold transition cursor-pointer">Batal</button>
+        <button type="submit"
+          class="px-5 py-2 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold transition shadow-sm cursor-pointer">Tambah ke Tabel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div id="modalAddPrestasi"
     class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
     <div

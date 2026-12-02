@@ -967,31 +967,85 @@
 
     </main>
 
-    <!-- FOOTER RESMI (RESPONSIF MOBILE & DESKTOP DENGAN LOGO GUNADARMA & SMAN 3) -->
-    <footer class="portal-footer bg-white border-t border-slate-200 mt-auto py-4 sm:py-5 px-3 sm:px-6 lg:px-8 no-print">
-      <div
-        class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:flex-wrap items-center justify-between text-center sm:text-left gap-x-5 gap-y-3 text-xs text-slate-500">
+  </div>
 
+  <!-- FLOATING AI KONSELOR CHATBOT (ROOT BODY) -->
+  <div id="floatingChatbotRoot" class="hidden fixed bottom-20 right-3 lg:bottom-5 lg:right-5 z-50 no-print flex flex-col items-end space-y-3">
+    <div id="floatingChatbotPanel" class="hidden w-[calc(100vw-2rem)] sm:w-[400px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+      <!-- Header Chatbot -->
+      <div class="bg-teladan-navy text-white px-4 py-3 flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
-          <img src="/static/img/logo_sman3.png" alt="Logo SMAN 3 Jakarta"
-            class="h-8 w-auto object-contain flex-shrink-0 drop-shadow-sm">
-          <div class="text-left text-[10.5px] sm:text-xs leading-tight">
-            <p class="font-bold text-slate-800 text-[11px] sm:text-xs leading-tight">
-              Sistem Bimbingan &amp; Perencanaan Karier AI
-            </p>
-            <p class="text-slate-500 leading-tight">
-              SMA Negeri 3 Jakarta (TELADAN)
+          <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-teladan-sky text-sm">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <h4 class="text-xs font-extrabold tracking-tight">Tanya Konselor AI SMAN 3</h4>
+            <p class="text-[10px] text-blue-100 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+              Online • Analisis Profil &amp; PTN
             </p>
           </div>
         </div>
-
-        <div class="text-[10px] sm:text-xs text-slate-400">
-          <span>&copy; 2026/2027 SMAN 3 Jakarta (TELADAN). All Rights Reserved.</span>
+        <div class="flex items-center space-x-1">
+          <button type="button" onclick="resetChatHistory()" title="Reset Percakapan" class="p-1.5 rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition text-xs cursor-pointer">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+          <button type="button" onclick="toggleFloatingChatbot(false)" title="Tutup" class="p-1.5 rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition text-xs cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
-
       </div>
-    </footer>
 
+      <!-- FAQ Quick Chips -->
+      <div id="presetQuestionsContainer" class="p-3 bg-slate-50 border-b border-slate-100 space-y-1.5">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pertanyaan Populer (FAQ)</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button id="btnPreset1" type="button" onclick="handleQuickQuestion(1, this)" class="text-left text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-teladan-navy hover:text-teladan-navy transition cursor-pointer">
+            Apa prospek karier jurusan rekomendasi utama saya?
+          </button>
+          <button id="btnPreset2" type="button" onclick="handleQuickQuestion(2, this)" class="text-left text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-teladan-navy hover:text-teladan-navy transition cursor-pointer">
+            Mata pelajaran apa yang paling krusial untuk ditingkatkan?
+          </button>
+          <button id="btnPreset3" type="button" onclick="handleQuickQuestion(3, this)" class="text-left text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-teladan-navy hover:text-teladan-navy transition cursor-pointer">
+            Bagaimana menyusun Pilihan 1 &amp; Pilihan 2 SNBP?
+          </button>
+          <button id="btnPreset4" type="button" onclick="handleQuickQuestion(4, this)" class="text-left text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-teladan-navy hover:text-teladan-navy transition cursor-pointer">
+            Bagaimana tahapan seleksi masuk perguruan tinggi negeri?
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="chatMessagesArea" class="p-3.5 h-64 overflow-y-auto space-y-2.5 bg-white text-xs">
+        <div class="flex items-start space-x-2">
+          <div class="w-6 h-6 rounded-full bg-teladan-navy text-white flex items-center justify-center shrink-0 text-[10px] mt-0.5">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="bg-slate-100 text-slate-700 rounded-xl rounded-tl-none px-3 py-2 leading-relaxed">
+            Halo! Saya Konselor AI SMAN 3. Silakan pilih pertanyaan cepat di atas atau ketik pertanyaan seputar rekomendasi prodi, mapel kunci, dan strategi SNBP/SNBT.
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="botTypingIndicator" class="hidden px-4 py-1.5 bg-white text-[11px] text-slate-400 italic flex items-center space-x-1.5 border-t border-slate-100">
+        <i class="fa-solid fa-circle-notch fa-spin text-teladan-navy"></i>
+        <span>Konselor AI sedang mengetik...</span>
+      </div>
+
+      <!-- Input Form -->
+      <form id="chatInputForm" onsubmit="handleUserChatSubmit(event)" class="p-2.5 bg-slate-50 border-t border-slate-200 flex items-center space-x-2">
+        <input id="userChatInput" type="text" placeholder="Tulis pertanyaan Anda..." class="flex-1 text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-teladan-navy text-slate-700" autocomplete="off">
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-teladan-navy text-white text-xs font-bold hover:bg-teladan-navyLight transition cursor-pointer flex items-center justify-center">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+
+    <button id="btnFloatingChatbot" type="button" onclick="toggleFloatingChatbot()" class="px-4 py-3 rounded-full bg-teladan-navy text-white shadow-xl hover:bg-teladan-navyLight hover:scale-105 transition flex items-center space-x-2.5 cursor-pointer border-2 border-white/80">
+      <i class="fa-solid fa-comments text-teladan-sky text-base"></i>
+      <span class="text-xs font-extrabold tracking-tight">Tanya Konselor AI</span>
+    </button>
   </div>
 
   {% include "components/modals.html" %}
@@ -1768,6 +1822,15 @@
       });
 
       const target = document.getElementById(`view-${viewName}`);
+      const chatbotRoot = document.getElementById('floatingChatbotRoot');
+      if (chatbotRoot) {
+        if (viewName === 'tahapan-siswa' && (window.currentSiswaStep || 1) === 2) {
+          chatbotRoot.classList.remove('hidden');
+        } else {
+          chatbotRoot.classList.add('hidden');
+          if (typeof toggleFloatingChatbot === 'function') toggleFloatingChatbot(false);
+        }
+      }
       if (target) {
         target.classList.remove('hidden');
         if (viewName === 'profile-siswa') {
@@ -2260,6 +2323,16 @@
       if (targetStageEl) {
         targetStageEl.classList.remove('hidden');
         triggerPageEntranceAnim(targetStageEl);
+      }
+
+      const chatbotRoot = document.getElementById('floatingChatbotRoot');
+      if (chatbotRoot) {
+        if (stepNumber === 2) {
+          chatbotRoot.classList.remove('hidden');
+        } else {
+          chatbotRoot.classList.add('hidden');
+          if (typeof toggleFloatingChatbot === 'function') toggleFloatingChatbot(false);
+        }
       }
 
       if (stepNumber === 1) {
@@ -3346,18 +3419,21 @@
       const aiStrategy = document.getElementById('aiAdvisoryStrategyText');
 
       if (aiNarrative) {
-        aiNarrative.innerHTML = `Kamu memiliki minat awal yang jelas pada rumpun <strong>${minatAwal}</strong> dengan target cita-cita sebagai <strong>${citaCita}</strong>. Secara objektif, keunggulan nilai akademik rapor 5 semester tertinggimu berada pada <strong>${top1SubjectName} (${top1SubjectVal})</strong> dan <strong>${top2SubjectName} (${top2SubjectVal})</strong>, serta skor TKA Matematika <strong>${tkaMtk.toFixed(1)}</strong>.`;
+        aiNarrative.innerHTML = `
+          <p>Kamu memiliki minat awal yang jelas pada rumpun <strong class="text-white font-bold">${minatAwal}</strong> dengan target cita-cita sebagai <strong class="text-white font-bold">${citaCita}</strong>.</p>
+          <p>Secara objektif, keunggulan nilai akademik rapor 5 semester tertinggimu berada pada <strong class="text-white font-bold">${top1SubjectName} (${top1SubjectVal})</strong> dan <strong class="text-white font-bold">${top2SubjectName} (${top2SubjectVal})</strong>, dengan skor TKA Matematika sebesar <strong class="text-white font-bold">${tkaMtk.toFixed(1)}</strong>.</p>
+        `;
       }
 
       if (aiStrategy) {
         aiStrategy.innerHTML = `
-          <div class="p-3 rounded-xl bg-white/10 border border-white/10">
-            <strong class="text-white block font-bold mb-0.5">&bull; Pilihan 1 (Aspiratif Sesuai Minat):</strong>
-            <span>Ajukan <b>${selectedCatalog.hero.nama}</b> sebagai prioritas utama karena mewakili impian kariermu dan tetap memiliki keselarasan tinggi (${selectedCatalog.hero.match}%). Maksimalkan sisa persiapan pada penguatan mapel TKA terkait.</span>
+          <div class="p-4 sm:p-5 rounded-2xl bg-white/15 border border-white/20 space-y-1.5">
+            <strong class="text-white block font-extrabold text-sm sm:text-base">&bull; Pilihan 1 (Aspiratif Sesuai Minat)</strong>
+            <p class="text-blue-50 leading-relaxed">Ajukan <strong class="text-white font-bold">${selectedCatalog.hero.nama}</strong> sebagai prioritas utama karena mewakili impian kariermu dan tetap memiliki keselarasan tinggi (${selectedCatalog.hero.match}%). Maksimalkan sisa persiapan pada penguatan mapel TKA terkait.</p>
           </div>
-          <div class="p-3 rounded-xl bg-white/10 border border-white/10">
-            <strong class="text-white block font-bold mb-0.5">&bull; Pilihan 2 (Jaring Pengaman Realistis):</strong>
-            <span>Pasang <b>${realistis1.nama}</b> sebagai alternatif pilihan kedua yang secara objektif memberikan peluang kelolosan tertinggi (${realistis1.index}%) berdasarkan modal nilai rilmu.</span>
+          <div class="p-4 sm:p-5 rounded-2xl bg-white/15 border border-white/20 space-y-1.5">
+            <strong class="text-white block font-extrabold text-sm sm:text-base">&bull; Pilihan 2 (Jaring Pengaman Realistis)</strong>
+            <p class="text-blue-50 leading-relaxed">Pasang <strong class="text-white font-bold">${realistis1.nama}</strong> sebagai alternatif pilihan kedua yang secara objektif memberikan peluang kelolosan tertinggi (${realistis1.index}%) berdasarkan modal nilai riilmu.</p>
           </div>
         `;
       }
@@ -4004,7 +4080,8 @@
       const ind = parseFloat(document.getElementById('tkaBahasaIndonesia')?.value) || 0;
       const eng = parseFloat(document.getElementById('tkaBahasaInggris')?.value) || 0;
       const pil = parseFloat(document.getElementById('tkaMapelPilihanNilai')?.value) || 0;
-      const vals = [mtk, ind, eng, pil].filter(v => v > 0);
+      const pil2 = parseFloat(document.getElementById('tkaMapelPilihan2Nilai')?.value) || 0;
+      const vals = [mtk, ind, eng, pil, pil2].filter(v => v > 0);
       const avg = vals.length > 0 ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : '0.0';
       const badge = document.getElementById('tkaAverageBadge');
       if (badge) {
@@ -4027,8 +4104,10 @@
       const mtk = parseFloat(document.getElementById('tkaMatematika')?.value) || 88.0;
       const ind = parseFloat(document.getElementById('tkaBahasaIndonesia')?.value) || 85.0;
       const eng = parseFloat(document.getElementById('tkaBahasaInggris')?.value) || 87.0;
-      const pilNama = document.getElementById('tkaMapelPilihanNama')?.value || 'Fisika (Sains Peminatan)';
+      const pilNama = document.getElementById('tkaMapelPilihanNama')?.value || 'Fisika';
       const pilNilai = parseFloat(document.getElementById('tkaMapelPilihanNilai')?.value) || 86.0;
+      const pil2Nama = document.getElementById('tkaMapelPilihan2Nama')?.value || 'Kimia';
+      const pil2Nilai = parseFloat(document.getElementById('tkaMapelPilihan2Nilai')?.value) || 85.0;
 
       try {
         const payload = {
@@ -4038,7 +4117,9 @@
             bahasa_indonesia: ind,
             bahasa_inggris: eng,
             mapel_pilihan_nama: pilNama,
-            mapel_pilihan_nilai: pilNilai
+            mapel_pilihan_nilai: pilNilai,
+            mapel_pilihan_2_nama: pil2Nama,
+            mapel_pilihan_2_nilai: pil2Nilai
           }
         };
         await fetch('/api/academic/tka/', {
@@ -4149,54 +4230,72 @@
       }
     }
 
-    // Galeri Bukti Rapor Fisik (Upload & Pratinjau Modal)
+    // Galeri Bukti Rapor Fisik Per Semester (1..5)
+    window.semesterRaporPhotos = window.semesterRaporPhotos || {};
+
+    function handleSemesterRaporUpload(event, smt) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        window.semesterRaporPhotos[smt] = { src: e.target.result, name: file.name };
+        const placeholder = document.getElementById(`raporSlotPlaceholder${smt}`);
+        const preview = document.getElementById(`raporSlotPreview${smt}`);
+        const img = document.getElementById(`raporSlotImg${smt}`);
+        const actions = document.getElementById(`raporSlotActions${smt}`);
+        if (img) img.src = e.target.result;
+        if (placeholder) placeholder.classList.add('hidden');
+        if (preview) preview.classList.remove('hidden');
+        if (actions) actions.classList.remove('hidden');
+        showNotification(`Foto Rapor Semester ${smt} (${file.name}) berhasil diunggah!`);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function previewSemesterRapor(smt) {
+      const item = window.semesterRaporPhotos[smt];
+      if (!item || !item.src) return;
+      if (typeof previewRaporImage === 'function') {
+        previewRaporImage(item.src, `Rapor Semester ${smt} - ${item.name}`);
+      }
+    }
+
+    function clearSemesterRapor(smt) {
+      delete window.semesterRaporPhotos[smt];
+      const placeholder = document.getElementById(`raporSlotPlaceholder${smt}`);
+      const preview = document.getElementById(`raporSlotPreview${smt}`);
+      const img = document.getElementById(`raporSlotImg${smt}`);
+      const actions = document.getElementById(`raporSlotActions${smt}`);
+      if (img) img.src = '';
+      if (preview) preview.classList.add('hidden');
+      if (actions) actions.classList.add('hidden');
+      if (placeholder) placeholder.classList.remove('hidden');
+      showNotification(`Foto Rapor Semester ${smt} dihapus.`);
+    }
+
+    // Galeri Bukti Rapor Fisik (Upload Multi-File dari Header)
     function handleRaporGalleryUpload(event) {
       const files = event.target.files;
       if (!files || files.length === 0) return;
-
-      const grid = document.getElementById('raporGalleryGrid');
-      if (!grid) return;
-
-      const addCard = grid.querySelector('label[for="raporGalleryInput"]');
-
-      Array.from(files).forEach((file) => {
+      const emptySemesters = [1, 2, 3, 4, 5].filter(s => !window.semesterRaporPhotos[s]);
+      Array.from(files).forEach((file, idx) => {
+        const targetSmt = emptySemesters[idx] || ((idx % 5) + 1);
         const reader = new FileReader();
         reader.onload = function (e) {
-          const card = document.createElement('div');
-          card.className = "group relative rounded-xl border border-slate-200 overflow-hidden bg-slate-50 aspect-[3/4] flex flex-col justify-between p-2 shadow-sm animate-fade-in";
-          const fileNameShort = file.name.length > 14 ? file.name.substring(0, 11) + '...' : file.name;
-
-          card.innerHTML = `
-            <div class="w-full h-full rounded-lg overflow-hidden relative bg-slate-100 flex items-center justify-center">
-              <img src="${e.target.result}" alt="${file.name}" class="w-full h-full object-cover">
-              <div class="absolute bottom-1 left-1 right-1 bg-black/60 backdrop-blur-xs text-white text-[9px] px-1 py-0.5 rounded text-center truncate">
-                ${fileNameShort}
-              </div>
-            </div>
-            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center space-x-2">
-              <button type="button" class="btn-preview-rapor w-7 h-7 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 transition" title="Lihat Foto">
-                <i class="fa-solid fa-eye"></i>
-              </button>
-              <button type="button" onclick="this.closest('.group').remove(); showNotification('Foto rapor berhasil dihapus.');" class="w-7 h-7 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 transition" title="Hapus Foto">
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </div>
-          `;
-
-          card.querySelector('.btn-preview-rapor').onclick = function () {
-            previewRaporImage(e.target.result, file.name);
-          };
-
-          if (addCard) {
-            grid.insertBefore(card, addCard);
-          } else {
-            grid.appendChild(card);
-          }
+          window.semesterRaporPhotos[targetSmt] = { src: e.target.result, name: file.name };
+          const placeholder = document.getElementById(`raporSlotPlaceholder${targetSmt}`);
+          const preview = document.getElementById(`raporSlotPreview${targetSmt}`);
+          const img = document.getElementById(`raporSlotImg${targetSmt}`);
+          const actions = document.getElementById(`raporSlotActions${targetSmt}`);
+          if (img) img.src = e.target.result;
+          if (placeholder) placeholder.classList.add('hidden');
+          if (preview) preview.classList.remove('hidden');
+          if (actions) actions.classList.remove('hidden');
         };
         reader.readAsDataURL(file);
       });
-
-      showNotification(`${files.length} foto lembar rapor berhasil diunggah ke galeri verifikasi BK!`);
+      showNotification(`${files.length} foto lembar rapor berhasil dimasukkan ke slot semester!`);
       event.target.value = '';
     }
 
@@ -4520,8 +4619,19 @@
       const heroMapel = document.getElementById('heroMapelKunciContainer');
       if (heroMapel) {
         heroMapel.innerHTML = '';
-        const mapels = (top.analisis_mapel || 'Matematika, TIK / Informatika, Bahasa Inggris').split(/[,•]/).map(m => m.trim()).filter(Boolean);
-        mapels.forEach(m => {
+        let rawMapel = top.analisis_mapel || 'Matematika, TIK / Informatika, Bahasa Inggris';
+        const resmiMatch = rawMapel.match(/Mapel pendukung resmi:\s*([^.]+)/i);
+        if (resmiMatch && resmiMatch[1]) {
+          rawMapel = resmiMatch[1];
+        } else {
+          rawMapel = rawMapel
+            .replace(/Mapel TKA relevan:[^.]*\./gi, '')
+            .replace(/Mapel Rapor relevan:[^.]*\./gi, '')
+            .replace(/Fokus kompetensi:.*$/gi, '')
+            .trim();
+        }
+        const mapels = rawMapel.split(/[,•&+]/).map(m => m.trim()).filter(Boolean);
+        (mapels.length ? mapels : ['Matematika', 'Bahasa Inggris']).forEach(m => {
           const span = document.createElement('span');
           span.className = "px-3.5 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold shadow-sm";
           span.textContent = m;
@@ -4757,11 +4867,15 @@
             const engEl = document.getElementById('tkaBahasaInggris');
             const pilNamaEl = document.getElementById('tkaMapelPilihanNama');
             const pilNilaiEl = document.getElementById('tkaMapelPilihanNilai');
+            const pil2NamaEl = document.getElementById('tkaMapelPilihan2Nama');
+            const pil2NilaiEl = document.getElementById('tkaMapelPilihan2Nilai');
             if (mtkEl) mtkEl.value = data.tka.matematika || 88.0;
             if (indEl) indEl.value = data.tka.bahasa_indonesia || 85.0;
             if (engEl) engEl.value = data.tka.bahasa_inggris || 87.0;
             if (pilNamaEl && data.tka.mapel_pilihan_nama) pilNamaEl.value = data.tka.mapel_pilihan_nama;
             if (pilNilaiEl) pilNilaiEl.value = data.tka.mapel_pilihan_nilai || 86.0;
+            if (pil2NamaEl && data.tka.mapel_pilihan_2_nama) pil2NamaEl.value = data.tka.mapel_pilihan_2_nama;
+            if (pil2NilaiEl && data.tka.mapel_pilihan_2_nilai) pil2NilaiEl.value = data.tka.mapel_pilihan_2_nilai;
             calculateTkaAverage();
           }
         }
@@ -5539,6 +5653,19 @@
         .catch(() => {
           simulateBotTypingAndReply(generateCounselorAnswer(queryText, ctx));
         });
+    }
+
+    function toggleFloatingChatbot(forceState) {
+      const panel = document.getElementById('floatingChatbotPanel');
+      if (!panel) return;
+      const shouldShow = (typeof forceState === 'boolean') ? forceState : panel.classList.contains('hidden');
+      if (shouldShow) {
+        panel.classList.remove('hidden');
+        const inp = document.getElementById('userChatInput');
+        if (inp) setTimeout(() => inp.focus(), 100);
+      } else {
+        panel.classList.add('hidden');
+      }
     }
 
     function handleUserChatSubmit(e) {

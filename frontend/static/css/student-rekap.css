@@ -483,14 +483,16 @@
 .student-stage-page :is(.border-teladan-navy, .border-teladan-sky) { border-color: #86a7d9; }
 .student-stage-page :is(.bg-slate-50, .bg-blue-50\/70, .bg-slate-50\/80) { background-color: #f1f6ff; }
 .student-stage-page button.bg-teladan-navy:hover { background-color: var(--student-blue-hover); }
-.student-stage-page .student-stage-nav button:last-child {
+.student-stage-page .student-stage-nav button:last-child,
+.recommendation-page .student-stage-nav button:last-child {
   padding-inline: 1rem;
   border-radius: .65rem;
   background: var(--student-blue);
   color: #fff;
   text-decoration: none;
 }
-.student-stage-page .student-stage-nav button:last-child:hover { background: var(--student-blue-hover); }
+.student-stage-page .student-stage-nav button:last-child:hover,
+.recommendation-page .student-stage-nav button:last-child:hover { background: var(--student-blue-hover); }
 .student-stage-page :is(input[type="number"], input[type="text"], select, textarea):not([readonly]):not(:disabled) {
   border-color: #b9cde7;
   background-color: #f4f9fd;

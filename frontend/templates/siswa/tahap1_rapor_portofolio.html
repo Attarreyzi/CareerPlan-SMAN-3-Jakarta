@@ -44,62 +44,49 @@
       </div>
     </div>
 
-    <!-- Grid Galeri Pratinjau Foto Rapor -->
-    <div id="raporGalleryGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
-      <!-- Slot Item 1 (Default Mockup) -->
-      <div
+    <!-- Grid Galeri Pratinjau Foto Rapor Terpisah (Semester 1 s.d. Semester 5) -->
+    <div id="raporGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+      {% for smt in "12345" %}
+      <div id="raporSlotCard{{ smt }}"
         class="group relative rounded-xl border border-slate-200 overflow-hidden bg-slate-50 aspect-[3/4] flex flex-col justify-between p-2 shadow-sm transition hover:shadow-md">
-        <div
-          class="w-full h-full bg-slate-100/90 rounded-lg flex flex-col items-center justify-center text-slate-500 text-center p-2">
+        <input type="file" id="raporFileSmt{{ smt }}" accept="image/*" class="hidden"
+          onchange="handleSemesterRaporUpload(event, {{ smt }})">
+
+        <!-- Placeholder Belum Diunggah -->
+        <div id="raporSlotPlaceholder{{ smt }}" onclick="document.getElementById('raporFileSmt{{ smt }}').click()"
+          class="w-full h-full bg-slate-100/90 hover:bg-blue-50/70 rounded-lg flex flex-col items-center justify-center text-slate-500 text-center p-2 cursor-pointer transition">
           <i class="fa-solid fa-file-image text-2xl text-teladan-navy/70 mb-1.5"></i>
-          <span class="text-xs font-bold text-slate-800">Rapor Smt 1-2</span>
-          <span class="text-[11px] text-teladan-navy font-bold flex items-center mt-1 bg-white px-2 py-0.5 rounded-full border border-slate-200/60 shadow-2xs">
-            <i class="fa-solid fa-circle-check mr-1 text-teladan-sky text-xs"></i>Terlampir
+          <span class="text-xs font-extrabold text-slate-800">Rapor Semester {{ smt }}</span>
+          <span id="raporSlotBadge{{ smt }}"
+            class="text-[11px] text-slate-500 font-bold flex items-center mt-1.5 bg-white px-2 py-0.5 rounded-full border border-slate-200/80 shadow-2xs">
+            <i class="fa-solid fa-cloud-arrow-up mr-1 text-teladan-navy text-[10px]"></i>Unggah Foto
           </span>
         </div>
-        <div
-          class="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-center justify-center space-x-2">
-          <button type="button" onclick="previewMockRapor(1)"
+
+        <!-- Preview Foto Setelah Diunggah -->
+        <div id="raporSlotPreview{{ smt }}" class="hidden w-full h-full rounded-lg overflow-hidden relative bg-slate-100">
+          <img id="raporSlotImg{{ smt }}" src="" alt="Rapor Semester {{ smt }}" class="w-full h-full object-cover">
+          <div
+            class="absolute bottom-1 left-1 right-1 bg-slate-900/75 backdrop-blur-xs text-white text-[10px] font-bold px-1.5 py-0.5 rounded text-center truncate">
+            Rapor Semester {{ smt }}
+          </div>
+        </div>
+
+        <!-- Overlay Aksi Hover (Muncul Saat Sudah Diunggah) -->
+        <div id="raporSlotActions{{ smt }}"
+          class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-center justify-center space-x-2">
+          <button type="button" onclick="previewSemesterRapor({{ smt }})"
             class="w-8 h-8 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 active:scale-95 transition cursor-pointer"
-            title="Lihat Foto Rapor"><i class="fa-solid fa-eye"></i></button>
-          <button type="button" onclick="deleteRaporPhoto(this)"
+            title="Lihat Foto Rapor Semester {{ smt }}"><i class="fa-solid fa-eye"></i></button>
+          <button type="button" onclick="document.getElementById('raporFileSmt{{ smt }}').click()"
+            class="w-8 h-8 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 active:scale-95 transition cursor-pointer"
+            title="Ganti Foto Semester {{ smt }}"><i class="fa-solid fa-rotate"></i></button>
+          <button type="button" onclick="clearSemesterRapor({{ smt }})"
             class="w-8 h-8 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 active:scale-95 transition cursor-pointer"
-            title="Hapus Foto"><i class="fa-solid fa-trash"></i></button>
+            title="Hapus Foto Semester {{ smt }}"><i class="fa-solid fa-trash"></i></button>
         </div>
       </div>
-
-      <!-- Slot Item 2 (Default Mockup) -->
-      <div
-        class="group relative rounded-xl border border-slate-200 overflow-hidden bg-slate-50 aspect-[3/4] flex flex-col justify-between p-2 shadow-sm transition hover:shadow-md">
-        <div
-          class="w-full h-full bg-slate-100/90 rounded-lg flex flex-col items-center justify-center text-slate-500 text-center p-2">
-          <i class="fa-solid fa-file-image text-2xl text-teladan-navy/70 mb-1.5"></i>
-          <span class="text-xs font-bold text-slate-800">Rapor Smt 3-4</span>
-          <span class="text-[11px] text-teladan-navy font-bold flex items-center mt-1 bg-white px-2 py-0.5 rounded-full border border-slate-200/60 shadow-2xs">
-            <i class="fa-solid fa-circle-check mr-1 text-teladan-sky text-xs"></i>Terlampir
-          </span>
-        </div>
-        <div
-          class="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-center justify-center space-x-2">
-          <button type="button" onclick="previewMockRapor(2)"
-            class="w-8 h-8 rounded-full bg-white text-teladan-navy flex items-center justify-center text-xs shadow hover:scale-110 active:scale-95 transition cursor-pointer"
-            title="Lihat Foto Rapor"><i class="fa-solid fa-eye"></i></button>
-          <button type="button" onclick="deleteRaporPhoto(this)"
-            class="w-8 h-8 rounded-full bg-white text-teladan-red flex items-center justify-center text-xs shadow hover:scale-110 active:scale-95 transition cursor-pointer"
-            title="Hapus Foto"><i class="fa-solid fa-trash"></i></button>
-        </div>
-      </div>
-
-      <!-- Slot Add Extra Card -->
-      <label for="raporGalleryInput"
-        class="rounded-xl border-2 border-dashed border-slate-300 hover:border-teladan-navy bg-slate-50/50 hover:bg-blue-50/40 aspect-[3/4] flex flex-col items-center justify-center text-center p-2 cursor-pointer transition group">
-        <div
-          class="w-8 h-8 rounded-full bg-slate-200 group-hover:bg-teladan-navy group-hover:text-white text-slate-600 flex items-center justify-center text-xs mb-1.5 transition">
-          <i class="fa-solid fa-plus text-xs"></i>
-        </div>
-        <span class="text-xs font-bold text-slate-700 group-hover:text-teladan-navy">Tambah Foto</span>
-        <span class="text-xs text-slate-500 mt-0.5">Smt 5 / Dokumen Lain</span>
-      </label>
+      {% endfor %}
     </div>
   </div>
 
@@ -351,13 +338,13 @@
               </div>
             </div>
 
-            <!-- Mapel 4: Peminatan / Pilihan Siswa -->
+            <!-- Mapel 4: Peminatan / Pilihan 1 -->
             <div class="p-3 bg-slate-50/80 border border-slate-200/90 rounded-xl space-y-2">
               <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-2">
                   <span
                     class="w-7 h-7 rounded-lg bg-purple-100 text-purple-900 font-bold text-xs flex items-center justify-center flex-shrink-0">4</span>
-                  <span class="font-black text-slate-800 text-xs sm:text-sm">Mapel Pilihan / Peminatan</span>
+                  <span class="font-black text-slate-800 text-xs sm:text-sm">Mapel Peminatan 1</span>
                 </div>
                 <div class="w-24">
                   <input type="number" id="tkaMapelPilihanNilai" value="86.0" min="0" max="100" step="0.5"
@@ -366,8 +353,29 @@
                 </div>
               </div>
               <div>
-                <input type="text" id="tkaMapelPilihanNama" value="Fisika (Sains Peminatan)"
-                  placeholder="Nama Mapel Peminatan (misal: Fisika, Kimia, Biologi, Ekonomi)"
+                <input type="text" id="tkaMapelPilihanNama" value="Fisika"
+                  placeholder="Nama Mapel Peminatan 1 (misal: Fisika, Ekonomi, Sosiologi)"
+                  class="w-full text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 bg-white placeholder:text-slate-400">
+              </div>
+            </div>
+
+            <!-- Mapel 5: Peminatan / Pilihan 2 -->
+            <div class="p-3 bg-slate-50/80 border border-slate-200/90 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <span
+                    class="w-7 h-7 rounded-lg bg-purple-100 text-purple-900 font-bold text-xs flex items-center justify-center flex-shrink-0">5</span>
+                  <span class="font-black text-slate-800 text-xs sm:text-sm">Mapel Peminatan 2</span>
+                </div>
+                <div class="w-24">
+                  <input type="number" id="tkaMapelPilihan2Nilai" value="85.0" min="0" max="100" step="0.5"
+                    oninput="calculateTkaAverage()"
+                    class="tka-input w-full text-center px-2 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teladan-sky font-bold text-xs sm:text-sm text-slate-900 bg-white">
+                </div>
+              </div>
+              <div>
+                <input type="text" id="tkaMapelPilihan2Nama" value="Kimia"
+                  placeholder="Nama Mapel Peminatan 2 (misal: Kimia, Biologi, Informatika, Geografi)"
                   class="w-full text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 bg-white placeholder:text-slate-400">
               </div>
             </div>
@@ -381,12 +389,12 @@
               </div>
               <div>
                 <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Rata-rata Skor TKA:</span>
-                <span class="font-extrabold text-slate-800 text-xs sm:text-sm">Rata-rata 4 Mapel Ujian Terstandar</span>
+                <span class="font-extrabold text-slate-800 text-xs sm:text-sm">Rata-rata 5 Mapel Ujian Terstandar</span>
               </div>
             </div>
             <span class="px-3.5 py-1.5 rounded-xl bg-teladan-navy text-white font-black text-sm font-mono shadow-2xs"
               id="tkaAverageBadge">
-              Avg: 86.5
+              Avg: 86.2
             </span>
           </div>
 
@@ -409,7 +417,6 @@
 
         </div><!-- /#tkaFormContent -->
       </div>
-    </div>
 
     <!-- KARTU KANAN: SERTIFIKAT PRESTASI LOMBA (PRESTASI TETAP ADA, ORGANISASI DIHILANGKAN) -->
     <div class="p-5 sm:p-6 bg-white rounded-3xl border border-slate-200/90 shadow-sm flex flex-col justify-between student-stage-card">
@@ -478,12 +485,13 @@
           <span>Piagam kejuaraan memperkuat daya saing akademik pada jurusan pilihanmu.</span>
         </div>
       </div>
+    </div><!-- /#kartuKananPrestasi -->
 
-    </div>
+    </div><!-- /#containerPrestasiOrganisasi -->
 
   <nav class="student-stage-nav no-print" aria-label="Navigasi halaman siswa">
     <button type="button" onclick="navigateTo('profile-siswa')" aria-label="Sebelumnya: Profil &amp; Minat Awal"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Sebelumnya</button>
-    <button type="button" onclick="saveAndProceedToStep2()" aria-label="Simpan dan lanjut: Rekomendasi Program Studi">Simpan dan lanjut <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+    <button type="button" onclick="saveAndProceedToStep2()" aria-label="Lanjut ke tahap berikutnya: Rekomendasi Program Studi">Lanjut ke tahap berikutnya <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
   </nav>
 
   </div>
