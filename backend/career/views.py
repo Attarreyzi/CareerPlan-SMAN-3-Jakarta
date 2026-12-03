@@ -1,9 +1,11 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from accounts.permissions import IsAdminOrReadOnly
 from .models import ProgramStudi, BahanReferensi, QAPilihan, RumpunMinat
 
 class ProdiListAPIView(APIView):
+    permission_classes = [IsAdminOrReadOnly]
     def get(self, request):
         prodis = ProgramStudi.objects.all().select_related('rumpun').order_by('nama')
         data = [{
@@ -65,6 +67,7 @@ class ProdiListAPIView(APIView):
 
 
 class BahanReferensiAPIView(APIView):
+    permission_classes = [IsAdminOrReadOnly]
     def get(self, request):
         refs = BahanReferensi.objects.all().order_by('-created_at')
         data = [{
@@ -109,6 +112,7 @@ class BahanReferensiAPIView(APIView):
 
 
 class QAPilihanAPIView(APIView):
+    permission_classes = [IsAdminOrReadOnly]
     def get(self, request):
         qas = QAPilihan.objects.all().order_by('nomor')
         data = [{
@@ -151,6 +155,7 @@ class QAPilihanAPIView(APIView):
 
 
 class SyncPDDiktiAPIView(APIView):
+    permission_classes = [IsAdminOrReadOnly]
     """
     Sinkronisasi Multi-Sumber Resmi Nasional:
     1. PDDikti Kemendikbudristek (Profil PTN, Akreditasi, Status Prodi)

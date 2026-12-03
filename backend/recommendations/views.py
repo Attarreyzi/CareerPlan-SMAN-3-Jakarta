@@ -2,6 +2,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from accounts.models import StudentProfile
+from accounts.permissions import resolve_authorized_student_profile
 from .models import StudentRecommendation, CareerRoadmap
 from .engine import (
     calculate_student_recommendations,
@@ -13,16 +14,7 @@ from .engine import (
 class Top5RecommendationsAPIView(APIView):
     def get(self, request):
         student_id = request.query_params.get('student_id')
-        profile = None
-        if student_id:
-            try:
-                profile = StudentProfile.objects.filter(id=int(student_id)).first()
-            except (ValueError, TypeError):
-                profile = None
-        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
-            profile = request.user.student_profile
-        if not profile:
-            profile = StudentProfile.objects.first()
+        profile = resolve_authorized_student_profile(request, student_id)
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
@@ -78,16 +70,7 @@ class Top5RecommendationsAPIView(APIView):
 class CareerRoadmapAPIView(APIView):
     def get(self, request):
         student_id = request.query_params.get('student_id')
-        profile = None
-        if student_id:
-            try:
-                profile = StudentProfile.objects.filter(id=int(student_id)).first()
-            except (ValueError, TypeError):
-                profile = None
-        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
-            profile = request.user.student_profile
-        if not profile:
-            profile = StudentProfile.objects.first()
+        profile = resolve_authorized_student_profile(request, student_id)
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
@@ -110,16 +93,7 @@ class CareerRoadmapAPIView(APIView):
 
     def post(self, request):
         student_id = request.data.get('student_id')
-        profile = None
-        if student_id:
-            try:
-                profile = StudentProfile.objects.filter(id=int(student_id)).first()
-            except (ValueError, TypeError):
-                profile = None
-        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
-            profile = request.user.student_profile
-        if not profile:
-            profile = StudentProfile.objects.first()
+        profile = resolve_authorized_student_profile(request, student_id)
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)

@@ -3,12 +3,14 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.db.models import Q
 from accounts.models import StudentProfile, User
+from accounts.permissions import IsBKOrAdminRole
 from academic.models import RaporNilai, PrestasiLomba, PengalamanOrganisasi
 from assessment.models import RiasecStudentResult
 from recommendations.models import StudentRecommendation, CareerRoadmap
 from .models import CatatanKonseling
 
 class BKStudentListAPIView(APIView):
+    permission_classes = [IsBKOrAdminRole]
     def get(self, request):
         search_query = request.query_params.get('search', '').strip().lower()
         students = StudentProfile.objects.all().select_related('user').order_by('kelas', 'user__full_name')
@@ -60,6 +62,7 @@ class BKStudentListAPIView(APIView):
 
 
 class BKStudentDetailAPIView(APIView):
+    permission_classes = [IsBKOrAdminRole]
     def get(self, request, student_id):
         student = StudentProfile.objects.filter(id=student_id).select_related('user').first()
         if not student:
@@ -144,6 +147,7 @@ class BKStudentDetailAPIView(APIView):
 
 
 class BKSaveNoteAPIView(APIView):
+    permission_classes = [IsBKOrAdminRole]
     def post(self, request):
         student_id = request.data.get('student_id')
         catatan_text = request.data.get('catatan', '').strip()

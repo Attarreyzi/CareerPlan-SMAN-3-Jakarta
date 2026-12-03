@@ -9,6 +9,7 @@ from pathlib import Path
 from accounts.views import (
     StudentForgotPasswordAPIView,
     LoginAPIView,
+    LogoutAPIView,
     AktivasiAkunAPIView,
     UpdateStudentProfileAPIView,
     AdminStudentsAPIView,
@@ -70,6 +71,22 @@ def download_workflow_saw(request):
             )
     raise Http404('Dokumen Word Struktur & Workflow tidak ditemukan')
 
+def download_srs_filled(request):
+    """Endpoint download Dokumen SRS Template yang Sudah Diisi Lengkap"""
+    candidate_paths = [
+        Path(__file__).resolve().parent.parent.parent / '02_SRS_Career_Planning_FILLED.docx',
+        Path(__file__).resolve().parent.parent / '02_SRS_Career_Planning_FILLED.docx',
+    ]
+    for p in candidate_paths:
+        if p.exists():
+            return FileResponse(
+                open(p, 'rb'),
+                as_attachment=True,
+                filename='02_SRS_Career_Planning_FILLED.docx',
+                content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            )
+    raise Http404('Dokumen 02_SRS_Career_Planning_FILLED.docx tidak ditemukan')
+
 def download_laporan_kebutuhan(request):
     """Endpoint download Dokumen Word Laporan Spesifikasi Kebutuhan Fungsional & Non-Fungsional (SRS)"""
     candidate_paths = [
@@ -88,25 +105,102 @@ def download_laporan_kebutuhan(request):
     raise Http404('Dokumen Word Kebutuhan Sistem tidak ditemukan')
 
 def download_laporan_lengkap(request):
-    """Endpoint download Dokumen Master Lengkap Pembobotan & Rekomendasi Prodi SNBP untuk BK"""
-    candidate_paths = [
-        Path(__file__).resolve().parent.parent / 'static' / 'docs' / 'LAPORAN_LENGKAP_PEMBOBOTAN_DAN_REKOMENDASI_PRODI_BK_SMAN3.docx',
-        Path(__file__).resolve().parent.parent.parent / 'LAPORAN_LENGKAP_PEMBOBOTAN_DAN_REKOMENDASI_PRODI_BK_SMAN3.docx',
-        Path(__file__).resolve().parent.parent / 'LAPORAN_LENGKAP_PEMBOBOTAN_DAN_REKOMENDASI_PRODI_BK_SMAN3.docx',
-        Path(__file__).resolve().parent.parent / 'static' / 'docs' / 'Laporan_Pembobotan_dan_Rekomendasi_Prodi_Untuk_Guru_BK.docx',
+    """Endpoint download ringkasan Daftar Siswa Kelas XII untuk Guru BK (.pdf) tanpa NISN."""
+    if not (request.user.is_authenticated and getattr(request.user, 'role', None) in ('bk', 'admin')):
+        return HttpResponse('Akses ditolak. Hanya untuk Guru BK atau Administrator.', status=403)
+
+    import io
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib import colors
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.units import cm
+    from accounts.models import StudentProfile
+    from academic.models import RaporNilai
+    from recommendations.models import StudentRecommendation
+
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(
+        buf,
+        pagesize=A4,
+        leftMargin=1.0 * cm,
+        rightMargin=1.0 * cm,
+        topMargin=1.2 * cm,
+        bottomMargin=1.2 * cm
+    )
+
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle('BkPdfTitle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=13, textColor=colors.HexColor('#152C6B'), leading=16, alignment=1)
+    sub_style = ParagraphStyle('BkPdfSub', parent=styles['Normal'], fontName='Helvetica', fontSize=9, textColor=colors.HexColor('#475569'), leading=12, alignment=1, spaceAfter=10)
+    th_style = ParagraphStyle('BkPdfTh', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.5, textColor=colors.white, leading=11)
+    td_style = ParagraphStyle('BkPdfTd', parent=styles['Normal'], fontName='Helvetica', fontSize=8.5, textColor=colors.HexColor('#0F172A'), leading=11)
+    td_bold = ParagraphStyle('BkPdfTdBold', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.5, textColor=colors.HexColor('#152C6B'), leading=11)
+
+    elements = [
+        Paragraph("SMA NEGERI 3 JAKARTA (TELADAN)", title_style),
+        Paragraph("DAFTAR SISWA KELAS XII &amp; REKAPITULASI BIMBINGAN KONSELING", sub_style),
     ]
-    for p in candidate_paths:
-        if p.exists():
-            return FileResponse(
-                open(p, 'rb'),
-                as_attachment=True,
-                filename='LAPORAN_LENGKAP_PEMBOBOTAN_DAN_REKOMENDASI_PRODI_BK_SMAN3.docx',
-                content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-            )
-    raise Http404('Dokumen Master Word tidak ditemukan')
+
+    table_data = [[
+        Paragraph("No", th_style),
+        Paragraph("Nama Siswa", th_style),
+        Paragraph("Kelas", th_style),
+        Paragraph("Rata-Rata Rapor", th_style),
+        Paragraph("Rekomendasi Utama", th_style),
+        Paragraph("Status Progres", th_style),
+    ]]
+
+    students = StudentProfile.objects.select_related('user').all().order_by('kelas', 'user__full_name')
+    for idx, s in enumerate(students, start=1):
+        rapor_qs = RaporNilai.objects.filter(student=s)
+        if rapor_qs.exists():
+            avgs = [r.average_score for r in rapor_qs if r.average_score > 0]
+            rata_rapor = f"{sum(avgs)/len(avgs):.2f}" if avgs else "-"
+        else:
+            rata_rapor = "-"
+        top_rec = StudentRecommendation.objects.filter(student=s).order_by('rank').first()
+        rekom = f"{top_rec.prodi.nama} ({top_rec.match_percentage}%)" if top_rec and top_rec.prodi else (s.cita_cita or '-')
+        status_prog = 'Aktif' if s.is_activated else 'Belum Aktivasi'
+
+        table_data.append([
+            Paragraph(str(idx), td_style),
+            Paragraph(s.user.full_name or s.user.username, td_bold),
+            Paragraph(s.kelas or '-', td_style),
+            Paragraph(rata_rapor, td_style),
+            Paragraph(rekom, td_style),
+            Paragraph(status_prog, td_style),
+        ])
+
+    bk_table = Table(
+        table_data,
+        colWidths=[1.0 * cm, 4.6 * cm, 2.3 * cm, 2.5 * cm, 5.6 * cm, 3.0 * cm],
+        repeatRows=1
+    )
+    bk_table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#152C6B')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#F8FAFC')]),
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#CBD5E1')),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('ALIGN', (0, 0), (0, -1), 'CENTER'),
+        ('ALIGN', (3, 0), (3, -1), 'CENTER'),
+        ('TOPPADDING', (0, 0), (-1, -1), 6),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
+        ('LEFTPADDING', (0, 0), (-1, -1), 6),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 6),
+    ]))
+    elements.append(bk_table)
+    doc.build(elements)
+
+    buf.seek(0)
+    response = HttpResponse(buf.getvalue(), content_type='application/pdf')
+    response['Content-Disposition'] = 'attachment; filename="Daftar_Siswa_Kelas_XII_BK_SMAN3.pdf"'
+    return response
 
 urlpatterns = [
     # Download Dokumen Spesifikasi Kebutuhan Sistem (SRS Fungsional & Non-Fungsional)
+    path('download-srs-filled/', download_srs_filled, name='download_srs_filled'),
+    path('download-srs/', download_srs_filled, name='download_srs'),
     path('download-laporan-kebutuhan/', download_laporan_kebutuhan, name='download_laporan_kebutuhan'),
     # Download Dokumen Master Lengkap (BK & Metodologi SNBP)
     path('download-laporan-lengkap/', download_laporan_lengkap, name='download_laporan_lengkap'),
@@ -124,6 +218,7 @@ urlpatterns = [
 
     # 1. Accounts & Auth
     path('api/auth/login/', LoginAPIView.as_view(), name='api_login'),
+    path('api/auth/logout/', LogoutAPIView.as_view(), name='api_logout'),
     path('api/auth/aktivasi/', AktivasiAkunAPIView.as_view(), name='api_aktivasi'),
     path('api/auth/forgot-password/', StudentForgotPasswordAPIView.as_view(), name='api_forgot_password'),
     path('api/auth/profile/', UpdateStudentProfileAPIView.as_view(), name='api_profile'),

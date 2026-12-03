@@ -134,12 +134,15 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.BasicAuthentication',
     ],
     'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.AllowAny',
+        'rest_framework.permissions.IsAuthenticated',
     ],
 }
 
 # Google Gemini Vision API Key (SMAN 3 Career Plan)
 GEMINI_API_KEY = config('GEMINI_API_KEY', default='')
+
+# Batas ukuran unggahan JSON/Base64 agar foto rapor/sertifikat resolusi tinggi tidak ditolak (20 MB)
+DATA_UPLOAD_MAX_MEMORY_SIZE = 20 * 1024 * 1024
 
 # DeepSeek & Groq AI Keys (SMAN 3 Career Counselor Chatbot)
 DEEPSEEK_API_KEY = config('DEEPSEEK_API_KEY', default='')

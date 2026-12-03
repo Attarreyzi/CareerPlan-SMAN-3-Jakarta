@@ -257,12 +257,15 @@ async function apiChatbot(question, studentContext = null) {
 }
 
 // ================= VALIDASI DOKUMEN AI (Gemini Vision) =================
-async function apiValidateDocument(imageBase64, docType = 'rapor') {
+async function apiValidateDocument(imageBase64, docType = 'rapor', targetSemester = null, existingSubjects = null) {
   try {
+    const payload = { image: imageBase64, doc_type: docType };
+    if (targetSemester !== null && targetSemester !== undefined) payload.target_semester = targetSemester;
+    if (Array.isArray(existingSubjects) && existingSubjects.length > 0) payload.existing_subjects = existingSubjects;
     const res = await fetch(`${API_BASE}/api/academic/validate-document/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: imageBase64, doc_type: docType })
+      body: JSON.stringify(payload)
     });
     const data = await res.json();
     return { success: res.ok, data };

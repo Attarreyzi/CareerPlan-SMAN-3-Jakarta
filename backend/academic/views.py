@@ -2,21 +2,13 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from accounts.models import StudentProfile
+from accounts.permissions import resolve_authorized_student_profile
 from .models import RaporNilai, PrestasiLomba, PengalamanOrganisasi, TkaNilai
 
 class RaporNilaiAPIView(APIView):
     def get(self, request):
         student_id = request.query_params.get('student_id')
-        profile = None
-        if student_id:
-            try:
-                profile = StudentProfile.objects.filter(id=int(student_id)).first()
-            except (ValueError, TypeError):
-                profile = None
-        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
-            profile = request.user.student_profile
-        if not profile:
-            profile = StudentProfile.objects.first()
+        profile = resolve_authorized_student_profile(request, student_id)
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
@@ -64,16 +56,7 @@ class RaporNilaiAPIView(APIView):
         student_id = request.data.get('student_id')
         rapor_data = request.data.get('rapor', [])
 
-        profile = None
-        if student_id:
-            try:
-                profile = StudentProfile.objects.filter(id=int(student_id)).first()
-            except (ValueError, TypeError):
-                profile = None
-        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
-            profile = request.user.student_profile
-        if not profile:
-            profile = StudentProfile.objects.first()
+        profile = resolve_authorized_student_profile(request, student_id)
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
@@ -107,16 +90,7 @@ class RaporNilaiAPIView(APIView):
 class PortofolioAPIView(APIView):
     def get(self, request):
         student_id = request.query_params.get('student_id')
-        profile = None
-        if student_id:
-            try:
-                profile = StudentProfile.objects.filter(id=int(student_id)).first()
-            except (ValueError, TypeError):
-                profile = None
-        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
-            profile = request.user.student_profile
-        if not profile:
-            profile = StudentProfile.objects.first()
+        profile = resolve_authorized_student_profile(request, student_id)
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
@@ -132,16 +106,7 @@ class PortofolioAPIView(APIView):
     def post(self, request):
         action_type = request.data.get('type') # 'prestasi' or 'organisasi'
         student_id = request.data.get('student_id')
-        profile = None
-        if student_id:
-            try:
-                profile = StudentProfile.objects.filter(id=int(student_id)).first()
-            except (ValueError, TypeError):
-                profile = None
-        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
-            profile = request.user.student_profile
-        if not profile:
-            profile = StudentProfile.objects.first()
+        profile = resolve_authorized_student_profile(request, student_id)
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
@@ -183,7 +148,9 @@ class ValidateDocumentAPIView(APIView):
     """
     def post(self, request):
         image_data = request.data.get('image')
-        doc_type = request.data.get('doc_type', 'rapor') # 'rapor' | 'prestasi' | 'organisasi'
+        doc_type = request.data.get('doc_type', 'rapor') # 'rapor' | 'tka' | 'prestasi' | 'organisasi'
+        target_semester = request.data.get('target_semester')
+        existing_subjects = request.data.get('existing_subjects')
 
         if not image_data:
             return Response({
@@ -192,7 +159,12 @@ class ValidateDocumentAPIView(APIView):
             }, status=status.HTTP_400_BAD_REQUEST)
 
         from .gemini_service import validate_and_extract_document
-        result = validate_and_extract_document(image_data, doc_type=doc_type)
+        result = validate_and_extract_document(
+            image_data,
+            doc_type=doc_type,
+            target_semester=target_semester,
+            existing_subjects=existing_subjects,
+        )
 
         return Response(result, status=status.HTTP_200_OK)
 
@@ -244,16 +216,7 @@ class TkaNilaiAPIView(APIView):
     """
     def get(self, request):
         student_id = request.query_params.get('student_id')
-        profile = None
-        if student_id:
-            try:
-                profile = StudentProfile.objects.filter(id=int(student_id)).first()
-            except (ValueError, TypeError):
-                profile = None
-        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
-            profile = request.user.student_profile
-        if not profile:
-            profile = StudentProfile.objects.first()
+        profile = resolve_authorized_student_profile(request, student_id)
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
@@ -264,8 +227,10 @@ class TkaNilaiAPIView(APIView):
                 'nilai_matematika': 88.0,
                 'nilai_bahasa_indonesia': 85.0,
                 'nilai_bahasa_inggris': 87.0,
-                'mapel_pilihan_nama': 'Fisika / Sains Peminatan',
-                'nilai_mapel_pilihan': 86.0
+                'mapel_pilihan_nama': 'Fisika',
+                'nilai_mapel_pilihan': 86.0,
+                'mapel_pilihan_2_nama': 'Kimia',
+                'nilai_mapel_pilihan_2': 85.0
             }
         )
 
@@ -279,6 +244,8 @@ class TkaNilaiAPIView(APIView):
                 'bahasa_inggris': float(tka.nilai_bahasa_inggris),
                 'mapel_pilihan_nama': tka.mapel_pilihan_nama,
                 'mapel_pilihan_nilai': float(tka.nilai_mapel_pilihan),
+                'mapel_pilihan_2_nama': tka.mapel_pilihan_2_nama,
+                'mapel_pilihan_2_nilai': float(tka.nilai_mapel_pilihan_2),
                 'average': tka.average_score,
                 'bukti_dokumen_url': tka.bukti_dokumen_url or '',
             }
@@ -292,7 +259,7 @@ class TkaNilaiAPIView(APIView):
             return Response({'error': 'Data nilai TKA wajib diisi lengkap.'}, status=status.HTTP_400_BAD_REQUEST)
 
         # Validasi rentang nilai 0 - 100
-        for key in ['matematika', 'bahasa_indonesia', 'bahasa_inggris', 'mapel_pilihan_nilai']:
+        for key in ['matematika', 'bahasa_indonesia', 'bahasa_inggris', 'mapel_pilihan_nilai', 'mapel_pilihan_2_nilai']:
             if key in tka_data:
                 try:
                     val = float(tka_data[key])
@@ -301,16 +268,7 @@ class TkaNilaiAPIView(APIView):
                 except (ValueError, TypeError):
                     return Response({'error': f'Nilai {key} tidak valid.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        profile = None
-        if student_id:
-            try:
-                profile = StudentProfile.objects.filter(id=int(student_id)).first()
-            except (ValueError, TypeError):
-                profile = None
-        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
-            profile = request.user.student_profile
-        if not profile:
-            profile = StudentProfile.objects.first()
+        profile = resolve_authorized_student_profile(request, student_id)
 
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
@@ -327,6 +285,10 @@ class TkaNilaiAPIView(APIView):
             tka.mapel_pilihan_nama = tka_data['mapel_pilihan_nama']
         if 'mapel_pilihan_nilai' in tka_data:
             tka.nilai_mapel_pilihan = tka_data['mapel_pilihan_nilai']
+        if 'mapel_pilihan_2_nama' in tka_data:
+            tka.mapel_pilihan_2_nama = tka_data['mapel_pilihan_2_nama']
+        if 'mapel_pilihan_2_nilai' in tka_data:
+            tka.nilai_mapel_pilihan_2 = tka_data['mapel_pilihan_2_nilai']
         if 'bukti_dokumen_url' in tka_data:
             tka.bukti_dokumen_url = tka_data['bukti_dokumen_url']
 
@@ -342,6 +304,8 @@ class TkaNilaiAPIView(APIView):
                 'bahasa_inggris': float(tka.nilai_bahasa_inggris),
                 'mapel_pilihan_nama': tka.mapel_pilihan_nama,
                 'mapel_pilihan_nilai': float(tka.nilai_mapel_pilihan),
+                'mapel_pilihan_2_nama': tka.mapel_pilihan_2_nama,
+                'mapel_pilihan_2_nilai': float(tka.nilai_mapel_pilihan_2),
                 'average': tka.average_score,
             }
         })

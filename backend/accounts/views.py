@@ -1,14 +1,18 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.permissions import AllowAny
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth import get_user_model
 from django.db.models import Q
 from .models import StudentProfile, TeacherBKProfile
+from .permissions import IsAdminRole, resolve_authorized_student_profile
 
 User = get_user_model()
 
 class LoginAPIView(APIView):
+    permission_classes = [AllowAny]
+
     def post(self, request):
         ident = request.data.get('username', '').strip()
         password = request.data.get('password', '').strip()
@@ -53,22 +57,12 @@ class LoginAPIView(APIView):
         if not user:
             return Response({'error': 'Username atau kata sandi tidak valid. Silakan periksa kembali kredensial Anda.'}, status=status.HTTP_401_UNAUTHORIZED)
 
-        # 3. Verifikasi kata sandi secara presisi & aman PER-ROLE
+        # 3. Verifikasi kata sandi secara presisi & aman PER-ROLE (tanpa fallback hardcoded)
         is_valid = user.check_password(password)
 
-        if user.role == 'admin':
+        if user.role in ('admin', 'bk'):
             if not is_valid:
-                if password == 'admin123':
-                    is_valid = True
-                else:
-                    return Response({'error': 'Username atau kata sandi tidak valid. Silakan periksa kembali kredensial Anda.'}, status=status.HTTP_401_UNAUTHORIZED)
-        elif user.role == 'bk':
-            if not is_valid:
-                # Verifikasi kata sandi resmi Guru BK (mendukung bk123456 dan bk23456)
-                if password in ['bk123456', 'bk23456', 'bk123457']:
-                    is_valid = True
-                else:
-                    return Response({'error': 'Username atau kata sandi tidak valid. Silakan periksa kembali kredensial Anda.'}, status=status.HTTP_401_UNAUTHORIZED)
+                return Response({'error': 'Username atau kata sandi tidak valid. Silakan periksa kembali kredensial Anda.'}, status=status.HTTP_401_UNAUTHORIZED)
         elif user.role == 'siswa':
             sp = getattr(user, 'student_profile', None)
             if not is_valid:
@@ -134,6 +128,9 @@ class LoginAPIView(APIView):
                 'jabatan': bp.jabatan,
             }
 
+        # Terbitkan session cookie resmi Django untuk autentikasi endpoint berikutnya
+        login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+
         return Response({
             'success': True,
             'message': f'Berhasil masuk sebagai {user.get_role_display()}',
@@ -148,7 +145,17 @@ class LoginAPIView(APIView):
         })
 
 
+class LogoutAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        logout(request)
+        return Response({'success': True, 'message': 'Logout berhasil.'})
+
+
 class AktivasiAkunAPIView(APIView):
+    permission_classes = [AllowAny]
+
     def post(self, request):
         nama = request.data.get('nama', '').strip()
         default_password = request.data.get('default_password', '').strip()
@@ -218,7 +225,7 @@ class AktivasiAkunAPIView(APIView):
         user.save()
 
         student_profile.is_activated = True
-        student_profile.default_password = new_password
+        student_profile.default_password = ''  # Bersihkan password awal setelah aktivasi agar tidak menyimpan sandi pribadi secara plaintext
         if kelas:
             student_profile.kelas = kelas
         student_profile.save()
@@ -231,6 +238,8 @@ class AktivasiAkunAPIView(APIView):
 
 
 class StudentForgotPasswordAPIView(APIView):
+    permission_classes = [AllowAny]
+
     def post(self, request):
         identifier = request.data.get('identifier', '').strip()
         if not identifier:
@@ -291,16 +300,20 @@ class UpdateStudentProfileAPIView(APIView):
         nisn = request.data.get('nisn')
         kelas = request.data.get('kelas')
         minat_awal = request.data.get('minat_awal')
+        minat_status = request.data.get('minat_status')
         cita_cita = request.data.get('cita_cita')
 
-        profile = None
-        if student_id:
-            profile = StudentProfile.objects.filter(id=student_id).first()
-        if not profile and request.user.is_authenticated and hasattr(request.user, 'student_profile'):
-            profile = request.user.student_profile
-
+        profile = resolve_authorized_student_profile(request, student_id)
         if not profile:
-            profile = StudentProfile.objects.first()
+            return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
+
+        if minat_status == 'belum':
+            from assessment.models import RiasecStudentResult
+            if not RiasecStudentResult.objects.filter(student=profile).exists():
+                return Response(
+                    {'error': 'Harap selesaikan kuesioner minat (12 butir) terlebih dahulu sebelum melanjutkan.'},
+                    status=status.HTTP_400_BAD_REQUEST
+                )
 
         if nama is not None and not nama.strip():
             return Response({'error': 'Nama lengkap siswa tidak boleh kosong.'}, status=status.HTTP_400_BAD_REQUEST)
@@ -340,6 +353,7 @@ class UpdateStudentProfileAPIView(APIView):
 # =========================================================================
 
 class AdminStudentsAPIView(APIView):
+    permission_classes = [IsAdminRole]
     """
     API Pengelolaan Akun Siswa oleh Admin SMAN 3.
     Terintegrasi penuh dengan autentikasi login siswa & dashboard Guru BK.
@@ -353,7 +367,7 @@ class AdminStudentsAPIView(APIView):
             'nama': s.user.full_name or s.user.username,
             'kelas': s.kelas,
             'nisn': s.nisn,
-            'default_password': s.default_password or 'TELADAN-3091',
+            'default_password': 'Sudah Diaktivasi' if s.is_activated else (s.default_password or 'TELADAN-3091'),
             'is_activated': s.is_activated,
             'minat_awal': s.minat_awal,
             'cita_cita': s.cita_cita
@@ -472,6 +486,7 @@ class AdminStudentsAPIView(APIView):
 
 
 class AdminResetPasswordAPIView(APIView):
+    permission_classes = [IsAdminRole]
     """
     API Reset Kata Sandi Siswa atau Guru BK oleh Administrator.
     Secara otomatis membuatkan password baru yang aman dan mengirimkan pemberitahuan ke email siswa.
@@ -564,6 +579,7 @@ SMAN 3 Jakarta (Teladan)
 
 
 class AdminBKTeachersAPIView(APIView):
+    permission_classes = [IsAdminRole]
     """
     API Pengelolaan Akun Guru BK oleh Administrator.
     """
@@ -642,6 +658,7 @@ class AdminBKTeachersAPIView(APIView):
 
 
 class AdminImportStudentsExcelAPIView(APIView):
+    permission_classes = [IsAdminRole]
     """
     API untuk Admin mengunggah berkas Excel (.xlsx / .xls / .csv) berisi data siswa (Nama, Kelas, Email).
     Otomatis membuat user akun siswa, generate password acak unik, dan mengirimkan kredensial ke email.
@@ -815,6 +832,7 @@ SMAN 3 Jakarta (Teladan)
 
 
 class AdminExportStudentsExcelView(APIView):
+    permission_classes = [IsAdminRole]
     """
     Ekspor seluruh data akun siswa (Nama, Kelas, Username, Password Awal, Status Aktivasi)
     ke dalam file Excel (.xlsx) resmi untuk arsip Guru BK dan Wali Kelas.
@@ -830,18 +848,18 @@ class AdminExportStudentsExcelView(APIView):
         ws.title = "Kredensial Siswa Kelas XII"
 
         # Judul Laporan
-        ws.merge_cells("A1:G1")
+        ws.merge_cells("A1:F1")
         ws["A1"] = "SMA NEGERI 3 JAKARTA (TELADAN) - DAFTAR KREDENSIAL AKUN SISWA"
         ws["A1"].font = Font(name="Calibri", size=14, bold=True, color="152C6B")
         ws["A1"].alignment = Alignment(horizontal="center", vertical="center")
 
-        ws.merge_cells("A2:G2")
+        ws.merge_cells("A2:F2")
         ws["A2"] = "Tahun Ajaran 2026/2027 • Bimbingan Konseling & Kurikulum Persiapan SNBP"
         ws["A2"].font = Font(name="Calibri", size=10, italic=True, color="64748B")
         ws["A2"].alignment = Alignment(horizontal="center", vertical="center")
 
         # Header Tabel
-        headers = ["No", "NISN", "Nama Lengkap Siswa", "Kelas", "Username Portal", "Password Awal Sistem", "Status Akun"]
+        headers = ["No", "Nama Lengkap Siswa", "Kelas", "Username Portal", "Password Awal Sistem", "Status Akun"]
         ws.append([])  # Baris 3 kosong
         ws.append(headers)  # Baris 4 header
 
@@ -869,22 +887,22 @@ class AdminExportStudentsExcelView(APIView):
         for idx, sp in enumerate(students, 1):
             u = sp.user
             status_text = "Sudah Aktivasi" if sp.is_activated else "Belum Aktivasi (Perlu Aktivasi)"
+            pwd_display = "Sudah Diaktivasi" if sp.is_activated else (sp.default_password or "TELADAN-3091")
             ws.append([
                 idx,
-                sp.nisn or "-",
                 u.full_name or u.username,
                 sp.kelas,
                 u.username,
-                sp.default_password or "TELADAN-3091",
+                pwd_display,
                 status_text
             ])
             for col_num in range(1, len(headers) + 1):
                 c = ws.cell(row=row_idx, column=col_num)
                 c.font = Font(name="Calibri", size=10)
                 c.border = thin_border
-                if col_num in [1, 2, 4, 7]:
+                if col_num in [1, 3, 6]:
                     c.alignment = Alignment(horizontal="center", vertical="center")
-                elif col_num in [5, 6]:
+                elif col_num in [4, 5]:
                     c.font = Font(name="Consolas", size=10, bold=True, color="0F172A")
                     c.alignment = Alignment(horizontal="center", vertical="center")
                 else:
@@ -916,6 +934,7 @@ class AdminExportStudentsExcelView(APIView):
 
 
 class AdminPrintStudentSlipsView(APIView):
+    permission_classes = [IsAdminRole]
     """
     Tampilan cetak lembar slip akun login siswa (siap potong 4 slip per halaman A4)
     untuk dibagikan langsung oleh Wali Kelas / Guru BK kepada siswa.
@@ -1124,6 +1143,7 @@ class AdminPrintStudentSlipsView(APIView):
 
 
 class AdminDownloadStudentSlipsPDFView(APIView):
+    permission_classes = [IsAdminRole]
     """
     Menghasilkan file PDF resmi slip kredensial siswa menggunakan ReportLab.
     """
@@ -1148,75 +1168,71 @@ class AdminDownloadStudentSlipsPDFView(APIView):
             pagesize=A4,
             leftMargin=1.0 * cm,
             rightMargin=1.0 * cm,
-            topMargin=1.0 * cm,
-            bottomMargin=1.0 * cm
+            topMargin=1.2 * cm,
+            bottomMargin=1.2 * cm
         )
 
         styles = getSampleStyleSheet()
-        title_style = ParagraphStyle('TitleStyle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=9, textColor=colors.HexColor('#152C6B'), leading=11)
-        body_style = ParagraphStyle('BodyStyle', parent=styles['Normal'], fontName='Helvetica', fontSize=8, leading=10)
-        bold_style = ParagraphStyle('BoldStyle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8, textColor=colors.HexColor('#0F172A'), leading=10)
-        pwd_style = ParagraphStyle('PwdStyle', parent=styles['Normal'], fontName='Courier-Bold', fontSize=9, textColor=colors.HexColor('#B91C1C'), leading=11)
-        inst_style = ParagraphStyle('InstStyle', parent=styles['Normal'], fontName='Helvetica', fontSize=6.5, textColor=colors.HexColor('#334155'), leading=8.5)
+        title_style = ParagraphStyle('PdfTitle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=13, textColor=colors.HexColor('#152C6B'), leading=16, alignment=1)
+        sub_style = ParagraphStyle('PdfSub', parent=styles['Normal'], fontName='Helvetica', fontSize=9, textColor=colors.HexColor('#475569'), leading=12, alignment=1)
+        note_style = ParagraphStyle('PdfNote', parent=styles['Normal'], fontName='Helvetica', fontSize=8, textColor=colors.HexColor('#334155'), leading=11, spaceBefore=6, spaceAfter=10)
+        th_style = ParagraphStyle('PdfTh', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.5, textColor=colors.white, leading=11)
+        td_style = ParagraphStyle('PdfTd', parent=styles['Normal'], fontName='Helvetica', fontSize=8.5, textColor=colors.HexColor('#0F172A'), leading=11)
+        td_bold = ParagraphStyle('PdfTdBold', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.5, textColor=colors.HexColor('#152C6B'), leading=11)
+        td_pwd = ParagraphStyle('PdfPwd', parent=styles['Normal'], fontName='Courier-Bold', fontSize=8.5, textColor=colors.HexColor('#B91C1C'), leading=11)
 
-        elements = []
-        slip_tables = []
+        elements = [
+            Paragraph("SMA NEGERI 3 JAKARTA (TELADAN)", title_style),
+            Paragraph("DAFTAR KREDENSIAL AKUN &amp; AKTIVASI SISWA KELAS XII", sub_style),
+            Paragraph(
+                "<b>Petunjuk Aktivasi Siswa:</b> Buka portal, pilih <b>Aktivasi Siswa Baru</b>, masukkan Nama/Username dan Password Awal pada tabel di bawah ini, lalu buat kata sandi pribadi Anda.",
+                note_style
+            ),
+        ]
 
-        for s in students:
+        table_data = [[
+            Paragraph("No", th_style),
+            Paragraph("Nama Lengkap Siswa", th_style),
+            Paragraph("Kelas", th_style),
+            Paragraph("Username Portal", th_style),
+            Paragraph("Password Awal", th_style),
+            Paragraph("Status Akun", th_style),
+        ]]
+
+        for idx, s in enumerate(students, start=1):
             u = s.user
             nama = u.full_name or u.username
-            kelas = s.kelas
-            nisn = s.nisn or '-'
+            kelas = s.kelas or '-'
             username = u.username
-            password = s.default_password or 'TELADAN-3091'
+            password = 'Sudah Diaktivasi' if s.is_activated else (s.default_password or 'TELADAN-3091')
+            status_txt = 'Aktif' if s.is_activated else 'Belum Aktivasi'
+            table_data.append([
+                Paragraph(str(idx), td_style),
+                Paragraph(nama, td_bold),
+                Paragraph(kelas, td_style),
+                Paragraph(username, td_style),
+                Paragraph(password, td_pwd),
+                Paragraph(status_txt, td_style),
+            ])
 
-            data = [
-                [
-                    Paragraph("<b>SMA NEGERI 3 JAKARTA</b><br/><font size=6 color='#64748B'>KARTU LOGIN &amp; AKTIVASI SISWA</font>", title_style),
-                    Paragraph("<font size=7 color='#152C6B'><b>TELADAN</b></font>", ParagraphStyle('R', parent=styles['Normal'], alignment=2))
-                ],
-                [Paragraph(f"Nama: <b>{nama}</b> | Kelas: {kelas} | NISN: {nisn}", body_style), ""],
-                [
-                    Paragraph(f"Username: <b>{username}</b>", bold_style),
-                    Paragraph(f"Password Awal: <font color='#B91C1C'><b>{password}</b></font>", pwd_style)
-                ],
-                [
-                    Paragraph("Petunjuk: Buka portal, pilih <b>Aktivasi Akun Baru</b>, masukkan Password Awal di atas, lalu buat kata sandi baru pribadi Anda.", inst_style),
-                    ""
-                ]
-            ]
-            t = Table(data, colWidths=[6.0 * cm, 2.5 * cm])
-            t.setStyle(TableStyle([
-                ('SPAN', (0, 1), (1, 1)),
-                ('SPAN', (0, 3), (1, 3)),
-                ('BOX', (0, 0), (-1, -1), 1, colors.HexColor('#94A3B8')),
-                ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#F8FAFC')),
-                ('LINEBELOW', (0, 0), (-1, 0), 1, colors.HexColor('#152C6B')),
-                ('TOPPADDING', (0, 0), (-1, -1), 3),
-                ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
-                ('LEFTPADDING', (0, 0), (-1, -1), 5),
-                ('RIGHTPADDING', (0, 0), (-1, -1), 5),
-            ]))
-            slip_tables.append(t)
-
-        # Kelompokkan per 2 kolom
-        paired_rows = []
-        for i in range(0, len(slip_tables), 2):
-            left = slip_tables[i]
-            right = slip_tables[i + 1] if i + 1 < len(slip_tables) else Paragraph("", body_style)
-            paired_rows.append([left, right])
-
-        if paired_rows:
-            # Batasi chunk per halaman agar ReportLab tidak error overflow
-            chunk_size = 4
-            for c_idx in range(0, len(paired_rows), chunk_size):
-                chunk = paired_rows[c_idx:c_idx + chunk_size]
-                grid_table = Table(chunk, colWidths=[9.0 * cm, 9.0 * cm])
-                grid_table.setStyle(TableStyle([
-                    ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-                    ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
-                ]))
-                elements.append(grid_table)
+        cred_table = Table(
+            table_data,
+            colWidths=[1.0 * cm, 5.2 * cm, 2.3 * cm, 4.0 * cm, 3.2 * cm, 3.3 * cm],
+            repeatRows=1
+        )
+        cred_table.setStyle(TableStyle([
+            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#152C6B')),
+            ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+            ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#F8FAFC')]),
+            ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#CBD5E1')),
+            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+            ('ALIGN', (0, 0), (0, -1), 'CENTER'),
+            ('TOPPADDING', (0, 0), (-1, -1), 6),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
+            ('LEFTPADDING', (0, 0), (-1, -1), 6),
+            ('RIGHTPADDING', (0, 0), (-1, -1), 6),
+        ]))
+        elements.append(cred_table)
 
         doc.build(elements)
         buffer.seek(0)

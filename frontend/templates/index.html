@@ -4233,7 +4233,13 @@
       if (statusText) {
         statusText.innerHTML = `<i class="fa-solid fa-circle-check mr-1 text-[10px]"></i>Terunggah: ${file.name.substring(0, 15)}...`;
       }
-      showNotification(`Lembar skor TKA "${file.name}" berhasil diunggah.`);
+      if (file.type && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function (e) { analyzeAndFillDocument(e.target.result, 'tka'); };
+        reader.readAsDataURL(file);
+      } else {
+        showNotification(`Lembar skor TKA "${file.name}" berhasil diunggah.`);
+      }
     }
 
     async function saveCurrentTkaToBackend() {
@@ -4366,24 +4372,217 @@
       }
     }
 
+    function compressImageForAI(dataUrl, maxDim = 1600, quality = 0.85) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = function () {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = function () { resolve(dataUrl); };
+        img.src = dataUrl;
+      });
+    }
+
+    function selectClosestOption(selectEl, value) {
+      if (!selectEl || !value) return;
+      const target = String(value).toLowerCase();
+      for (let i = 0; i < selectEl.options.length; i++) {
+        const opt = selectEl.options[i];
+        if (opt.value.toLowerCase() === target || opt.value.toLowerCase().includes(target) || opt.text.toLowerCase().includes(target)) {
+          selectEl.selectedIndex = i;
+          return;
+        }
+      }
+    }
+
+    function normalizeSubjectKey(str) {
+      return (str || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    function findMatchingRaporSubject(list, code, name) {
+      const cUp = (code || '').toUpperCase().trim();
+      const nNorm = normalizeSubjectKey(name);
+      const aliases = [
+        ['mtk', 'mat', 'matematika'],
+        ['ind', 'bin', 'bindo', 'bahasa indonesia'],
+        ['eng', 'big', 'bing', 'bahasa inggris'],
+        ['pkn', 'ppkn', 'pancasila', 'kewarganegaraan', 'pendidikan pancasila'],
+        ['pjk', 'pjok', 'penjas', 'penjasorkes', 'pendidikan jasmani'],
+        ['tik', 'inf', 'informatika'],
+        ['sjr', 'sej', 'sejarah indonesia'],
+        ['sen', 'sbk', 'sbd', 'seni'],
+        ['pkw', 'pkwu', 'prakarya'],
+        ['fis', 'fisika'],
+        ['kim', 'kimia'],
+        ['bio', 'biologi'],
+        ['eko', 'ekonomi'],
+        ['sos', 'sosiologi'],
+        ['geo', 'geografi'],
+        ['qhd', 'quran hadits', 'al quran hadits'],
+        ['akd', 'akidah akhlak', 'aqidah akhlak'],
+        ['fik', 'fikih', 'fiqih'],
+        ['ski', 'sejarah kebudayaan islam'],
+      ];
+      const getGroup = (txt) => {
+        if (txt.includes('kebudayaan islam')) return aliases.findIndex(g => g[0] === 'ski');
+        return aliases.findIndex(g => g.some(a => txt === a || txt.includes(a)));
+      };
+      const isAdvanced = (txt) => /lanjut|peminatan|pilihan/.test(txt);
+
+      let match = list.find(s =>
+        (cUp && s.code.toUpperCase() === cUp) ||
+        (nNorm && normalizeSubjectKey(s.name) === nNorm)
+      );
+      if (match) return match;
+
+      const targetGroup = getGroup(nNorm || cUp.toLowerCase());
+      if (targetGroup !== -1) {
+        match = list.find(s => {
+          const sNorm = normalizeSubjectKey(s.name);
+          if (isAdvanced(sNorm) !== isAdvanced(nNorm)) return false;
+          return getGroup(sNorm) === targetGroup || getGroup((s.code || '').toLowerCase()) === targetGroup;
+        });
+        if (match) return match;
+      }
+
+      if (nNorm.length >= 4 && !nNorm.includes('agama') && !nNorm.includes('islam')) {
+        match = list.find(s => {
+          const sNorm = normalizeSubjectKey(s.name);
+          if (isAdvanced(sNorm) !== isAdvanced(nNorm)) return false;
+          return sNorm.includes(nNorm) || nNorm.includes(sNorm);
+        });
+      }
+      return match || null;
+    }
+
+    async function analyzeAndFillDocument(imageBase64, docType, targetSemester = null) {
+      if (typeof apiValidateDocument !== 'function' || !imageBase64 || !imageBase64.startsWith('data:image')) {
+        return null;
+      }
+      const label = targetSemester ? `RAPOR SMT ${targetSemester}` : docType.toUpperCase();
+      showNotification(`Memindai dokumen ${label}...`, 'info');
+      const compressedBase64 = await compressImageForAI(imageBase64);
+      const existingForAI = (docType === 'rapor' && raporSubjects.length > 0 && targetSemester !== 1)
+        ? raporSubjects.map(s => ({ code: s.code, name: s.name }))
+        : null;
+      const res = await apiValidateDocument(compressedBase64, docType, targetSemester, existingForAI);
+      if (!res.success || !res.data) {
+        showNotification(res.error || 'Gagal memvalidasi dokumen.', 'error');
+        return null;
+      }
+      const data = res.data;
+      if (data.is_valid === false) {
+        showNotification(data.rejection_reason || 'Foto tidak valid sebagai dokumen resmi.', 'error');
+        return null;
+      }
+      if (data.api_status === 'simulated_no_key') {
+        showNotification('GEMINI_API_KEY belum dipasang; foto diterima tanpa baca otomatis.', 'info');
+        return data;
+      }
+
+      const ext = data.extracted_data || {};
+      if (docType === 'rapor' && Array.isArray(ext.scores) && ext.scores.length > 0) {
+        const hasAnyExistingScore = raporSubjects.some(s =>
+          (s.scores || []).some(v => v !== '' && v !== null && v !== undefined && !isNaN(Number(v)) && Number(v) > 0)
+        );
+        if (!hasAnyExistingScore) raporSubjects = [];
+
+        let updatedCount = 0;
+        ext.scores.forEach(item => {
+          const code = (item.mapel_code || '').toUpperCase().trim();
+          const name = (item.mapel_name || code || 'Mata Pelajaran').trim();
+          let subj = findMatchingRaporSubject(raporSubjects, code, name);
+          if (!subj) {
+            subj = { code: code || name.substring(0, 4).toUpperCase(), name: name, type: 'Wajib', scores: ['', '', '', '', ''] };
+            raporSubjects.push(subj);
+          }
+
+          const semKeys = ['sem1', 'sem2', 'sem3', 'sem4', 'sem5'];
+          const validEntries = semKeys
+            .map((k, idx) => ({ k, idx, val: item[k] }))
+            .filter(e => e.val !== null && e.val !== undefined && e.val !== '' && !isNaN(Number(e.val)));
+
+          if (targetSemester && targetSemester >= 1 && targetSemester <= 5) {
+            const tKey = `sem${targetSemester}`;
+            const tVal = item[tKey];
+            if (tVal !== null && tVal !== undefined && tVal !== '' && !isNaN(Number(tVal))) {
+              subj.scores[targetSemester - 1] = Math.min(100, Math.max(0, Number(tVal)));
+              if (validEntries.length > 1) {
+                validEntries.forEach(e => { subj.scores[e.idx] = Math.min(100, Math.max(0, Number(e.val))); });
+              }
+            } else if (validEntries.length === 1) {
+              subj.scores[targetSemester - 1] = Math.min(100, Math.max(0, Number(validEntries[0].val)));
+            } else {
+              const fallbackVal = item.nilai ?? item.score;
+              if (fallbackVal !== null && fallbackVal !== undefined && !isNaN(Number(fallbackVal))) {
+                subj.scores[targetSemester - 1] = Math.min(100, Math.max(0, Number(fallbackVal)));
+              }
+            }
+          } else {
+            validEntries.forEach(e => { subj.scores[e.idx] = Math.min(100, Math.max(0, Number(e.val))); });
+          }
+          updatedCount++;
+        });
+
+        const emptyState = document.getElementById('raporEmptyState');
+        const tableWrapper = document.getElementById('raporTableWrapper');
+        if (emptyState) emptyState.classList.add('hidden');
+        if (tableWrapper) tableWrapper.classList.remove('hidden');
+        renderRaporTable();
+        calculateOverallRapor();
+        showNotification(targetSemester ? `Rapor Smt ${targetSemester} terbaca! ${updatedCount} mapel terisi.` : `Rapor terbaca! ${updatedCount} mapel terisi.`, 'success');
+      } else if (docType === 'tka') {
+        if (ext.matematika != null && document.getElementById('tkaMatematika')) document.getElementById('tkaMatematika').value = ext.matematika;
+        if (ext.bahasa_indonesia != null && document.getElementById('tkaBahasaIndonesia')) document.getElementById('tkaBahasaIndonesia').value = ext.bahasa_indonesia;
+        if (ext.bahasa_inggris != null && document.getElementById('tkaBahasaInggris')) document.getElementById('tkaBahasaInggris').value = ext.bahasa_inggris;
+        if (ext.mapel_pilihan_nama && document.getElementById('tkaMapelPilihanNama')) document.getElementById('tkaMapelPilihanNama').value = ext.mapel_pilihan_nama;
+        if (ext.mapel_pilihan_nilai != null && document.getElementById('tkaMapelPilihanNilai')) document.getElementById('tkaMapelPilihanNilai').value = ext.mapel_pilihan_nilai;
+        if (ext.mapel_pilihan_2_nama && document.getElementById('tkaMapelPilihan2Nama')) document.getElementById('tkaMapelPilihan2Nama').value = ext.mapel_pilihan_2_nama;
+        if (ext.mapel_pilihan_2_nilai != null && document.getElementById('tkaMapelPilihan2Nilai')) document.getElementById('tkaMapelPilihan2Nilai').value = ext.mapel_pilihan_2_nilai;
+        calculateTkaAverage();
+        showNotification('Skor TKA terbaca & terisi otomatis.', 'success');
+      } else if (docType === 'prestasi') {
+        if (ext.judul && document.getElementById('inpPrestasiNama')) document.getElementById('inpPrestasiNama').value = ext.judul;
+        selectClosestOption(document.getElementById('inpPrestasiTingkat'), ext.tingkat);
+        selectClosestOption(document.getElementById('inpPrestasiBidang'), ext.bidang);
+        showNotification('Sertifikat terbaca & terisi otomatis.', 'success');
+      }
+      return data;
+    }
+
     // Galeri Bukti Rapor Fisik Per Semester (1..5)
     window.semesterRaporPhotos = window.semesterRaporPhotos || {};
 
     function handleSemesterRaporUpload(event, smt) {
       const file = event.target.files?.[0];
       if (!file) return;
+      const semNum = Number(smt);
       const reader = new FileReader();
-      reader.onload = function (e) {
-        window.semesterRaporPhotos[smt] = { src: e.target.result, name: file.name };
+      reader.onload = async function (e) {
+        const dataUrl = e.target.result;
+        window.semesterRaporPhotos[smt] = { src: dataUrl, name: file.name };
         const placeholder = document.getElementById(`raporSlotPlaceholder${smt}`);
         const preview = document.getElementById(`raporSlotPreview${smt}`);
         const img = document.getElementById(`raporSlotImg${smt}`);
         const actions = document.getElementById(`raporSlotActions${smt}`);
-        if (img) img.src = e.target.result;
+        if (img) img.src = dataUrl;
         if (placeholder) placeholder.classList.add('hidden');
         if (preview) preview.classList.remove('hidden');
         if (actions) actions.classList.remove('hidden');
-        showNotification(`Foto Rapor Semester ${smt} (${file.name}) berhasil diunggah!`);
+
+        const aiResult = await analyzeAndFillDocument(dataUrl, 'rapor', semNum);
+        if (!aiResult) {
+          showNotification(`Foto Rapor Semester ${smt} (${file.name}) terlampir.`);
+        }
       };
       reader.readAsDataURL(file);
       event.target.value = '';
@@ -4418,20 +4617,21 @@
       Array.from(files).forEach((file, idx) => {
         const targetSmt = emptySemesters[idx] || ((idx % 5) + 1);
         const reader = new FileReader();
-        reader.onload = function (e) {
-          window.semesterRaporPhotos[targetSmt] = { src: e.target.result, name: file.name };
+        reader.onload = async function (e) {
+          const dataUrl = e.target.result;
+          window.semesterRaporPhotos[targetSmt] = { src: dataUrl, name: file.name };
           const placeholder = document.getElementById(`raporSlotPlaceholder${targetSmt}`);
           const preview = document.getElementById(`raporSlotPreview${targetSmt}`);
           const img = document.getElementById(`raporSlotImg${targetSmt}`);
           const actions = document.getElementById(`raporSlotActions${targetSmt}`);
-          if (img) img.src = e.target.result;
+          if (img) img.src = dataUrl;
           if (placeholder) placeholder.classList.add('hidden');
           if (preview) preview.classList.remove('hidden');
           if (actions) actions.classList.remove('hidden');
+          await analyzeAndFillDocument(dataUrl, 'rapor', Number(targetSmt));
         };
         reader.readAsDataURL(file);
       });
-      showNotification(`${files.length} foto lembar rapor berhasil dimasukkan ke slot semester!`);
       event.target.value = '';
     }
 

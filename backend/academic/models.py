@@ -81,8 +81,10 @@ class TkaNilai(models.Model):
     nilai_informatika = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
     nilai_bahasa_inggris = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
     nilai_bahasa_indonesia = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
-    mapel_pilihan_nama = models.CharField(max_length=100, default='Sains Peminatan')
+    mapel_pilihan_nama = models.CharField(max_length=100, default='Fisika')
     nilai_mapel_pilihan = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
+    mapel_pilihan_2_nama = models.CharField(max_length=100, default='Kimia')
+    nilai_mapel_pilihan_2 = models.DecimalField(max_digits=5, decimal_places=1, default=0.0)
     bukti_dokumen_url = models.CharField(max_length=255, blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -90,9 +92,11 @@ class TkaNilai(models.Model):
     @property
     def average_score(self):
         scores = [
-            self.nilai_matematika, self.nilai_fisika, self.nilai_kimia,
-            self.nilai_biologi, self.nilai_informatika, self.nilai_bahasa_inggris,
-            self.nilai_bahasa_indonesia
+            self.nilai_matematika,
+            self.nilai_bahasa_indonesia,
+            self.nilai_bahasa_inggris,
+            self.nilai_mapel_pilihan,
+            self.nilai_mapel_pilihan_2,
         ]
         valid = [float(s) for s in scores if float(s) > 0]
         if not valid:
