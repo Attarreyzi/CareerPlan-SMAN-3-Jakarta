@@ -41,6 +41,7 @@
   gap: .5rem;
   min-height: 44px;
   padding: .55rem 1.05rem;
+  margin-inline-start: auto;
   border-radius: .85rem;
   border: 1px solid #ffffff;
   background: #ffffff;
@@ -286,6 +287,32 @@
   border-color: #ffffff !important;
   font-weight: 800;
 }
+.rekap-prodi-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 0.6rem;
+  font-size: 11px;
+  font-weight: 700;
+  color: #152c6b;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.rekap-prodi-detail-btn:hover {
+  background: #dbeafe;
+  border-color: #60a5fa;
+}
+#rekapTopProdiContainer > div:first-child .rekap-prodi-detail-btn {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+}
+#rekapTopProdiContainer > div:first-child .rekap-prodi-detail-btn:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+}
 .rekap-chart-card {
   display: flex;
   flex-direction: column;
@@ -391,6 +418,7 @@
 }
 .realistic-options h4 { margin: .15rem 0; color: #162550; font-size: 1.05rem; font-weight: 800; }
 .realistic-options p { color: #4c5b73; font-size: .84rem; line-height: 1.5; }
+#realistisProdiFakultas1, #realistisProdiFakultas2 { color: #152c6b; font-weight: 600; }
 .realistic-options .realistic-option-label { color: #294788; font-size: .75rem; font-weight: 750; }
 .realistic-options .realistic-reason { margin-top: .35rem; }
 .realistic-score {
@@ -420,8 +448,6 @@
   justify-self: start;
   align-items: center;
   gap: .75rem;
-  padding-inline-start: .85rem;
-  border-inline-start: 1px solid #a5d4ff73;
 }
 .recommendation-match-ring {
   display: grid;
@@ -451,7 +477,9 @@
 @media (min-width: 720px) {
   .recommendation-lead { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .recommendation-match {
+    justify-self: end;
     padding-inline-start: 1.1rem;
+    border-inline-start: 1px solid #a5d4ff73;
   }
   .recommendation-match-ring { width: 4rem; }
   .recommendation-match strong { font-size: 1.1rem; }
@@ -1249,9 +1277,18 @@
   border-top: 1px solid #d7e5f2;
 }
 .student-stage-nav button {
+  position: relative;
   padding-inline: .2rem;
-  text-decoration: underline;
-  text-underline-offset: .25em;
+  text-decoration: none;
+}
+.student-stage-nav button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: .2rem;
+  right: .2rem;
+  bottom: .55rem;
+  height: 1.5px;
+  background: currentColor;
 }
 .student-stage-nav button:hover { color: #172952; }
 .student-stage-card {
@@ -1283,7 +1320,7 @@
   row-gap: .85rem;
 }
 .student-stage-intro > div { flex: 1 1 23rem; min-width: 0; }
-.student-stage-intro > .student-stage-action { flex: none; }
+.student-stage-intro > .student-stage-action { flex: none; margin-inline-start: auto; }
 .student-stage-intro h2 { margin-block-start: 0; }
 .student-stage-intro .profile-intro-description { max-width: 56ch; }
 .student-stage-page .student-stage-action {
@@ -1329,8 +1366,11 @@
 @media (max-width: 540px) {
   .student-stage-intro { align-items: flex-start; }
   .student-stage-intro > div { flex-basis: 100%; }
-  .student-roadmap-year { flex-direction: column; margin-inline: 0; gap: .4rem; }
+  .student-roadmap-year { flex-direction: column; margin-inline: 0; gap: .5rem; }
   .student-roadmap-year > * { margin-inline: 0; }
+  .student-roadmap-year > div:first-child { width: 100%; padding-top: 0; flex-direction: row-reverse; justify-content: flex-end; gap: 0.6rem; }
+  .student-roadmap-year > div:first-child > div:first-child { text-align: left; display: flex; align-items: baseline; gap: 0.45rem; }
+  .student-roadmap-year > div:first-child > div:first-child span:last-child { margin-top: 0; }
   .student-roadmap-year > .student-stage-card { width: 100%; }
   #stageContent4 .student-stage-card > .relative::before { display: none; }
 }

@@ -16,7 +16,7 @@
           <span
             class="bg-teladan-red text-[8px] sm:text-[9px] font-black uppercase px-1 sm:px-1.5 py-0.5 rounded text-white tracking-wider flex-shrink-0">TELADAN</span>
         </div>
-        <p class="text-[9px] sm:text-xs text-teladan-sky font-medium truncate max-w-[120px] sm:max-w-none">
+        <p class="hidden sm:block text-xs text-teladan-sky font-medium truncate sm:max-w-none">
           Portal Bimbingan Karier &amp; Perencanaan Studi
         </p>
       </div>
@@ -57,6 +57,14 @@
         class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/20 text-white flex items-center justify-center shadow-xs transition cursor-pointer"
         aria-label="Buka Menu Navigasi Alur">
         <i id="mobileMenuIcon" class="fa-solid fa-bars text-base transition-transform duration-200"></i>
+      </button>
+
+      <!-- Tombol Keluar Khusus Mobile untuk Portal BK (yang tidak memakai sidebar) -->
+      <button id="mobileLogoutBtn" type="button" onclick="doLogout()"
+        class="hidden items-center space-x-1.5 px-3 min-h-[40px] rounded-xl bg-teladan-red hover:bg-teladan-redHover text-white text-xs font-bold shadow transition active:scale-95 cursor-pointer"
+        title="Keluar dari Akun">
+        <i class="fa-solid fa-right-from-bracket text-xs"></i>
+        <span>Keluar</span>
       </button>
     </div>
 

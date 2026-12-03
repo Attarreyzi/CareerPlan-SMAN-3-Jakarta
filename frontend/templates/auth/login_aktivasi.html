@@ -809,51 +809,112 @@
        ========================================================= */
     @media (max-width: 899px) {
       #view-login {
-        position: fixed;
-        inset: 0;
-        width: 100vw;
-        height: 100vh;
-        height: 100svh;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        min-height: 100svh;
+        overflow: visible;
         z-index: 50;
         background: #ffffff;
       }
 
       .career-auth {
+        position: relative;
         display: flex;
         flex-direction: column;
+        justify-content: center;
         height: auto;
-        min-height: 100%;
+        min-height: 100svh;
+        padding: 1.25rem 1rem 2rem;
+        overflow: hidden;
       }
 
       .career-auth-school {
+        position: absolute;
+        inset: 0;
         width: 100%;
-        min-height: 24rem;
-        border-bottom-left-radius: 2rem;
-        border-bottom-right-radius: 2rem;
+        height: 100%;
+        min-height: 100%;
+        border-radius: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .career-auth-school .overlay-login {
+        background: linear-gradient(160deg, rgba(13, 31, 78, 0.48) 0%, rgba(21, 44, 107, 0.38) 55%, rgba(13, 31, 78, 0.56) 100%);
       }
 
       .career-auth-school-inner {
-        padding-top: 2.75rem;
-        padding-bottom: 2rem;
+        padding: 1.25rem 1rem 0;
+        align-items: center;
       }
 
-      .career-auth-features {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.5rem;
+      .career-auth-brand {
+        justify-content: center;
       }
 
-      .career-auth-features li {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.35rem;
+      .career-auth-welcome,
+      .career-auth-features,
+      .career-auth-blobs,
+      .corner-wave-overlay,
+      .wave-curtain {
+        display: none !important;
+      }
+
+      .career-auth-credit {
+        color: rgba(255, 255, 255, 0.9) !important;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
       }
 
       .career-auth-form {
+        position: relative;
+        z-index: 2;
         width: 100%;
-        flex: 1;
-        padding: 1.75rem 1.25rem 2.5rem;
+        flex: 0 0 auto;
+        margin-top: 4.75rem;
+        padding: 0;
+        background: transparent;
+      }
+
+      .career-auth-card {
+        background: rgba(255, 255, 255, 0.38);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        border-radius: 1.5rem;
+        padding: 1.5rem 1.25rem;
+        box-shadow: 0 20px 50px rgba(8, 20, 56, 0.34);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+      }
+
+      .career-auth-card h1,
+      .career-auth-card label {
+        color: #0f172a !important;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+      }
+
+      .career-auth-card .career-auth-card-header p,
+      .career-auth-card #previewStatus {
+        color: #334155 !important;
+        font-weight: 600 !important;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      }
+
+      .career-auth-card .career-auth-field input {
+        background: rgba(255, 255, 255, 0.86);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .career-auth-features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.55rem;
+      }
+
+      .career-auth-features li {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.65rem;
       }
     }
   </style>
@@ -1012,23 +1073,8 @@
 
             <!-- Header Kartu -->
             <header class="career-auth-card-header">
-              <span class="career-auth-icon stagger-item stagger-1" aria-hidden="true">
-                <!-- Ikon Login -->
-                <svg id="iconHeaderLogin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                  <polyline points="10 17 15 12 10 7" />
-                  <line x1="15" y1="12" x2="3" y2="12" />
-                </svg>
-                <!-- Ikon Aktivasi -->
-                <svg id="iconHeaderAktivasi" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </span>
               <h1 id="authCardHeaderTitle" class="stagger-item stagger-2">Login Akun</h1>
-              <p class="text-xs text-slate-500 font-medium mt-1 stagger-item stagger-2">Portal Bimbingan Karier &amp;
+              <p class="text-xs text-slate-600 font-semibold mt-1 stagger-item stagger-2">Portal Bimbingan Karier &amp;
                 Perencanaan Masa Depan</p>
             </header>
 
@@ -1079,15 +1125,13 @@
                 </div>
               </div>
 
-              <!-- Checkbox Ingat Sesi & Link Menuju Aktivasi -->
+              <!-- Checkbox Ingat Sesi -->
               <div class="flex items-center justify-between text-xs pt-0.5 stagger-item stagger-4">
                 <label class="flex items-center text-slate-600 cursor-pointer font-medium select-none">
                   <input type="checkbox" checked
                     class="w-4 h-4 rounded border-slate-300 text-[#1d5290] focus:ring-[#1d5290] mr-2">
                   Ingat sesi ini
                 </label>
-                <button type="button" onclick="setAuthLayoutMode('aktivasi')"
-                  class="text-[#1d5290] hover:underline font-bold transition">Aktivasi Siswa Baru?</button>
               </div>
 
               <button type="submit" id="btnLoginSubmit" class="career-auth-submit stagger-item stagger-5">
@@ -1214,7 +1258,7 @@
             </form>
 
             <!-- Teks Status / Feedback -->
-            <p id="previewStatus" class="preview-status" role="status">Silakan masukkan akun Anda untuk masuk ke sistem.
+            <p id="previewStatus" class="preview-status text-slate-700 font-medium" role="status">Silakan masukkan akun Anda untuk masuk ke sistem.
             </p>
           </div>
         </div>

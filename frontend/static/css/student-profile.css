@@ -102,7 +102,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 0.55rem 0.75rem;
+  width: 100%;
 }
 
 .profile-intro-title {
@@ -741,6 +743,12 @@
   justify-content: flex-end;
   gap: 0.5rem;
   margin-inline-start: auto;
+}
+
+.profile-card > .profile-actions {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .profile-actions button {
@@ -1465,6 +1473,21 @@
 }
 
 @media (max-width: 520px) {
+  .profile-intro-top {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .profile-intro-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .profile-intro .profile-class {
+    flex-shrink: 0;
+    padding: 0.18rem 0.55rem;
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
   .profile-option-grid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -23,7 +23,6 @@
           <div>
             <p class="recommendation-eyebrow">Pilihan berdasarkan minat</p>
             <h3 id="heroProdiNama">Teknik Informatika</h3>
-            <p id="heroProdiFakultas">Fakultas Ilmu Komputer / Teknik</p>
           </div>
           <div class="recommendation-match">
             <div class="recommendation-match-ring" id="heroMatchIndicator">
@@ -109,7 +108,6 @@
   <div id="viewPerspektifRealistis" class="hidden space-y-4">
     <section class="recommendation-plan realistic-summary" aria-labelledby="realistic-summary-title">
       <h3 id="realistic-summary-title">Ringkasan Rapor dan TKA</h3>
-      <p>Nilai rapor, hasil TKA, dan mata pelajaran pendukung untuk membaca rekomendasi prodi.</p>
       <dl class="realistic-metrics">
         <div><dt>Rata-rata rapor · Semester 1–5</dt><dd id="realistisRataRapor">—</dd></div>
         <div><dt>Rata-rata TKA</dt><dd id="realistisRataTka">—</dd></div>
@@ -155,24 +153,18 @@
           <div id="viewPerspektifDual" class="hidden space-y-4">
             
             <!-- Header Penjelasan Formulasi Pilihan PTN -->
-            <div class="p-5 sm:p-6 rounded-3xl student-stage-banner text-white space-y-2 shadow-md">
-              <div class="flex items-center space-x-2 text-teladan-sky text-xs font-bold uppercase tracking-wider">
-                <i class="fa-solid fa-scale-balanced"></i>
-                <span>Strategi Formulasi Pilihan SNBP / UTBK-SNBT SMAN 3 Jakarta</span>
+            <div class="p-5 sm:p-6 rounded-3xl student-stage-banner text-white shadow-md" style="color: #ffffff;">
+              <div class="flex items-center space-x-2 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider" style="color: #ffffff;">
+                <i class="fa-solid fa-scale-balanced text-white" style="color: #ffffff;"></i>
+                <span class="text-white" style="color: #ffffff;">Strategi Formulasi Pilihan SNBP / UTBK-SNBT SMAN 3 Jakarta</span>
               </div>
-              <h4 class="text-base sm:text-lg font-black text-white">
-                Bandingkan pilihan berdasarkan minat dan nilai
-              </h4>
-              <p class="text-xs text-slate-200 leading-relaxed font-normal">
-                Guru BK SMAN 3 Jakarta menganjurkan siswa tidak memasang dua prodi yang sama-sama berkeketatan ekstrem. Kombinasi ideal adalah memasang prodi impian di Pilihan 1 dan prodi pengaman di Pilihan 2.
-              </p>
             </div>
 
             <!-- Dual Cards Formulasi Pilihan 1 vs Pilihan 2 (Seragam Warna Biru/Navy) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               
               <!-- Kolom Kiri: Pilihan 1 (Aspiratif - Minat Utama) -->
-              <div class="p-6 rounded-3xl bg-white border-2 border-teladan-navy shadow-md space-y-4 flex flex-col justify-between student-stage-card">
+              <div class="p-4 sm:p-6 rounded-3xl bg-white border-2 border-teladan-navy shadow-md space-y-4 flex flex-col justify-between student-stage-card">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                     <span class="px-2.5 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-black uppercase tracking-wider">
@@ -199,7 +191,7 @@
               </div>
 
               <!-- Kolom Kanan: Pilihan 2 (Realistis - Jaring Pengaman Warna Biru Tua Teladan) -->
-              <div class="p-6 rounded-3xl bg-white border-2 border-teladan-navy shadow-md space-y-4 flex flex-col justify-between student-stage-card">
+              <div class="p-4 sm:p-6 rounded-3xl bg-white border-2 border-teladan-navy shadow-md space-y-4 flex flex-col justify-between student-stage-card">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                     <span class="px-2.5 py-1 rounded-full bg-teladan-navy text-white text-[10px] font-black uppercase tracking-wider">
@@ -234,9 +226,6 @@
                   <i class="fa-solid fa-graduation-cap"></i>
                 </div>
                 <div>
-                  <span class="bk-eval-badge">
-                    Catatan Evaluasi Guru BK &bull; SMAN 3 Jakarta
-                  </span>
                   <h4 class="bk-eval-title">
                     Analisis Keselarasan Minat Awal vs Realitas Akademik Siswa
                   </h4>
@@ -272,7 +261,7 @@
             <div class="space-y-4 pt-4">
 
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <!-- Kartu 1: PDDikti -->
               <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-4">
                 <div class="space-y-3">
@@ -284,10 +273,10 @@
                       <span class="font-black text-base text-slate-900">PDDikti Kemendiktisaintek</span>
                       <span class="px-2 py-0.5 rounded-full bg-blue-50 text-teladan-navy text-xs font-bold border border-blue-200">Resmi</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">Cek status akreditasi program studi, rekam jejak dosen, dan kurikulum nasional.</p>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">Cek akreditasi prodi, dosen, dan kurikulum nasional.</p>
                   </div>
                 </div>
-                <a href="https://pddikti.kemdiktisaintek.go.id" target="_blank" class="text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-900 flex items-center space-x-1.5 pt-2 border-t border-slate-100">
+                <a href="https://pddikti.kemdiktisaintek.go.id" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-900 flex items-center space-x-1.5 pt-2 border-t border-slate-100">
                   <span>Buka Portal PDDikti</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                 </a>
@@ -304,33 +293,13 @@
                       <span class="font-black text-base text-slate-900">Portal SNPMB BPPP</span>
                       <span class="px-2 py-0.5 rounded-full bg-blue-50 text-teladan-navy text-xs font-bold border border-blue-200">Resmi</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">Kuota eligible sekolah, daya tampung, dan jadwal resmi SNBP serta SNBT 2026.</p>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">Info resmi kuota, daya tampung, dan jadwal SNBP/SNBT.</p>
                   </div>
                 </div>
-                <a href="https://snpmb.bppp.kemdikbud.go.id" target="_blank" class="text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-900 flex items-center space-x-1.5 pt-2 border-t border-slate-100">
+                <a href="https://snpmb.id/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-900 flex items-center space-x-1.5 pt-2 border-t border-slate-100">
                   <span>Buka Portal SNPMB</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                 </a>
-              </div>
-
-              <!-- Kartu 3: Seleksi Mandiri PTN -->
-              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                  <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-200">
-                    <i class="fa-solid fa-landmark text-base"></i>
-                  </div>
-                  <div>
-                    <div class="flex items-center space-x-2">
-                      <span class="font-black text-base text-slate-900">Seleksi Mandiri PTN</span>
-                      <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">Direktori</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">Direktori ujian mandiri PTN ternama (SIMAK UI, UTUL UGM, SM-ITB, SM-UNAIR).</p>
-                  </div>
-                </div>
-                <button type="button" onclick="showNotification('Membuka direktori Seleksi Mandiri PTN...')" class="text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-900 flex items-center space-x-1.5 pt-2 border-t border-slate-100 text-left cursor-pointer">
-                  <span>Lihat Direktori Mandiri</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                </button>
               </div>
 
             </div>

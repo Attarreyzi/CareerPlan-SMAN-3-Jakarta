@@ -38,10 +38,6 @@
           <p>Periksa nama dan kelas yang akan tampil di rekap perencanaan.</p>
         </div>
       </div>
-      <div class="profile-actions">
-        <button type="button" class="profile-clear-action" data-clear-profile="identity" aria-label="Kosongkan Identitas Siswa" title="Kosongkan Identitas Siswa">Kosongkan</button>
-        <button type="button" data-save-profile-section="identity" aria-label="Simpan Identitas Siswa">Simpan</button>
-      </div>
     </header>
 
     <div class="profile-identity-fields">
@@ -66,14 +62,13 @@
       </div>
       <div>
         <label for="inputTahunAjaran" class="profile-label">Tahun Ajaran</label>
-        <span id="profile-year-note">Tidak dapat diubah</span>
-        <input type="text" id="inputTahunAjaran" value="2026/2027 (Semester Ganjil)" aria-describedby="profile-year-note" readonly>
+        <input type="text" id="inputTahunAjaran" value="2026/2027 (Semester Ganjil)" readonly>
         <input type="hidden" id="inputNisn" value="0078921102">
       </div>
-      <div>
-        <label for="inputJalurMasuk" class="profile-label">Jalur Masuk SMA</label>
-        <input type="text" id="inputJalurMasuk" maxlength="100" placeholder="Contoh: Prestasi Akademik">
-      </div>
+    </div>
+    <div class="profile-actions">
+      <button type="button" class="profile-clear-action" data-clear-profile="identity" aria-label="Kosongkan Identitas Siswa" title="Kosongkan Identitas Siswa">Kosongkan</button>
+      <button type="button" data-save-profile-section="identity" aria-label="Simpan Identitas Siswa">Simpan</button>
     </div>
   </section>
 
@@ -85,10 +80,6 @@
           <p>Tuliskan profesi atau bidang yang ingin kamu tekuni.</p>
         </div>
       </div>
-      <div class="profile-actions">
-        <button type="button" class="profile-clear-action" data-clear-profile="goal" aria-label="Kosongkan Tujuan Karier" title="Kosongkan Tujuan Karier">Kosongkan</button>
-        <button type="button" data-save-profile-section="goal" aria-label="Simpan Tujuan Karier">Simpan</button>
-      </div>
     </header>
 
     <div>
@@ -97,6 +88,10 @@
       <p id="profile-goal-note" class="profile-goal-note">
         <span>Cita-cita ini akan dipadukan dengan rekomendasi program studi dan penyusunan Roadmap Karier 4 Tahun.</span>
       </p>
+    </div>
+    <div class="profile-actions">
+      <button type="button" class="profile-clear-action" data-clear-profile="goal" aria-label="Kosongkan Tujuan Karier" title="Kosongkan Tujuan Karier">Kosongkan</button>
+      <button type="button" data-save-profile-section="goal" aria-label="Simpan Tujuan Karier">Simpan</button>
     </div>
   </section>
 
@@ -109,10 +104,6 @@
           <h2 id="profile-interests-title">Minat Awal</h2>
           <p>Pilihan ini membantu menentukan mata pelajaran yang dipertimbangkan dalam rekomendasi prodi.</p>
         </div>
-      </div>
-      <div class="profile-actions">
-        <button type="button" class="profile-clear-action" data-clear-profile="interests" aria-label="Kosongkan Minat Awal" title="Kosongkan Minat Awal">Kosongkan</button>
-        <button type="button" data-save-profile-section="interests" aria-label="Simpan Minat Awal">Simpan</button>
       </div>
     </header>
 
@@ -141,8 +132,6 @@
           <span id="badgeStatusBelum" class="profile-option-radio" aria-hidden="true"></span>
         </button>
       </div>
-
-      <p id="minatStatusDescription" role="status" class="profile-interest-status-text">Pilih salah satu metode untuk menentukan minat awalmu.</p>
     </div>
 
     <!-- HASIL MINAT AWAL: MENDUKUNG TAMPILAN TUNGGAL MAUPUN PERBANDINGAN KEDUANYA SEKALIGUS -->
@@ -197,6 +186,10 @@
         </div>
         <button type="button" onclick="openProfileRiasecQuiz()" class="profile-quiz-reopen">Lanjutkan kuis RIASEC</button>
       </div>
+    </div>
+    <div class="profile-actions">
+      <button type="button" class="profile-clear-action" data-clear-profile="interests" aria-label="Kosongkan Minat Awal" title="Kosongkan Minat Awal">Kosongkan</button>
+      <button type="button" data-save-profile-section="interests" aria-label="Simpan Minat Awal">Simpan</button>
     </div>
   </section>
     </div>
