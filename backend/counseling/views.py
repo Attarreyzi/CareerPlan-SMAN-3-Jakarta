@@ -47,7 +47,6 @@ class BKStudentListAPIView(APIView):
                 'nisn': s.nisn,
                 'kelas': s.kelas,
                 'is_activated': s.is_activated,
-                'default_password': s.default_password if getattr(request.user, 'role', '') == 'admin' else '',
                 'rata_rapor': grand_avg,
                 'top_prodi': top_prodi_name,
                 'match_percentage': top_percentage,
