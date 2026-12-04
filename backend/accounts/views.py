@@ -1145,13 +1145,15 @@ class AdminPrintStudentSlipsView(APIView):
 class AdminDownloadStudentSlipsPDFView(APIView):
     permission_classes = [IsAdminRole]
     """
-    Menghasilkan file PDF resmi slip kredensial siswa menggunakan ReportLab.
+    Menghasilkan Laporan PDF resmi Data Akun & Status Aktivasi Siswa Kelas XII SMAN 3 Jakarta.
     """
     def get(self, request):
         import io
+        from datetime import datetime
+        from xml.sax.saxutils import escape
         from reportlab.lib.pagesizes import A4
         from reportlab.lib import colors
-        from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle
+        from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
         from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
         from reportlab.lib.units import cm
         from django.http import HttpResponse
@@ -1160,73 +1162,141 @@ class AdminDownloadStudentSlipsPDFView(APIView):
         qs = StudentProfile.objects.select_related('user').all()
         if kelas_filter:
             qs = qs.filter(kelas__iexact=kelas_filter)
-        students = qs.order_by('kelas', 'user__full_name')
+        students = list(qs.order_by('kelas', 'user__full_name'))
+
+        total_siswa = len(students)
+        total_aktif = sum(1 for s in students if s.is_activated)
+        total_belum = total_siswa - total_aktif
+        label_kelas = kelas_filter if kelas_filter else 'Semua Kelas XII'
+        waktu_cetak = datetime.now().strftime('%d/%m/%Y %H:%M WIB')
 
         buffer = io.BytesIO()
         doc = SimpleDocTemplate(
             buffer,
             pagesize=A4,
-            leftMargin=1.0 * cm,
-            rightMargin=1.0 * cm,
+            leftMargin=1.2 * cm,
+            rightMargin=1.2 * cm,
             topMargin=1.2 * cm,
-            bottomMargin=1.2 * cm
+            bottomMargin=1.2 * cm,
+            title='Laporan Akun Siswa SMAN 3 Jakarta'
         )
 
         styles = getSampleStyleSheet()
-        title_style = ParagraphStyle('PdfTitle', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=13, textColor=colors.HexColor('#152C6B'), leading=16, alignment=1)
-        sub_style = ParagraphStyle('PdfSub', parent=styles['Normal'], fontName='Helvetica', fontSize=9, textColor=colors.HexColor('#475569'), leading=12, alignment=1)
-        note_style = ParagraphStyle('PdfNote', parent=styles['Normal'], fontName='Helvetica', fontSize=8, textColor=colors.HexColor('#334155'), leading=11, spaceBefore=6, spaceAfter=10)
-        th_style = ParagraphStyle('PdfTh', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.5, textColor=colors.white, leading=11)
-        td_style = ParagraphStyle('PdfTd', parent=styles['Normal'], fontName='Helvetica', fontSize=8.5, textColor=colors.HexColor('#0F172A'), leading=11)
-        td_bold = ParagraphStyle('PdfTdBold', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.5, textColor=colors.HexColor('#152C6B'), leading=11)
-        td_pwd = ParagraphStyle('PdfPwd', parent=styles['Normal'], fontName='Courier-Bold', fontSize=8.5, textColor=colors.HexColor('#B91C1C'), leading=11)
+        title_style = ParagraphStyle(
+            'PdfTitle', parent=styles['Normal'], fontName='Helvetica-Bold',
+            fontSize=13.5, textColor=colors.HexColor('#152C6B'), leading=17, alignment=1
+        )
+        sub_style = ParagraphStyle(
+            'PdfSub', parent=styles['Normal'], fontName='Helvetica-Bold',
+            fontSize=9.5, textColor=colors.HexColor('#1E4B94'), leading=13, alignment=1
+        )
+        meta_style = ParagraphStyle(
+            'PdfMeta', parent=styles['Normal'], fontName='Helvetica',
+            fontSize=8, textColor=colors.HexColor('#4B5E82'), leading=11, alignment=1, spaceBefore=3, spaceAfter=8
+        )
+        th_style = ParagraphStyle(
+            'PdfTh', parent=styles['Normal'], fontName='Helvetica-Bold',
+            fontSize=8.5, textColor=colors.white, leading=11
+        )
+        th_center = ParagraphStyle('PdfThCenter', parent=th_style, alignment=1)
+        td_style = ParagraphStyle(
+            'PdfTd', parent=styles['Normal'], fontName='Helvetica',
+            fontSize=8.5, textColor=colors.HexColor('#0F1F4F'), leading=11
+        )
+        td_center = ParagraphStyle('PdfTdCenter', parent=td_style, alignment=1)
+        td_bold = ParagraphStyle(
+            'PdfTdBold', parent=styles['Normal'], fontName='Helvetica-Bold',
+            fontSize=8.5, textColor=colors.HexColor('#152C6B'), leading=11
+        )
+        td_pwd = ParagraphStyle(
+            'PdfPwd', parent=styles['Normal'], fontName='Courier-Bold',
+            fontSize=8.5, textColor=colors.HexColor('#1E4B94'), leading=11
+        )
+        td_muted = ParagraphStyle(
+            'PdfMuted', parent=styles['Normal'], fontName='Helvetica-Oblique',
+            fontSize=8, textColor=colors.HexColor('#64748B'), leading=11
+        )
+        td_aktif = ParagraphStyle(
+            'PdfAktif', parent=styles['Normal'], fontName='Helvetica-Bold',
+            fontSize=8, textColor=colors.HexColor('#047857'), leading=11, alignment=1
+        )
+        td_belum = ParagraphStyle(
+            'PdfBelum', parent=styles['Normal'], fontName='Helvetica-Bold',
+            fontSize=8, textColor=colors.HexColor('#B45309'), leading=11, alignment=1
+        )
 
         elements = [
             Paragraph("SMA NEGERI 3 JAKARTA (TELADAN)", title_style),
-            Paragraph("DAFTAR KREDENSIAL AKUN &amp; AKTIVASI SISWA KELAS XII", sub_style),
+            Paragraph("LAPORAN DATA AKUN &amp; STATUS AKTIVASI SISWA KELAS XII", sub_style),
             Paragraph(
-                "<b>Petunjuk Aktivasi Siswa:</b> Buka portal, pilih <b>Aktivasi Siswa Baru</b>, masukkan Nama/Username dan Password Awal pada tabel di bawah ini, lalu buat kata sandi pribadi Anda.",
-                note_style
+                f"Cakupan: <b>{escape(label_kelas)}</b> &nbsp;|&nbsp; Dicetak: {escape(waktu_cetak)}",
+                meta_style
             ),
         ]
 
+        # Ringkasan Statistik Laporan
+        summary_table = Table(
+            [[
+                Paragraph(f"<b>Total Siswa:</b> {total_siswa}", td_center),
+                Paragraph(f"<b>Akun Aktif:</b> {total_aktif}", td_aktif),
+                Paragraph(f"<b>Belum Aktivasi:</b> {total_belum}", td_belum),
+            ]],
+            colWidths=[6.2 * cm, 6.2 * cm, 6.2 * cm]
+        )
+        summary_table.setStyle(TableStyle([
+            ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#EAF5FC')),
+            ('BOX', (0, 0), (-1, -1), 0.75, colors.HexColor('#B6D4EC')),
+            ('INNERGRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#C5E2F5')),
+            ('TOPPADDING', (0, 0), (-1, -1), 6),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
+            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ]))
+        elements.append(summary_table)
+        elements.append(Spacer(1, 0.35 * cm))
+
         table_data = [[
-            Paragraph("No", th_style),
+            Paragraph("No", th_center),
             Paragraph("Nama Lengkap Siswa", th_style),
-            Paragraph("Kelas", th_style),
-            Paragraph("Username Portal", th_style),
+            Paragraph("Kelas", th_center),
+            Paragraph("Username", th_style),
             Paragraph("Password Awal", th_style),
-            Paragraph("Status Akun", th_style),
+            Paragraph("Status Akun", th_center),
         ]]
 
         for idx, s in enumerate(students, start=1):
             u = s.user
-            nama = u.full_name or u.username
-            kelas = s.kelas or '-'
-            username = u.username
-            password = 'Sudah Diaktivasi' if s.is_activated else (s.default_password or 'TELADAN-3091')
-            status_txt = 'Aktif' if s.is_activated else 'Belum Aktivasi'
+            nama = escape(u.full_name or u.username or '-')
+            kelas = escape(s.kelas or '-')
+            username = escape(u.username or '-')
+            if s.default_password:
+                pwd_cell = Paragraph(escape(s.default_password), td_pwd)
+            elif s.is_activated:
+                pwd_cell = Paragraph('Sudah Diganti', td_muted)
+            else:
+                pwd_cell = Paragraph('-', td_muted)
+            status_cell = Paragraph('Aktif', td_aktif) if s.is_activated else Paragraph('Belum Aktivasi', td_belum)
+
             table_data.append([
-                Paragraph(str(idx), td_style),
+                Paragraph(str(idx), td_center),
                 Paragraph(nama, td_bold),
-                Paragraph(kelas, td_style),
+                Paragraph(kelas, td_center),
                 Paragraph(username, td_style),
-                Paragraph(password, td_pwd),
-                Paragraph(status_txt, td_style),
+                pwd_cell,
+                status_cell,
             ])
 
         cred_table = Table(
             table_data,
-            colWidths=[1.0 * cm, 5.2 * cm, 2.3 * cm, 4.0 * cm, 3.2 * cm, 3.3 * cm],
+            colWidths=[1.0 * cm, 5.2 * cm, 2.4 * cm, 3.8 * cm, 3.2 * cm, 3.0 * cm],
             repeatRows=1
         )
         cred_table.setStyle(TableStyle([
             ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#152C6B')),
             ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
-            ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#F8FAFC')]),
-            ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#CBD5E1')),
+            ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#F5FAFE')]),
+            ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#C5E2F5')),
+            ('LINEBELOW', (0, 0), (-1, 0), 1.5, colors.HexColor('#70BDE7')),
             ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-            ('ALIGN', (0, 0), (0, -1), 'CENTER'),
             ('TOPPADDING', (0, 0), (-1, -1), 6),
             ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
             ('LEFTPADDING', (0, 0), (-1, -1), 6),
@@ -1237,6 +1307,9 @@ class AdminDownloadStudentSlipsPDFView(APIView):
         doc.build(elements)
         buffer.seek(0)
 
+        disposition = 'attachment' if request.GET.get('download') == '1' else 'inline'
+        safe_kelas_slug = kelas_filter.replace(' ', '_') if kelas_filter else 'Semua_Kelas'
+        filename = f"Laporan_Akun_Siswa_SMAN3_{safe_kelas_slug}.pdf"
         response = HttpResponse(buffer.getvalue(), content_type='application/pdf')
-        response['Content-Disposition'] = 'attachment; filename="Dokumen_Kredensial_Siswa_SMAN3_Jakarta.pdf"'
+        response['Content-Disposition'] = f'{disposition}; filename="{filename}"'
         return response

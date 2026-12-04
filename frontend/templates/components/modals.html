@@ -321,60 +321,70 @@
   </div>
   
   <!-- MODAL IMPORT EXCEL SISWA (ADMIN SMAN 3 JAKARTA) -->
-  <div id="modalAdminImportExcel" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in flex flex-col max-h-[90vh]">
-      <div class="bg-emerald-600 p-4 sm:p-5 text-white flex items-center justify-between flex-shrink-0">
-        <h3 class="font-extrabold text-sm sm:text-base flex items-center space-x-2">
-          <i class="fa-solid fa-file-excel text-emerald-200 text-lg"></i>
-          <span>Import Data Akun Siswa dari File Excel</span>
-        </h3>
-        <button type="button" onclick="closeModalAdminImportExcel()" class="text-white hover:text-emerald-100 cursor-pointer">
-          <i class="fa-solid fa-xmark text-lg"></i>
+  <div id="modalAdminImportExcel"
+    class="fixed inset-0 z-50 bg-[#064e3b]/45 backdrop-blur-sm hidden items-center justify-center p-4"
+    onclick="if(event.target === this) closeModalAdminImportExcel()">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-emerald-200 overflow-hidden animate-fade-in flex flex-col max-h-[90vh]">
+      <!-- Header Gradasi Emerald (Selaras Tombol Import Excel) -->
+      <div class="px-5 py-4 text-white flex items-center justify-between gap-3 flex-shrink-0"
+        style="background: radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.20) 0%, transparent 44%), radial-gradient(circle at 92% 18%, rgba(110, 231, 183, 0.42) 0%, transparent 50%), linear-gradient(148deg, #065f46 0%, #059669 52%, #34d399 100%);">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-file-excel text-emerald-100 text-base"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-extrabold text-sm sm:text-base leading-tight text-white">
+              Import Akun Siswa
+            </h3>
+            <p class="text-[11px] text-emerald-50/90 font-medium mt-0.5 truncate">
+              Unggah file spreadsheet (.xlsx / .csv)
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModalAdminImportExcel()"
+          class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition flex-shrink-0 cursor-pointer"
+          aria-label="Tutup modal">
+          <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
-      <div class="p-4 sm:p-6 space-y-4 text-xs text-slate-700 overflow-y-auto">
-        <div class="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-1.5">
-          <span class="font-bold text-emerald-900 block text-xs flex items-center gap-1.5">
-            <i class="fa-solid fa-circle-info text-emerald-600"></i> Format Kolom Excel Resmi:
+
+      <div class="p-5 sm:p-6 space-y-4 text-xs text-slate-700 overflow-y-auto">
+        <!-- Ringkasan Kolom Wajib -->
+        <div class="p-3.5 bg-gradient-to-r from-emerald-50/70 to-emerald-50 border border-emerald-200 rounded-2xl space-y-2">
+          <span class="font-extrabold text-emerald-950 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-table-columns text-emerald-600"></i>
+            Kolom Wajib di File Excel
           </span>
-          <p class="text-[11px] text-emerald-800 leading-relaxed">
-            File spreadsheet (.xlsx / .csv) harus memuat kolom: <b>Nama Siswa</b>, <b>Kelas</b>, dan <b>Email Siswa</b>. Sistem akan otomatis men-generate akun, password awal (<i>TELADAN-XXXX</i>), dan mengirim link aktivasi ke email siswa.
-          </p>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-900 font-bold text-[11px]">Nama Siswa</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-900 font-bold text-[11px]">Kelas</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-900 font-bold text-[11px]">Email Siswa</span>
+          </div>
         </div>
 
-        <!-- Upload Box -->
-        <div class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-6 text-center bg-slate-50 transition cursor-pointer" onclick="document.getElementById('adminExcelFileInput').click()">
+        <!-- Upload Dropzone -->
+        <div class="border-2 border-dashed border-emerald-300 hover:border-emerald-600 rounded-2xl p-6 text-center bg-gradient-to-b from-emerald-50/50 to-white hover:from-emerald-50 transition cursor-pointer group"
+          onclick="document.getElementById('adminExcelFileInput').click()">
           <input type="file" id="adminExcelFileInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleAdminExcelSelected(event)">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-2 text-xl font-bold">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 group-hover:scale-105 transition flex items-center justify-center mx-auto mb-2.5 text-xl shadow-2xs">
             <i class="fa-solid fa-cloud-arrow-up"></i>
           </div>
-          <span class="font-bold text-slate-800 block text-xs" id="adminExcelFileNameLabel">Klik untuk pilih file Excel / CSV</span>
-          <span class="text-[10px] text-slate-400 block mt-0.5">Mendukung format .xlsx, .xls, atau .csv (Maksimal 10 MB)</span>
+          <span class="font-extrabold text-emerald-950 block text-xs sm:text-sm" id="adminExcelFileNameLabel">Klik untuk pilih file Excel / CSV</span>
+          <span class="text-[11px] text-slate-500 block mt-1">Format .xlsx, .xls, atau .csv (Maks. 10 MB)</span>
         </div>
 
-        <!-- Checkbox Auto-Email -->
-        <div class="flex items-start space-x-2.5 p-3 bg-slate-50 rounded-xl border border-slate-200">
-          <input type="checkbox" id="checkSendActivationEmail" checked class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500">
-          <label for="checkSendActivationEmail" class="text-[11px] text-slate-700 font-medium leading-snug">
-            <b>Kirim Email Aktivasi Otomatis:</b> Kirimkan kredensial sementara dan instruksi pembuatan kata sandi baru ke email masing-masing siswa yang diimpor.
-          </label>
-        </div>
-
-        <!-- Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-between pt-2 border-t border-slate-100 gap-2">
-          <button type="button" onclick="loadSampleTemplateSiswaExcel()" class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
-            <i class="fa-solid fa-database text-teladan-navy"></i>
-            <span>Gunakan Roster SMAN 3 (100 Siswa)</span>
+        <!-- Tombol Aksi -->
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-emerald-100">
+          <button type="button" onclick="closeModalAdminImportExcel()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
+            Batal
           </button>
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-            <button type="button" onclick="closeModalAdminImportExcel()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs transition cursor-pointer">
-              Batal
-            </button>
-            <button type="button" onclick="submitAdminImportExcel()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-check"></i>
-              <span>Impor Sekarang</span>
-            </button>
-          </div>
+          <button type="button" onclick="submitAdminImportExcel()"
+            class="px-5 py-2.5 rounded-xl text-white font-bold text-xs shadow-md transition flex items-center gap-1.5 cursor-pointer"
+            style="background: linear-gradient(135deg, #047857 0%, #059669 65%, #10b981 100%);">
+            <i class="fa-solid fa-check text-emerald-100"></i>
+            <span>Impor Sekarang</span>
+          </button>
         </div>
       </div>
     </div>

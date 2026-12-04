@@ -1,0 +1,669 @@
+/* ==========================================================================
+   ADMIN DASHBOARD — SMAN 3 JAKARTA (TELADAN)
+   Unified Color Palette & Gradients Matching Student Pages (student-profile.css)
+   Uses official :root tokens: --student-blue-hero, --student-card-blue,
+   --student-navy, --student-blue, --student-sky, --sp-border, --sp-ink
+   ========================================================================== */
+
+#view-admin {
+  --admin-ink: var(--sp-ink, #0f1f4f);
+  --admin-ink-soft: var(--sp-ink-soft, #263a66);
+  --admin-muted: var(--sp-muted, #4b5e82);
+  --admin-border: var(--sp-border, #d4e6f4);
+  --admin-border-strong: var(--sp-border-strong, #b6d4ec);
+  --admin-blue-soft: var(--student-blue-soft, #eaf5fc);
+  --admin-surface-subtle: var(--sp-surface-subtle, #f5fafe);
+  color: var(--admin-ink);
+}
+
+/* ==========================================================================
+   1. HERO HEADER BANNER (MATCHING .profile-intro / .rekap-intro)
+   ========================================================================== */
+#view-admin #adminNavSubbar {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  background: var(--student-blue-hero,
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.20) 0%, transparent 44%),
+    radial-gradient(circle at 92% 18%, rgba(112, 189, 231, 0.44) 0%, transparent 50%),
+    linear-gradient(148deg, #12235c 0%, #1e4b94 50%, #52a9dd 100%)
+  );
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--sp-shadow-hero, 0 16px 38px rgba(21, 44, 107, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.26));
+  padding: clamp(1.1rem, 2.2vw, 1.5rem) clamp(1.2rem, 2.6vw, 1.85rem);
+}
+
+#view-admin #adminNavSubbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 86% 50%, rgba(255, 255, 255, 0.10) 0 18%, transparent 18.5%),
+    radial-gradient(circle at 95% 88%, rgba(125, 211, 252, 0.14) 0 24%, transparent 24.5%);
+  pointer-events: none;
+}
+
+#view-admin #adminNavSubbar > * {
+  position: relative;
+  z-index: 1;
+}
+
+#view-admin .admin-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #bae6fd;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#view-admin .admin-hero-eyebrow::before {
+  content: "";
+  width: 1rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--student-sky, #70bde7);
+}
+
+#view-admin .admin-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f0f9ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+#view-admin .admin-hero-pill::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--student-red, #d32f2f);
+  box-shadow: 0 0 8px rgba(211, 47, 47, 0.85);
+}
+
+#view-admin #admActiveTabBadge {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #ffffff 40%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#view-admin .admin-hero-subtitle {
+  color: #e0f2fe;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+#view-admin .admin-hero-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e0f2fe;
+  font-size: 0.74rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ==========================================================================
+   2. EXECUTIVE METRIC CARDS (MATCHING .profile-card / --student-card-blue)
+   ========================================================================== */
+#view-admin .admin-metric-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  padding: 1.05rem 1.15rem;
+  background: var(--student-card-blue,
+    radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 96% 100%, rgba(169, 219, 246, 0.42) 0%, transparent 50%),
+    linear-gradient(150deg, #152c6b 0%, #2457a0 48%, #5fb4e4 100%)
+  );
+  border: 1px solid var(--student-glass-border, rgba(255, 255, 255, 0.30));
+  box-shadow: var(--sp-shadow-sm, 0 8px 24px rgba(21, 44, 107, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24));
+  color: #ffffff;
+  transition: transform 220ms var(--sp-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+              box-shadow 220ms var(--sp-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+              border-color 220ms ease;
+}
+
+#view-admin .admin-metric-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow: var(--sp-shadow-md, 0 14px 36px rgba(21, 44, 107, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.30));
+}
+
+#view-admin .admin-metric-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: var(--student-glass-bg, rgba(255, 255, 255, 0.18));
+  border: 1px solid var(--student-glass-border, rgba(255, 255, 255, 0.30));
+  color: #e0f2fe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+#view-admin .admin-metric-card:hover .admin-metric-icon {
+  transform: scale(1.06);
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+#view-admin .admin-metric-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #bae6fd;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+}
+
+#view-admin .admin-metric-value {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-top: 0.15rem;
+  text-shadow: 0 2px 10px rgba(15, 31, 79, 0.24);
+}
+
+#view-admin .admin-metric-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #e0f2fe;
+}
+
+/* ==========================================================================
+   3. MAIN CONTENT PANEL (MATCHING .rekap-card)
+   ========================================================================== */
+#view-admin .admin-main-card {
+  border-radius: 1.35rem;
+  border: 1px solid var(--admin-border);
+  background: linear-gradient(180deg, #ffffff 0%, #f5fafe 100%);
+  box-shadow: 0 10px 28px rgba(21, 44, 107, 0.08);
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+}
+
+#view-admin .admin-section-heading {
+  border-inline-start: 4px solid var(--student-navy, #152c6b);
+  padding-inline-start: 0.85rem;
+}
+
+#view-admin .admin-section-heading h4 {
+  color: var(--admin-ink);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+/* ==========================================================================
+   4. TOOLBAR BUTTONS (COHESIVE TELADAN BLUE GRADIENT & SEMANTIC ACTIONS)
+   ========================================================================== */
+#view-admin .admin-btn-primary {
+  background: linear-gradient(135deg, #12235c 0%, #1e4b94 60%, #2b6cb0 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 16px rgba(21, 44, 107, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+#view-admin .admin-btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 22px rgba(21, 44, 107, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+#view-admin .admin-btn-sky {
+  background: linear-gradient(135deg, #1e4b94 0%, #3b8cc8 60%, #52a9dd 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 6px 16px rgba(30, 75, 148, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+#view-admin .admin-btn-sky:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 22px rgba(30, 75, 148, 0.28);
+}
+
+#view-admin .admin-btn-emerald {
+  background: linear-gradient(135deg, #047857 0%, #059669 65%, #10b981 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+#view-admin .admin-btn-emerald:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 22px rgba(5, 150, 105, 0.26);
+}
+
+/* ==========================================================================
+   5. SEARCH / FILTER BAR & TABLES (ICE-BLUE STUDENT SURFACE SYSTEM)
+   ========================================================================== */
+#view-admin .admin-filter-bar {
+  background: linear-gradient(180deg, #eaf5fc 0%, #f5fafe 100%);
+  border: 1px solid var(--student-blue-border, #c5e2f5);
+  border-radius: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+#view-admin .admin-filter-bar input,
+#view-admin .admin-filter-bar select {
+  border-color: var(--admin-border-strong);
+  color: var(--admin-ink);
+  background: #ffffff;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#view-admin .admin-filter-bar input:focus,
+#view-admin .admin-filter-bar select:focus {
+  border-color: var(--student-blue, #1e4b94);
+  box-shadow: 0 0 0 3px var(--sp-ring, rgba(112, 189, 231, 0.35));
+  outline: none;
+}
+
+#view-admin .admin-table-wrap {
+  position: relative;
+  border-radius: 1.15rem;
+  border: 1px solid #b9daf2;
+  background: #ffffff;
+  box-shadow:
+    0 12px 30px -6px rgba(15, 31, 79, 0.10),
+    0 4px 10px -2px rgba(21, 44, 107, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#view-admin .admin-table-wrap::-webkit-scrollbar {
+  height: 7px;
+}
+
+#view-admin .admin-table-wrap::-webkit-scrollbar-track {
+  background: #f1f8fe;
+}
+
+#view-admin .admin-table-wrap::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #4ca5da, #1e4b94);
+  border-radius: 9999px;
+}
+
+#view-admin .admin-table-wrap table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#view-admin .admin-table-wrap table thead {
+  background:
+    radial-gradient(circle at 92% 0%, rgba(112, 189, 231, 0.34) 0%, transparent 45%),
+    linear-gradient(135deg, #12235c 0%, #1b3f82 55%, #2d6db3 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#view-admin .admin-table-wrap table thead th {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  color: #f0f9ff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.065em;
+  text-shadow: 0 1px 2px rgba(10, 22, 54, 0.25);
+  border-bottom: 2px solid #70bde7;
+  white-space: nowrap;
+}
+
+#view-admin .admin-table-wrap table thead th:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+#view-admin .admin-table-wrap table tbody tr {
+  background-color: #ffffff;
+  transition:
+    background-color 180ms var(--sp-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow 180ms var(--sp-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+#view-admin .admin-table-wrap table tbody tr:nth-child(even) {
+  background-color: #f8fcff;
+}
+
+#view-admin .admin-table-wrap table tbody td {
+  border-bottom: 1px solid #e4f0fa;
+  vertical-align: middle;
+}
+
+#view-admin .admin-table-wrap table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#view-admin .admin-table-wrap table tbody tr:hover {
+  background: linear-gradient(90deg, #eaf5fc 0%, #f5fafe 65%, #ffffff 100%);
+  box-shadow: inset 3px 0 0 #1e4b94;
+}
+
+#view-admin .admin-table-wrap table tbody tr:hover td:first-child {
+  color: #152c6b;
+}
+
+#view-admin .admin-table-wrap table tbody a {
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+#view-admin .admin-table-wrap table tbody a:hover i {
+  transform: translate(1.5px, -1.5px);
+}
+
+#view-admin .admin-table-wrap table tbody a i {
+  transition: transform 160ms ease;
+}
+
+#view-admin .admin-table-wrap table tbody button {
+  box-shadow: 0 2px 6px rgba(21, 44, 107, 0.10);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+#view-admin .admin-table-wrap table tbody button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(21, 44, 107, 0.18);
+}
+
+/* HD Table Micro-Components (Row Number, Category Pill, Link Chip, Live Status) */
+#view-admin .admin-row-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.55rem;
+  background: linear-gradient(180deg, #f5fafe 0%, #eaf5fc 100%);
+  border: 1px solid #c5e2f5;
+  color: #152c6b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 1px 2px rgba(21, 44, 107, 0.06);
+}
+
+#view-admin .admin-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(180deg, #f5fafe 0%, #e4f2fc 100%);
+  border: 1px solid #c5e2f5;
+  color: #152c6b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(21, 44, 107, 0.05);
+}
+
+#view-admin .admin-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 0.6rem;
+  background: #f5fafe;
+  border: 1px solid #d4e6f4;
+  color: #1e4b94;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+#view-admin .admin-link-chip:hover {
+  background: #eaf5fc;
+  border-color: #70bde7;
+  color: #12235c;
+  box-shadow: 0 3px 10px rgba(30, 75, 148, 0.12);
+}
+
+#view-admin .admin-status-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(5, 150, 105, 0.10);
+}
+
+#view-admin .admin-status-live::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.22);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   MOBILE ADMIN ACCORDION TABLE POLISH (< 640px)
+   ========================================================================== */
+@media (max-width: 639px) {
+  #view-admin .admin-table-wrap {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  #view-admin .admin-table-wrap table.mobile-accordion-table tbody {
+    padding: 0;
+    gap: 0.75rem;
+  }
+
+  #view-admin .admin-table-wrap table.mobile-accordion-table tbody > tr {
+    border: 1px solid #c5e2f5;
+    border-radius: 1.05rem;
+    background: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(15, 31, 79, 0.07);
+    overflow: hidden;
+  }
+
+  #view-admin .admin-table-wrap table.mobile-accordion-table tbody > tr:hover {
+    background: #ffffff !important;
+    box-shadow: 0 8px 22px rgba(15, 31, 79, 0.11);
+  }
+
+  #view-admin .admin-table-wrap table.mobile-accordion-table tbody > tr > td {
+    border-bottom: none;
+    padding: 0.6rem 0.9rem !important;
+  }
+
+  #view-admin .admin-table-wrap table.mobile-accordion-table tbody > tr > td:nth-child(1) {
+    background: linear-gradient(180deg, #f5fafe 0%, #eaf5fc 100%);
+    padding: 0.55rem 0.9rem 0.2rem !important;
+    font-size: 0.7rem;
+    color: #4b5e82;
+    align-items: center;
+  }
+
+  #view-admin .admin-table-wrap table.mobile-accordion-table tbody > tr > td:nth-child(1)::before {
+    color: #4b5e82;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  #view-admin .admin-table-wrap table.mobile-accordion-table tbody > tr > td:nth-child(2) {
+    background: linear-gradient(180deg, #eaf5fc 0%, #f5fafe 100%);
+    padding: 0.15rem 0.9rem 0.7rem !important;
+    border-bottom: 1px solid #d4e6f4;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: #0f1f4f;
+  }
+
+  #view-admin .admin-table-wrap table.mobile-accordion-table tbody > tr > td:nth-child(2)::after {
+    color: #1e4b94;
+    font-size: 0.75rem;
+    padding-left: 0.5rem;
+  }
+
+  #view-admin .admin-table-wrap table.mobile-accordion-table tbody > tr > td:nth-child(n+3) {
+    border-top: 1px solid #edf5fc;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+  }
+
+  #view-admin .admin-table-wrap table.mobile-accordion-table tbody > tr > td:nth-child(n+3)::before {
+    color: #4b5e82;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.045em;
+  }
+}
+
+/* ==========================================================================
+   GURU BK DASHBOARD — UNIFIED TELADAN STUDENT PALETTE & GRADIENTS
+   ========================================================================== */
+#view-bk .bk-hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--student-blue-hero,
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.20) 0%, transparent 44%),
+    radial-gradient(circle at 92% 18%, rgba(112, 189, 231, 0.44) 0%, transparent 50%),
+    linear-gradient(148deg, #12235c 0%, #1e4b94 50%, #52a9dd 100%)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--sp-shadow-hero, 0 16px 38px rgba(21, 44, 107, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.26));
+  color: #ffffff;
+}
+
+#view-bk .bk-hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 86% 50%, rgba(255, 255, 255, 0.10) 0 18%, transparent 18.5%),
+    radial-gradient(circle at 95% 88%, rgba(125, 211, 252, 0.14) 0 24%, transparent 24.5%);
+  pointer-events: none;
+}
+
+#view-bk .bk-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #bae6fd;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#view-bk .bk-hero-eyebrow::before {
+  content: "";
+  width: 1rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--student-sky, #70bde7);
+}
+
+#view-bk .bk-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.68rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f0f9ff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+#view-bk .bk-table-card {
+  border-radius: 1.25rem;
+  border: 1px solid #b9daf2;
+  background: #ffffff;
+  box-shadow: 0 12px 30px -6px rgba(15, 31, 79, 0.10), 0 4px 10px -2px rgba(21, 44, 107, 0.05);
+  overflow: hidden;
+}
+
+#view-bk .bk-table-wrap table thead {
+  background:
+    radial-gradient(circle at 92% 0%, rgba(112, 189, 231, 0.34) 0%, transparent 45%),
+    linear-gradient(135deg, #12235c 0%, #1b3f82 55%, #2d6db3 100%);
+  color: #ffffff;
+}
+
+#view-bk .bk-table-wrap table thead th {
+  color: #f0f9ff;
+  font-size: 0.7rem;
+  border-bottom: 2px solid #70bde7;
+}
+
+#view-bk .bk-table-wrap table tbody tr:nth-child(even) {
+  background-color: #f8fcff;
+}
+
+#view-bk .bk-table-wrap table tbody tr:hover {
+  background: linear-gradient(90deg, #eaf5fc 0%, #f5fafe 65%, #ffffff 100%);
+  box-shadow: inset 3px 0 0 #1e4b94;
+}
+
+#view-admin .admin-info-badge {
+  background: linear-gradient(135deg, #eaf5fc 0%, #d8eefb 100%);
+  color: var(--student-navy, #152c6b);
+  border: 1px solid var(--student-blue-border, #c5e2f5);
+}
+
+/* Modal headers matching student hero gradient */
+.admin-modal-header {
+  background: var(--student-blue-hero,
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.20) 0%, transparent 44%),
+    radial-gradient(circle at 92% 18%, rgba(112, 189, 231, 0.44) 0%, transparent 50%),
+    linear-gradient(148deg, #12235c 0%, #1e4b94 50%, #52a9dd 100%)
+  );
+  color: #ffffff;
+}
