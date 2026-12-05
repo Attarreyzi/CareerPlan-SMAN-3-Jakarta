@@ -5758,7 +5758,7 @@
       if (res.success && res.data) {
         const d = res.data;
         document.getElementById('modalBkNama').textContent = d.profile.nama;
-        document.getElementById('modalBkKelas').textContent = `Kelas: ${d.profile.kelas} (${d.profile.nisn})`;
+        document.getElementById('modalBkKelas').textContent = `Kelas: ${d.profile.kelas}`;
         document.getElementById('modalBkRapor').textContent = d.rapor.grand_average;
         document.getElementById('modalBkProdi').textContent = d.recommendations.length > 0 ? `${d.recommendations[0].nama} (${d.recommendations[0].percentage}%)` : '-';
         document.getElementById('modalBkKarier').textContent = d.profile.cita_cita || '-';
@@ -5793,7 +5793,7 @@
       const tbody = document.getElementById('admStudentsTableBody');
       const countEl = document.getElementById('admStudentsCountText');
       if (!tbody) return;
-      tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400 font-medium"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Memuat 100 siswa dari database SMAN 3 Jakarta...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400 font-medium"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Memuat data siswa...</td></tr>';
 
       try {
         const res = await apiGetBKStudents('');
@@ -5840,6 +5840,9 @@
             <div class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
               <button type="button" onclick="openBKDetailModalBackend(${s.id})" class="px-2.5 py-1 rounded-lg bg-teladan-sky/20 hover:bg-teladan-sky/40 text-teladan-navy font-bold text-[11px] transition cursor-pointer">
                 <i class="fa-solid fa-eye mr-1"></i>Detail
+              </button>
+              <button type="button" onclick="openEditStudentModal(${s.id})" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-teladan-navy border border-blue-200 font-bold text-[11px] transition cursor-pointer" title="Edit data siswa">
+                <i class="fa-solid fa-pen mr-1"></i>Edit
               </button>
               <button type="button" onclick="handleAdminResetStudentAccount(${s.id}, '${safeName}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] transition cursor-pointer" title="Reset kata sandi &amp; status aktivasi akun siswa">
                 <i class="fa-solid fa-rotate-left mr-1"></i>Reset
@@ -5890,8 +5893,7 @@
           || (s.nama || '').toLowerCase().includes(q)
           || kelasRaw.includes(q)
           || (qNorm && kelasNorm.includes(qNorm))
-          || (s.username || '').toLowerCase().includes(q)
-          || (s.nisn || '').toLowerCase().includes(q);
+          || (s.username || '').toLowerCase().includes(q);
         const matchK = !k || s.kelas === k;
         return matchQ && matchK;
       });
@@ -5902,12 +5904,811 @@
       filterAdminStudents();
     }
 
-    function openModalAddReferensi() {
-      showNotification('Formulir tambah referensi PDDikti / SNPMB baru siap digunakan');
+    function escapeAdminHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
     }
 
+    // --- KELOLA GURU BK (BACKEND API) ---
+    function openModalAddBK() {
+      const modal = document.getElementById('modalAddBK');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('addBkNama')?.focus();
+    }
+
+    function closeModalAddBK() {
+      const modal = document.getElementById('modalAddBK');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function loadAdminBKFromBackend() {
+      const tbody = document.getElementById('admBkTableBody');
+      if (!tbody) return;
+      try {
+        const base = typeof API_BASE !== 'undefined' ? API_BASE : '';
+        const res = await fetch(`${base}/api/admin/bk/`, { credentials: 'same-origin' });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success && Array.isArray(data.bk_list) && data.bk_list.length > 0) {
+          tbody.innerHTML = data.bk_list.map((b, idx) => {
+            const safeBkName = String(b.nama || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return `
+            <tr>
+              <td class="px-3.5 py-3.5 text-center"><span class="admin-row-num">${idx + 1}</span></td>
+              <td class="px-3.5 py-3.5 font-bold text-[#0f1f4f] text-[13px]">${escapeAdminHtml(b.nama)}</td>
+              <td class="px-3.5 py-3.5 font-mono text-[#4b5e82] text-xs">${escapeAdminHtml(b.email || '-')}</td>
+              <td class="px-3.5 py-3.5 text-center"><span class="admin-status-live">Aktif Terverifikasi</span></td>
+              <td class="px-3.5 py-3.5 text-center">
+                <div class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                  <button type="button" onclick="openAdminResetBKModal(${b.id}, '${safeBkName}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] whitespace-nowrap transition cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                  <button type="button" onclick="openAdminDeleteBKModal(${b.id}, '${safeBkName}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] whitespace-nowrap transition cursor-pointer"><i class="fa-solid fa-trash-can mr-1"></i>Hapus</button>
+                </div>
+              </td>
+            </tr>
+          `;
+          }).join('');
+        }
+      } catch (err) {
+        console.warn('loadAdminBKFromBackend error:', err);
+      }
+    }
+
+    async function submitAddBK() {
+      const nama = document.getElementById('addBkNama')?.value.trim() || '';
+      const password = document.getElementById('addBkPassword')?.value.trim() || '';
+      if (!nama || !password) {
+        showNotification('Nama lengkap dan kata sandi awal Guru BK wajib diisi.', 'error');
+        return;
+      }
+      const btn = document.getElementById('btnSubmitAddBK');
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Menyimpan...';
+      }
+      try {
+        const base = typeof API_BASE !== 'undefined' ? API_BASE : '';
+        const res = await fetch(`${base}/api/admin/bk/`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nama, password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          showNotification(data.error || 'Gagal menambahkan akun Guru BK.', 'error');
+          return;
+        }
+        if (document.getElementById('addBkNama')) document.getElementById('addBkNama').value = '';
+        if (document.getElementById('addBkPassword')) document.getElementById('addBkPassword').value = '';
+        closeModalAddBK();
+        await loadAdminBKFromBackend();
+        showNotification(data.message || `Akun Guru BK ${nama} berhasil dibuat!`);
+      } catch (err) {
+        showNotification('Koneksi gagal saat menyimpan akun Guru BK.', 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    // --- MODAL KONFIRMASI AKSI ADMIN (HAPUS BK / RESET BK / HAPUS SISWA / HAPUS ITEM) ---
+    let pendingAdminConfirmAction = null;
+
+    function openAdminConfirmModal(cfg) {
+      pendingAdminConfirmAction = cfg;
+      const modal = document.getElementById('modalAdminConfirmAction');
+      if (!modal) return;
+      document.getElementById('confirmModalTitle').textContent = cfg.title || 'Konfirmasi Tindakan';
+      document.getElementById('confirmModalSubtitle').textContent = cfg.subtitle || '';
+      document.getElementById('confirmModalHeaderIcon').className = cfg.headerIcon || 'fa-solid fa-triangle-exclamation text-sky-200 text-base';
+      document.getElementById('confirmModalTargetIcon').className = cfg.targetIcon || 'fa-solid fa-user-tie text-sky-200';
+      document.getElementById('confirmModalTargetLabel').textContent = cfg.targetLabel || 'TARGET DATA';
+      document.getElementById('confirmModalTargetName').textContent = cfg.targetName || '-';
+      document.getElementById('confirmModalDetails').innerHTML = cfg.detailsHtml || '';
+      document.getElementById('confirmModalBtnIcon').className = cfg.btnIcon || 'fa-solid fa-check text-sky-200';
+      document.getElementById('confirmModalBtnText').textContent = cfg.btnText || 'Ya, Lanjutkan';
+
+      const btn = document.getElementById('btnExecuteAdminConfirm');
+      if (btn) {
+        btn.disabled = false;
+        btn.style.background = cfg.isDanger
+          ? 'linear-gradient(135deg, #be123c 0%, #e11d48 100%)'
+          : 'linear-gradient(135deg, #12235c 0%, #1e4b94 60%, #2b6cb0 100%)';
+      }
+      document.getElementById('confirmModalBody')?.classList.remove('hidden');
+      document.getElementById('confirmModalSuccessBody')?.classList.add('hidden');
+      document.getElementById('confirmModalExtraBox')?.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminConfirmModal() {
+      const modal = document.getElementById('modalAdminConfirmAction');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingAdminConfirmAction = null;
+    }
+
+    async function executeAdminConfirmModal() {
+      if (!pendingAdminConfirmAction || typeof pendingAdminConfirmAction.onConfirm !== 'function') return;
+      const btn = document.getElementById('btnExecuteAdminConfirm');
+      if (btn) btn.disabled = true;
+      try {
+        const result = await pendingAdminConfirmAction.onConfirm();
+        if (result && result.ok) {
+          document.getElementById('confirmModalBody')?.classList.add('hidden');
+          document.getElementById('confirmModalSuccessBody')?.classList.remove('hidden');
+          document.getElementById('confirmModalSuccessTitle').textContent = result.successTitle || 'Berhasil';
+          document.getElementById('confirmModalSuccessSub').textContent = result.successSub || '';
+          const extraBox = document.getElementById('confirmModalExtraBox');
+          if (extraBox && result.newPassword) {
+            document.getElementById('confirmModalNewPwd').textContent = result.newPassword;
+            extraBox.classList.remove('hidden');
+          }
+        } else if (btn) {
+          btn.disabled = false;
+        }
+      } catch (err) {
+        if (btn) btn.disabled = false;
+        showNotification('Terjadi kesalahan saat memproses tindakan.', 'error');
+      }
+    }
+
+    function openAdminResetBKModal(bkId, bkName) {
+      openAdminConfirmModal({
+        title: 'Reset Sandi Guru BK',
+        subtitle: 'Konfirmasi pembaruan kata sandi akun Guru BK',
+        headerIcon: 'fa-solid fa-rotate-left text-sky-200 text-base',
+        targetIcon: 'fa-solid fa-user-tie text-sky-200',
+        targetLabel: 'TARGET AKUN GURU BK',
+        targetName: bkName || 'Guru BK',
+        detailsHtml: `
+          <div class="flex items-start gap-2.5"><i class="fa-solid fa-key text-[#1e4b94] mt-0.5 flex-shrink-0"></i><span>Sistem akan membuatkan <strong>kata sandi baru</strong> dengan format <code class="px-1.5 py-0.5 rounded bg-[#eaf5fc] text-[#152c6b] font-mono font-bold text-[11px]">BK-XXXX</code>.</span></div>
+          <div class="flex items-start gap-2.5"><i class="fa-solid fa-shield-halved text-[#1e4b94] mt-0.5 flex-shrink-0"></i><span>Guru BK dapat langsung masuk menggunakan sandi baru tersebut.</span></div>
+        `,
+        btnIcon: 'fa-solid fa-rotate-left text-sky-200',
+        btnText: 'Ya, Reset Sandi',
+        isDanger: false,
+        onConfirm: async () => {
+          if (!bkId) {
+            return { ok: true, successTitle: 'Sandi Guru BK Di-reset', successSub: `Sandi baru untuk ${bkName} siap digunakan.`, newPassword: 'BK-2026' };
+          }
+          const base = typeof API_BASE !== 'undefined' ? API_BASE : '';
+          const res = await fetch(`${base}/api/admin/bk/`, {
+            method: 'PATCH',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ bk_id: bkId })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) {
+            showNotification(data.error || 'Gagal mereset sandi Guru BK.', 'error');
+            return { ok: false };
+          }
+          showNotification(data.message || 'Sandi Guru BK berhasil direset!');
+          return { ok: true, successTitle: 'Sandi Guru BK Di-reset', successSub: `Sandi baru untuk ${bkName} berhasil dibuat.`, newPassword: data.new_password || '' };
+        }
+      });
+    }
+
+    function openAdminDeleteBKModal(bkId, bkName) {
+      openAdminConfirmModal({
+        title: 'Hapus Akun Guru BK',
+        subtitle: 'Konfirmasi penghapusan akun Guru BK dari sistem',
+        headerIcon: 'fa-solid fa-trash-can text-rose-200 text-base',
+        targetIcon: 'fa-solid fa-user-tie text-sky-200',
+        targetLabel: 'TARGET AKUN GURU BK',
+        targetName: bkName || 'Guru BK',
+        detailsHtml: `
+          <div class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-rose-600 mt-0.5 flex-shrink-0"></i><span>Akun Guru BK <strong>${escapeAdminHtml(bkName)}</strong> akan dihapus permanen dari daftar pengelola BK.</span></div>
+          <div class="flex items-start gap-2.5"><i class="fa-solid fa-lock text-[#1e4b94] mt-0.5 flex-shrink-0"></i><span>Akses login portal Guru BK untuk akun ini akan langsung dinonaktifkan.</span></div>
+        `,
+        btnIcon: 'fa-solid fa-trash-can text-rose-100',
+        btnText: 'Ya, Hapus Akun',
+        isDanger: true,
+        onConfirm: async () => {
+          if (!bkId) {
+            showNotification(`Akun Guru BK ${bkName} dihapus dari tampilan.`);
+            return { ok: true, successTitle: 'Akun Guru BK Dihapus', successSub: `Akun ${bkName} berhasil dihapus.` };
+          }
+          const base = typeof API_BASE !== 'undefined' ? API_BASE : '';
+          const res = await fetch(`${base}/api/admin/bk/`, {
+            method: 'DELETE',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ bk_id: bkId })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) {
+            showNotification(data.error || 'Gagal menghapus akun Guru BK.', 'error');
+            return { ok: false };
+          }
+          await loadAdminBKFromBackend();
+          showNotification(data.message || `Akun Guru BK ${bkName} berhasil dihapus!`);
+          return { ok: true, successTitle: 'Akun Guru BK Dihapus', successSub: `Akun ${bkName} telah dihapus dari database.` };
+        }
+      });
+    }
+
+    function openAdminDeleteStudentModal(studentId, studentName) {
+      openAdminConfirmModal({
+        title: 'Hapus Akun Siswa',
+        subtitle: 'Konfirmasi penghapusan akun siswa dari database',
+        headerIcon: 'fa-solid fa-trash-can text-rose-200 text-base',
+        targetIcon: 'fa-solid fa-user-graduate text-sky-200',
+        targetLabel: 'TARGET AKUN SISWA',
+        targetName: studentName || 'Siswa',
+        detailsHtml: `
+          <div class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-rose-600 mt-0.5 flex-shrink-0"></i><span>Akun dan profil siswa <strong>${escapeAdminHtml(studentName)}</strong> akan dihapus permanen.</span></div>
+          <div class="flex items-start gap-2.5"><i class="fa-solid fa-database text-[#1e4b94] mt-0.5 flex-shrink-0"></i><span>Data rapor, tes minat, dan riwayat login siswa ini tidak dapat dikembalikan.</span></div>
+        `,
+        btnIcon: 'fa-solid fa-trash-can text-rose-100',
+        btnText: 'Ya, Hapus Siswa',
+        isDanger: true,
+        onConfirm: async () => {
+          const res = await apiAdminDeleteStudent(studentId);
+          if (!res.success || !res.data?.success) {
+            showNotification(res.data?.error || 'Gagal menghapus akun siswa.', 'error');
+            return { ok: false };
+          }
+          await loadAdminStudentsFromBackend();
+          showNotification(res.data.message || `Akun ${studentName} berhasil dihapus.`);
+          return { ok: true, successTitle: 'Akun Siswa Dihapus', successSub: `Akun ${studentName} berhasil dihapus dari sistem.` };
+        }
+      });
+    }
+
+    let editingStudentId = null;
+    function openEditStudentModal(studentId) {
+      const student = (window.adminStudentsData || []).find(s => Number(s.id) === Number(studentId));
+      if (!student) return;
+      editingStudentId = student.id;
+      document.getElementById('editStudentNama').value = student.nama || '';
+      document.getElementById('editStudentKelas').value = student.kelas || '';
+      const modal = document.getElementById('modalEditStudent');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeEditStudentModal() {
+      const modal = document.getElementById('modalEditStudent');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      editingStudentId = null;
+    }
+
+    function deleteEditingStudentAccount() {
+      if (!editingStudentId) return;
+      const id = editingStudentId;
+      const nama = document.getElementById('editStudentNama')?.value.trim() || 'Siswa';
+      closeEditStudentModal();
+      openAdminDeleteStudentModal(id, nama);
+    }
+
+    async function submitEditStudent() {
+      if (!editingStudentId) return;
+      const nama = document.getElementById('editStudentNama')?.value.trim() || '';
+      const kelas = document.getElementById('editStudentKelas')?.value.trim() || '';
+      if (!nama || !kelas) {
+        showNotification('Nama dan kelas siswa wajib diisi.', 'error');
+        return;
+      }
+      const btn = document.getElementById('btnSubmitEditStudent');
+      if (btn) btn.disabled = true;
+      try {
+        const base = typeof API_BASE !== 'undefined' ? API_BASE : '';
+        const res = await fetch(`${base}/api/admin/students/`, {
+          method: 'PUT',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ student_id: editingStudentId, nama, kelas })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          showNotification(data.error || 'Gagal memperbarui data siswa.', 'error');
+          return;
+        }
+        closeEditStudentModal();
+        await loadAdminStudentsFromBackend();
+        showNotification(data.message || `Data ${nama} berhasil diperbarui!`);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    let editingJurusanRow = null;
+    function openEditJurusanModal(tr) {
+      editingJurusanRow = tr;
+      const prodiEl = tr.children[1]?.querySelector('span:first-child');
+      const rumpunEl = tr.children[1]?.querySelector('span:last-child');
+      const mapelEl = tr.children[3]?.querySelector('span');
+      document.getElementById('editJurusanProdi').value = prodiEl?.textContent.trim() || '';
+      document.getElementById('editJurusanRumpun').value = rumpunEl?.textContent.trim() || 'Saintek';
+      document.getElementById('editJurusanMapel').value = mapelEl?.textContent.trim() || '';
+      const modal = document.getElementById('modalEditJurusan');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeEditJurusanModal() {
+      const modal = document.getElementById('modalEditJurusan');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      editingJurusanRow = null;
+    }
+
+    function submitEditJurusan() {
+      if (!editingJurusanRow) return;
+      const prodi = document.getElementById('editJurusanProdi')?.value.trim() || '';
+      const rumpun = document.getElementById('editJurusanRumpun')?.value || 'Saintek';
+      const mapel = document.getElementById('editJurusanMapel')?.value.trim() || '';
+      if (!prodi || !mapel) {
+        showNotification('Nama prodi dan mapel pendukung wajib diisi.', 'error');
+        return;
+      }
+      const prodiEl = editingJurusanRow.children[1]?.querySelector('span:first-child');
+      const rumpunEl = editingJurusanRow.children[1]?.querySelector('span:last-child');
+      const mapelEl = editingJurusanRow.children[3]?.querySelector('span');
+      if (prodiEl) prodiEl.textContent = prodi;
+      if (rumpunEl) rumpunEl.textContent = rumpun;
+      if (mapelEl) mapelEl.textContent = mapel;
+      closeEditJurusanModal();
+      showNotification(`Data jurusan "${prodi}" berhasil diperbarui!`);
+    }
+
+    let editingAdminRowRef = null;
+    let editingAdminRowType = null;
+
+    function initAdminTableActionColumns() {
+      // 1. Jurusan & Mapel -> Edit button
+      const jurusanBody = document.getElementById('admJurusanTableBody');
+      if (jurusanBody) {
+        jurusanBody.querySelectorAll('tr').forEach(tr => {
+          if (tr.querySelector('[data-admin-actions]')) return;
+          const td = document.createElement('td');
+          td.setAttribute('data-admin-actions', '1');
+          td.className = 'px-3.5 py-3 text-center align-middle';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-teladan-navy border border-blue-200 font-bold text-[11px] transition cursor-pointer whitespace-nowrap';
+          btn.innerHTML = '<i class="fa-solid fa-pen mr-1"></i>Edit';
+          btn.onclick = () => openEditJurusanModal(tr);
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+      }
+
+      // 2. Bahan Referensi -> Edit & Hapus
+      const refBody = document.getElementById('admReferensiTableBody');
+      if (refBody) {
+        refBody.querySelectorAll('tr').forEach(tr => {
+          if (tr.querySelector('[data-admin-actions]')) return;
+          const td = document.createElement('td');
+          td.setAttribute('data-admin-actions', '1');
+          td.className = 'px-3.5 py-3.5 text-center';
+          const wrap = document.createElement('div');
+          wrap.className = 'inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-teladan-navy border border-blue-200 font-bold text-[11px] cursor-pointer';
+          editBtn.innerHTML = '<i class="fa-solid fa-pen mr-1"></i>Edit';
+          editBtn.onclick = () => {
+            editingAdminRowRef = tr;
+            editingAdminRowType = 'referensi';
+            const judul = tr.children[1]?.querySelector('span:first-child')?.textContent.trim() || '';
+            const desk = tr.children[1]?.querySelector('span:last-child')?.textContent.trim() || '';
+            const inst = tr.children[2]?.textContent.trim() || '';
+            const kat = tr.children[3]?.textContent.trim() || 'Basis Data PTN';
+            const url = tr.children[4]?.querySelector('a')?.getAttribute('href') || '';
+            document.getElementById('addRefJudul').value = judul;
+            document.getElementById('addRefDeskripsi').value = desk;
+            document.getElementById('addRefInstansi').value = inst;
+            document.getElementById('addRefKategori').value = kat;
+            document.getElementById('addRefUrl').value = url;
+            openModalAddReferensi();
+          };
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] cursor-pointer';
+          delBtn.innerHTML = '<i class="fa-solid fa-trash-can mr-1"></i>Hapus';
+          delBtn.onclick = () => {
+            const judul = tr.children[1]?.querySelector('span:first-child')?.textContent.trim() || 'Referensi';
+            openAdminConfirmModal({
+              title: 'Hapus Bahan Referensi',
+              subtitle: 'Konfirmasi penghapusan tautan referensi',
+              headerIcon: 'fa-solid fa-trash-can text-rose-200 text-base',
+              targetIcon: 'fa-solid fa-book-bookmark text-sky-200',
+              targetLabel: 'TARGET REFERENSI',
+              targetName: judul,
+              detailsHtml: `<div class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-rose-600 mt-0.5 flex-shrink-0"></i><span>Referensi <strong>${escapeAdminHtml(judul)}</strong> akan dihapus dari daftar.</span></div>`,
+              btnIcon: 'fa-solid fa-trash-can text-rose-100',
+              btnText: 'Ya, Hapus',
+              isDanger: true,
+              onConfirm: async () => {
+                tr.remove();
+                showNotification(`Referensi "${judul}" berhasil dihapus.`);
+                return { ok: true, successTitle: 'Referensi Dihapus', successSub: `"${judul}" telah dihapus.` };
+              }
+            });
+          };
+
+          wrap.appendChild(editBtn);
+          wrap.appendChild(delBtn);
+          td.appendChild(wrap);
+          tr.appendChild(td);
+        });
+      }
+
+      // 3. 12 Butir RIASEC -> Edit (dan Hapus untuk butir tambahan)
+      const riasecBody = document.getElementById('admRiasecTableBody');
+      if (riasecBody) {
+        riasecBody.querySelectorAll('tr').forEach(tr => {
+          if (tr.querySelector('[data-admin-actions]')) return;
+          const td = document.createElement('td');
+          td.setAttribute('data-admin-actions', '1');
+          td.className = 'p-3 text-center';
+          const wrap = document.createElement('div');
+          wrap.className = 'inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-teladan-navy border border-blue-200 font-bold text-[11px] cursor-pointer';
+          editBtn.innerHTML = '<i class="fa-solid fa-pen mr-1"></i>Edit';
+          editBtn.onclick = () => {
+            editingAdminRowRef = tr;
+            editingAdminRowType = 'riasec';
+            document.getElementById('addPertanyaanTipe').value = 'riasec';
+            document.getElementById('addRiasecDimensi').value = tr.children[1]?.textContent.trim() || 'Realistic (R)';
+            document.getElementById('addRiasecTeks').value = tr.children[2]?.textContent.trim() || '';
+            openModalAddPertanyaan();
+          };
+          wrap.appendChild(editBtn);
+          if (tr.getAttribute('data-custom-riasec') === '1') {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] cursor-pointer';
+            delBtn.innerHTML = '<i class="fa-solid fa-trash-can mr-1"></i>Hapus';
+            delBtn.onclick = () => tr.remove();
+            wrap.appendChild(delBtn);
+          }
+          td.appendChild(wrap);
+          tr.appendChild(td);
+        });
+      }
+
+      // 4. Bank Tanya Jawab (FAQ) -> Edit & Hapus
+      const faqBody = document.getElementById('admFaqTableBody');
+      if (faqBody) {
+        faqBody.querySelectorAll('tr').forEach(tr => {
+          if (tr.querySelector('[data-admin-actions]')) return;
+          const td = document.createElement('td');
+          td.setAttribute('data-admin-actions', '1');
+          td.className = 'p-3 text-center';
+          const wrap = document.createElement('div');
+          wrap.className = 'inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-teladan-navy border border-blue-200 font-bold text-[11px] cursor-pointer';
+          editBtn.innerHTML = '<i class="fa-solid fa-pen mr-1"></i>Edit';
+          editBtn.onclick = () => {
+            editingAdminRowRef = tr;
+            editingAdminRowType = 'faq';
+            document.getElementById('addPertanyaanTipe').value = 'faq';
+            document.getElementById('addFaqTopik').value = tr.children[1]?.textContent.trim() || '';
+            document.getElementById('addFaqJawaban').value = tr.children[2]?.textContent.trim() || '';
+            document.getElementById('addFaqSumber').value = tr.children[3]?.textContent.trim() || '';
+            openModalAddPertanyaan();
+          };
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] cursor-pointer';
+          delBtn.innerHTML = '<i class="fa-solid fa-trash-can mr-1"></i>Hapus';
+          delBtn.onclick = () => {
+            const topik = tr.children[1]?.textContent.trim() || 'Q&A';
+            openAdminConfirmModal({
+              title: 'Hapus Pertanyaan Q&A',
+              subtitle: 'Konfirmasi penghapusan butir tanya jawab',
+              headerIcon: 'fa-solid fa-trash-can text-rose-200 text-base',
+              targetIcon: 'fa-solid fa-clipboard-question text-sky-200',
+              targetLabel: 'TARGET TOPIK Q&A',
+              targetName: topik,
+              detailsHtml: `<div class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-rose-600 mt-0.5 flex-shrink-0"></i><span>Topik Q&A <strong>${escapeAdminHtml(topik)}</strong> akan dihapus dari Bank Tanya Jawab.</span></div>`,
+              btnIcon: 'fa-solid fa-trash-can text-rose-100',
+              btnText: 'Ya, Hapus',
+              isDanger: true,
+              onConfirm: async () => {
+                tr.remove();
+                showNotification(`Q&A "${topik}" berhasil dihapus.`);
+                return { ok: true, successTitle: 'Q&A Dihapus', successSub: `"${topik}" telah dihapus.` };
+              }
+            });
+          };
+
+          wrap.appendChild(editBtn);
+          wrap.appendChild(delBtn);
+          td.appendChild(wrap);
+          tr.appendChild(td);
+        });
+      }
+    }
+
+    // --- KELOLA BAHAN REFERENSI ---
+    function openModalAddReferensi() {
+      const modal = document.getElementById('modalAddReferensi');
+      if (!modal) return;
+      const isEdit = Boolean(editingAdminRowRef && editingAdminRowType === 'referensi');
+      document.getElementById('addRefManualFields')?.classList.toggle('hidden', !isEdit);
+      document.getElementById('addRefAutoHint')?.classList.toggle('hidden', isEdit);
+      if (!isEdit) {
+        const urlEl = document.getElementById('addRefUrl');
+        if (urlEl) urlEl.value = '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('addRefUrl')?.focus();
+    }
+
+    function closeModalAddReferensi() {
+      const modal = document.getElementById('modalAddReferensi');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      editingAdminRowRef = null;
+      editingAdminRowType = null;
+    }
+
+    function renderCustomReferensiRows() {
+      const tbody = document.getElementById('admReferensiTableBody');
+      if (!tbody) return;
+      tbody.querySelectorAll('tr[data-custom-ref="1"]').forEach(tr => tr.remove());
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem('sman3_admin_custom_referensi') || '[]'); } catch (e) {}
+      if (!Array.isArray(items) || items.length === 0) return;
+      const baseCount = tbody.querySelectorAll('tr').length;
+      items.forEach((item, i) => {
+        const cleanHost = String(item.url || '').replace(/^https?:\/\//i, '').replace(/\/$/, '');
+        const statusText = item.status_sinkron || 'Aktif & Terhubung';
+        const isOk = statusText.toLowerCase().includes('aktif');
+        const statusCls = isOk ? 'admin-status-live' : 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold';
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-custom-ref', '1');
+        tr.innerHTML = `
+          <td class="px-3.5 py-3.5 text-center"><span class="admin-row-num">${baseCount + i + 1}</span></td>
+          <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">${escapeAdminHtml(item.judul)}</span></td>
+          <td class="px-3.5 py-3.5 font-semibold text-[#263a66]">${escapeAdminHtml(item.instansi)}</td>
+          <td class="px-3.5 py-3.5"><span class="admin-cat-pill">${escapeAdminHtml(item.kategori)}</span></td>
+          <td class="px-3.5 py-3.5"><a href="${escapeAdminHtml(item.url)}" target="_blank" rel="noopener" class="admin-link-chip"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>${escapeAdminHtml(cleanHost || item.url)}</a></td>
+          <td class="px-3.5 py-3.5 text-center"><span class="${statusCls}">${escapeAdminHtml(statusText)}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function submitAddReferensi() {
+      let url = document.getElementById('addRefUrl')?.value.trim() || '';
+      if (!url) {
+        showNotification('Tautan URL resmi wajib diisi.', 'error');
+        return;
+      }
+      if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
+
+      if (editingAdminRowRef && editingAdminRowType === 'referensi') {
+        const judul = document.getElementById('addRefJudul')?.value.trim() || '';
+        const deskripsi = document.getElementById('addRefDeskripsi')?.value.trim() || '';
+        const instansi = document.getElementById('addRefInstansi')?.value.trim() || '';
+        const kategori = document.getElementById('addRefKategori')?.value || 'Basis Data PTN';
+        if (!judul || !instansi) {
+          showNotification('Judul dan Instansi Penerbit wajib diisi.', 'error');
+          return;
+        }
+        const cleanHost = url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+        editingAdminRowRef.children[1].innerHTML = `<span class="font-bold text-[#0f1f4f] text-[13px] block">${escapeAdminHtml(judul)}</span>`;
+        editingAdminRowRef.children[2].textContent = instansi;
+        editingAdminRowRef.children[3].innerHTML = `<span class="admin-cat-pill">${escapeAdminHtml(kategori)}</span>`;
+        editingAdminRowRef.children[4].innerHTML = `<a href="${escapeAdminHtml(url)}" target="_blank" rel="noopener" class="admin-link-chip"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>${escapeAdminHtml(cleanHost || url)}</a>`;
+        closeModalAddReferensi();
+        showNotification(`Bahan referensi "${judul}" berhasil diperbarui!`);
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitAddReferensi');
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Memeriksa Link...';
+      }
+
+      let meta = {
+        url,
+        judul: url.replace(/^https?:\/\//i, '').split('/')[0],
+        deskripsi: 'Tautan referensi resmi',
+        instansi: url.replace(/^https?:\/\//i, '').split('/')[0],
+        kategori: 'Referensi Eksternal',
+        status_sinkron: 'Perlu Verifikasi'
+      };
+      try {
+        const base = typeof API_BASE !== 'undefined' ? API_BASE : '';
+        const res = await fetch(`${base}/api/admin/referensi/inspect/`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success) {
+          meta = {
+            url: data.url || url,
+            judul: data.judul || meta.judul,
+            deskripsi: data.deskripsi || meta.deskripsi,
+            instansi: data.instansi || meta.instansi,
+            kategori: data.kategori || meta.kategori,
+            status_sinkron: data.status_sinkron || 'Aktif & Terhubung'
+          };
+        }
+      } catch (err) {
+        console.warn('inspect referensi fallback:', err);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem('sman3_admin_custom_referensi') || '[]'); } catch (e) {}
+      if (!Array.isArray(items)) items = [];
+      items.push(meta);
+      try { localStorage.setItem('sman3_admin_custom_referensi', JSON.stringify(items)); } catch (e) {}
+      if (document.getElementById('addRefUrl')) document.getElementById('addRefUrl').value = '';
+      renderCustomReferensiRows();
+      initAdminTableActionColumns();
+      closeModalAddReferensi();
+      showNotification(`Referensi "${meta.judul}" ditambahkan (${meta.status_sinkron})!`);
+    }
+
+    // --- KELOLA PERTANYAAN TES RIASEC & Q&A CHATBOT ---
     function openModalAddPertanyaan() {
-      showNotification('Formulir penambahan butir instrumen tes RIASEC & FAQ Chatbot siap digunakan');
+      const modal = document.getElementById('modalAddPertanyaan');
+      if (!modal) return;
+      toggleAddPertanyaanFields();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModalAddPertanyaan() {
+      const modal = document.getElementById('modalAddPertanyaan');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleAddPertanyaanFields() {
+      const tipe = document.getElementById('addPertanyaanTipe')?.value || 'faq';
+      document.getElementById('fieldsAddRiasec')?.classList.toggle('hidden', tipe !== 'riasec');
+      document.getElementById('fieldsAddFaq')?.classList.toggle('hidden', tipe !== 'faq');
+    }
+
+    function renderCustomPertanyaanRows() {
+      const riasecBody = document.getElementById('admRiasecTableBody');
+      if (riasecBody) {
+        riasecBody.querySelectorAll('tr[data-custom-riasec="1"]').forEach(tr => tr.remove());
+        let riasecItems = [];
+        try { riasecItems = JSON.parse(localStorage.getItem('sman3_admin_custom_riasec') || '[]'); } catch (e) {}
+        if (Array.isArray(riasecItems) && riasecItems.length > 0) {
+          const baseCount = riasecBody.querySelectorAll('tr').length;
+          riasecItems.forEach((item, i) => {
+            const tr = document.createElement('tr');
+            tr.setAttribute('data-custom-riasec', '1');
+            tr.className = 'hover:bg-slate-50 transition';
+            tr.innerHTML = `<td class="p-3 text-center font-bold text-slate-500">${baseCount + i + 1}</td><td class="p-3 font-bold text-teladan-navy">${escapeAdminHtml(item.dimensi)}</td><td class="p-3">${escapeAdminHtml(item.teks)}</td><td class="p-3 text-center font-bold text-slate-600">1 s.d. 5</td><td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Aktif</span></td>`;
+            riasecBody.appendChild(tr);
+          });
+        }
+      }
+
+      const faqBody = document.getElementById('admFaqTableBody');
+      if (faqBody) {
+        faqBody.querySelectorAll('tr[data-custom-faq="1"]').forEach(tr => tr.remove());
+        let faqItems = [];
+        try { faqItems = JSON.parse(localStorage.getItem('sman3_admin_custom_faq') || '[]'); } catch (e) {}
+        if (Array.isArray(faqItems) && faqItems.length > 0) {
+          const baseCount = faqBody.querySelectorAll('tr').length;
+          faqItems.forEach((item, i) => {
+            const tr = document.createElement('tr');
+            tr.setAttribute('data-custom-faq', '1');
+            tr.className = 'hover:bg-slate-50 transition';
+            tr.innerHTML = `
+              <td class="p-3 text-center font-bold text-slate-500">${baseCount + i + 1}</td>
+              <td class="p-3 font-bold text-teladan-navy">${escapeAdminHtml(item.topik)}</td>
+              <td class="p-3 text-slate-700">${escapeAdminHtml(item.jawaban)}</td>
+              <td class="p-3 font-semibold text-slate-600">${escapeAdminHtml(item.sumber || 'Bimbingan Konseling SMAN 3')}</td>
+              <td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Aktif</span></td>
+            `;
+            faqBody.appendChild(tr);
+          });
+        }
+      }
+    }
+
+    function submitAddPertanyaan() {
+      const tipe = document.getElementById('addPertanyaanTipe')?.value || 'faq';
+      if (tipe === 'riasec') {
+        const dimensi = document.getElementById('addRiasecDimensi')?.value || 'Realistic (R)';
+        const teks = document.getElementById('addRiasecTeks')?.value.trim() || '';
+        if (!teks) {
+          showNotification('Teks pernyataan instrumen RIASEC wajib diisi.', 'error');
+          return;
+        }
+        if (editingAdminRowRef && editingAdminRowType === 'riasec') {
+          editingAdminRowRef.children[1].textContent = dimensi;
+          editingAdminRowRef.children[2].textContent = teks;
+          editingAdminRowRef = null;
+          editingAdminRowType = null;
+          closeModalAddPertanyaan();
+          showNotification(`Butir tes RIASEC (${dimensi}) berhasil diperbarui!`);
+          return;
+        }
+        let items = [];
+        try { items = JSON.parse(localStorage.getItem('sman3_admin_custom_riasec') || '[]'); } catch (e) {}
+        if (!Array.isArray(items)) items = [];
+        items.push({ dimensi, teks });
+        try { localStorage.setItem('sman3_admin_custom_riasec', JSON.stringify(items)); } catch (e) {}
+        if (document.getElementById('addRiasecTeks')) document.getElementById('addRiasecTeks').value = '';
+        renderCustomPertanyaanRows();
+        initAdminTableActionColumns();
+        closeModalAddPertanyaan();
+        showNotification(`Butir tes RIASEC (${dimensi}) berhasil ditambahkan!`);
+      } else {
+        const topik = document.getElementById('addFaqTopik')?.value.trim() || '';
+        const jawaban = document.getElementById('addFaqJawaban')?.value.trim() || '';
+        const sumber = document.getElementById('addFaqSumber')?.value.trim() || 'Bimbingan Konseling SMAN 3';
+        if (!topik || !jawaban) {
+          showNotification('Topik pertanyaan dan rujukan jawaban AI wajib diisi.', 'error');
+          return;
+        }
+        if (editingAdminRowRef && editingAdminRowType === 'faq') {
+          editingAdminRowRef.children[1].textContent = topik;
+          editingAdminRowRef.children[2].textContent = jawaban;
+          editingAdminRowRef.children[3].textContent = sumber;
+          editingAdminRowRef = null;
+          editingAdminRowType = null;
+          closeModalAddPertanyaan();
+          showNotification(`Q&A "${topik}" berhasil diperbarui!`);
+          return;
+        }
+        let items = [];
+        try { items = JSON.parse(localStorage.getItem('sman3_admin_custom_faq') || '[]'); } catch (e) {}
+        if (!Array.isArray(items)) items = [];
+        items.push({ topik, jawaban, sumber });
+        try { localStorage.setItem('sman3_admin_custom_faq', JSON.stringify(items)); } catch (e) {}
+        ['addFaqTopik', 'addFaqJawaban', 'addFaqSumber'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        renderCustomPertanyaanRows();
+        initAdminTableActionColumns();
+        closeModalAddPertanyaan();
+        showNotification(`Q&A "${topik}" berhasil ditambahkan ke Bank Tanya Jawab!`);
+      }
     }
 
     function switchAdminSubTab(tabName) {
@@ -5928,6 +6729,10 @@
         triggerSubtabEntranceAnim(activePanel);
       }
       if (tabName === 'siswa') loadAdminStudentsFromBackend();
+      if (tabName === 'bk') loadAdminBKFromBackend();
+      if (tabName === 'jurusan') initAdminTableActionColumns();
+      if (tabName === 'referensi') { renderCustomReferensiRows(); initAdminTableActionColumns(); }
+      if (tabName === 'pertanyaan') { renderCustomPertanyaanRows(); initAdminTableActionColumns(); }
       const admMetrics = document.getElementById('admSiswaMetrics');
       if (admMetrics) admMetrics.classList.toggle('hidden', tabName !== 'siswa');
       if (activeBtn) activeBtn.className = "px-3.5 py-2 rounded-xl bg-teladan-navy text-white transition";
@@ -7012,6 +7817,9 @@
                 <button type="button" onclick="openBKDetailModalBackend(${s.id})" class="px-2.5 py-1 rounded-lg bg-teladan-sky/20 hover:bg-teladan-sky/40 text-teladan-navy font-bold text-[11px] transition cursor-pointer">
                   <i class="fa-solid fa-eye mr-1"></i>Detail
                 </button>
+                <button type="button" onclick="openEditStudentModal(${s.id})" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-teladan-navy border border-blue-200 font-bold text-[11px] transition cursor-pointer" title="Edit data siswa">
+                  <i class="fa-solid fa-pen mr-1"></i>Edit
+                </button>
                 <button type="button" onclick="handleAdminResetStudentAccount(${s.id}, '${safeName}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] transition cursor-pointer" title="Reset kata sandi &amp; status aktivasi akun siswa">
                   <i class="fa-solid fa-rotate-left mr-1"></i>Reset
                 </button>
@@ -7312,9 +8120,9 @@
           <td style="width: 19%;" id="printStudentClass">XII MIPA 1</td>
         </tr>
         <tr>
-          <td style="font-weight: bold; padding: 4px 0;">NISN / No. Identitas</td>
+          <td style="font-weight: bold; padding: 4px 0;">Sekolah</td>
           <td>:</td>
-          <td id="printStudentNisn">0067823910</td>
+          <td id="printStudentNisn">SMAN 3 Jakarta</td>
           <td style="font-weight: bold; padding: 4px 0;">Tanggal Laporan</td>
           <td>:</td>
           <td id="printReportDate">2 November 2026</td>
@@ -7568,7 +8376,7 @@
           <td style="font-weight: bold;">( .......................................... )</td>
           <td style="font-weight: bold;">( <span id="printSignStudentName">Alya Gunawan</span> )</td>
           <td style="font-weight: bold;">( Dra. Hj. Sri Wardani, M.Pd., Kons. )<br><span
-              style="font-size: 8.5pt; font-weight: normal;">NIP. 196805121994032001</span></td>
+              style="font-size: 8.5pt; font-weight: normal;">Guru Bimbingan Konseling</span></td>
         </tr>
       </table>
     </div>

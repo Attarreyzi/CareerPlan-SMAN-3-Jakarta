@@ -21,38 +21,53 @@ class BKStudentListAPIView(APIView):
             q_filter = (
                 Q(user__full_name__icontains=search_query) |
                 Q(user__username__icontains=search_query) |
-                Q(kelas__icontains=search_query) |
-                Q(nisn__icontains=search_query)
+                Q(kelas__icontains=search_query)
             )
             if norm_q and len(norm_q) >= 2 and norm_q.isalnum():
                 kelas_pattern = r'[ -]*'.join(re.escape(ch) for ch in norm_q)
                 q_filter |= Q(kelas__iregex=kelas_pattern)
             students = students.filter(q_filter)
 
+        is_admin = getattr(request.user, 'role', '') == 'admin' or getattr(request.user, 'is_superuser', False)
+        student_list = list(students)
+
+        rapor_by_student = {}
+        for r in RaporNilai.objects.filter(student__in=student_list):
+            rapor_by_student.setdefault(r.student_id, []).append(r.average_score)
+
+        top_rec_by_student = {}
+        for rec in StudentRecommendation.objects.filter(student__in=student_list, rank=1).select_related('prodi'):
+            top_rec_by_student.setdefault(rec.student_id, rec)
+
+        roadmap_by_student = {}
+        for rm in CareerRoadmap.objects.filter(student__in=student_list):
+            roadmap_by_student.setdefault(rm.student_id, rm)
+
         data = []
-        for s in students:
+        for s in student_list:
             # Hitung rata-rata rapor
-            rapor_objs = RaporNilai.objects.filter(student=s)
-            if rapor_objs.exists():
-                grand_avg = round(sum([r.average_score for r in rapor_objs]) / len(rapor_objs), 1)
+            scores = rapor_by_student.get(s.id)
+            if scores:
+                grand_avg = round(sum(scores) / len(scores), 1)
             else:
                 grand_avg = 88.5 # Demo fallback
 
             # Rekomendasi teratas
-            top_rec = StudentRecommendation.objects.filter(student=s, rank=1).first()
+            top_rec = top_rec_by_student.get(s.id)
             top_prodi_name = top_rec.prodi.nama if top_rec else (s.cita_cita or 'Teknik Informatika')
             top_percentage = top_rec.match_percentage if top_rec else 92
 
             # Status Roadmap
-            rm = CareerRoadmap.objects.filter(student=s).first()
+            rm = roadmap_by_student.get(s.id)
             rm_status = "Draf Diperbarui Siswa" if (rm and rm.is_edited_by_student) else "Draf Standar AI"
 
             data.append({
                 'id': s.id,
+                'username': s.user.username,
                 'nama': s.user.full_name or s.user.username,
-                'nisn': s.nisn,
                 'kelas': s.kelas,
                 'is_activated': s.is_activated,
+                'default_password': ('' if s.is_activated else (s.default_password or '')) if is_admin else '',
                 'rata_rapor': grand_avg,
                 'top_prodi': top_prodi_name,
                 'match_percentage': top_percentage,

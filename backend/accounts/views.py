@@ -45,9 +45,7 @@ class LoginAPIView(APIView):
                     Q(username__iexact=ident) |
                     Q(email__iexact=ident) |
                     Q(full_name__iexact=ident) |
-                    Q(full_name__icontains=ident) |
-                    Q(student_profile__nisn=ident) |
-                    Q(bk_profile__nip=ident)
+                    Q(full_name__icontains=ident)
                 )
                 .select_related('student_profile', 'bk_profile')
                 .first()
@@ -444,11 +442,13 @@ class AdminStudentsAPIView(APIView):
 
         if nama:
             profile.user.full_name = nama
-            profile.user.username = nama.lower()
+            clean_un = "".join(c for c in nama.lower() if c.isalnum() or c in ' ._-').strip().replace(' ', '.')[:140]
+            if clean_un and not User.objects.filter(username=clean_un).exclude(id=profile.user_id).exists():
+                profile.user.username = clean_un
             profile.user.save()
         if kelas:
             profile.kelas = kelas
-        if nisn:
+        if nisn and not StudentProfile.objects.filter(nisn=nisn).exclude(id=profile.id).exists():
             profile.nisn = nisn
         if is_activated is not None:
             profile.is_activated = bool(is_activated)
@@ -597,15 +597,22 @@ class AdminBKTeachersAPIView(APIView):
         return Response({'success': True, 'total': len(data), 'bk_list': data})
 
     def post(self, request):
+        import random, string
         nama = request.data.get('nama', '').strip()
-        nip = request.data.get('nip', '').strip()
         email = request.data.get('email', '').strip()
+        nip = request.data.get('nip', '').strip() or f"BK{random.randint(10000000, 99999999)}"
         jabatan = request.data.get('jabatan', 'Guru Bimbingan Konseling Kelas XII').strip()
-        password = request.data.get('password', 'bk123456').strip()
-        username = nip or request.data.get('username', '').strip() or nama.lower().replace(' ', '_')
+        pwd_suffix = ''.join(random.choices(string.ascii_uppercase + string.digits, k=4))
+        password = request.data.get('password', '').strip() or f"BK-{pwd_suffix}"
 
-        if not nama or not nip:
-            return Response({'error': 'Nama lengkap dan NIP Guru BK wajib diisi.'}, status=status.HTTP_400_BAD_REQUEST)
+        clean_name = "".join(c for c in nama.lower() if c.isalnum() or c in '._- ').strip().replace(' ', '.')
+        username = request.data.get('username', '').strip() or (email.split('@')[0] if '@' in email else '') or clean_name or nip
+
+        if not nama:
+            return Response({'error': 'Nama lengkap Guru BK wajib diisi.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        while TeacherBKProfile.objects.filter(nip=nip).exists():
+            nip = f"BK{random.randint(10000000, 99999999)}"
 
         user, created = User.objects.get_or_create(
             username=username,
@@ -628,14 +635,15 @@ class AdminBKTeachersAPIView(APIView):
 
         return Response({
             'success': True,
-            'message': f'Akun Guru BK {nama} berhasil dibuat!',
+            'message': f'Akun Guru BK {nama} berhasil dibuat! Sandi awal: {password}',
             'bk': {
                 'id': profile.id,
                 'username': user.username,
                 'nama': user.full_name,
                 'nip': profile.nip,
                 'email': user.email,
-                'jabatan': profile.jabatan
+                'jabatan': profile.jabatan,
+                'password': password
             }
         }, status=status.HTTP_201_CREATED)
 
@@ -654,6 +662,118 @@ class AdminBKTeachersAPIView(APIView):
         return Response({
             'success': True,
             'message': f'Akun Guru BK {nama} berhasil dihapus.'
+        })
+
+    def patch(self, request):
+        import random, string
+        bk_id = request.data.get('bk_id')
+        if not bk_id:
+            return Response({'error': 'ID Guru BK tidak disertakan.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        profile = TeacherBKProfile.objects.filter(id=bk_id).select_related('user').first()
+        if not profile:
+            return Response({'error': 'Data Guru BK tidak ditemukan.'}, status=status.HTTP_404_NOT_FOUND)
+
+        pwd_suffix = ''.join(random.choices(string.ascii_uppercase + string.digits, k=4))
+        new_password = request.data.get('new_password', '').strip() or f'BK-{pwd_suffix}'
+        profile.user.set_password(new_password)
+        profile.user.save()
+
+        return Response({
+            'success': True,
+            'message': f'Kata sandi Guru BK {profile.user.full_name or profile.user.username} berhasil direset!',
+            'new_password': new_password
+        })
+
+
+class AdminReferensiInspectAPIView(APIView):
+    permission_classes = [IsAdminRole]
+    """
+    Membaca metadata (judul, deskripsi, instansi, kategori) dan status koneksi HTTP dari URL referensi secara otomatis (non-LLM).
+    """
+    def post(self, request):
+        import html as html_lib
+        import re
+        import urllib.request
+        from urllib.parse import urlparse
+
+        url = request.data.get('url', '').strip()
+        if not url:
+            return Response({'error': 'Tautan URL wajib diisi.'}, status=status.HTTP_400_BAD_REQUEST)
+        if not re.match(r'^https?://', url, re.I):
+            url = f'https://{url}'
+
+        parsed = urlparse(url)
+        host = (parsed.netloc or '').lower().replace('www.', '')
+        if not host:
+            return Response({'error': 'Format URL tidak valid.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Pemetaan domain resmi pendidikan & karier Indonesia
+        domain_rules = [
+            ('pddikti', 'Kemendiktisaintek RI', 'Basis Data PTN'),
+            ('snpmb', 'BPPP Kemdikbudristek', 'Seleksi Nasional'),
+            ('jdih.kemdikbud', 'Kemendikbudristek RI', 'Regulasi Resmi'),
+            ('kip-kuliah', 'Puslapdik Kemendiktisaintek', 'Beasiswa & Karier'),
+            ('kemdikbud', 'Kemendikbudristek RI', 'Regulasi Resmi'),
+            ('kemdiktisaintek', 'Kemendiktisaintek RI', 'Basis Data PTN'),
+            ('iaiglobal', 'Dewan Pengurus Nasional IAI', 'Asosiasi Profesi'),
+            ('idionline', 'Ikatan Dokter Indonesia (IDI)', 'Asosiasi Profesi'),
+            ('kemnaker', 'Kemnaker RI', 'Beasiswa & Karier'),
+        ]
+        instansi = host
+        kategori = 'Referensi Eksternal'
+        for key, inst_val, kat_val in domain_rules:
+            if key in host:
+                instansi = inst_val
+                kategori = kat_val
+                break
+        if instansi == host and host.endswith('.go.id'):
+            instansi = f'Instansi Pemerintah ({host})'
+            kategori = 'Regulasi Resmi'
+        elif instansi == host and host.endswith('.ac.id'):
+            instansi = f'Perguruan Tinggi ({host})'
+            kategori = 'Basis Data PTN'
+
+        judul = host
+        deskripsi = f'Sumber referensi resmi dari {host}'
+        is_connected = False
+
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={'User-Agent': 'Mozilla/5.0 (compatible; CareerPlanSMAN3/1.0)'}
+            )
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                is_connected = getattr(resp, 'status', 200) < 400
+                raw_bytes = resp.read(65536)
+                raw_html = raw_bytes.decode('utf-8', errors='ignore')
+                t_match = re.search(r'<title[^>]*>(.*?)</title>', raw_html, re.I | re.S)
+                if t_match:
+                    t_clean = html_lib.unescape(re.sub(r'\s+', ' ', t_match.group(1))).strip()
+                    if t_clean:
+                        judul = t_clean[:120]
+                d_match = re.search(
+                    r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']',
+                    raw_html,
+                    re.I | re.S
+                )
+                if d_match:
+                    d_clean = html_lib.unescape(re.sub(r'\s+', ' ', d_match.group(1))).strip()
+                    if d_clean:
+                        deskripsi = d_clean[:160]
+        except Exception:
+            is_connected = False
+
+        return Response({
+            'success': True,
+            'url': url,
+            'host': host,
+            'judul': judul,
+            'deskripsi': deskripsi,
+            'instansi': instansi,
+            'kategori': kategori,
+            'is_connected': is_connected,
+            'status_sinkron': 'Aktif & Terhubung' if is_connected else 'Perlu Verifikasi'
         })
 
 
@@ -694,7 +814,7 @@ class AdminImportStudentsExcelAPIView(APIView):
                 found_sman3_header = True
                 in_table = True
                 col_no = lower_cells.index('no')
-                col_nisn = lower_cells.index('nisn') if 'nisn' in lower_cells else -1
+                col_nisn = -1
                 col_nama = next((i for i, h in enumerate(lower_cells) if h in ('nama', 'nama siswa', 'name')), -1)
                 col_kelas = next((i for i, h in enumerate(lower_cells) if 'kelas' in h or 'rombel' in h), -1)
                 col_email = next((i for i, h in enumerate(lower_cells) if 'email' in h or 'mail' in h), -1)
@@ -732,9 +852,6 @@ class AdminImportStudentsExcelAPIView(APIView):
                 col_kelas = idx
             elif 'email' in h or 'mail' in h:
                 col_email = idx
-            elif 'nisn' in h:
-                col_nisn = idx
-
         if col_nama == -1:
             col_nama = 1 if len(header_row) >= 2 else 0
         if col_kelas == -1 and len(header_row) >= 3:

@@ -143,8 +143,7 @@
             </table>
           </div>
           <div class="flex items-center justify-between text-xs text-slate-500 px-1">
-            <span id="admStudentsCountText">Memuat data 100 siswa...</span>
-            <span class="font-semibold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i>Database PostgreSQL Terkoneksi</span>
+            <span id="admStudentsCountText">Memuat data siswa...</span>
           </div>
         </div>
 
@@ -154,7 +153,7 @@
             <div class="admin-section-heading">
               <h4 class="font-extrabold text-sm sm:text-base">Akun Guru Bimbingan &amp; Konseling (BK) Resmi</h4>
             </div>
-            <button type="button" onclick="showNotification('Modal tambah akun Guru BK baru siap diisi')" class="admin-btn-primary px-3.5 py-2 min-h-[38px] rounded-xl font-bold text-xs inline-flex items-center justify-center space-x-1.5 whitespace-nowrap self-start sm:self-auto cursor-pointer">
+            <button type="button" onclick="openModalAddBK()" class="admin-btn-primary px-3.5 py-2 min-h-[38px] rounded-xl font-bold text-xs inline-flex items-center justify-center space-x-1.5 whitespace-nowrap self-end sm:self-auto cursor-pointer">
               <i class="fa-solid fa-plus text-sky-200"></i>
               <span>Tambah Guru BK</span>
             </button>
@@ -171,14 +170,17 @@
                   <th class="px-3.5 py-3 text-center">Tindakan</th>
                 </tr>
               </thead>
-              <tbody class="font-medium text-[#263a66]">
+              <tbody id="admBkTableBody" class="font-medium text-[#263a66]">
                 <tr>
                   <td class="px-3.5 py-3.5 text-center"><span class="admin-row-num">1</span></td>
                   <td class="px-3.5 py-3.5 font-bold text-[#0f1f4f] text-[13px]">Dra. Hj. Sri Wardani, M.Pd., Kons.</td>
                   <td class="px-3.5 py-3.5 font-mono text-[#4b5e82] text-xs">sri.wardani@sman3jkt.sch.id</td>
                   <td class="px-3.5 py-3.5 text-center"><span class="admin-status-live">Aktif Terverifikasi</span></td>
                   <td class="px-3.5 py-3.5 text-center">
-                    <button type="button" onclick="showNotification('Reset password untuk Dra. Hj. Sri Wardani berhasil dikirim ke email')" class="admin-btn-primary px-3 py-1.5 rounded-lg font-bold text-[11px] whitespace-nowrap cursor-pointer">Reset Sandi</button>
+                    <div class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                      <button type="button" onclick="openAdminResetBKModal(0, 'Dra. Hj. Sri Wardani, M.Pd., Kons.')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] whitespace-nowrap transition cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                      <button type="button" onclick="openAdminDeleteBKModal(0, 'Dra. Hj. Sri Wardani, M.Pd., Kons.')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] whitespace-nowrap transition cursor-pointer"><i class="fa-solid fa-trash-can mr-1"></i>Hapus</button>
+                    </div>
                   </td>
                 </tr>
                 <tr>
@@ -187,7 +189,10 @@
                   <td class="px-3.5 py-3.5 font-mono text-[#4b5e82] text-xs">ahmad.fauzi@sman3jkt.sch.id</td>
                   <td class="px-3.5 py-3.5 text-center"><span class="admin-status-live">Aktif Terverifikasi</span></td>
                   <td class="px-3.5 py-3.5 text-center">
-                    <button type="button" onclick="showNotification('Reset password untuk Ahmad Fauzi berhasil dikirim ke email')" class="admin-btn-primary px-3 py-1.5 rounded-lg font-bold text-[11px] whitespace-nowrap cursor-pointer">Reset Sandi</button>
+                    <div class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                      <button type="button" onclick="openAdminResetBKModal(0, 'Ahmad Fauzi, S.Pd., Kons.')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] whitespace-nowrap transition cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>Reset</button>
+                      <button type="button" onclick="openAdminDeleteBKModal(0, 'Ahmad Fauzi, S.Pd., Kons.')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] whitespace-nowrap transition cursor-pointer"><i class="fa-solid fa-trash-can mr-1"></i>Hapus</button>
+                    </div>
                   </td>
                 </tr>
               </tbody>
@@ -220,18 +225,19 @@
                   <th class="px-3.5 py-3 min-w-[200px]">Program Studi &amp; Rumpun</th>
                   <th class="px-3.5 py-3 min-w-[180px]">Fakultas</th>
                   <th class="px-3.5 py-3 min-w-[180px]">Mapel Pendukung SNBP</th>
-                  <th class="px-3.5 py-3 w-32 text-center">Passing Grade</th>
+                  <th class="px-3.5 py-3 w-32 text-center">Acuan Nilai</th>
                   <th class="px-3.5 py-3 w-44">Sumber Rujukan</th>
                   <th class="px-3.5 py-3 w-28 text-center">Akreditasi</th>
+                  <th class="px-3.5 py-3 w-28 text-center">Tindakan</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#e8f2fb] text-[#0f1f4f] font-medium">
+              <tbody id="admJurusanTableBody" class="divide-y divide-[#e8f2fb] text-[#0f1f4f] font-medium">
                 <tr class="transition">
                   <td class="px-3.5 py-3 text-center text-[#4b5e82] font-bold align-middle">1</td>
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Teknik Informatika</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Ilmu Komputer</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Matematika &amp; TIK</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">95.2</span><span class="text-[11px] text-[#4b5e82] font-medium block">80 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">95.2</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://snpmb.bppp.kemdikbud.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>SNPMB BPPP</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -240,7 +246,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Kedokteran</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Kedokteran</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Biologi &amp; Kimia</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">96.5</span><span class="text-[11px] text-[#4b5e82] font-medium block">60 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">96.5</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>PDDikti Kemdikbud</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -249,7 +255,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Akuntansi</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Soshum</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Ekonomi &amp; Bisnis</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Matematika &amp; Ekonomi</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">92.4</span><span class="text-[11px] text-[#4b5e82] font-medium block">100 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">92.4</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://iaiglobal.or.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>IAI &amp; PDDikti</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -258,7 +264,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Manajemen</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Soshum</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Ekonomi &amp; Bisnis</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Matematika &amp; Ekonomi</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">91.8</span><span class="text-[11px] text-[#4b5e82] font-medium block">120 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">91.8</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://snpmb.bppp.kemdikbud.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>SNPMB BPPP</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -267,7 +273,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Ilmu Hukum</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Soshum</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Hukum</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Sosiologi &amp; PPKn</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">90.5</span><span class="text-[11px] text-[#4b5e82] font-medium block">150 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">90.5</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>PDDikti Kemdikbud</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -276,7 +282,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Teknik Elektro</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Teknik</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Fisika &amp; Matematika</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">93.0</span><span class="text-[11px] text-[#4b5e82] font-medium block">75 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">93.0</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://snpmb.bppp.kemdikbud.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>SNPMB &amp; PDDikti</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -285,7 +291,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Sistem Informasi</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Ilmu Komputer</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Matematika &amp; Bahasa Inggris</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">92.8</span><span class="text-[11px] text-[#4b5e82] font-medium block">70 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">92.8</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>PDDikti Kemdikbud</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -294,7 +300,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Ilmu Komunikasi</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Soshum</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Ilmu Sosial &amp; Politik</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Sosiologi &amp; B. Indonesia</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">91.0</span><span class="text-[11px] text-[#4b5e82] font-medium block">90 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">91.0</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://snpmb.bppp.kemdikbud.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>SNPMB BPPP</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -303,7 +309,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Psikologi</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Lintas Rumpun</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Psikologi</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Sosiologi &amp; Matematika</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">92.2</span><span class="text-[11px] text-[#4b5e82] font-medium block">85 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">92.2</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>HIMPSI &amp; PDDikti</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -312,7 +318,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Teknik Sipil</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Teknik</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Fisika &amp; Matematika</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">90.8</span><span class="text-[11px] text-[#4b5e82] font-medium block">90 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">90.8</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>PDDikti Kemdikbud</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -321,7 +327,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Farmasi</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Farmasi</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Kimia &amp; Biologi</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">93.5</span><span class="text-[11px] text-[#4b5e82] font-medium block">65 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">93.5</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>IAI &amp; PDDikti</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -330,7 +336,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Hubungan Internasional</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Soshum</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Ilmu Sosial &amp; Politik</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Bahasa Inggris &amp; Sejarah</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">93.8</span><span class="text-[11px] text-[#4b5e82] font-medium block">50 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">93.8</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://snpmb.bppp.kemdikbud.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>SNPMB BPPP</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -339,7 +345,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Arsitektur</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Teknik</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Matematika &amp; Seni Budaya</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">91.5</span><span class="text-[11px] text-[#4b5e82] font-medium block">60 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">91.5</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>IAI &amp; PDDikti</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -348,7 +354,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Desain Komunikasi Visual</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Seni &amp; Desain</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Seni Rupa &amp; Desain</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Seni Budaya &amp; TIK</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">89.5</span><span class="text-[11px] text-[#4b5e82] font-medium block">75 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">89.5</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>PDDikti Kemdikbud</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -357,7 +363,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Statistika &amp; Sains Data</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">FMIPA</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Matematika &amp; TIK</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">92.0</span><span class="text-[11px] text-[#4b5e82] font-medium block">55 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">92.0</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://snpmb.bppp.kemdikbud.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>SNPMB BPPP</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -366,7 +372,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Teknik Industri</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Teknik</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Matematika &amp; Fisika</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">91.7</span><span class="text-[11px] text-[#4b5e82] font-medium block">85 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">91.7</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>PDDikti Kemdikbud</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -375,7 +381,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Ilmu Administrasi Bisnis</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Soshum</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Ilmu Administrasi</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Ekonomi &amp; Sosiologi</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">89.8</span><span class="text-[11px] text-[#4b5e82] font-medium block">95 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">89.8</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://snpmb.bppp.kemdikbud.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>SNPMB BPPP</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -384,7 +390,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Sastra Inggris</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Humaniora</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Ilmu Pengetahuan Budaya</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Bahasa Inggris &amp; Sastra</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">89.0</span><span class="text-[11px] text-[#4b5e82] font-medium block">80 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">89.0</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>PDDikti Kemdikbud</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -393,7 +399,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Bioteknologi / Biologi Terapan</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">FMIPA</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Biologi &amp; Kimia</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">89.2</span><span class="text-[11px] text-[#4b5e82] font-medium block">50 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">89.2</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://snpmb.bppp.kemdikbud.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>SNPMB BPPP</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -402,7 +408,7 @@
                   <td class="px-3.5 py-3 align-middle"><span class="font-bold text-[#0f1f4f] block">Teknik Lingkungan</span><span class="text-[11px] text-[#4b5e82] font-semibold block mt-0.5">Saintek</span></td>
                   <td class="px-3.5 py-3 font-medium text-[#263a66] align-middle">Fakultas Teknik</td>
                   <td class="px-3.5 py-3 align-middle"><span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#eaf5fc] text-[#152c6b] border border-[#c5e2f5] font-semibold text-[11px] whitespace-nowrap">Kimia &amp; Fisika</span></td>
-                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">88.9</span><span class="text-[11px] text-[#4b5e82] font-medium block">60 Kursi</span></td>
+                  <td class="px-3.5 py-3 text-center align-middle whitespace-nowrap"><span class="font-extrabold text-[#152c6b] block">88.9</span></td>
                   <td class="px-3.5 py-3 align-middle whitespace-nowrap"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="text-[#1e4b94] hover:text-[#12235c] hover:underline inline-flex items-center gap-1.5 font-semibold"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>PDDikti Kemdikbud</a></td>
                   <td class="px-3.5 py-3 text-center align-middle"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Unggul</span></td>
                 </tr>
@@ -416,11 +422,11 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#d4e6f4]">
             <div class="admin-section-heading">
               <h4 class="font-extrabold text-sm sm:text-base">
-                Bahan Referensi Resmi &amp; Tautan Acuan SNPMB
+                Bahan Referensi Resmi
               </h4>
 
             </div>
-            <button type="button" onclick="openModalAddReferensi()" class="admin-btn-primary px-3.5 py-2 rounded-xl font-bold text-xs flex items-center space-x-1.5 self-start sm:self-auto cursor-pointer">
+            <button type="button" onclick="openModalAddReferensi()" class="admin-btn-primary px-3.5 py-2 rounded-xl font-bold text-xs flex items-center space-x-1.5 self-end sm:self-auto cursor-pointer">
               <i class="fa-solid fa-plus text-sky-200"></i>
               <span>Tambah Bahan / Referensi</span>
             </button>
@@ -437,12 +443,13 @@
                   <th class="px-3.5 py-3 min-w-[155px]">Kategori</th>
                   <th class="px-3.5 py-3 min-w-[215px]">Tautan Sumber Resmi</th>
                   <th class="px-3.5 py-3 w-40 text-center">Status Sinkron</th>
+                  <th class="px-3.5 py-3 w-36 text-center">Tindakan</th>
                 </tr>
               </thead>
               <tbody id="admReferensiTableBody" class="text-[#0f1f4f] font-medium">
                 <tr>
                   <td class="px-3.5 py-3.5 text-center"><span class="admin-row-num">1</span></td>
-                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">PDDikti Kemendikbudristek RI</span><span class="text-[11.5px] text-[#4b5e82] block font-normal mt-0.5 leading-snug">Pangkalan Data Pendidikan Tinggi Nasional</span></td>
+                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">PDDikti Kemendikbudristek RI</span></td>
                   <td class="px-3.5 py-3.5 font-semibold text-[#263a66]">Kemendiktisaintek RI</td>
                   <td class="px-3.5 py-3.5"><span class="admin-cat-pill">Basis Data PTN</span></td>
                   <td class="px-3.5 py-3.5"><a href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" class="admin-link-chip"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>pddikti.kemdiktisaintek.go.id</a></td>
@@ -450,7 +457,7 @@
                 </tr>
                 <tr>
                   <td class="px-3.5 py-3.5 text-center"><span class="admin-row-num">2</span></td>
-                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">Portal Resmi SNPMB BPPP Kemdikbud</span><span class="text-[11.5px] text-[#4b5e82] block font-normal mt-0.5 leading-snug">Informasi Daya Tampung SNBP &amp; SNBT PTN Se-Indonesia</span></td>
+                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">Portal Resmi SNPMB BPPP Kemdikbud</span></td>
                   <td class="px-3.5 py-3.5 font-semibold text-[#263a66]">BPPP Kemdikbudristek</td>
                   <td class="px-3.5 py-3.5"><span class="admin-cat-pill">Seleksi Nasional</span></td>
                   <td class="px-3.5 py-3.5"><a href="https://snpmb.bppp.kemdikbud.go.id/" target="_blank" class="admin-link-chip"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>snpmb.bppp.kemdikbud.go.id</a></td>
@@ -458,7 +465,7 @@
                 </tr>
                 <tr>
                   <td class="px-3.5 py-3.5 text-center"><span class="admin-row-num">3</span></td>
-                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">Kepmendikbudristek No. 345/M/2022</span><span class="text-[11.5px] text-[#4b5e82] block font-normal mt-0.5 leading-snug">Petunjuk Teknis Mata Pelajaran Pendukung Prodi Seleksi Prestasi</span></td>
+                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">Kepmendikbudristek No. 345/M/2022</span></td>
                   <td class="px-3.5 py-3.5 font-semibold text-[#263a66]">Kemendikbudristek RI</td>
                   <td class="px-3.5 py-3.5"><span class="admin-cat-pill">Regulasi Resmi</span></td>
                   <td class="px-3.5 py-3.5"><a href="https://jdih.kemdikbud.go.id/" target="_blank" class="admin-link-chip"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>jdih.kemdikbud.go.id</a></td>
@@ -466,7 +473,7 @@
                 </tr>
                 <tr>
                   <td class="px-3.5 py-3.5 text-center"><span class="admin-row-num">4</span></td>
-                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">Ikatan Akuntan Indonesia (IAI)</span><span class="text-[11.5px] text-[#4b5e82] block font-normal mt-0.5 leading-snug">Standar Kurikulum Profesi Akuntan &amp; Jalur Sertifikasi CA</span></td>
+                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">Ikatan Akuntan Indonesia (IAI)</span></td>
                   <td class="px-3.5 py-3.5 font-semibold text-[#263a66]">Dewan Pengurus Nasional IAI</td>
                   <td class="px-3.5 py-3.5"><span class="admin-cat-pill">Profesi &amp; Sertifikasi</span></td>
                   <td class="px-3.5 py-3.5"><a href="https://iaiglobal.or.id/" target="_blank" class="admin-link-chip"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>iaiglobal.or.id</a></td>
@@ -474,7 +481,7 @@
                 </tr>
                 <tr>
                   <td class="px-3.5 py-3.5 text-center"><span class="admin-row-num">5</span></td>
-                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">Direktori Akreditasi BAN-PT</span><span class="text-[11.5px] text-[#4b5e82] block font-normal mt-0.5 leading-snug">Pangkalan Akreditasi Institusi &amp; Program Studi Perguruan Tinggi</span></td>
+                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">Direktori Akreditasi BAN-PT</span></td>
                   <td class="px-3.5 py-3.5 font-semibold text-[#263a66]">Badan Akreditasi Nasional PT</td>
                   <td class="px-3.5 py-3.5"><span class="admin-cat-pill">Mutu Akademik</span></td>
                   <td class="px-3.5 py-3.5"><a href="https://www.banpt.or.id/" target="_blank" class="admin-link-chip"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>banpt.or.id</a></td>
@@ -482,7 +489,7 @@
                 </tr>
                 <tr>
                   <td class="px-3.5 py-3.5 text-center"><span class="admin-row-num">6</span></td>
-                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">Tracer Study &amp; Buku Alumni SMAN 3 Jakarta</span><span class="text-[11.5px] text-[#4b5e82] block font-normal mt-0.5 leading-snug">Rekam Jejak Sebaran Penerimaan Alumni Teladan di PTN Favorit</span></td>
+                  <td class="px-3.5 py-3.5"><span class="font-bold text-[#0f1f4f] text-[13px] block">Tracer Study &amp; Buku Alumni SMAN 3 Jakarta</span></td>
                   <td class="px-3.5 py-3.5 font-semibold text-[#263a66]">Bimbingan Konseling SMAN 3</td>
                   <td class="px-3.5 py-3.5"><span class="admin-cat-pill">Data Historis Sekolah</span></td>
                   <td class="px-3.5 py-3.5"><span class="admin-link-chip cursor-default"><i class="fa-solid fa-file-excel text-emerald-600 text-[11px]"></i>Internal SMAN 3 Teladan</span></td>
@@ -502,7 +509,7 @@
               </h4>
 
             </div>
-            <button type="button" onclick="openModalAddPertanyaan()" class="admin-btn-primary px-3.5 py-2 rounded-xl font-bold text-xs flex items-center space-x-1.5 self-start sm:self-auto cursor-pointer">
+            <button type="button" onclick="openModalAddPertanyaan()" class="admin-btn-primary px-3.5 py-2 rounded-xl font-bold text-xs flex items-center space-x-1.5 self-end sm:self-auto cursor-pointer">
               <i class="fa-solid fa-plus text-sky-200"></i>
               <span>Tambah Pertanyaan / Q&amp;A</span>
             </button>
@@ -510,11 +517,11 @@
 
           <!-- Bagian A: 12 Butir Soal Asesmen RIASEC -->
           <div class="space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
               <span class="text-xs font-black uppercase tracking-wider text-teladan-navy">
                 12 Butir Instrumen Asesmen Holland RIASEC (Skala 1 - 5)
               </span>
-              <span class="text-[11px] font-bold text-emerald-600">Sinkron 100% dengan Tahap 2 Siswa</span>
+              <span class="text-[11px] font-bold text-emerald-600 shrink-0">Sinkron 100% dengan Tahap 2 Siswa</span>
             </div>
             <div class="admin-table-wrap overflow-x-auto text-xs">
               <table class="w-full min-w-[640px] text-left">
@@ -525,9 +532,10 @@
                     <th class="p-3">Teks Pernyataan Instrumen</th>
                     <th class="p-3 w-28 text-center">Skala Ukur</th>
                     <th class="p-3 w-28 text-center">Status</th>
+                    <th class="p-3 w-32 text-center">Tindakan</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-800 font-medium">
+                <tbody id="admRiasecTableBody" class="divide-y divide-slate-100 text-slate-800 font-medium">
                   <tr class="hover:bg-slate-50 transition"><td class="p-3 text-center font-bold text-slate-500">1</td><td class="p-3 font-bold text-teladan-navy">Realistic (R)</td><td class="p-3">Saya suka merakit atau memperbaiki perangkat komputer dan elektronika.</td><td class="p-3 text-center font-bold text-slate-600">1 s.d. 5</td><td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Aktif</span></td></tr>
                   <tr class="hover:bg-slate-50 transition"><td class="p-3 text-center font-bold text-slate-500">2</td><td class="p-3 font-bold text-teladan-navy">Realistic (R)</td><td class="p-3">Saya lebih memilih praktik langsung di laboratorium daripada membaca teori panjang.</td><td class="p-3 text-center font-bold text-slate-600">1 s.d. 5</td><td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Aktif</span></td></tr>
                   <tr class="hover:bg-slate-50 transition"><td class="p-3 text-center font-bold text-slate-500">3</td><td class="p-3 font-bold text-teladan-navy">Investigative (I)</td><td class="p-3">Saya tertarik menganalisis algoritma dan mencari solusi dari masalah logika yang rumit.</td><td class="p-3 text-center font-bold text-slate-600">1 s.d. 5</td><td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Aktif</span></td></tr>
@@ -547,11 +555,11 @@
 
           <!-- Bagian B: Bank Tanya Jawab FAQ Chatbot AI -->
           <div class="space-y-3 pt-3 border-t border-[#d4e6f4]">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
               <span class="text-xs font-black uppercase tracking-wider text-teladan-navy">
                 Bank Tanya Jawab &amp; Respon Otomatis Chatbot Asisten Karier
               </span>
-              <span class="text-[11px] font-bold text-[#1e4b94]">Sinkron dengan Dialog Tahap 3</span>
+              <span class="text-[11px] font-bold text-emerald-600 shrink-0">Sinkron dengan Dialog Tahap 3</span>
             </div>
             <div class="admin-table-wrap overflow-x-auto text-xs">
               <table class="w-full min-w-[640px] text-left">
@@ -562,9 +570,10 @@
                     <th class="p-3">Basis Pengetahuan / Rujukan Jawaban AI</th>
                     <th class="p-3 w-40">Sumber Rujukan Validasi</th>
                     <th class="p-3 w-28 text-center">Status</th>
+                    <th class="p-3 w-36 text-center">Tindakan</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 text-slate-800 font-medium">
+                <tbody id="admFaqTableBody" class="divide-y divide-slate-100 text-slate-800 font-medium">
                   <tr class="hover:bg-slate-50 transition">
                     <td class="p-3 text-center font-bold text-slate-500">1</td>
                     <td class="p-3 font-bold text-teladan-navy">Prospek kerja &amp; peluang karier lulusan</td>
@@ -822,6 +831,163 @@
           <button type="submit" class="px-5 py-2 rounded-xl bg-teladan-navy hover:bg-teladan-navyDark text-white font-bold transition shadow-sm">Simpan Mapel</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI AKSI ADMIN (BERPOLA SAMA DENGAN RESET AKUN SISWA) -->
+  <div id="modalAdminConfirmAction"
+    class="fixed inset-0 z-50 bg-[#0f1f4f]/55 backdrop-blur-sm hidden items-center justify-center p-4"
+    onclick="if(event.target === this) closeAdminConfirmModal()">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-[#c5e2f5] overflow-hidden animate-fade-in">
+      <div class="admin-modal-header px-5 py-4 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center flex-shrink-0">
+            <i id="confirmModalHeaderIcon" class="fa-solid fa-trash-can text-sky-200 text-base"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="confirmModalTitle" class="font-extrabold text-sm sm:text-base leading-tight text-white">Konfirmasi Tindakan</h3>
+            <p id="confirmModalSubtitle" class="text-[11px] text-sky-100/90 font-medium mt-0.5 truncate">Pastikan tindakan sudah benar</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminConfirmModal()"
+          class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition flex-shrink-0 cursor-pointer"
+          aria-label="Tutup modal">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <div id="confirmModalBody" class="p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-[#eaf5fc] to-[#f5fafe] border border-[#c5e2f5]">
+          <div class="w-10 h-10 rounded-xl bg-[#152c6b] text-white flex items-center justify-center font-extrabold text-sm flex-shrink-0 shadow-xs">
+            <i id="confirmModalTargetIcon" class="fa-solid fa-user-tie text-sky-200"></i>
+          </div>
+          <div class="min-w-0">
+            <span id="confirmModalTargetLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-[#4b5e82] block">Target Data</span>
+            <p id="confirmModalTargetName" class="font-extrabold text-sm text-[#0f1f4f] truncate">-</p>
+          </div>
+        </div>
+
+        <div id="confirmModalDetails" class="space-y-2 text-xs text-[#263a66] leading-relaxed bg-white rounded-2xl p-3.5 border border-[#e4f0fa]"></div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#e8f2fb]">
+          <button type="button" onclick="closeAdminConfirmModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
+            Batal
+          </button>
+          <button type="button" id="btnExecuteAdminConfirm" onclick="executeAdminConfirmModal()"
+            class="px-4 py-2.5 rounded-xl text-white font-bold text-xs flex items-center gap-2 transition shadow-md cursor-pointer"
+            style="background: linear-gradient(135deg, #12235c 0%, #1e4b94 60%, #2b6cb0 100%);">
+            <i id="confirmModalBtnIcon" class="fa-solid fa-check text-sky-200"></i>
+            <span id="confirmModalBtnText">Ya, Lanjutkan</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="confirmModalSuccessBody" class="hidden p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
+            <i class="fa-solid fa-check text-base"></i>
+          </div>
+          <div class="min-w-0">
+            <p id="confirmModalSuccessTitle" class="font-extrabold text-sm text-emerald-900">Tindakan Berhasil</p>
+            <p id="confirmModalSuccessSub" class="text-[11.5px] text-emerald-700 font-medium mt-0.5">-</p>
+          </div>
+        </div>
+        <div id="confirmModalExtraBox" class="hidden p-3.5 rounded-2xl bg-[#eaf5fc] border border-[#c5e2f5] text-xs text-[#0f1f4f] flex items-center justify-between gap-2">
+          <span>Sandi baru: <code id="confirmModalNewPwd" class="font-mono font-extrabold text-sm text-[#152c6b]">-</code></span>
+          <button type="button" onclick="navigator.clipboard?.writeText(document.getElementById('confirmModalNewPwd')?.textContent || ''); showNotification('Sandi baru disalin!');" class="px-3 py-1 rounded-lg bg-[#152c6b] text-white font-bold text-[11px] cursor-pointer">Salin</button>
+        </div>
+        <div class="flex justify-end pt-2 border-t border-[#e8f2fb]">
+          <button type="button" onclick="closeAdminConfirmModal()"
+            class="px-5 py-2.5 rounded-xl text-white font-bold text-xs shadow transition cursor-pointer"
+            style="background: linear-gradient(135deg, #12235c 0%, #1e4b94 60%, #2b6cb0 100%);">
+            Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT AKUN SISWA (ADMIN) -->
+  <div id="modalEditStudent" class="fixed inset-0 z-50 bg-[#0f1f4f]/55 backdrop-blur-sm hidden items-center justify-center p-4"
+    onclick="if(event.target === this) closeEditStudentModal()">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-[#c5e2f5] overflow-hidden animate-fade-in">
+      <div class="admin-modal-header px-5 py-4 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-pen-to-square text-sky-200 text-base"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base leading-tight text-white">Edit Data Siswa</h3>
+            <p class="text-[11px] text-sky-100/90 font-medium mt-0.5">Perbarui nama atau kelas siswa</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeEditStudentModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-3.5 text-xs">
+        <div>
+          <label for="editStudentNama" class="block font-bold text-[#0f1f4f] mb-1">Nama Lengkap Siswa</label>
+          <input id="editStudentNama" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#1e4b94] focus:outline-none font-semibold">
+        </div>
+        <div>
+          <label for="editStudentKelas" class="block font-bold text-[#0f1f4f] mb-1">Kelas / Rombel</label>
+          <input id="editStudentKelas" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#1e4b94] focus:outline-none font-semibold">
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#e8f2fb]">
+          <button type="button" onclick="deleteEditingStudentAccount()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition cursor-pointer">
+            <i class="fa-solid fa-trash-can mr-1.5"></i>Hapus Akun
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeEditStudentModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Batal</button>
+            <button id="btnSubmitEditStudent" type="button" onclick="submitEditStudent()" class="px-5 py-2 rounded-xl text-white font-bold text-xs shadow transition cursor-pointer" style="background: linear-gradient(135deg, #12235c 0%, #1e4b94 60%, #2b6cb0 100%);">Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT JURUSAN & MAPEL (ADMIN) -->
+  <div id="modalEditJurusan" class="fixed inset-0 z-50 bg-[#0f1f4f]/55 backdrop-blur-sm hidden items-center justify-center p-4"
+    onclick="if(event.target === this) closeEditJurusanModal()">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-[#c5e2f5] overflow-hidden animate-fade-in">
+      <div class="admin-modal-header px-5 py-4 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-graduation-cap text-sky-200 text-base"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base leading-tight text-white">Edit Data Jurusan &amp; Mapel</h3>
+            <p class="text-[11px] text-sky-100/90 font-medium mt-0.5">Sesuaikan program studi dan mapel pendukung</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeEditJurusanModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-3.5 text-xs">
+        <div>
+          <label for="editJurusanProdi" class="block font-bold text-[#0f1f4f] mb-1">Nama Program Studi</label>
+          <input id="editJurusanProdi" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#1e4b94] focus:outline-none font-semibold">
+        </div>
+        <div>
+          <label for="editJurusanRumpun" class="block font-bold text-[#0f1f4f] mb-1">Rumpun Ilmu</label>
+          <select id="editJurusanRumpun" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#1e4b94] focus:outline-none font-semibold">
+            <option value="Saintek">Saintek</option>
+            <option value="Soshum">Soshum</option>
+            <option value="Campuran">Campuran</option>
+          </select>
+        </div>
+        <div>
+          <label for="editJurusanMapel" class="block font-bold text-[#0f1f4f] mb-1">Mapel Pendukung SNBP</label>
+          <input id="editJurusanMapel" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-[#1e4b94] focus:outline-none font-semibold">
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#e8f2fb]">
+          <button type="button" onclick="closeEditJurusanModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Batal</button>
+          <button type="button" onclick="submitEditJurusan()" class="px-5 py-2 rounded-xl text-white font-bold text-xs shadow transition cursor-pointer" style="background: linear-gradient(135deg, #12235c 0%, #1e4b94 60%, #2b6cb0 100%);">Simpan Perubahan</button>
+        </div>
+      </div>
     </div>
   </div>
 

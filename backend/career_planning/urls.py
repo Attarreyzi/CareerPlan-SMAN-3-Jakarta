@@ -19,6 +19,7 @@ from accounts.views import (
     AdminExportStudentsExcelView,
     AdminPrintStudentSlipsView,
     AdminDownloadStudentSlipsPDFView,
+    AdminReferensiInspectAPIView,
 )
 from academic.views import RaporNilaiAPIView, PortofolioAPIView, ValidateDocumentAPIView, ChatbotKonselorAPIView, TkaNilaiAPIView
 from assessment.views import RiasecQuestionsAPIView, RiasecSubmitAPIView, RiasecStudentResultAPIView
@@ -258,6 +259,7 @@ urlpatterns = [
     path('api/admin/students/cetak-slip-pdf/', AdminDownloadStudentSlipsPDFView.as_view(), name='api_admin_students_cetak_slip_pdf'),
     path('api/admin/students/reset-password/', AdminResetPasswordAPIView.as_view(), name='api_admin_reset_password'),
     path('api/admin/bk/', AdminBKTeachersAPIView.as_view(), name='api_admin_bk'),
+    path('api/admin/referensi/inspect/', AdminReferensiInspectAPIView.as_view(), name='api_admin_referensi_inspect'),
 ]
 
 from django.conf import settings
