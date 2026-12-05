@@ -341,6 +341,21 @@ async function apiAdminDeleteStudent(studentId) {
   }
 }
 
+async function apiImportStudentsExcel(file) {
+  try {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await fetch(`${API_BASE}/api/admin/students/import-excel/`, {
+      method: 'POST',
+      body: formData
+    });
+    const data = await res.json();
+    return { success: res.ok, data };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
 async function apiAdminGetBKList() {
   try {
     const res = await fetch(`${API_BASE}/api/admin/bk/`);

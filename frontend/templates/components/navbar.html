@@ -45,21 +45,31 @@
 
     <!-- Tombol Hamburger Menu Versi MOBILE (Tampil di layar mobile & tablet / < 1024px) -->
     <div class="flex lg:hidden items-center space-x-1.5">
-      <!-- Quick User Avatar Mini di Header Mobile -->
+      <!-- Quick User Avatar Mini di Header Mobile (Siswa) -->
       <button id="mobileTopAvatarBtn" onclick="toggleStudentSidebar()"
         class="hidden w-8 h-8 rounded-full bg-teladan-sky text-teladan-navy font-black text-xs items-center justify-center shadow-xs border border-white/30 active:scale-95 cursor-pointer"
         title="Buka Menu Alur Karier">
         <span id="mobileTopUserInitial">NH</span>
       </button>
 
-      <!-- Hamburger Button untuk Membuka/Menutup Sidebar Alur Karier di Mobile -->
+      <!-- Quick Role Pill Khusus Mobile (Admin: ADMIN, BK: Nama Akun BK) di sebelah kiri Hamburger -->
+      <button id="mobileRoleProfileBtn" type="button" onclick="handleTopProfileBtnClick()"
+        class="hidden items-center space-x-1.5 px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white transition active:scale-95 flex-shrink-0 cursor-pointer overflow-hidden shadow-xs max-w-[140px]"
+        title="Akun Aktif">
+        <span id="mobileRoleInitial"
+          class="w-5 h-5 rounded-full bg-teladan-sky text-teladan-navy font-black text-[10px] flex items-center justify-center flex-shrink-0">AD</span>
+        <span id="mobileRoleLabel"
+          class="text-[11px] font-bold text-white tracking-tight truncate whitespace-nowrap select-none">ADMIN</span>
+      </button>
+
+      <!-- Hamburger Button untuk Membuka/Menutup Sidebar/Drawer di Mobile (paling kanan) -->
       <button id="mobileMenuBtn" onclick="toggleStudentSidebar()"
         class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/20 text-white flex items-center justify-center shadow-xs transition cursor-pointer"
         aria-label="Buka Menu Navigasi Alur">
         <i id="mobileMenuIcon" class="fa-solid fa-bars text-base transition-transform duration-200"></i>
       </button>
 
-      <!-- Tombol Keluar Khusus Mobile untuk Portal BK (yang tidak memakai sidebar) -->
+      <!-- Tombol Keluar Khusus Mobile (Cadangan) -->
       <button id="mobileLogoutBtn" type="button" onclick="doLogout()"
         class="hidden items-center space-x-1.5 px-3 min-h-[40px] rounded-xl bg-teladan-red hover:bg-teladan-redHover text-white text-xs font-bold shadow transition active:scale-95 cursor-pointer"
         title="Keluar dari Akun">

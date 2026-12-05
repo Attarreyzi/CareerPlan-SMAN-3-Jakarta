@@ -1216,7 +1216,7 @@
     window.activeStudentId = activeStudentId;
   </script>
 
-  <script src="/static/js/api.js?v=f3be61f-20261203"
+  <script src="/static/js/api.js?v=20261204-excel-import"
     onerror="if(!window.apiLogin){var s=document.createElement('script');s.src='backend/static/js/api.js';document.head.appendChild(s);}"></script>
 
   <script>
@@ -1525,6 +1525,10 @@
       if (navUserInitial) navUserInitial.textContent = 'BK';
       const navStudentLabel = document.getElementById('navStudentLabel');
       if (navStudentLabel) navStudentLabel.textContent = user.full_name || 'Guru BK';
+      const mobileRoleInitial = document.getElementById('mobileRoleInitial');
+      if (mobileRoleInitial) mobileRoleInitial.textContent = 'BK';
+      const mobileRoleLabel = document.getElementById('mobileRoleLabel');
+      if (mobileRoleLabel) mobileRoleLabel.textContent = user.full_name || 'Guru BK';
       navigateTo('bk');
       if (typeof loadBKTableFromBackend === 'function') {
         loadBKTableFromBackend().catch(err => console.warn('BK background load error:', err));
@@ -1552,7 +1556,11 @@
       const navUserInitial = document.getElementById('navUserInitial');
       if (navUserInitial) navUserInitial.textContent = 'AD';
       const navStudentLabel = document.getElementById('navStudentLabel');
-      if (navStudentLabel) navStudentLabel.textContent = user.full_name || 'Admin';
+      if (navStudentLabel) navStudentLabel.textContent = 'ADMIN';
+      const mobileRoleInitial = document.getElementById('mobileRoleInitial');
+      if (mobileRoleInitial) mobileRoleInitial.textContent = 'AD';
+      const mobileRoleLabel = document.getElementById('mobileRoleLabel');
+      if (mobileRoleLabel) mobileRoleLabel.textContent = 'ADMIN';
       navigateTo('admin');
       if (typeof loadAdminStudentsFromBackend === 'function') {
         loadAdminStudentsFromBackend().catch(err => console.warn('Admin background load error:', err));
@@ -1719,12 +1727,31 @@
     }
 
     function syncStudentSidebarUserInfo() {
-      const nama = document.getElementById('inputNamaLengkap') ? document.getElementById('inputNamaLengkap').value : (window.currentStudentName || 'Nabila Halim');
-      const kelas = document.getElementById('inputKelasRombel') ? document.getElementById('inputKelasRombel').value : 'XII MIPA 1';
-
+      const role = window.currentRole || (typeof localStorage !== 'undefined' && localStorage.getItem('currentRole')) || 'siswa';
       const sideUserName = document.getElementById('sideUserNameText');
       const sideUserClass = document.getElementById('sideUserClassText');
       const sideUserAvatar = document.getElementById('sideUserAvatar');
+
+      if (role === 'admin') {
+        if (sideUserName) sideUserName.textContent = 'ADMIN';
+        if (sideUserClass) sideUserClass.textContent = 'Administrator Sistem';
+        if (sideUserAvatar) sideUserAvatar.textContent = 'AD';
+        return;
+      }
+      if (role === 'bk') {
+        let bkName = 'Guru BK';
+        try {
+          const u = JSON.parse((typeof sessionStorage !== 'undefined' && sessionStorage.getItem('currentUser')) || (typeof localStorage !== 'undefined' && localStorage.getItem('currentUser')) || 'null');
+          if (u && u.full_name) bkName = u.full_name;
+        } catch (e) {}
+        if (sideUserName) sideUserName.textContent = bkName;
+        if (sideUserClass) sideUserClass.textContent = 'Guru Bimbingan Konseling';
+        if (sideUserAvatar) sideUserAvatar.textContent = 'BK';
+        return;
+      }
+
+      const nama = document.getElementById('inputNamaLengkap') ? document.getElementById('inputNamaLengkap').value : (window.currentStudentName || 'Nabila Halim');
+      const kelas = document.getElementById('inputKelasRombel') ? document.getElementById('inputKelasRombel').value : 'XII MIPA 1';
 
       if (sideUserName) sideUserName.textContent = nama;
       if (sideUserClass) sideUserClass.textContent = `Kelas ${kelas}`;
@@ -2061,7 +2088,7 @@
       const logoutBtn = document.getElementById('logoutBtn');
       const topStudentProfileBtn = document.getElementById('topStudentProfileBtn');
       const mobileTopAvatarBtn = document.getElementById('mobileTopAvatarBtn');
-
+      const mobileRoleProfileBtn = document.getElementById('mobileRoleProfileBtn');
       const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
 
       if (viewName === 'login') {
@@ -2079,6 +2106,10 @@
         if (mobileTopAvatarBtn) {
           mobileTopAvatarBtn.classList.add('hidden');
           mobileTopAvatarBtn.classList.remove('flex');
+        }
+        if (mobileRoleProfileBtn) {
+          mobileRoleProfileBtn.classList.add('hidden');
+          mobileRoleProfileBtn.classList.remove('flex');
         }
         if (typeof toggleMobileMenu === 'function') toggleMobileMenu(false);
         showStudentSidebar(false);
@@ -2102,10 +2133,18 @@
             mobileLogoutBtn.classList.add('hidden');
             mobileLogoutBtn.classList.remove('flex');
           }
+          if (mobileRoleProfileBtn) {
+            mobileRoleProfileBtn.classList.add('hidden');
+            mobileRoleProfileBtn.classList.remove('flex');
+          }
           const sMenu = document.getElementById('studentSidebarMenu');
           const aMenu = document.getElementById('adminSidebarMenu');
+          const bMenu = document.getElementById('bkSidebarMenu');
+          const sidebarEl = document.getElementById('studentSidebarDashboard');
+          if (sidebarEl) sidebarEl.classList.remove('lg:hidden');
           if (sMenu) sMenu.classList.remove('hidden');
           if (aMenu) aMenu.classList.add('hidden');
+          if (bMenu) bMenu.classList.add('hidden');
           const brandSub = document.getElementById('sidebarBrandSub');
           if (brandSub) brandSub.textContent = 'Portal Karier Siswa';
           showStudentSidebar(true);
@@ -2115,11 +2154,15 @@
             topStudentProfileBtn.classList.add('flex');
           }
           if (mobileTopAvatarBtn) {
-            mobileTopAvatarBtn.classList.remove('hidden');
-            mobileTopAvatarBtn.classList.add('flex');
+            mobileTopAvatarBtn.classList.add('hidden');
+            mobileTopAvatarBtn.classList.remove('flex');
           }
           if (mobileMenuBtn) {
             mobileMenuBtn.classList.remove('hidden');
+          }
+          if (mobileRoleProfileBtn) {
+            mobileRoleProfileBtn.classList.remove('hidden');
+            mobileRoleProfileBtn.classList.add('flex');
           }
           if (mobileLogoutBtn) {
             mobileLogoutBtn.classList.add('hidden');
@@ -2127,8 +2170,12 @@
           }
           const sMenu = document.getElementById('studentSidebarMenu');
           const aMenu = document.getElementById('adminSidebarMenu');
+          const bMenu = document.getElementById('bkSidebarMenu');
+          const sidebarEl = document.getElementById('studentSidebarDashboard');
+          if (sidebarEl) sidebarEl.classList.remove('lg:hidden');
           if (sMenu) sMenu.classList.add('hidden');
           if (aMenu) aMenu.classList.remove('hidden');
+          if (bMenu) bMenu.classList.add('hidden');
           const brandSub = document.getElementById('sidebarBrandSub');
           if (brandSub) brandSub.textContent = 'Portal Administrasi';
           const sideUserName = document.getElementById('sideUserNameText');
@@ -2141,21 +2188,39 @@
           setTimeout(updateSidebarActivePill, 60);
         } else {
           if (topStudentProfileBtn) {
-            topStudentProfileBtn.classList.add('hidden');
-            topStudentProfileBtn.classList.remove('flex');
+            topStudentProfileBtn.classList.remove('hidden');
+            topStudentProfileBtn.classList.add('flex');
           }
           if (mobileTopAvatarBtn) {
             mobileTopAvatarBtn.classList.add('hidden');
             mobileTopAvatarBtn.classList.remove('flex');
           }
           if (mobileMenuBtn) {
-            mobileMenuBtn.classList.add('hidden');
+            mobileMenuBtn.classList.remove('hidden');
+          }
+          if (mobileRoleProfileBtn) {
+            mobileRoleProfileBtn.classList.remove('hidden');
+            mobileRoleProfileBtn.classList.add('flex');
           }
           if (mobileLogoutBtn) {
-            mobileLogoutBtn.classList.remove('hidden');
-            mobileLogoutBtn.classList.add('flex');
+            mobileLogoutBtn.classList.add('hidden');
+            mobileLogoutBtn.classList.remove('flex');
           }
+          const sMenu = document.getElementById('studentSidebarMenu');
+          const aMenu = document.getElementById('adminSidebarMenu');
+          const bMenu = document.getElementById('bkSidebarMenu');
+          const sidebarEl = document.getElementById('studentSidebarDashboard');
+          if (sMenu) sMenu.classList.add('hidden');
+          if (aMenu) aMenu.classList.add('hidden');
+          if (bMenu) bMenu.classList.remove('hidden');
+          const brandSub = document.getElementById('sidebarBrandSub');
+          if (brandSub) brandSub.textContent = 'Portal Guru BK';
           showStudentSidebar(false);
+          if (sidebarEl) {
+            sidebarEl.classList.remove('hidden');
+            sidebarEl.classList.add('lg:hidden');
+          }
+          syncStudentSidebarUserInfo();
         }
       }
 
@@ -4643,6 +4708,7 @@
     }
 
     function switchJalurMinat(jalur) {
+      window.activeJalurMinat = jalur;
       const cardA = document.getElementById('cardJalurMinatAwal');
       const cardB = document.getElementById('cardJalurRiasec');
       const badgeA = document.getElementById('badgeJalurMinatAwal');
@@ -5665,11 +5731,11 @@
         const tbody = document.getElementById('bkTableBody');
         if (!tbody) return;
         tbody.innerHTML = '';
-        res.data.students.forEach(s => {
+        res.data.students.forEach((s, idx) => {
           const tr = document.createElement('tr');
           tr.className = "hover:bg-blue-50/50 transition";
           tr.innerHTML = `
-            <td class="p-3.5 font-mono text-slate-500">${s.nisn}</td>
+            <td class="p-3.5 text-center font-mono text-slate-500">${idx + 1}</td>
             <td class="p-3.5 font-bold text-teladan-navy">${s.nama}</td>
             <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">${s.kelas}</span></td>
             <td class="p-3.5 font-bold text-emerald-600">${s.rata_rapor}</td>
@@ -5733,7 +5799,8 @@
         const res = await apiGetBKStudents('');
         if (res.success && res.data && res.data.students) {
           window.adminStudentsData = res.data.students;
-          renderAdminStudentsTable(res.data.students);
+          populateAdminClassFilter(res.data.students);
+          filterAdminStudents();
         } else {
           tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-rose-500 font-medium">Gagal memuat data siswa. Silakan klik tombol muat ulang.</td></tr>';
         }
@@ -5784,12 +5851,47 @@
       });
     }
 
+    function populateAdminClassFilter(students) {
+      const select = document.getElementById('admStudentFilterKelas');
+      if (!select) return;
+      const list = Array.isArray(students) ? students : [];
+      const prevVal = select.value;
+      const counts = {};
+      list.forEach(s => {
+        const cls = String(s.kelas || '').trim();
+        if (cls) counts[cls] = (counts[cls] || 0) + 1;
+      });
+      const classes = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
+      select.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = '';
+      allOpt.textContent = `Semua Kelas (${list.length} Siswa)`;
+      select.appendChild(allOpt);
+      classes.forEach(cls => {
+        const opt = document.createElement('option');
+        opt.value = cls;
+        opt.textContent = `${cls} (${counts[cls]} Siswa)`;
+        select.appendChild(opt);
+      });
+      if (prevVal && counts[prevVal]) {
+        select.value = prevVal;
+      }
+    }
+
     function filterAdminStudents() {
       const q = document.getElementById('admStudentSearchInput') ? document.getElementById('admStudentSearchInput').value.toLowerCase().trim() : '';
+      const qNorm = q.replace(/[\s-]+/g, '');
       const k = document.getElementById('admStudentFilterKelas') ? document.getElementById('admStudentFilterKelas').value : '';
       if (!window.adminStudentsData) return;
       const filtered = window.adminStudentsData.filter(s => {
-        const matchQ = !q || s.nama.toLowerCase().includes(q) || s.nisn.includes(q);
+        const kelasRaw = (s.kelas || '').toLowerCase();
+        const kelasNorm = kelasRaw.replace(/[\s-]+/g, '');
+        const matchQ = !q
+          || (s.nama || '').toLowerCase().includes(q)
+          || kelasRaw.includes(q)
+          || (qNorm && kelasNorm.includes(qNorm))
+          || (s.username || '').toLowerCase().includes(q)
+          || (s.nisn || '').toLowerCase().includes(q);
         const matchK = !k || s.kelas === k;
         return matchQ && matchK;
       });
@@ -6049,14 +6151,31 @@
       const topCode = dimArray.slice(0, 3).map(d => d.code).join('');
       const hollandCard = document.getElementById('rekapCardHollandCode');
       const hasRiasecScores = dimArray.some(dimension => dimension.score > 0);
-      if (hollandCard) hollandCard.textContent = hasRiasecScores ? topCode : 'Belum ada hasil kuis';
+      const isMinatAwalActive = window.profileMinatStatus === 'sudah' || window.activeJalurMinat === 'minat_awal';
+      const showRiasecChart = hasRiasecScores && !isMinatAwalActive;
+
+      const riasecChartCard = document.getElementById('rekapRiasecChartCard');
+      const rekapChartGrid = document.getElementById('rekapChartGrid');
+      if (riasecChartCard) riasecChartCard.hidden = !showRiasecChart;
+      if (rekapChartGrid) rekapChartGrid.classList.toggle('is-single-chart', !showRiasecChart);
+
+      if (hollandCard) {
+        if (isMinatAwalActive) {
+          const selectedMinat = document.querySelector('#panelMinatAwalSudah input[name="rumpunPilihan"]:checked')?.value
+            || document.getElementById('profileSelectedFieldName')?.textContent?.trim()
+            || 'Minat Awal Dipilih';
+          hollandCard.textContent = selectedMinat;
+        } else {
+          hollandCard.textContent = hasRiasecScores ? topCode : 'Belum ada hasil kuis';
+        }
+      }
 
       const dataRiasec = [scoreR, scoreI, scoreA, scoreS, scoreE, scoreC];
 
       const ctxRadar = document.getElementById('chartRiasecRadar');
-      document.getElementById('rekapRiasecEmpty').hidden = hasRiasecScores;
-      if (ctxRadar) ctxRadar.hidden = !hasRiasecScores;
-      if (ctxRadar && hasRiasecScores && canDrawCharts) {
+      document.getElementById('rekapRiasecEmpty').hidden = showRiasecChart;
+      if (ctxRadar) ctxRadar.hidden = !showRiasecChart;
+      if (ctxRadar && showRiasecChart && canDrawCharts) {
         if (chartRadarInstance) {
           chartRadarInstance.destroy();
         }
@@ -6761,6 +6880,7 @@
     function handleAdminExcelSelected(event) {
       const file = event.target.files ? event.target.files[0] : null;
       const label = document.getElementById('adminExcelFileNameLabel');
+      window._useSampleRosterImport = false;
       if (file && label) {
         label.textContent = `File terpilih: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
       }
@@ -6768,15 +6888,76 @@
 
     function loadSampleTemplateSiswaExcel() {
       const label = document.getElementById('adminExcelFileNameLabel');
+      const fileInput = document.getElementById('adminExcelFileInput');
+      if (fileInput) fileInput.value = '';
+      window._useSampleRosterImport = true;
       if (label) {
         label.textContent = "Data Roster_Resmi_SMAN3_Jakarta_Kelas_XII.xlsx (100 Siswa Terverifikasi)";
       }
       showNotification("Template roster resmi 100 siswa SMAN 3 Jakarta siap diimpor!");
     }
 
-    function submitAdminImportExcel() {
+    async function submitAdminImportExcel() {
+      const fileInput = document.getElementById('adminExcelFileInput');
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
       const checkEmail = document.getElementById('checkSendActivationEmail');
       const isAutoEmail = checkEmail ? checkEmail.checked : true;
+
+      if (!file && !window._useSampleRosterImport) {
+        showNotification('Pilih file Excel / CSV terlebih dahulu.', 'error');
+        return;
+      }
+
+      if (file) {
+        const submitBtn = document.getElementById('btnSubmitAdminImportExcel');
+        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengimpor...</span>';
+        }
+        try {
+          showNotification('Mengimpor data siswa dari file...');
+          let res;
+          if (typeof apiImportStudentsExcel === 'function') {
+            res = await apiImportStudentsExcel(file);
+          } else {
+            try {
+              const base = typeof API_BASE !== 'undefined' ? API_BASE : '';
+              const formData = new FormData();
+              formData.append('file', file);
+              const rawRes = await fetch(`${base}/api/admin/students/import-excel/`, {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: formData
+              });
+              const data = await rawRes.json().catch(() => ({}));
+              res = { success: rawRes.ok, data };
+            } catch (err) {
+              res = { success: false, error: err.message };
+            }
+          }
+          if (!res.success || !res.data?.success) {
+            showNotification(res.data?.error || res.error || 'Gagal mengimpor file Excel/CSV.', 'error');
+            return;
+          }
+          if (fileInput) fileInput.value = '';
+          const label = document.getElementById('adminExcelFileNameLabel');
+          if (label) label.textContent = 'Klik untuk pilih file Excel / CSV';
+          closeModalAdminImportExcel();
+          if (typeof loadAdminStudentsFromBackend === 'function') {
+            await loadAdminStudentsFromBackend();
+          }
+          showNotification(res.data.message || `Berhasil mengimpor ${res.data.total_imported || 0} siswa!`);
+          return;
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+          }
+        }
+      }
+
+      window._useSampleRosterImport = false;
       closeModalAdminImportExcel();
 
       // Refresh admin table instantly from 100 students

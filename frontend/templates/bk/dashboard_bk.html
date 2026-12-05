@@ -13,7 +13,7 @@
           <p class="text-xs sm:text-[13px] text-sky-100/95 leading-relaxed max-w-xl">Pantau daftar kelas, cari siswa, dan tinjau detail progres perencanaan karier secara aman.</p>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 relative z-10">
+        <div class="flex items-center justify-end relative z-10 flex-shrink-0">
           <!-- Tombol Download Dokumen Master BK -->
           <a href="/download-laporan-lengkap/" target="_blank"
             class="px-4 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-[#eaf5fc] text-[#152c6b] text-xs font-extrabold flex items-center justify-center gap-2 shadow-md transition flex-shrink-0"
@@ -21,29 +21,28 @@
             <i class="fa-solid fa-file-pdf text-[#1e4b94]"></i>
             <span>Unduh Laporan Lengkap BK</span>
           </a>
+        </div>
+      </div>
 
-          <!-- Search Bar -->
-          <div class="relative w-full sm:w-64">
-            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-[#4b5e82]">
-              <i class="fa-solid fa-magnifying-glass text-xs"></i>
-            </span>
-            <input type="text" id="bkSearchInput" onkeyup="filterBKSiswaTable()"
-              placeholder="Cari nama siswa atau kelas..."
-              class="w-full min-h-[42px] pl-9 pr-4 py-2 text-xs rounded-xl bg-white/95 border border-white/60 text-[#0f1f4f] placeholder-[#64748b] focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-300 font-semibold shadow-sm">
-          </div>
+      <!-- Search Bar (Di antara Card Atas & Tabel Siswa) -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4">
+        <div class="relative w-full">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-[#4b5e82]">
+            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+          </span>
+          <input type="text" id="bkSearchInput" oninput="filterBKSiswaTable()" onkeyup="filterBKSiswaTable()"
+            placeholder="Cari nama siswa atau kelas..."
+            class="w-full min-h-[42px] pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl bg-slate-50 border border-slate-200 text-[#0f1f4f] placeholder-[#64748b] focus:bg-white focus:border-[#1e4b94] focus:outline-none focus:ring-2 focus:ring-sky-200 font-semibold transition">
         </div>
       </div>
 
       <!-- Students Table (Selaras HD Table Palette) -->
       <div class="bk-table-card">
-        <div class="sm:hidden px-4 py-2.5 bg-[#eaf5fc] border-b border-[#c5e2f5] text-[11px] text-[#152c6b] font-bold flex items-center justify-between">
-          <span><i class="fa-solid fa-hand-pointer mr-1.5 text-[#1e4b94]"></i>Ketuk nama siswa untuk membuka atau menutup detail</span>
-        </div>
         <div class="bk-table-wrap overflow-x-auto">
           <table class="w-full min-w-[700px] text-left text-xs">
             <thead class="uppercase font-extrabold tracking-wider">
               <tr>
-                <th class="p-3.5">NISN / No</th>
+                <th class="p-3.5 text-center w-14">No</th>
                 <th class="p-3.5">Nama Siswa</th>
                 <th class="p-3.5">Kelas</th>
                 <th class="p-3.5">Rata Rapor</th>
@@ -54,7 +53,7 @@
             </thead>
             <tbody id="bkTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
               <tr class="hover:bg-blue-50/50 transition">
-                <td class="p-3.5 font-mono text-slate-500">0067821901</td>
+                <td class="p-3.5 text-center font-mono text-slate-500">1</td>
                 <td class="p-3.5 font-bold text-teladan-navy">raditya pratama</td>
                 <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">XII MIPA
                     3</span></td>
@@ -72,7 +71,7 @@
                 </td>
               </tr>
               <tr class="hover:bg-blue-50/50 transition">
-                <td class="p-3.5 font-mono text-slate-500">0067821902</td>
+                <td class="p-3.5 text-center font-mono text-slate-500">2</td>
                 <td class="p-3.5 font-bold text-teladan-navy">Adinda Putri Kinanti</td>
                 <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">XII MIPA
                     1</span></td>
@@ -90,7 +89,7 @@
                 </td>
               </tr>
               <tr class="hover:bg-blue-50/50 transition">
-                <td class="p-3.5 font-mono text-slate-500">0067821903</td>
+                <td class="p-3.5 text-center font-mono text-slate-500">3</td>
                 <td class="p-3.5 font-bold text-teladan-navy">Bima Sakti Nugraha</td>
                 <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">XII IPS
                     2</span></td>

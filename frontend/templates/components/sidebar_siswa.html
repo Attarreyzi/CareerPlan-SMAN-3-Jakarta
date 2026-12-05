@@ -145,9 +145,34 @@
     </button>
   </nav>
 
+  <!-- Menu Navigasi Guru BK (Khusus Mobile Drawer) -->
+  <nav class="sidebar-menu hidden" id="bkSidebarMenu">
+    <div class="menu-section-label">Portal Guru BK</div>
+
+    <button type="button" id="sideNavBkStudents" onclick="navigateTo('bk'); toggleStudentSidebar(false);"
+      class="sidebar-nav-item active" data-tooltip="Daftar Siswa Kelas XII">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-users"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Daftar Siswa Kelas XII</span>
+      </div>
+    </button>
+
+    <a href="/download-laporan-lengkap/" target="_blank" onclick="toggleStudentSidebar(false);"
+      class="sidebar-nav-item" data-tooltip="Unduh Laporan Lengkap BK">
+      <div class="item-icon-wrap">
+        <i class="fa-solid fa-file-pdf"></i>
+      </div>
+      <div class="item-text-wrap">
+        <span class="item-title">Unduh Laporan BK</span>
+      </div>
+    </a>
+  </nav>
+
   <!-- Bagian Bawah: Profil Singkat & Tombol Keluar (Khusus Mobile Drawer, Tersembunyi di Desktop) -->
   <div class="sidebar-footer lg:hidden">
-    <div class="sidebar-user-card" onclick="if(window.currentRole==='admin'){navigateTo('admin');}else{navToStudentSection('profile');}" title="Profil Pengguna">
+    <div class="sidebar-user-card" onclick="if(window.currentRole==='admin'){navigateTo('admin');}else if(window.currentRole==='bk'){navigateTo('bk');}else{navToStudentSection('profile');}" title="Profil Pengguna">
       <div id="sideUserAvatar" class="sidebar-user-avatar">NH</div>
       <div class="sidebar-user-info">
         <span id="sideUserNameText" class="user-name">Nabila Halim</span>

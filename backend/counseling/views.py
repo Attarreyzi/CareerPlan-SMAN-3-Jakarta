@@ -16,12 +16,18 @@ class BKStudentListAPIView(APIView):
         students = StudentProfile.objects.all().select_related('user').order_by('kelas', 'user__full_name')
 
         if search_query:
-            students = students.filter(
+            import re
+            norm_q = re.sub(r'[\s-]+', '', search_query)
+            q_filter = (
                 Q(user__full_name__icontains=search_query) |
                 Q(user__username__icontains=search_query) |
                 Q(kelas__icontains=search_query) |
                 Q(nisn__icontains=search_query)
             )
+            if norm_q and len(norm_q) >= 2 and norm_q.isalnum():
+                kelas_pattern = r'[ -]*'.join(re.escape(ch) for ch in norm_q)
+                q_filter |= Q(kelas__iregex=kelas_pattern)
+            students = students.filter(q_filter)
 
         data = []
         for s in students:

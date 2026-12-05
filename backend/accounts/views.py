@@ -660,9 +660,102 @@ class AdminBKTeachersAPIView(APIView):
 class AdminImportStudentsExcelAPIView(APIView):
     permission_classes = [IsAdminRole]
     """
-    API untuk Admin mengunggah berkas Excel (.xlsx / .xls / .csv) berisi data siswa (Nama, Kelas, Email).
-    Otomatis membuat user akun siswa, generate password acak unik, dan mengirimkan kredensial ke email.
+    API untuk Admin mengunggah berkas Excel (.xlsx / .xls / .csv) berisi data siswa (Nama, Kelas, Email)
+    maupun format Daftar Hadir / Nilai Siswa SMAN 3 Jakarta (multi-kelas).
     """
+    @staticmethod
+    def _extract_student_records(rows_data):
+        records = []
+        current_kelas = ''
+        in_table = False
+        found_sman3_header = False
+        col_no = col_nisn = col_nama = col_kelas = col_email = -1
+
+        for r in rows_data:
+            if not r or not any(str(c or '').strip() for c in r):
+                continue
+
+            cells = [str(c or '').strip() for c in r]
+            lower_cells = [c.lower() for c in cells]
+            row_joined = ' '.join(c for c in lower_cells if c)
+
+            # Deteksi baris metadata kelas: e.g. ",KELAS,,,,,:,XII - A"
+            if 'kelas' in lower_cells and ':' in lower_cells:
+                colon_idx = lower_cells.index(':')
+                for c in cells[colon_idx + 1:]:
+                    if c:
+                        current_kelas = c
+                        break
+                in_table = False
+                continue
+
+            # Deteksi baris header tabel Daftar Hadir SMAN 3: "NO,NISN,NIS,NAMA,..."
+            if 'no' in lower_cells and any(h in ('nama', 'nama siswa', 'name') for h in lower_cells):
+                found_sman3_header = True
+                in_table = True
+                col_no = lower_cells.index('no')
+                col_nisn = lower_cells.index('nisn') if 'nisn' in lower_cells else -1
+                col_nama = next((i for i, h in enumerate(lower_cells) if h in ('nama', 'nama siswa', 'name')), -1)
+                col_kelas = next((i for i, h in enumerate(lower_cells) if 'kelas' in h or 'rombel' in h), -1)
+                col_email = next((i for i, h in enumerate(lower_cells) if 'email' in h or 'mail' in h), -1)
+                continue
+
+            if in_table:
+                if any(marker in row_joined for marker in ('daftar hadir', 'kepala sekolah', 'l =', 'p =', 'j =')):
+                    in_table = False
+                    continue
+
+                no_val = cells[col_no] if 0 <= col_no < len(cells) else ''
+                if not no_val.isdigit():
+                    continue
+
+                nama = cells[col_nama] if 0 <= col_nama < len(cells) else ''
+                if not nama:
+                    continue
+
+                raw_nisn = cells[col_nisn] if 0 <= col_nisn < len(cells) else ''
+                nisn = raw_nisn if raw_nisn.isdigit() and len(raw_nisn) >= 6 else ''
+                kelas = (cells[col_kelas] if 0 <= col_kelas < len(cells) else '') or current_kelas
+                email = cells[col_email] if 0 <= col_email < len(cells) else ''
+                records.append({'nama': nama, 'kelas': kelas, 'email': email, 'nisn': nisn})
+
+        if found_sman3_header:
+            return records
+
+        # Fallback: format tabel datar dengan header di baris 1 (Nama, Kelas, Email)
+        header_row = [str(c or '').strip().lower() for c in rows_data[0]]
+        col_nama = col_kelas = col_email = col_nisn = -1
+        for idx, h in enumerate(header_row):
+            if 'nama' in h or 'student' in h:
+                col_nama = idx
+            elif 'kelas' in h or 'class' in h or 'rombel' in h:
+                col_kelas = idx
+            elif 'email' in h or 'mail' in h:
+                col_email = idx
+            elif 'nisn' in h:
+                col_nisn = idx
+
+        if col_nama == -1:
+            col_nama = 1 if len(header_row) >= 2 else 0
+        if col_kelas == -1 and len(header_row) >= 3:
+            col_kelas = 2
+        if col_email == -1 and len(header_row) >= 4:
+            col_email = 3
+
+        for r in rows_data[1:]:
+            if not r or not any(r):
+                continue
+            nama = str(r[col_nama] if col_nama != -1 and col_nama < len(r) and r[col_nama] is not None else '').strip()
+            if not nama or nama.lower() in ('nama', 'nama siswa', 'name'):
+                continue
+            kelas = str(r[col_kelas] if col_kelas != -1 and col_kelas < len(r) and r[col_kelas] is not None else '').strip()
+            email = str(r[col_email] if col_email != -1 and col_email < len(r) and r[col_email] is not None else '').strip()
+            raw_nisn = str(r[col_nisn] if col_nisn != -1 and col_nisn < len(r) and r[col_nisn] is not None else '').strip()
+            nisn = raw_nisn if raw_nisn.isdigit() and len(raw_nisn) >= 6 else ''
+            records.append({'nama': nama, 'kelas': kelas, 'email': email, 'nisn': nisn})
+
+        return records
+
     def post(self, request):
         uploaded_file = request.FILES.get('file')
         if not uploaded_file:
@@ -674,152 +767,175 @@ class AdminImportStudentsExcelAPIView(APIView):
         try:
             if filename.endswith('.csv'):
                 import csv, io
-                content = uploaded_file.read().decode('utf-8', errors='ignore')
+                content = uploaded_file.read().decode('utf-8-sig', errors='ignore')
                 reader = csv.reader(io.StringIO(content))
                 rows_data = list(reader)
             else:
                 import openpyxl
                 wb = openpyxl.load_workbook(uploaded_file, data_only=True)
-                ws = wb.active
-                for row in ws.iter_rows(values_only=True):
-                    if any(row):
-                        rows_data.append(list(row))
+                for ws in wb.worksheets:
+                    for row in ws.iter_rows(values_only=True):
+                        if any(row):
+                            rows_data.append(list(row))
         except Exception as e:
             return Response({'error': f'Gagal membaca berkas Excel: {str(e)}'}, status=status.HTTP_400_BAD_REQUEST)
 
         if len(rows_data) < 2:
             return Response({'error': 'Berkas Excel kosong atau tidak memiliki baris data siswa.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        # Temukan index kolom berdasarkan header di baris 1 (Khusus Data Non-Privasi: Nama, Kelas, Email)
-        header_row = [str(c or '').strip().lower() for c in rows_data[0]]
-        col_nama = -1
-        col_kelas = -1
-        col_email = -1
+        # Ekstrak daftar siswa: mendukung format Daftar Hadir / Nilai SMAN 3 (multi-kelas) maupun format datar (Nama, Kelas, Email)
+        extracted_records = self._extract_student_records(rows_data)
+        if not extracted_records:
+            return Response({'error': 'Tidak ditemukan baris data siswa yang valid di dalam berkas.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        for idx, h in enumerate(header_row):
-            if 'nama' in h or 'student' in h:
-                col_nama = idx
-            elif 'kelas' in h or 'class' in h or 'rombel' in h:
-                col_kelas = idx
-            elif 'email' in h or 'mail' in h:
-                col_email = idx
-
-        # Fallback jika nama kolom tidak persis sama (urutan umum: No, Nama, Kelas, Email)
-        if col_nama == -1:
-            if len(header_row) >= 2:
-                col_nama = 1
-            elif len(header_row) >= 1:
-                col_nama = 0
-        if col_kelas == -1 and len(header_row) >= 3:
-            col_kelas = 2
-        if col_email == -1 and len(header_row) >= 4:
-            col_email = 3
-
-        import random, string, json, os, threading
-        from django.core.mail import get_connection, EmailMessage
-        from django.conf import settings
+        import random, string
+        from django.contrib.auth.hashers import PBKDF2PasswordHasher
         from django.db import transaction
 
-        created_students = []
-        emails_to_send = []
-        from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'bk@sman3jkt.sch.id')
-
+        temp_hasher = PBKDF2PasswordHasher()
+        created_items = []
         with transaction.atomic():
-            for row_idx, r in enumerate(rows_data[1:], start=2):
-                if not r or not any(r):
-                    continue
+            existing_profiles = list(StudentProfile.objects.select_related('user').all())
+            existing_users = list(User.objects.all())
 
-                nama = str(r[col_nama] if col_nama != -1 and col_nama < len(r) and r[col_nama] is not None else '').strip()
-                if not nama or nama.lower() in ['nama', 'nama siswa', 'name']:
-                    continue
+            profiles_by_nisn = {p.nisn: p for p in existing_profiles if p.nisn}
+            profiles_by_user_id = {p.user_id: p for p in existing_profiles}
+            users_by_email = {u.email.lower(): u for u in existing_users if u.email}
+            users_by_username = {u.username: u for u in existing_users}
+            used_usernames = set(users_by_username.keys())
+            used_nisns = set(profiles_by_nisn.keys())
 
-                kelas = str(r[col_kelas] if col_kelas != -1 and col_kelas < len(r) and r[col_kelas] is not None else '').strip() or 'XII MIPA 1'
-                email = str(r[col_email] if col_email != -1 and col_email < len(r) and r[col_email] is not None else '').strip()
+            users_to_create = []
+            users_to_update = {}
+            profiles_to_create = []
+            profiles_to_update = {}
+            pending_profiles_by_user = {}
 
-                # NISN adalah data pribadi siswa sehingga tidak diminta di Excel; sistem membuatkan ID internal unik secara otomatis
-                nisn = f"007{random.randint(1000000, 9999999)}"
+            for rec in extracted_records:
+                nama = rec['nama'][:150]
+                kelas = (rec['kelas'] or 'XII MIPA 1')[:30]
+                email = rec['email'][:254]
+                nisn = rec['nisn'][:20]
+                if not nisn:
+                    nisn = f"007{random.randint(1000000, 9999999)}"
+                    while nisn in used_nisns:
+                        nisn = f"007{random.randint(1000000, 9999999)}"
 
                 # Generate Username bersih dari nama
                 clean_name = "".join(c for c in nama.lower() if c.isalnum() or c in ' ._-').strip()
-                base_username = clean_name.replace(' ', '.')
-                username = base_username
+                base_username = clean_name.replace(' ', '.')[:140] or f"siswa.{nisn}"
 
-                # Pastikan username unik jika beda user
-                existing_user = User.objects.filter(username=username).first()
-                if existing_user and existing_user.email != email and (existing_user.full_name or '').lower() != nama.lower():
-                    username = f"{base_username}{random.randint(10, 99)}"
-
-                # Generate Password Acak SMAN 3
+                # Generate Password Acak SMAN 3 (hashing cepat untuk password sementara; diganti saat aktivasi)
                 pwd_suffix = ''.join(random.choices(string.ascii_uppercase + string.digits, k=4))
                 default_pwd = f"TLD-{pwd_suffix}"
+                hashed_pwd = temp_hasher.encode(default_pwd, temp_hasher.salt(), iterations=10000)
 
-                # Create or update user
-                user = User.objects.filter(email=email).first() if email else None
+                # Cari akun existing berdasarkan NISN -> Email -> Username
+                user = None
+                profile = profiles_by_nisn.get(nisn) if nisn else None
+                if profile:
+                    user = profile.user
+                if not user and email:
+                    user = users_by_email.get(email.lower())
+                    if user:
+                        profile = profiles_by_user_id.get(user.id) if user.pk else pending_profiles_by_user.get(id(user))
                 if not user:
-                    user = User.objects.filter(username=username).first()
+                    candidate = users_by_username.get(base_username)
+                    if candidate:
+                        cand_profile = profiles_by_user_id.get(candidate.id) if candidate.pk else pending_profiles_by_user.get(id(candidate))
+                        same_nisn_or_empty = not nisn or not cand_profile or not cand_profile.nisn or cand_profile.nisn == nisn
+                        if same_nisn_or_empty and (
+                            (candidate.email or '').lower() == email.lower()
+                            or (candidate.full_name or '').lower() == nama.lower()
+                        ):
+                            user = candidate
+                            profile = cand_profile
 
                 if not user:
-                    user = User(username=username, full_name=nama, email=email, role='siswa')
+                    username = base_username
+                    while username in used_usernames:
+                        username = f"{base_username[:144]}{random.randint(10, 9999)}"
+                    used_usernames.add(username)
+                    user = User(
+                        username=username,
+                        full_name=nama,
+                        email=email,
+                        role='siswa',
+                        password=hashed_pwd,
+                    )
+                    users_to_create.append(user)
+                    users_by_username[username] = user
+                    if email:
+                        users_by_email[email.lower()] = user
                 else:
+                    username = user.username
                     user.full_name = nama
                     if email:
                         user.email = email
                     user.role = 'siswa'
+                    user.password = hashed_pwd
+                    if user.pk:
+                        users_to_update[user.pk] = user
 
-                user.set_password(default_pwd)
-                user.save()
+                if not profile:
+                    if nisn in used_nisns:
+                        nisn = f"007{random.randint(1000000, 9999999)}"
+                        while nisn in used_nisns:
+                            nisn = f"007{random.randint(1000000, 9999999)}"
+                    used_nisns.add(nisn)
+                    profile = StudentProfile(
+                        user=user,
+                        nisn=nisn,
+                        kelas=kelas,
+                        default_password=default_pwd,
+                        is_activated=False,
+                    )
+                    profiles_to_create.append(profile)
+                    profiles_by_nisn[nisn] = profile
+                    pending_profiles_by_user[id(user)] = profile
+                    if user.pk:
+                        profiles_by_user_id[user.pk] = profile
+                else:
+                    if nisn and nisn != profile.nisn and nisn not in used_nisns:
+                        used_nisns.discard(profile.nisn)
+                        profile.nisn = nisn
+                        used_nisns.add(nisn)
+                    profile.kelas = kelas
+                    profile.default_password = default_pwd
+                    profile.is_activated = False
+                    if profile.pk:
+                        profiles_to_update[profile.pk] = profile
 
-                # Create or update student profile
-                profile, _ = StudentProfile.objects.get_or_create(
-                    user=user,
-                    defaults={
-                        'nisn': nisn,
-                        'kelas': kelas,
-                        'default_password': default_pwd,
-                        'is_activated': False
-                    }
-                )
-                profile.kelas = kelas
-                profile.nisn = nisn
-                profile.default_password = default_pwd
-                profile.is_activated = False
-                profile.save()
-
-                # Susun email kredensial untuk dikirim asinkron di latar belakang
-                if email:
-                    subject = f"[SMAN 3 Jakarta] Kredensial Akun Sistem Perencanaan Karier - {nama}"
-                    message = f"""Yth. {nama},
-Siswa Kelas: {kelas}
-
-Akun Anda pada Sistem Perencanaan Karier & Minat Bakat Siswa SMAN 3 Jakarta Tahun Ajaran 2026/2027 telah didaftarkan secara resmi oleh Bimbingan Konseling.
-
-Berikut adalah kredensial akses masuk portal Anda:
---------------------------------------------------
-Alamat Portal : http://127.0.0.1:8000
-Username      : {username}
-Email Akun    : {email}
-Password Awal : {default_pwd}
---------------------------------------------------
-
-PERHATIAN KEAMANAN:
-Saat pertama kali masuk ke dalam sistem, Anda akan diminta untuk melakukan aktivasi dan mengganti kata sandi sementara ini dengan kata sandi pribadi Anda demi melindungi kerahasiaan data nilai rapor dan portofolio Anda.
-
-Salam hormat,
-Tim Bimbingan Konseling & Kurikulum
-SMAN 3 Jakarta (Teladan)
-"""
-                    emails_to_send.append((subject, message, from_email, [email]))
-
-                created_students.append({
-                    'id': profile.id,
+                created_items.append((profile, {
                     'nama': nama,
                     'kelas': kelas,
-                    'nisn': nisn,
+                    'nisn': profile.nisn,
                     'username': username,
                     'email': email,
                     'password': default_pwd,
                     'email_status': 'mengirim_latar_belakang' if email else 'no_email'
-                })
+                }))
+
+            if users_to_create:
+                User.objects.bulk_create(users_to_create, batch_size=500)
+            if users_to_update:
+                User.objects.bulk_update(
+                    list(users_to_update.values()),
+                    ['full_name', 'email', 'role', 'password'],
+                    batch_size=500
+                )
+            for p in profiles_to_create:
+                p.user_id = p.user.id
+            if profiles_to_create:
+                StudentProfile.objects.bulk_create(profiles_to_create, batch_size=500)
+            if profiles_to_update:
+                StudentProfile.objects.bulk_update(
+                    list(profiles_to_update.values()),
+                    ['nisn', 'kelas', 'default_password', 'is_activated'],
+                    batch_size=500
+                )
+
+        created_students = [{'id': p.id, **data} for p, data in created_items]
 
         # Sesuai instruksi Guru BK: Password awal dibuat otomatis & aman tanpa mengirim email ke Gmail,
         # sehingga dapat diunduh langsung dalam format Excel atau dicetak dalam format Slip Kredensial.

@@ -379,8 +379,8 @@
             class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
             Batal
           </button>
-          <button type="button" onclick="submitAdminImportExcel()"
-            class="px-5 py-2.5 rounded-xl text-white font-bold text-xs shadow-md transition flex items-center gap-1.5 cursor-pointer"
+          <button id="btnSubmitAdminImportExcel" type="button" onclick="submitAdminImportExcel()"
+            class="px-5 py-2.5 rounded-xl text-white font-bold text-xs shadow-md transition flex items-center gap-1.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             style="background: linear-gradient(135deg, #047857 0%, #059669 65%, #10b981 100%);">
             <i class="fa-solid fa-check text-emerald-100"></i>
             <span>Impor Sekarang</span>

@@ -112,20 +112,14 @@
           <div class="admin-filter-bar flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3">
             <div class="relative flex-1 max-w-sm">
               <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#4b5e82] text-xs"></i>
-              <input type="text" id="admStudentSearchInput" onkeyup="filterAdminStudentsTable()" placeholder="Cari nama atau username siswa..."
+              <input type="text" id="admStudentSearchInput" oninput="filterAdminStudentsTable()" onkeyup="filterAdminStudentsTable()" placeholder="Cari nama atau kelas..."
                 class="w-full pl-8 pr-3 py-1.5 rounded-xl border text-xs font-medium">
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-[#263a66] whitespace-nowrap">Filter Kelas:</span>
               <select id="admStudentFilterKelas" onchange="filterAdminStudentsTable()"
                 class="px-3 py-1.5 rounded-xl border text-xs font-bold">
-                <option value="">Semua Kelas (100 Siswa)</option>
-                <option value="XII MIPA 1">XII MIPA 1</option>
-                <option value="XII MIPA 2">XII MIPA 2</option>
-                <option value="XII MIPA 3">XII MIPA 3</option>
-                <option value="XII MIPA 4">XII MIPA 4</option>
-                <option value="XII IPS 1">XII IPS 1</option>
-                <option value="XII IPS 2">XII IPS 2</option>
+                <option value="">Semua Kelas</option>
               </select>
             </div>
           </div>
