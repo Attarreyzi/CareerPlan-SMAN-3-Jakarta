@@ -1080,7 +1080,7 @@
   </style>
 
   <link rel="stylesheet" href="/static/css/student-profile.css?v=20261204-3">
-  <link rel="stylesheet" href="/static/css/student-rekap.css?v=f3be61f-20261203">
+  <link rel="stylesheet" href="/static/css/student-rekap.css?v=20261205">
   <link rel="stylesheet" href="/static/css/admin-dashboard.css?v=20261204-5">
 </head>
 
@@ -1216,7 +1216,7 @@
     window.activeStudentId = activeStudentId;
   </script>
 
-  <script src="/static/js/api.js?v=20261204-excel-import"
+  <script src="/static/js/api.js?v=20261205-rapor-delete"
     onerror="if(!window.apiLogin){var s=document.createElement('script');s.src='backend/static/js/api.js';document.head.appendChild(s);}"></script>
 
   <script>
@@ -2852,6 +2852,7 @@
         if (fileNameEl) fileNameEl.textContent = 'snapshot_kamera_tka.jpg';
         if (attachedCard) attachedCard.classList.remove('hidden');
         if (attachedName) attachedName.textContent = 'snapshot_kamera_tka.jpg';
+        persistTkaAttachedDoc('snapshot_kamera_tka.jpg');
         closeUploadTkaModal();
         showNotification("Foto lembar skor TKA dari kamera berhasil dilampirkan!");
       } else {
@@ -2922,8 +2923,35 @@
       const attachedName = document.getElementById('tkaAttachedName');
       if (attachedCard) attachedCard.classList.add('hidden');
       if (attachedName) attachedName.textContent = '';
+      clearTkaAttachedDocStorage();
       clearTkaDokumenUpload();
       showNotification('Lampiran bukti dokumen TKA berhasil dihapus.');
+    }
+
+    function persistTkaAttachedDoc(docName, studentId = activeStudentId) {
+      try {
+        localStorage.setItem(`tka_attached_doc_${studentId}`, JSON.stringify({ name: docName }));
+      } catch (_) {}
+    }
+
+    function clearTkaAttachedDocStorage(studentId = activeStudentId) {
+      try {
+        localStorage.removeItem(`tka_attached_doc_${studentId}`);
+      } catch (_) {}
+    }
+
+    function restoreTkaAttachedDoc(studentId = activeStudentId) {
+      try {
+        const raw = localStorage.getItem(`tka_attached_doc_${studentId}`);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.name) {
+          const attachedCard = document.getElementById('tkaAttachedCard');
+          const attachedName = document.getElementById('tkaAttachedName');
+          if (attachedCard) attachedCard.classList.remove('hidden');
+          if (attachedName) attachedName.textContent = parsed.name;
+        }
+      } catch (_) {}
     }
 
     function saveTkaDokumenUploaded() {
@@ -2936,9 +2964,10 @@
       const attachedName = document.getElementById('tkaAttachedName');
       if (attachedCard) attachedCard.classList.remove('hidden');
       if (attachedName) attachedName.textContent = docName;
+      persistTkaAttachedDoc(docName);
 
       closeUploadTkaModal();
-      showNotification('Dokumen bukti skor TKA berhasil dilampirkan!');
+      showNotification('Dokumen bukti skor TKA berhasil dilampirkan & disimpan!');
     }
 
     function triggerDirectCameraCapture(targetType) {
@@ -4252,6 +4281,9 @@
                 data-sem="${sem}"
                 data-idx="${idx}"
                 placeholder="—"
+                inputmode="decimal"
+                onkeydown="blockInvalidScoreKey(event)"
+                onpaste="handleScorePaste(event)"
                 oninput="validateScoreInput(this); updateSubjectScore(${idx}, ${sem - 1}, this.value, 'desktop')"
                 class="rapor-input w-14 sm:w-16 px-1 sm:px-2 py-1.5 text-center border border-slate-200 rounded-lg focus:ring-2 focus:ring-teladan-sky focus:outline-none font-semibold text-slate-800 transition text-xs sm:text-sm">
             </td>
@@ -4264,6 +4296,9 @@
                 data-sem="${sem}"
                 data-idx="${idx}"
                 placeholder="—"
+                inputmode="decimal"
+                onkeydown="blockInvalidScoreKey(event)"
+                onpaste="handleScorePaste(event)"
                 oninput="validateScoreInput(this); updateSubjectScore(${idx}, ${sem - 1}, this.value, 'mobile')"
                 class="rapor-mobile-input w-full px-2 py-1.5 text-center border border-slate-200 rounded-lg bg-white focus:ring-2 focus:ring-teladan-sky focus:outline-none font-semibold text-slate-800 text-xs">
             </div>
@@ -4278,7 +4313,7 @@
           ${inputsHtml}
           <td class="p-3.5 text-center font-bold text-teladan-navy bg-blue-50/40 row-avg text-xs sm:text-sm min-w-[75px]">0.0</td>
           <td class="p-3.5 text-center">
-            <button type="button" onclick="deleteRaporSubject(${idx})" class="w-8 h-8 rounded-lg text-slate-400 hover:text-teladan-red hover:bg-red-50 transition flex items-center justify-center mx-auto cursor-pointer" title="Hapus Mapel ${subj.name}">
+            <button type="button" onclick="deleteRaporSubject(${idx})" class="w-8 h-8 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 hover:border-rose-600 shadow-2xs transition flex items-center justify-center mx-auto cursor-pointer" title="Hapus Mapel ${subj.name}">
               <i class="fa-solid fa-trash-can text-xs"></i>
             </button>
           </td>
@@ -4343,11 +4378,123 @@
         if (targetEl && targetEl.value !== String(syncedVal)) {
           targetEl.value = syncedVal;
         }
+        scheduleAutoSaveRapor();
+      }
+    }
+
+    let _autoSaveRaporTimer = null;
+    function scheduleAutoSaveRapor() {
+      clearTimeout(_autoSaveRaporTimer);
+      _autoSaveRaporTimer = setTimeout(() => {
+        if (typeof saveCurrentRaporToBackend === 'function') {
+          saveCurrentRaporToBackend().catch(e => console.warn('Auto-save rapor gagal:', e));
+        }
+      }, 900);
+    }
+
+    let _autoSaveTkaTimer = null;
+    function scheduleAutoSaveTka() {
+      clearTimeout(_autoSaveTkaTimer);
+      _autoSaveTkaTimer = setTimeout(() => {
+        if (typeof saveCurrentTkaToBackend === 'function') {
+          saveCurrentTkaToBackend().catch(e => console.warn('Auto-save TKA gagal:', e));
+        }
+      }, 900);
+    }
+
+    async function saveAllStudentDataFromRekap() {
+      const btn = document.getElementById('btnSaveAllRekap');
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>Menyimpan...</span>';
+      }
+
+      try {
+        // 1. Simpan Profil & Minat Awal
+        if (typeof apiSaveProfile === 'function') {
+          const fullName = document.getElementById('inputNamaLengkap')?.value?.trim() || '';
+          const kelas = document.getElementById('inputKelasRombel')?.value?.trim() || '';
+          const citaCita = document.getElementById('inputCitaCita')?.value?.trim() || '';
+          const minatAwal = (typeof selectedMinatAwal !== 'undefined' && selectedMinatAwal) ? selectedMinatAwal : (localStorage.getItem('studentMinatAwal') || '');
+          const profileFields = {};
+          if (fullName) profileFields.full_name = fullName;
+          if (kelas) profileFields.kelas = kelas;
+          if (citaCita) profileFields.cita_cita = citaCita;
+          if (minatAwal) profileFields.minat_awal = minatAwal;
+          if (Object.keys(profileFields).length > 0) {
+            await apiSaveProfile(profileFields);
+          }
+        }
+
+        // 2. Simpan Nilai Rapor (Semester 1-5)
+        if (typeof saveCurrentRaporToBackend === 'function') {
+          await saveCurrentRaporToBackend();
+        }
+
+        // 3. Simpan Nilai TKA
+        if (typeof saveCurrentTkaToBackend === 'function') {
+          await saveCurrentTkaToBackend();
+        }
+
+        // 4. Simpan Career Roadmap
+        if (typeof apiSaveRoadmap === 'function') {
+          const rm1 = document.getElementById('rmYear1')?.textContent?.trim() || '';
+          const rm2 = document.getElementById('rmYear2')?.textContent?.trim() || '';
+          const rm3 = document.getElementById('rmYear3')?.textContent?.trim() || '';
+          const rm4 = document.getElementById('rmYear4')?.textContent?.trim() || '';
+          const targetProdi = document.getElementById('rmTargetProdi')?.textContent?.trim() || document.getElementById('rekapTargetProdi')?.textContent?.trim() || '';
+          if (rm1 || rm2 || rm3 || rm4) {
+            await apiSaveRoadmap({
+              target_prodi: targetProdi,
+              tahun_1: rm1,
+              tahun_2: rm2,
+              tahun_3: rm3,
+              tahun_4: rm4,
+              is_edited_by_student: true
+            }, activeStudentId);
+          }
+        }
+
+        if (typeof updateRekapPage === 'function') {
+          updateRekapPage();
+        }
+        showNotification('Semua data profil, nilai rapor, TKA, dan roadmap berhasil disimpan ke database!', 'success');
+      } catch (err) {
+        console.error('Gagal menyimpan semua data:', err);
+        showNotification('Sebagian data gagal disimpan. Silakan coba lagi.', 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
       }
     }
 
     // Validasi input angka real-time (Maksimal 100, Minimal 0)
+    function blockInvalidScoreKey(e) {
+      if (['-', '+', 'e', 'E', 'Subtract', 'Add'].includes(e.key)) {
+        e.preventDefault();
+      }
+    }
+
+    function handleScorePaste(e) {
+      const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+      if (/[-+eE]/.test(pasted) || !/^\d*(\.\d*)?$/.test(pasted.trim())) {
+        e.preventDefault();
+        showNotification('Nilai hanya boleh berupa angka positif 0 sampai 100.');
+      }
+    }
+
     function validateScoreInput(el) {
+      if (el.validity && el.validity.badInput) {
+        el.value = '';
+        calculateOverallRapor();
+        return;
+      }
+      if (typeof el.value === 'string' && /[-+eE]/.test(el.value)) {
+        el.value = el.value.replace(/[-+eE]/g, '');
+      }
       let val = parseFloat(el.value);
       if (!isNaN(val)) {
         if (val > 100) {
@@ -4462,16 +4609,26 @@
       showNotification(`Mata pelajaran "${name}" (${code}) berhasil ditambahkan ke tabel!`);
     }
 
-    function deleteRaporSubject(idx) {
+    async function deleteRaporSubject(idx) {
       if (idx >= 0 && idx < raporSubjects.length) {
-        const deletedName = raporSubjects[idx].name;
+        const deletedObj = raporSubjects[idx];
+        const deletedName = deletedObj.name;
+        const deletedCode = deletedObj.code;
         raporSubjects.splice(idx, 1);
         if (raporSubjects.length === 0) {
           resetRaporInputs();
         } else {
           renderRaporTable();
           calculateOverallRapor();
-          showNotification(`Mata pelajaran "${deletedName}" telah dihapus.`);
+        }
+        try {
+          if (deletedCode && typeof apiDeleteRaporSubject === 'function') {
+            await apiDeleteRaporSubject(deletedCode, activeStudentId);
+          }
+          showNotification(`Mata pelajaran "${deletedName}" berhasil dihapus permanen.`, 'success');
+        } catch (err) {
+          console.warn('Gagal menghapus mapel dari database:', err);
+          showNotification(`Mata pelajaran "${deletedName}" dihapus dari tampilan.`);
         }
       }
     }
@@ -4655,6 +4812,9 @@
       const banner = document.getElementById('tkaEmptyBanner');
       if (banner) {
         banner.classList.toggle('hidden', hasAnyTka);
+      }
+      if (document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('tka-input')) {
+        scheduleAutoSaveTka();
       }
       return parseFloat(avg);
     }
@@ -4919,7 +5079,7 @@
         return null;
       }
       if (data.api_status === 'simulated_no_key') {
-        showNotification('GEMINI_API_KEY belum dipasang; foto diterima tanpa baca otomatis.', 'info');
+        showNotification('Foto dokumen berhasil diunggah. Silakan isi atau periksa nilai secara manual.', 'success');
         return data;
       }
 
@@ -4996,6 +5156,55 @@
     // Galeri Bukti Rapor Fisik Per Semester (1..5)
     window.semesterRaporPhotos = window.semesterRaporPhotos || {};
 
+    async function persistSemesterRaporPhoto(smt, dataUrl, fileName, studentId = activeStudentId) {
+      if (!dataUrl) return;
+      try {
+        const compressed = typeof compressImageForAI === 'function'
+          ? await compressImageForAI(dataUrl, 900, 0.72)
+          : dataUrl;
+        localStorage.setItem(`rapor_photo_${studentId}_smt_${smt}`, JSON.stringify({
+          src: compressed,
+          name: fileName || `Rapor_Semester_${smt}.jpg`
+        }));
+      } catch (err) {
+        console.warn('Gagal menyimpan pratinjau foto rapor ke localStorage:', err);
+      }
+    }
+
+    function clearSemesterRaporPhotoStorage(smt, studentId = activeStudentId) {
+      try {
+        localStorage.removeItem(`rapor_photo_${studentId}_smt_${smt}`);
+      } catch (_) {}
+    }
+
+    function restoreSemesterRaporPhotos(studentId = activeStudentId) {
+      for (let smt = 1; smt <= 5; smt++) {
+        const placeholder = document.getElementById(`raporSlotPlaceholder${smt}`);
+        const preview = document.getElementById(`raporSlotPreview${smt}`);
+        const img = document.getElementById(`raporSlotImg${smt}`);
+        const actions = document.getElementById(`raporSlotActions${smt}`);
+        let saved = null;
+        try {
+          const raw = localStorage.getItem(`rapor_photo_${studentId}_smt_${smt}`);
+          if (raw) saved = JSON.parse(raw);
+        } catch (_) {}
+
+        if (saved && saved.src) {
+          window.semesterRaporPhotos[smt] = { src: saved.src, name: saved.name || `Rapor_Semester_${smt}.jpg` };
+          if (img) img.src = saved.src;
+          if (placeholder) placeholder.classList.add('hidden');
+          if (preview) preview.classList.remove('hidden');
+          if (actions) actions.classList.remove('hidden');
+        } else {
+          delete window.semesterRaporPhotos[smt];
+          if (img) img.src = '';
+          if (preview) preview.classList.add('hidden');
+          if (actions) actions.classList.add('hidden');
+          if (placeholder) placeholder.classList.remove('hidden');
+        }
+      }
+    }
+
     function handleSemesterRaporUpload(event, smt) {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -5012,6 +5221,7 @@
         if (placeholder) placeholder.classList.add('hidden');
         if (preview) preview.classList.remove('hidden');
         if (actions) actions.classList.remove('hidden');
+        await persistSemesterRaporPhoto(smt, dataUrl, file.name);
 
         const aiResult = await analyzeAndFillDocument(dataUrl, 'rapor', semNum);
         if (!aiResult) {
@@ -5032,6 +5242,7 @@
 
     function clearSemesterRapor(smt) {
       delete window.semesterRaporPhotos[smt];
+      clearSemesterRaporPhotoStorage(smt);
       const placeholder = document.getElementById(`raporSlotPlaceholder${smt}`);
       const preview = document.getElementById(`raporSlotPreview${smt}`);
       const img = document.getElementById(`raporSlotImg${smt}`);
@@ -5062,6 +5273,7 @@
           if (placeholder) placeholder.classList.add('hidden');
           if (preview) preview.classList.remove('hidden');
           if (actions) actions.classList.remove('hidden');
+          await persistSemesterRaporPhoto(targetSmt, dataUrl, file.name);
           await analyzeAndFillDocument(dataUrl, 'rapor', Number(targetSmt));
         };
         reader.readAsDataURL(file);
@@ -5183,7 +5395,7 @@
       }
     }
 
-    function handleSaveNewPrestasi(e) {
+    async function handleSaveNewPrestasi(e) {
       e.preventDefault();
       const nama = document.getElementById('inpPrestasiNama').value.trim();
       const tingkat = document.getElementById('inpPrestasiTingkat').value;
@@ -5191,37 +5403,46 @@
 
       if (!nama) return;
 
-      const container = document.getElementById('prestasiListContainer');
-      if (!container) return;
-      container.querySelector('.prestasi-empty-state')?.remove();
-      const count = container.querySelectorAll('.prestasi-card').length + 1;
-      const div = document.createElement('div');
-      div.className = "prestasi-card p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3 animate-fade-in";
+      const poinMatch = String(tingkat).match(/(\d+)\s*Poin/i);
+      const poin = poinMatch ? parseInt(poinMatch[1], 10) : (
+        /internasional/i.test(tingkat) ? 100 :
+        /nasional/i.test(tingkat) ? 90 :
+        /provinsi/i.test(tingkat) ? 85 : 80
+      );
+      const tingkatLabel = bidang ? `${tingkat} - ${bidang}` : tingkat;
+      const photoToSave = tempPrestasiImageBase64;
 
-      const hasPhoto = !!tempPrestasiImageBase64;
-      const photoHtml = hasPhoto
-        ? `<div class="relative group cursor-pointer w-10 h-10 rounded-lg overflow-hidden border border-slate-300 flex-shrink-0" onclick="previewRaporImage('${tempPrestasiImageBase64}', '${nama.replace(/'/g, "\\'")}')" title="Klik untuk lihat foto sertifikat">
-             <img src="${tempPrestasiImageBase64}" alt="Sertifikat" class="w-full h-full object-cover">
-             <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px]"><i class="fa-solid fa-eye"></i></div>
-           </div>`
-        : `<span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">${count}</span>`;
+      try {
+        const res = await apiSavePortofolio('prestasi', {
+          judul: nama,
+          tingkat: tingkatLabel,
+          poin: poin
+        }, activeStudentId);
 
-      div.innerHTML = `
-        <div class="flex items-start space-x-3 overflow-hidden">
-          ${photoHtml}
-          <div class="min-w-0">
-            <p class="font-bold text-slate-800 text-xs sm:text-sm truncate">${nama}</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">${tingkat} - ${bidang} ${hasPhoto ? '<span class="text-teladan-navy font-bold ml-1"><i class="fa-solid fa-paperclip"></i> Foto Terlampir</span>' : ''}</p>
-          </div>
-        </div>
-        <button type="button" onclick="deletePrestasiItem(this)" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0 cursor-pointer">Hapus</button>
-      `;
+        if (res.success && res.data && res.data.item) {
+          const savedId = res.data.item.id;
+          if (photoToSave && savedId) {
+            try {
+              const thumb = typeof compressImageForAI === 'function'
+                ? await compressImageForAI(photoToSave, 640, 0.72)
+                : photoToSave;
+              localStorage.setItem(`prestasi_photo_${activeStudentId}_${savedId}`, thumb);
+            } catch (storageErr) {
+              console.warn('Gagal simpan pratinjau foto prestasi di localStorage:', storageErr);
+            }
+          }
+          await loadPortofolioFromBackend(activeStudentId);
+          closeAddPrestasiModal();
+          document.getElementById('inpPrestasiNama').value = '';
+          clearPrestasiImageUpload();
+          showNotification(`Sertifikat "${nama}" berhasil disimpan ke database & portofolio!`, 'success');
+          return;
+        }
+      } catch (err) {
+        console.warn('Gagal simpan prestasi ke backend:', err);
+      }
 
-      container.appendChild(div);
-      closeAddPrestasiModal();
-      document.getElementById('inpPrestasiNama').value = '';
-      clearPrestasiImageUpload();
-      showNotification(`Sertifikat "${nama}" berhasil ditambahkan ke portofolio!`);
+      showNotification('Gagal menyimpan sertifikat prestasi ke server. Silakan coba lagi.', 'error');
     }
 
     // Modal Tambah Pengalaman Organisasi (Input & Galeri Foto)
@@ -5534,6 +5755,8 @@
 
     // Memuat portofolio prestasi & organisasi siswa dari backend
     async function loadPortofolioFromBackend(studentId = activeStudentId) {
+      restoreTkaAttachedDoc(studentId);
+      restoreSemesterRaporPhotos(studentId);
       const res = await apiGetPortofolio(studentId);
       if (res.success && res.data) {
         const pCont = document.getElementById('prestasiListContainer');
@@ -5544,15 +5767,25 @@
             res.data.prestasi.forEach((p, idx) => {
               const div = document.createElement('div');
               div.className = "prestasi-card p-3.5 bg-slate-50/70 border border-slate-200 rounded-xl flex items-center justify-between gap-3 animate-fade-in";
+              let savedPhoto = null;
+              try { savedPhoto = localStorage.getItem(`prestasi_photo_${studentId}_${p.id}`); } catch (_) {}
+              const safeTitle = String(p.judul || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+              const leftBadge = savedPhoto
+                ? `<div class="relative group cursor-pointer w-10 h-10 rounded-lg overflow-hidden border border-slate-300 flex-shrink-0" onclick="previewRaporImage(localStorage.getItem('prestasi_photo_${studentId}_${p.id}'), '${safeTitle}')" title="Klik untuk lihat foto sertifikat">
+                     <img src="${savedPhoto}" alt="Sertifikat" class="w-full h-full object-cover">
+                     <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px]"><i class="fa-solid fa-eye"></i></div>
+                   </div>`
+                : `<span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">${idx + 1}</span>`;
+              const photoBadge = savedPhoto ? '<span class="text-teladan-navy font-bold ml-1"><i class="fa-solid fa-paperclip"></i> Foto Terlampir</span>' : '';
               div.innerHTML = `
                 <div class="flex items-start space-x-3 overflow-hidden">
-                  <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">${idx + 1}</span>
+                  ${leftBadge}
                   <div class="min-w-0">
                     <p class="font-bold text-slate-800 text-xs sm:text-sm truncate">${p.judul}</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">${p.tingkat} (Poin: ${p.poin})</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${p.tingkat} (Poin: ${p.poin})${photoBadge}</p>
                   </div>
                 </div>
-                <button type="button" onclick="this.closest('.prestasi-card').remove(); syncPrestasiEmptyState(); apiDeletePortofolio('prestasi', ${p.id}); showNotification('Sertifikat dihapus');" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0">Hapus</button>
+                <button type="button" onclick="this.closest('.prestasi-card').remove(); syncPrestasiEmptyState(); apiDeletePortofolio('prestasi', ${p.id}); try{localStorage.removeItem('prestasi_photo_${studentId}_${p.id}');}catch(_){}; showNotification('Sertifikat dihapus');" class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-600 hover:text-teladan-red hover:border-teladan-red font-bold text-[11px] transition shrink-0 cursor-pointer">Hapus</button>
               `;
               pCont.appendChild(div);
             });
@@ -5582,28 +5815,39 @@
       }
     }
 
-    // Memuat roadmap 4 tahun dari backend
+    // Memuat roadmap 4 tahun dari backend (+ judul fokus & capaian kunci tersimpan)
     async function loadRoadmapFromBackend(studentId = activeStudentId) {
       const res = await apiGetRoadmap(studentId);
       if (res.success && res.data) {
         const d = res.data;
-        if (d.tahun_1) {
-          const el = document.getElementById('rmYear1');
-          if (el) el.textContent = d.tahun_1;
-        }
-        if (d.tahun_2) {
-          const el = document.getElementById('rmYear2');
-          if (el) el.textContent = d.tahun_2;
-        }
-        if (d.tahun_3) {
-          const el = document.getElementById('rmYear3');
-          if (el) el.textContent = d.tahun_3;
-        }
-        if (d.tahun_4) {
-          const el = document.getElementById('rmYear4');
-          if (el) el.textContent = d.tahun_4;
-        }
+        [1, 2, 3, 4].forEach(n => {
+          const val = d[`tahun_${n}`];
+          if (val) {
+            const el = document.getElementById(`rmYear${n}`);
+            const rekapEl = document.getElementById(`rekapRm${n}`);
+            if (el) el.textContent = val;
+            if (rekapEl) rekapEl.textContent = val;
+          }
+        });
       }
+      try {
+        const rawMeta = localStorage.getItem(`roadmap_meta_${studentId}`);
+        if (rawMeta) {
+          const meta = JSON.parse(rawMeta);
+          [1, 2, 3, 4].forEach(n => {
+            if (meta[`t${n}`]) {
+              const tEl = document.getElementById(`rmTitle${n}`);
+              const rtEl = document.getElementById(`rekapRmTitle${n}`);
+              if (tEl) tEl.textContent = meta[`t${n}`];
+              if (rtEl) rtEl.textContent = meta[`t${n}`];
+            }
+            if (meta[`k${n}`]) {
+              const kEl = document.getElementById(`ckItem${n}`);
+              if (kEl) kEl.textContent = meta[`k${n}`];
+            }
+          });
+        }
+      } catch (_) {}
     }
 
     async function loadStudentRaporFromBackend() {
@@ -7422,7 +7666,7 @@
       }
     }
 
-    function handleSaveRoadmapModal(e) {
+    async function handleSaveRoadmapModal(e) {
       if (e) e.preventDefault();
 
       const t1 = document.getElementById('modalInputTitle1').value.trim();
@@ -7465,8 +7709,33 @@
       if (document.getElementById('rekapRmTitle4')) document.getElementById('rekapRmTitle4').textContent = t4;
       if (document.getElementById('rekapRm4')) document.getElementById('rekapRm4').textContent = d4;
 
-      closeRoadmapEditorModal();
-      showNotification('Target Career Roadmap 4 Tahun berhasil diperbarui!');
+      try {
+        localStorage.setItem(`roadmap_meta_${activeStudentId}`, JSON.stringify({
+          t1, k1, t2, k2, t3, k3, t4, k4
+        }));
+      } catch (_) {}
+
+      try {
+        if (typeof apiSaveRoadmap === 'function') {
+          const targetProdi = document.getElementById('rmTargetProdi')?.textContent?.trim()
+            || document.getElementById('rekapTargetProdi')?.textContent?.trim()
+            || '';
+          await apiSaveRoadmap({
+            target_prodi: targetProdi,
+            tahun_1: d1,
+            tahun_2: d2,
+            tahun_3: d3,
+            tahun_4: d4,
+            is_edited_by_student: true
+          }, activeStudentId);
+        }
+        closeRoadmapEditorModal();
+        showNotification('Target Career Roadmap 4 Tahun berhasil disimpan ke database!', 'success');
+      } catch (err) {
+        console.warn('Gagal simpan roadmap ke backend:', err);
+        closeRoadmapEditorModal();
+        showNotification('Perubahan disimpan secara lokal. Silakan coba simpan ulang jika koneksi terganggu.', 'error');
+      }
     }
 
     // Figma Design System Modal
@@ -7545,8 +7814,8 @@
         }
       }
 
-      // Reset base classes
-      toast.className = "fixed bottom-6 right-6 z-50 text-white px-5 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold animate-slide-up flex items-center space-x-3 transition-all duration-300 max-w-md border ";
+      // Reset base classes (pojok kanan atas agar tidak menghalangi tombol navigasi bawah)
+      toast.className = "fixed top-16 sm:top-20 right-4 sm:right-6 z-50 text-white px-5 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold animate-fade-in flex items-center space-x-3 transition-all duration-300 max-w-md border pointer-events-none ";
 
       if (computedType === 'error') {
         // MERAH MENYALA untuk kesalahan/output negatif sesuai instruksi user

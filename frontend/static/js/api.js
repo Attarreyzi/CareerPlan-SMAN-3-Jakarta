@@ -106,6 +106,20 @@ async function apiSaveRapor(raporList, studentId = activeStudentId) {
   }
 }
 
+async function apiDeleteRaporSubject(mapelCode, studentId = activeStudentId) {
+  try {
+    const res = await fetch(`${API_BASE}/api/academic/rapor/`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ student_id: studentId, mapel_code: mapelCode })
+    });
+    const data = await res.json();
+    return { success: res.ok, data };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
 async function apiGetPortofolio(studentId = activeStudentId) {
   try {
     const res = await fetch(`${API_BASE}/api/academic/portofolio/?student_id=${studentId}`);

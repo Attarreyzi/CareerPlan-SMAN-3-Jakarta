@@ -1359,6 +1359,62 @@
 }
 .student-stage-page .student-stage-nav button:last-child:hover,
 .recommendation-page .student-stage-nav button:last-child:hover { background: var(--student-blue-hover); }
+
+.rekap-page .student-stage-nav {
+  align-items: center;
+  padding-top: 0.85rem;
+}
+
+.rekap-page .student-stage-nav #btnSaveAllRekap {
+  position: relative;
+  overflow: hidden;
+  padding: 0.65rem 1.35rem;
+  min-height: 46px;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(112, 189, 231, 0.45);
+  background: linear-gradient(135deg, #12235c 0%, #1e4b94 52%, #4ca5da 100%);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px rgba(21, 44, 107, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 180ms ease, box-shadow 200ms ease, filter 180ms ease;
+}
+
+.rekap-page .student-stage-nav #btnSaveAllRekap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.26) 50%, transparent 78%);
+  transform: translateX(-125%);
+  transition: transform 550ms ease;
+}
+
+.rekap-page .student-stage-nav #btnSaveAllRekap:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px rgba(21, 44, 107, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.rekap-page .student-stage-nav #btnSaveAllRekap:hover::before {
+  transform: translateX(125%);
+}
+
+.rekap-page .student-stage-nav #btnSaveAllRekap:active {
+  transform: translateY(0);
+}
+
+.rekap-page .student-stage-nav #btnSaveAllRekap i {
+  color: #bae6fd;
+  font-size: 0.95rem;
+}
+
+.rekap-page .student-stage-nav #btnSaveAllRekap:disabled {
+  opacity: 0.8;
+  cursor: wait;
+  transform: none;
+}
 .student-stage-page :is(input[type="number"], input[type="text"], select, textarea):not([readonly]):not(:disabled) {
   border-color: #b9cde7;
   background-color: #f4f9fd;
