@@ -13,10 +13,11 @@ class RaporNilaiAPIView(APIView):
         if not profile:
             return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
 
-        # Make sure default subjects exist
-        default_mapels = ['MTK', 'FIS', 'KIM', 'BIO', 'TIK', 'ENG', 'IND']
-        for m in default_mapels:
-            RaporNilai.objects.get_or_create(student=profile, mapel_code=m)
+        # Seed default subjects only when student has no rapor rows yet
+        if not RaporNilai.objects.filter(student=profile).exists():
+            default_mapels = ['MTK', 'FIS', 'KIM', 'BIO', 'TIK', 'ENG', 'IND']
+            for m in default_mapels:
+                RaporNilai.objects.get_or_create(student=profile, mapel_code=m)
 
         rapor_objs = RaporNilai.objects.filter(student=profile)
         rapor_list = []
@@ -84,6 +85,24 @@ class RaporNilaiAPIView(APIView):
         return Response({
             'success': True,
             'message': 'Nilai rapor semester 1–5 berhasil disimpan ke database SMAN 3 Jakarta!'
+        })
+
+    def delete(self, request):
+        student_id = request.data.get('student_id') or request.query_params.get('student_id')
+        mapel_code = (request.data.get('mapel_code') or request.query_params.get('mapel_code') or '').strip()
+
+        profile = resolve_authorized_student_profile(request, student_id)
+        if not profile:
+            return Response({'error': 'Profil siswa tidak ditemukan'}, status=status.HTTP_404_NOT_FOUND)
+        if not mapel_code:
+            return Response({'error': 'Kode mata pelajaran tidak valid'}, status=status.HTTP_400_BAD_REQUEST)
+
+        deleted_count, _ = RaporNilai.objects.filter(student=profile, mapel_code=mapel_code).delete()
+        return Response({
+            'success': True,
+            'deleted': deleted_count > 0,
+            'mapel_code': mapel_code,
+            'message': 'Mata pelajaran berhasil dihapus dari database.'
         })
 
 
